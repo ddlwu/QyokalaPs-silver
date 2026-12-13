@@ -46,12 +46,45 @@ Distribusikan seluruh folder publish, termasuk `data` dan library native. File e
 - Account/role/map, karakter laki-laki level 1, tim, state awal, pengaturan modul/custom, quest/action/variable/tracking, inventory dan chat bot berjalan di C# dengan SQLite.
 - Save Python memakai tabel dan BLOB protobuf yang sama. Salinan save lama berhasil dibuka C# dengan quest tetap pada step tersimpan; save asal tidak di-reset.
 - Profil baru memulai Airship dan quest `10001` type `1` berdasarkan katalog. Profil lama tidak mendapat reset cerita.
-- Pengujian C#: **496 assertion lulus**, termasuk **117 pertukaran referensi sintetis**, socket TCP/UDP terenkripsi, rollback dan reopen SQLite.
+- Pengujian C#: **500 assertion lulus**, termasuk **117 pertukaran referensi sintetis**, HTTP native dengan awalan versi, socket TCP/UDP terenkripsi, rollback dan reopen SQLite.
 - Client staging berhasil login/loading, menampilkan protagonis laki-laki dan melanjutkan quest pada backend C#.
 
-**Belum merupakan campaign official lengkap atau client bersih.** Savepoint unlock/sync masih mengembalikan error unsupported. Data battle terenkripsi, spawn bos, subtitle lengkap dan sebagian resource belum tersedia. `/battle` masih kompatibilitas dengan ekstensi client staging, bukan native combat lengkap. `/give all` mengisi inventory biasa sesuai `HoldLimit`, bukan seluruh equipment/progression.
+**Campaign official belum lengkap.** Integrasi DLL sudah berhasil login dan masuk map prolog tanpa patch payload official atau salinan resource 8,7 GB. Savepoint unlock/sync masih mengembalikan error unsupported. Data battle terenkripsi, spawn bos, subtitle lengkap dan sebagian resource belum tersedia. `/battle` masih kompatibilitas dengan ekstensi client staging, bukan native combat lengkap. `/give all` mengisi inventory biasa sesuai `HoldLimit`, bukan seluruh equipment/progression.
 
-Rancangan integrasi yang mempertahankan instalasi game utuh ada di [CLIENT-CLEAN.md](docs/CLIENT-CLEAN.md). Migrasi bahasa backend sendiri tidak menghilangkan kebutuhan bootstrap lokal atau melengkapi konten yang belum tersedia.
+Pada **14 Desember 2026**, adapter DLL per sesi memuat **79 dari 79 arsip** langsung dari instalasi, menyelesaikan kompilasi shader, lalu menampilkan karakter dan NPC di map prolog `205001001001`, UID `1337`. Backend mencatat login serta enter/finish map dengan hasil sukses; pengguna mengonfirmasi berhasil. Pemeriksaan SHA-256 pada **147 file inti official di luar `Saved`** menunjukkan tidak ada perubahan. Subtitle masih menampilkan sebagian fallback `TransInfo`. Rincian dan batas hasilnya ada di [CLIENT-CLEAN.md](docs/CLIENT-CLEAN.md) dan [VALIDATION.md](docs/VALIDATION.md).
+
+## Cara kerja koneksi game
+
+Bayangkan game sebagai hotel. Launcher official membuka pintunya, DLL menjadi petugas pengarah, backend C# menjadi resepsionis, dan SQLite menjadi buku catatan tamu. Resource game adalah isi gudang hotel yang sudah tersedia di instalasi.
+
+1. **Game tetap dibuka lewat launcher official.** Watcher adapter memeriksa build dan mengenali proses game yang dibuat launcher tersebut.
+2. **DLL dimuat ke memori proses game.** Konfigurasi alamat layanan awal diarahkan ke localhost untuk sesi itu. Bootstrap C# kemudian memberikan alamat gate TCP/UDP lokal.
+3. **Resource didaftarkan dari lokasi aslinya.** Manifest berisi path relatif, ukuran dan hash arsip. DLL menunggu fungsi engine yang valid, lalu memakai pengelola pak normal milik game untuk mount arsip. Tidak ada resource 8,7 GB yang disalin ke profil lain.
+4. **C# melayani sesi permainan.** Backend menjawab handshake, login, data karakter, quest yang diimplementasikan dan masuk map. Perubahan state server disimpan di SQLite.
+
+Penyebab layar biru kosong pada pengujian awal adalah resource belum ter-mount. Validasi fungsi native sempat datang terlalu awal, kemudian kode lama berhenti mencoba. Perbaikannya menjaga kondisi “belum siap” agar bisa dicoba lagi lewat callback game pada thread yang sesuai. Engine akhirnya menerima seluruh 79 arsip dan UI/map dapat dimuat.
+
+Adapter tidak menulis patch pada EXE, DLL atau arsip official. Game tetap dapat menulis cache, konfigurasi dan log normalnya. Efek hook di memori berakhir ketika proses game ditutup. Build berbeda memerlukan validasi dan metadata yang cocok; mengganti nomor versi saja tidak cukup.
+
+## Menjalankan client dengan paket adapter terpisah
+
+Repository publik ini tetap berisi backend dan dokumentasi integrasi. Source dan paket DLL adapter disimpan sebagai komponen lokal terpisah; paket tersebut belum dirilis lewat repository ini. Panduan berikut berlaku jika paket adapter sudah tersedia.
+
+1. Jalankan backend dengan `Start-Private-Server.cmd` dan tunggu `SERVER_READY`.
+2. Buka launcher official Silver Palace. Biarkan game tertutup sebelum watcher dimulai.
+3. Dari folder paket adapter, jalankan:
+
+   ```powershell
+   .\QyokalaConnect.exe --check "<install>\SilverPalace\Binaries\Win64\SilverPalaceClient-Win64-Shipping.exe"
+   .\QyokalaConnect.exe --watch-official "<install>\SilverPalace\Binaries\Win64\SilverPalaceClient-Win64-Shipping.exe"
+   ```
+
+4. Setujui UAC bila Windows memintanya, kemudian klik **Start Game** pada launcher official dalam waktu sepuluh menit.
+5. Tunggu kompilasi shader selesai bila muncul, lalu pilih **Login Online** pada menu lokal. Hasil yang telah teruji adalah masuk map prolog melalui backend C#.
+
+`<install>` adalah folder yang berisi `SilverPalaceClient.exe` dan subfolder `SilverPalace`. Paket adapter memerlukan `QyokalaConnect.exe`, `QyokalaClientBridge.dll`, `Qyokala.ClientBridge.ini` dan `Qyokala.InstalledContent.tsv` dalam satu folder di luar instalasi game. `--check` hanya memeriksa identitas file dan HTTP backend; keberhasilan gameplay harus dilihat di game dan log.
+
+Untuk kembali ke sesi biasa, tutup game dan watcher lokal sebelum membuka game dari launcher official. Save backend tetap berada di SQLite. Lokasi log adapter adalah `%LOCALAPPDATA%\QyokalaPS\ClientBridge\Logs\<pid>.jsonl`.
 
 ## Pengujian dan dokumentasi
 

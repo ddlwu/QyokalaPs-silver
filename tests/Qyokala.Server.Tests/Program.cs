@@ -125,6 +125,20 @@ try
     }
     var hb = SessionCrypto.Heartbeat(); Check(hb.Length == 12 && BinaryPrimitives.ReadInt64BigEndian(hb) > 1_000_000_000_000, "TCP clock uses Unix ms");
     var bootstrap = JsonSerializer.Serialize(HttpBootstrap.Response("/query_client_url", 31080, 30014)); Check(bootstrap.Contains("\"ReqResult\":\"OK\"", StringComparison.Ordinal), "HTTP preserves contract case");
+    var httpEvents = new System.Collections.Concurrent.ConcurrentQueue<(string Method, string Path, int Status)>();
+    await using (var bootstrapServer = HttpBootstrap.Create(0, 30014, (method, path, status) => httpEvents.Enqueue((method, path, status))))
+    {
+        await bootstrapServer.StartAsync();
+        using var httpClient = new HttpClient { BaseAddress = new Uri(bootstrapServer.Urls.Single()), Timeout = TimeSpan.FromSeconds(5) };
+        using var urls = JsonDocument.Parse(await httpClient.GetStringAsync("/1.0/Release/query_client_url?local_probe=do-not-log-query"));
+        Check(urls.RootElement.GetProperty("ReqResult").GetString() == "OK", "Native version-prefixed HTTP bootstrap contract");
+        using var info = JsonDocument.Parse(await httpClient.GetStringAsync("/1.0/Release/server_info"));
+        Check(info.RootElement.GetProperty("server_info")[0].GetProperty("addr").GetProperty("port").GetInt32() == 30014, "Native version-prefixed server info gate");
+        using var missing = await httpClient.GetAsync("/1.0/Release/query_quality_device");
+        Check(missing.StatusCode == HttpStatusCode.NotFound, "Unknown native optional route remains explicit");
+        await bootstrapServer.StopAsync();
+        Check(httpEvents.Count == 3 && httpEvents.First() == ("GET", "/1.0/Release/query_client_url", 200), "HTTP diagnostics omit query data and record response status");
+    }
 
     using var networkDb = new ProfileStore(Path.Combine(temp, "network.sqlite3"), Path.Combine(data, "schema.sql")); using var eventLog = new EventLog(Path.Combine(temp, "gate.jsonl")); using var stop = new CancellationTokenSource(); using var capacity = new SemaphoreSlim(16);
     await using (var gate = new Gate(0, catalog, content, networkDb, eventLog, capacity, true, stop.Token))

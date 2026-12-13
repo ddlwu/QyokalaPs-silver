@@ -23,7 +23,8 @@ try
     Console.CancelKeyPress += (_, e) => { e.Cancel = true; stop.Cancel(); };
     if (options.StopAfter != null) stop.CancelAfter(TimeSpan.FromSeconds(options.StopAfter.Value));
     using var db = new ProfileStore(options.Database, Path.Combine(options.Data, "schema.sql"));
-    using var capacity = new SemaphoreSlim(16); var gates = new List<Gate>(); await using var http = HttpBootstrap.Create(options.HttpPort, options.GatePort);
+    using var capacity = new SemaphoreSlim(16); var gates = new List<Gate>(); await using var http = HttpBootstrap.Create(options.HttpPort, options.GatePort,
+        (method, path, status) => log.Write("HTTP_REPLIED", Of(("method", method), ("path", path), ("status", status))));
     try
     {
         foreach (var port in options.Ports)

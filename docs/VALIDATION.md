@@ -1,5 +1,25 @@
 # Bukti validasi
 
+## DLL dengan resource instalasi asal — 14 Desember 2026
+
+Pengujian sesi DLL berhasil melewati layar biru kosong dan masuk map prolog.
+Game dibuka dari launcher official; adapter terpisah dimuat ke proses game.
+Tidak ada resource 8,7 GB yang disalin untuk jalur ini.
+
+- Build native Release x64 dengan MSVC berhasil; 3 pemeriksaan CTest lulus.
+- Manifest memeriksa 79 arsip lokal. Log engine adapter mencatat `accepted=79,rejected=0`.
+- Kondisi awal fungsi mount belum siap dapat dicoba lagi melalui callback pada thread game, tanpa memanggil alamat yang belum tervalidasi.
+- Kompilasi shader mencapai selesai, layar login tampil, lalu backend C# menyelesaikan account/role/map.
+- `SC_ENTER_MAP` dan `SC_FIN_ENTER_MAP` mengembalikan `result=0` untuk map `205001001001`.
+- Karakter laki-laki, NPC, tangga dan penanda quest terlihat pada UID `1337`. Pengguna menyatakan “berhasil dan work”.
+- Backend menerima laporan lokasi UDP. Uji tombol gerak otomatis belum cukup untuk mengatribusikan perubahan koordinat tertentu.
+- SHA-256 147 file inti instalasi di luar `Saved` tetap identik. Inventaris resource `Saved` pada baseline lama sudah berbeda akibat patch yang teramati dibuat sebelum sesi uji ini; tidak ada klaim seluruh resource `Saved` dibandingkan penuh sebelum/sesudah.
+
+Subtitle masih memuat fallback `TransInfo`; savepoint unlock/sync tetap menghasilkan
+error unsupported. Hasil masuk map ini tidak membuktikan seluruh quest, combat,
+bos atau konten kota/open world sudah lengkap. Runtime capture, save pemain dan
+source/binary adapter lokal tidak dimasukkan ke repository publik backend.
+
 ## C#
 
 Windows 11 x64, .NET SDK 10.0.302. Build Release berhasil tanpa warning/error. Publish `win-x64 --self-contained true` berhasil.
@@ -10,7 +30,7 @@ Executable hasil publish juga diuji langsung pada port/database sementara: `SERV
 dotnet run --project tests/Qyokala.Server.Tests -c Release
 ```
 
-Hasil: **496 assertion lulus**, termasuk **117 pertukaran request/respons sintetis** dari implementasi sebelum migrasi. Perbandingan memeriksa command dan isi protobuf secara semantik, mengabaikan timestamp runtime serta representasi field default yang ekuivalen. Fixture menggunakan data/kunci sesi sintetis, bukan capture pemain atau resource key game.
+Hasil: **500 assertion lulus**, termasuk **117 pertukaran request/respons sintetis** dari implementasi sebelum migrasi. Perbandingan memeriksa command dan isi protobuf secara semantik, mengabaikan timestamp runtime serta representasi field default yang ekuivalen. Fixture menggunakan data/kunci sesi sintetis, bukan capture pemain atau resource key game.
 
 Cakupan:
 
@@ -22,6 +42,7 @@ Cakupan:
 - Save schema versi nol, inventory, karakter dan quest bertahan pada reopen; backup serta integritas SQLite diperiksa.
 - Client socket menjalankan X25519/ClientFinished, account/role/map, notifikasi kedatangan, heartbeat TCP dan location UDP terenkripsi pada port ephemeral.
 - Replay UDP, nonce reuse, cached duplicate reply, clock server dan arah kunci diperiksa.
+- HTTP Kestrel menerima awalan `/1.0/Release/`, mempertahankan nama field kontrak, dan mencatat method/path/status tanpa query string. Rute opsional yang belum diimplementasikan tetap mengembalikan 404.
 
 `reference/python` hanya untuk audit/perbandingan. C# tidak menjalankannya dan fixture sudah di-commit. Satu bug lama diperbaiki saat membentuk fixture: descriptor `FriendRelationData` tidak memiliki field `is_online`.
 
@@ -46,4 +67,4 @@ Tes Python sebelum migrasi pernah membuktikan gerakan di DarkFactory, `/give all
 
 Spawn bos, damage musuh, seluruh cutscene/subtitle dan campaign sampai open world **belum terverifikasi**. Data battle terenkripsi, temporary team tertentu, savepoint dan sebagian resource belum lengkap. Handler tidak mengarang sukses, hadiah quest atau statistik musuh.
 
-Log runtime, save pemain, dump, client dan mod tidak masuk Git. Rancangan berikutnya ada di [CLIENT-CLEAN.md](CLIENT-CLEAN.md).
+Log runtime, save pemain, dump, client dan mod tidak masuk Git. Pengujian profil terpisah berikutnya dicatat di [CLIENT-CLEAN.md](CLIENT-CLEAN.md).

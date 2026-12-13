@@ -15,7 +15,7 @@ public static class HttpBootstrap
         }
         return null;
     }
-    public static WebApplication Create(int port, int gate)
+    public static WebApplication Create(int port, int gate, Action<string, string, int>? onResponse = null)
     {
         var builder = WebApplication.CreateSlimBuilder(new WebApplicationOptions { Args = [] }); builder.Logging.ClearProviders();
         builder.WebHost.ConfigureKestrel(k => { k.Listen(IPAddress.Loopback, port); k.Limits.MaxRequestBodySize = 16384; k.Limits.MaxRequestHeadersTotalSize = 16384; k.Limits.RequestHeadersTimeout = TimeSpan.FromSeconds(10); });
@@ -27,6 +27,7 @@ public static class HttpBootstrap
             context.Response.ContentType = "application/json";
             // Keep the client's exact PascalCase contracts; JsonOptions web defaults would change them.
             await context.Response.WriteAsync(System.Text.Json.JsonSerializer.Serialize(value ?? new { error = "route unavailable" }), context.RequestAborted);
+            onResponse?.Invoke(context.Request.Method, context.Request.Path.Value ?? "", context.Response.StatusCode);
         }); return app;
     }
 }
