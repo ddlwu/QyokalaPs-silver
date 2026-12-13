@@ -66,4 +66,16 @@ Tes memakai database sementara dan port ephemeral. `reference/python` hanya arsi
 - [Arsitektur C#](docs/ARCHITECTURE.md)
 - [Bukti dan batas validasi](docs/VALIDATION.md)
 
-Data protokol mengikuti format client dan tidak menjadi klaim kepemilikan game/aset. Dependency memiliki lisensinya masing-masing. Lisensi distribusi source project belum ditetapkan.
+## Lisensi
+
+Kode original yang dicakup memakai **Qyokala Community License 1.0**, lisensi custom source-available dengan identitas `LicenseRef-Qyokala-Community-1.0`. Naskah resmi ada di [LICENSE](LICENSE); penjelasan bahasa Indonesia dan contoh penerapannya ada di [panduan lisensi](docs/licensing/README.md).
+
+- Penggunaan, modifikasi, dan distribusi nonkomersial diperbolehkan sesuai ketentuan lisensi.
+- Fork yang dibagikan wajib menyertakan source lengkap. Operator layanan jaringan wajib menyediakan source lengkap versi yang benar-benar dijalankan, termasuk perubahan dan cara build, dengan lisensi yang sama.
+- Donasi sukarela tanpa imbalan diperbolehkan. Donasi tidak boleh menjadi syarat akses atau ditukar dengan VIP, item, fitur, prioritas, maupun manfaat yang dijanjikan.
+- Pihak lain tidak mendapat izin menjual build, akses, akun, langganan, item atau layanan hosting berbasis project, maupun memonetisasinya lewat iklan, sponsorship berbayar atau afiliasi.
+- Hak komersial **pengembang asli `lvmqay (Qyokala)`** atas kode yang dimilikinya atau yang memiliki izin komersial memadai tetap dicadangkan. Pembuat fork atau kontributor tidak otomatis mendapat pengecualian tersebut; kode kontribusi pihak lain juga tidak otomatis boleh dikomersialkan oleh pengembang asli.
+
+Lisensi ini bukan AGPL/GPL dan bukan lisensi open source yang disetujui OSI. Ringkasan ini tidak menggantikan [ketentuan lengkap](LICENSE).
+
+Lisensi project tidak melisensikan ulang dependency, game/asetnya, atau materi yang direkonstruksi/diekstraksi dari client. `server/protocol/` dan `server/content/` dikecualikan dari pemberian izin project kecuali suatu file secara terpisah dan tegas dinyatakan dicakup. Lihat [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) untuk batas cakupan dan inventaris dependency.

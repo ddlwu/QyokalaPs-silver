@@ -1,0 +1,53 @@
+# Third-party notices and excluded materials
+
+The Qyokala Community License 1.0 in [LICENSE](LICENSE) applies only within its
+stated scope. It does not replace third-party licenses, establish ownership of
+game material, or grant additional rights in excluded material.
+
+## Client-derived material
+
+`server/protocol/` and `server/content/` contain material reconstructed or
+extracted from the client and are excluded from the project license grant
+unless a particular original file is separately and expressly identified as
+covered. Their existing licenses, public-domain status, and applicable
+statutory rights remain unaffected. Build hashes and provenance manifests do
+not themselves establish a redistribution license.
+
+The client executable, game archives, game assets, resource keys and mod files
+are not distributed in this repository and are not licensed by this project.
+
+## C# package inventory
+
+The source project references NuGet packages; it does not vendor their source
+or native binaries into this repository. The following license expressions
+were read from the installed package metadata corresponding to the committed
+lock files. This inventory does not replace the packages' full license and
+notice files.
+
+| Package | Version | Declared license |
+| --- | --- | --- |
+| [BouncyCastle.Cryptography](https://www.nuget.org/packages/BouncyCastle.Cryptography/2.6.2) | 2.6.2 | MIT; preserve the package's complete `LICENSE.md`, including any additional component notices. |
+| [Google.Protobuf](https://www.nuget.org/packages/Google.Protobuf/3.33.5) | 3.33.5 | BSD-3-Clause |
+| [Microsoft.Data.Sqlite](https://www.nuget.org/packages/Microsoft.Data.Sqlite/10.0.10) | 10.0.10 | MIT |
+| [Microsoft.Data.Sqlite.Core](https://www.nuget.org/packages/Microsoft.Data.Sqlite.Core/10.0.10) | 10.0.10 | MIT |
+| [SQLitePCLRaw.bundle_e_sqlite3](https://www.nuget.org/packages/SQLitePCLRaw.bundle_e_sqlite3/3.0.2) | 3.0.2 | Apache-2.0 |
+| [SQLitePCLRaw.config.e_sqlite3](https://www.nuget.org/packages/SQLitePCLRaw.config.e_sqlite3/3.0.2) | 3.0.2 | Apache-2.0 |
+| [SQLitePCLRaw.core](https://www.nuget.org/packages/SQLitePCLRaw.core/3.0.2) | 3.0.2 | Apache-2.0 |
+| [SQLitePCLRaw.provider.e_sqlite3](https://www.nuget.org/packages/SQLitePCLRaw.provider.e_sqlite3/3.0.2) | 3.0.2 | Apache-2.0 |
+| [SourceGear.sqlite3](https://www.nuget.org/packages/SourceGear.sqlite3/3.50.4.2) | 3.50.4.2 | The inspected nuspec declares no SPDX license expression. Its description identifies native builds of SQLite; see the package's own terms and upstream notices. It is not relicensed by this project. |
+
+The Bouncy Castle package credits The Legion of the Bouncy Castle Inc. Its
+notice and other applicable upstream attributions must not be replaced with
+a claim that Qyokala owns those components.
+
+## Archives and binary distributions
+
+`reference/python/requirements.txt` identifies optional dependencies of the
+pre-migration reference implementation. Those dependencies are not vendored
+here and retain their own licenses. They are not part of the C# runtime.
+
+A self-contained .NET publish also carries runtime and native components.
+Anyone distributing such an output must retain the applicable upstream
+license, copyright and notice files for the actual components distributed,
+as well as the project LICENSE. This source-repository inventory alone is
+not a complete notice bundle for every possible binary distribution.

@@ -1,0 +1,182 @@
+Qyokala Community License 1.0
+
+License identifier: LicenseRef-Qyokala-Community-1.0
+Adopted: 2026-12-13
+Copyright (c) 2026 lvmqay (Qyokala), for original contributions owned by that author.
+
+This is a custom source-available license. It is not an OSI-approved license,
+AGPL, GPL, or an unmodified PolyForm license. Its grant and exclusions are
+set out below.
+
+### 1. Parties, scope, and definitions
+
+The Original Developer is the individual identified as **lvmqay (Qyokala)** in
+the original project at https://github.com/lvmqay/QyokalaPs-silver. Becoming a
+contributor, fork author, maintainer, or server operator does not make anyone
+the Original Developer or confer that individual's reserved rights.
+
+A Licensor is a copyright holder who expressly makes their own original work
+available under this license. Each Licensor grants rights only to material
+that they own or are authorized to license.
+
+Covered Software means the original backend implementation, its original
+scripts, tests, documentation, and subsequent changes expressly offered under
+this license. A Modified Version is a version containing copyrightable
+adaptations of Covered Software. A separate program is not a Modified Version
+merely because it communicates using a network protocol.
+
+Third-party libraries, their notices, the game client and its assets, and
+material reconstructed or extracted from that client are not licensed by this
+license. In this repository, `server/protocol/` and `server/content/` are
+excluded from the project license grant unless a particular original file is
+separately and expressly identified as covered. No additional rights in those
+materials are promised. Their existing licenses, public-domain status, and any
+applicable statutory rights remain unaffected.
+
+Distribution means providing a copy of Covered Software or a Modified Version
+to someone else. Network Operation means enabling someone other than the
+operator to interact remotely with its functionality.
+
+### 2. Community permission
+
+Subject to every condition below, each Licensor grants you a worldwide,
+nonexclusive, royalty-free copyright license to use, study, copy, modify,
+build, distribute, and operate their Covered Software for Noncommercial Use.
+You may distribute source or compiled forms and may operate a free network
+service under these conditions. This permission lasts for the applicable
+copyright term unless terminated under section 8.
+
+Noncommercial Use means use that is not directed toward or supported by
+commercial advantage, compensation, sale, or monetization, except for the
+Voluntary Donations expressly allowed in section 4. These conditions apply
+regardless of whether an operator is an individual, a business, or a nonprofit.
+
+### 3. No commercial permission for community recipients
+
+This community license does not authorize any of the following:
+
+- Selling, renting, licensing for a fee, or otherwise charging for Covered
+  Software or a Modified Version, including a paid download or installer.
+- Selling access, accounts, subscriptions, admission, or hosting services
+  based on Covered Software or a Modified Version.
+- Selling virtual currency, items, VIP status, features, support priority,
+  queue priority, early access, or another benefit connected with that software
+  or its service.
+- Monetizing that software or service through advertising, paid sponsorships,
+  affiliate arrangements, or another commercial arrangement.
+- Recasting any such payment as a donation, contribution, membership, gift,
+  maintenance fee, or reimbursement in order to avoid these restrictions.
+
+Running or distributing the software for free does not excuse monetization
+through one of these other arrangements.
+
+### 4. Voluntary donations
+
+You may request and accept monetary donations supporting a permitted
+noncommercial project, its development, or its operating costs when all of
+the following are true:
+
+- Giving and the amount given are entirely optional, including giving nothing.
+- Access to the software or service is not conditional on giving.
+- A donation does not purchase or entitle the donor to any item, currency,
+  feature, preferential access, service priority, or other promised benefit.
+- Users who do not donate are not denied or disadvantaged in access,
+  functionality, or service priority because they did not donate.
+
+A simple acknowledgement or thank-you with no purchased advertising or other
+entitlement is permitted. A recurring donation is permitted if it remains
+optional and conveys no entitlement. Calling a payment a donation is not
+sufficient when these conditions are not met. No monetary ceiling is imposed
+on a genuine Voluntary Donation by this license.
+
+### 5. Source sharing and the same community terms
+
+When you Distribute Covered Software or a Modified Version, you must provide
+its Complete Source to recipients at the same time, free of charge, under
+this license without additional restrictions. You must not charge for access
+to the source or require a donation for it.
+
+When you perform Network Operation, you must prominently offer every user
+free access to the Complete Source of the exact version operating the service,
+including your changes. The offer must be accessible through the service or
+its publicly presented access information, and remain available while the
+service operates that version. A public repository or downloadable source
+archive is an acceptable means of delivery.
+
+Complete Source means the preferred editable form of the covered version,
+including changes, build scripts, dependency version information, and
+configuration templates reasonably necessary to build and run it. Supplying
+an unmodified upstream repository when the deployed version contains changes
+is not sufficient. Obfuscated source or a compiled binary alone is not
+sufficient.
+
+Complete Source does not require disclosure of credentials, private keys,
+player information, operational logs, private databases, or third-party assets
+that you have no right to redistribute. Excluding such material does not excuse
+withholding covered code or the nonsecret templates and instructions needed
+to build it.
+
+You must offer your original contributions to a Modified Version under this
+same community license when you Distribute or perform Network Operation of
+that version. This does not transfer copyright ownership. Private modifications
+used solely by their maker locally, without Distribution or Network Operation,
+do not have to be published.
+
+### 6. Notices and identity
+
+Keep applicable copyright, attribution, license, and third-party notices.
+Provide this license with every Distribution. Clearly identify material
+changes and do not represent a fork or third-party service as the official
+Qyokala project or as endorsed by the Original Developer.
+
+No trademark or endorsement permission is granted. Truthful attribution and
+identification of the original project are permitted. Third-party notices
+must not be removed or replaced with a claim of sole ownership.
+
+### 7. Original Developer's reserved commercial rights
+
+The community restrictions in section 3 do not limit the Original Developer's
+exercise of copyright rights in original material that the Original Developer
+owns or has separately obtained sufficient permission to use commercially.
+The Original Developer may sell or monetize that material or services based
+on it. No other recipient receives that exception merely by using, modifying,
+contributing to, maintaining, or hosting the project.
+
+This reservation does not transfer anyone else's copyright. It does not give
+the Original Developer automatic commercial or relicensing rights in another
+person's contribution, a fork's additions, a dependency, the game client, or
+game-derived material. Such rights require an applicable existing license or
+separate permission from the relevant rights holder.
+
+This license does not automatically require contributors to assign copyright
+or grant the Original Developer a separate commercial license. Any additional
+contributor grant must be explicit and separately agreed.
+
+### 8. Conditions, termination, and existing grants
+
+The permissions in this license are conditional on compliance with its terms.
+A material violation automatically terminates your permission for the affected
+Covered Software. A Licensor may expressly reinstate permission in writing
+for the material they license. Ending your permission does not terminate the
+rights of downstream recipients who remain compliant.
+
+Once granted, a compliant recipient's license is not revoked merely because
+the Original Developer later changes the terms offered for new copies or new
+versions. You must use the version of this license supplied with your copy
+unless the relevant rights holders expressly offer another option.
+
+### 9. Other rights
+
+No game-content ownership, third-party intellectual-property rights, or
+patent license is promised by this license. It does not restrict rights or
+exceptions that the law gives you independently of this license. Separately
+licensed components remain subject to their own terms.
+
+### 10. Warranty and liability
+
+To the fullest extent allowed by applicable law, Covered Software is provided
+as is, without warranties, including warranties of merchantability, fitness
+for a particular purpose, title, or noninfringement. To that same extent, no
+Licensor is liable for loss, damage, or another claim arising from the software
+or this license. Mandatory legal rights and liabilities that cannot lawfully
+be excluded remain unaffected.
