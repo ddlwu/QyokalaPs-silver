@@ -31,8 +31,10 @@ dan konten kota belum lengkap; lihat [VALIDATION.md](VALIDATION.md).
 
 Gunakan tanda kutip untuk path yang mengandung spasi. Path executable lengkap
 dan contoh perintah ada di [README](../README.md#menjalankan-client-dengan-paket-adapter-terpisah).
-Source/binary adapter disimpan sebagai komponen lokal terpisah dan tidak
-disertakan pada repository publik backend.
+Source adapter tersedia pada [`client_bridge/`](../client_bridge/). Jalankan
+`Build-ClientBridge.cmd` sekali untuk menyiapkan paket, lalu gunakan
+`Start-Private-Client.cmd` dari root checkout. Binary hasil build, file game
+dan mod gameplay tidak dimasukkan ke Git.
 
 Log adapter berada di `%LOCALAPPDATA%\QyokalaPS\ClientBridge\Logs\<pid>.jsonl`.
 Marker yang dapat diperiksa adalah `CONTENT_MANIFEST_READY`,
@@ -58,7 +60,7 @@ Percobaan argumen `-ini:` pada executable instalasi belum menghasilkan koneksi. 
 
 Computer Use mengamati layar login build 1.0.1.1. Client native meminta `/1.0/Release/query_client_url` dan `/1.0/Release/server_info` ke C# dengan respons 200. Permintaan `/1.0/Release/query_quality_device` mendapat 404 karena kontraknya belum diimplementasikan; layar login tetap termuat. Setelah pengguna menangani dialog Windows, log C# mencatat account/role login, `CS_ENTER_MAP`, `CS_FIN_ENTER_MAP` dan location UDP. Pengguna mengonfirmasi gerakan langsung pada 14 Desember 2026; ini dibedakan dari pengujian input otomatis.
 
-Resource profil masih subset resource dasar yang dikenali. Resource kota, subtitle dan data battle yang belum tersedia tidak dipulihkan oleh perubahan bootstrap ini. Launcher/profil, manifest privat, paket konfigurasi, log native dan file game tetap di workspace lokal; repository publik tetap memuat server dan dokumentasinya.
+Resource profil masih subset resource dasar yang dikenali. Resource kota, subtitle dan data battle yang belum tersedia tidak dipulihkan oleh perubahan bootstrap ini. Launcher/profil salinan terdahulu, manifest privatnya, paket konfigurasi, log native dan file game tetap di workspace lokal. Source adapter DLL yang lebih baru tersedia pada `client_bridge/`.
 
 ## Temuan
 
@@ -113,8 +115,8 @@ Adapter C++20 telah diuji langsung dengan resource dari lokasi official dan
 berhasil masuk map prolog. Metadata native dipusatkan per build dengan
 pemeriksaan hash, image range dan prefix instruksi. Fungsi mount yang belum
 siap semula membuat loading berhenti; percobaan ulang dari callback game
-menyelesaikan masalah tersebut pada build yang diuji. Source/binary adapter
-tetap berada pada komponen lokal terpisah dari repository publik backend.
+menyelesaikan masalah tersebut pada build yang diuji. Source adapter
+tersedia di `client_bridge/`; binary dibangun lokal. Mod gameplay tetap terpisah.
 
 ### Gameplay dan resource
 

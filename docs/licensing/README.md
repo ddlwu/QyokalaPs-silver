@@ -59,11 +59,16 @@ secara tegas; lisensi ini tidak menyisipkan pengalihan hak atau CLA otomatis.
 
 ## Cakupan dan dokumen lain
 
-Kode backend, script, tes dan dokumentasi original dicakup sebatas hak yang
+Kode backend dan adapter koneksi client, script, tes dan dokumentasi original dicakup sebatas hak yang
 dimiliki atau dikuasakan kepada Pemberi Lisensi. `server/protocol/` dan
 `server/content/` dikecualikan secara default, kecuali suatu file asli secara
 terpisah dan tegas diidentifikasi sebagai dicakup. Pengecualian tersebut bukan
 izin baru atau pembatasan tambahan atas hak dari lisensi lain atau hukum.
+
+Metadata hasil analisis client pada `client_bridge/include/bridge/BuildProfile.h`,
+`client_bridge/build-profile-provenance.json` dan `client_bridge/manifests/`
+memiliki pengecualian yang sama. Dependency pada `client_bridge/third_party/`
+tetap memakai lisensi asalnya.
 
 Dependency dan materi pihak ketiga mempertahankan ketentuan masing-masing;
 lihat [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md). Dokumen ini adalah

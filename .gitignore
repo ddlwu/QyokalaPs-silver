@@ -37,4 +37,5 @@ tools/
 *.key
 *.p12
 *.pfx
-/client_bridge/
+client_bridge/package/
+client_bridge/runs/

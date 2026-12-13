@@ -19,10 +19,10 @@ A Licensor is a copyright holder who expressly makes their own original work
 available under this license. Each Licensor grants rights only to material
 that they own or are authorized to license.
 
-Covered Software means the original backend implementation, its original
-scripts, tests, documentation, and subsequent changes expressly offered under
-this license. A Modified Version is a version containing copyrightable
-adaptations of Covered Software. A separate program is not a Modified Version
+Covered Software means the original backend and client-connection adapter
+implementations, their original scripts, tests, documentation, and subsequent
+changes expressly offered under this license. A Modified Version is a version
+containing copyrightable adaptations of Covered Software. A separate program is not a Modified Version
 merely because it communicates using a network protocol.
 
 Third-party libraries, their notices, the game client and its assets, and
@@ -32,6 +32,11 @@ excluded from the project license grant unless a particular original file is
 separately and expressly identified as covered. No additional rights in those
 materials are promised. Their existing licenses, public-domain status, and any
 applicable statutory rights remain unaffected.
+
+The same exclusion applies to client-derived build metadata in
+`client_bridge/include/bridge/BuildProfile.h`,
+`client_bridge/build-profile-provenance.json`, and `client_bridge/manifests/`.
+Vendored dependencies under `client_bridge/third_party/` retain their own terms.
 
 Distribution means providing a copy of Covered Software or a Modified Version
 to someone else. Network Operation means enabling someone other than the

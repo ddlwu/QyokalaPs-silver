@@ -18,7 +18,26 @@ Tidak ada resource 8,7 GB yang disalin untuk jalur ini.
 Subtitle masih memuat fallback `TransInfo`; savepoint unlock/sync tetap menghasilkan
 error unsupported. Hasil masuk map ini tidak membuktikan seluruh quest, combat,
 bos atau konten kota/open world sudah lengkap. Runtime capture, save pemain dan
-source/binary adapter lokal tidak dimasukkan ke repository publik backend.
+binary adapter tidak dimasukkan ke Git. Source koneksi sekarang tersedia pada
+`client_bridge/`, disertai helper build dan launcher; mod gameplay tetap dikecualikan.
+
+## Publikasi source adapter — 14 Desember 2026
+
+Source di `client_bridge/` berasal dari checkpoint adapter lokal `5616232`.
+Penyesuaian publikasi menambahkan pemasangan manifest/lisensi pada paket,
+memperbarui deskripsi status CLI dan menyediakan helper build serta launcher.
+Algoritma hook/mount yang dipakai pada sesi map di atas tidak diubah.
+
+- Helper build diuji melalui Windows PowerShell, dari checkout publik tanpa memakai output build adapter lokal lama.
+- CMake memilih Visual Studio 18 2026, MSVC 19.51.36252.0, Release x64; build berhasil dan ketiga CTest lulus.
+- Instalasi paket menghasilkan connector, DLL, INI, manifest serta notice/lisensi. Manifest hanya metadata; tidak ada resource game dalam paket.
+- `Start-Private-Client.cmd -GameDirectory "<install>" -CheckOnly` berhasil memverifikasi identitas file dan HTTP backend aktif dengan exit code `0`.
+- Hash 11 file dependency native cocok dengan inventaris vendored. Daftar file commit tidak memuat binary, log, save, dump, arsip game maupun source mod gameplay.
+
+Mode `-CheckOnly` tidak menjalankan atau memasang DLL pada game. Build paket
+publik ini belum diuji sebagai sesi map baru; bukti runtime map tetap berasal
+dari sesi sebelumnya yang dijelaskan di atas. Tes C# sebelumnya tetap 500
+assertion; publikasi adapter ini tidak mengubah implementasi backend.
 
 ## C#
 

@@ -1,6 +1,6 @@
 # QyokalaPs-silver
 
-Backend private server lokal Silver Palace dalam **C# / .NET 10**. HTTP bootstrap, gate TCP/UDP terenkripsi, gameplay dan SQLite berjalan dalam satu proses. Runtime tidak memanggil Python atau executable backend lain. Repository hanya berisi source server dan metadata interoperabilitas; file game dan mod tidak disertakan.
+Backend private server lokal Silver Palace dalam **C# / .NET 10**, disertai source adapter koneksi **C++20 / DLL x64**. HTTP bootstrap, gate TCP/UDP terenkripsi, gameplay dan SQLite berjalan dalam satu proses. Runtime tidak memanggil Python atau executable backend lain. Source server, adapter dan metadata interoperabilitas tersedia di repository ini; file game serta mod gameplay tidak disertakan.
 
 Build client acuan: **1.0.1.1**, SHA-256 executable `a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45`. Build lain belum diverifikasi.
 
@@ -68,19 +68,36 @@ Adapter tidak menulis patch pada EXE, DLL atau arsip official. Game tetap dapat 
 
 ## Menjalankan client dengan paket adapter terpisah
 
-Repository publik ini tetap berisi backend dan dokumentasi integrasi. Source dan paket DLL adapter disimpan sebagai komponen lokal terpisah; paket tersebut belum dirilis lewat repository ini. Panduan berikut berlaku jika paket adapter sudah tersedia.
+Source lengkap adapter ada di [`client_bridge/`](client_bridge/), termasuk CMake, dependency native, tes, metadata build dan manifest resource. Adapter hanya menghubungkan client ke backend lokal dan memasang resource yang sudah terinstal. NoClip, ESP, ImGui dan mod gameplay lainnya tidak ikut dipublikasikan.
 
-1. Jalankan backend dengan `Start-Private-Server.cmd` dan tunggu `SERVER_READY`.
-2. Buka launcher official Silver Palace. Biarkan game tertutup sebelum watcher dimulai.
-3. Dari folder paket adapter, jalankan:
+Untuk build pertama, pasang **Visual Studio dengan Desktop development with C++**, Windows SDK dan CMake. Lingkungan native yang diuji adalah Visual Studio 18 / MSVC 19.51 x64. Dari root checkout:
 
-   ```powershell
-   .\QyokalaConnect.exe --check "<install>\SilverPalace\Binaries\Win64\SilverPalaceClient-Win64-Shipping.exe"
-   .\QyokalaConnect.exe --watch-official "<install>\SilverPalace\Binaries\Win64\SilverPalaceClient-Win64-Shipping.exe"
-   ```
+```powershell
+.\Build-ClientBridge.cmd
+```
 
+Script menemukan CMake, membangun DLL serta connector, menjalankan tiga tes native, kemudian menyiapkan paket di `client_bridge/package/`. Manifest kecil ikut dipasang otomatis; Python tidak diperlukan untuk build atau menjalankan client. File game dan resource tidak disalin. Build gagal akan menghentikan proses sebelum langkah berikutnya. Panduan manual dan batas build ada di [README adapter](client_bridge/README.md).
+
+Setelah paket siap:
+
+1. Jalankan `Start-Private-Server.cmd` dan tunggu `SERVER_READY`.
+2. Buka launcher official Silver Palace dengan game masih tertutup.
+3. Jalankan `Start-Private-Client.cmd`, lalu masukkan folder instalasi yang berisi `SilverPalaceClient.exe`. Script memeriksa build dan backend, lalu memulai watcher.
 4. Setujui UAC bila Windows memintanya, kemudian klik **Start Game** pada launcher official dalam waktu sepuluh menit.
 5. Tunggu kompilasi shader selesai bila muncul, lalu pilih **Login Online** pada menu lokal. Hasil yang telah teruji adalah masuk map prolog melalui backend C#.
+
+Folder instalasi juga dapat diberikan sebagai argumen:
+
+```powershell
+.\Start-Private-Client.cmd -GameDirectory "<install>"
+```
+
+Perintah connector langsung, dari folder paket:
+
+```powershell
+.\QyokalaConnect.exe --check "<install>\SilverPalace\Binaries\Win64\SilverPalaceClient-Win64-Shipping.exe"
+.\QyokalaConnect.exe --watch-official "<install>\SilverPalace\Binaries\Win64\SilverPalaceClient-Win64-Shipping.exe"
+```
 
 `<install>` adalah folder yang berisi `SilverPalaceClient.exe` dan subfolder `SilverPalace`. Paket adapter memerlukan `QyokalaConnect.exe`, `QyokalaClientBridge.dll`, `Qyokala.ClientBridge.ini` dan `Qyokala.InstalledContent.tsv` dalam satu folder di luar instalasi game. `--check` hanya memeriksa identitas file dan HTTP backend; keberhasilan gameplay harus dilihat di game dan log.
 
@@ -112,3 +129,5 @@ Kode original yang dicakup memakai **Qyokala Community License 1.0**, lisensi cu
 Lisensi ini bukan AGPL/GPL dan bukan lisensi open source yang disetujui OSI. Ringkasan ini tidak menggantikan [ketentuan lengkap](LICENSE).
 
 Lisensi project tidak melisensikan ulang dependency, game/asetnya, atau materi yang direkonstruksi/diekstraksi dari client. `server/protocol/` dan `server/content/` dikecualikan dari pemberian izin project kecuali suatu file secara terpisah dan tegas dinyatakan dicakup. Lihat [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) untuk batas cakupan dan inventaris dependency.
+
+Kode original adapter koneksi juga dicakup lisensi project. Metadata build hasil analisis client dan dependency native tetap mengikuti pengecualian serta notice masing-masing. Publikasi source ini mempertahankan lisensi komunitas yang telah disepakati.

@@ -16,6 +16,21 @@ not themselves establish a redistribution license.
 The client executable, game archives, game assets, resource keys and mod files
 are not distributed in this repository and are not licensed by this project.
 
+The same client-derived exclusion covers adapter build metadata in
+`client_bridge/include/bridge/BuildProfile.h`,
+`client_bridge/build-profile-provenance.json` and `client_bridge/manifests/`.
+Those files contain interoperability metadata, not game binaries or archives.
+
+## Native client adapter
+
+`client_bridge/` contains the original connection adapter and a vendored MinHook
+source snapshot, including HDE64. Its exact files and SHA-256 hashes are listed
+in `client_bridge/third_party/manifest.json`; no release version was inferred.
+Original notices and terms are preserved in
+`client_bridge/third_party/minhook/LICENSE.txt` and installed with the package.
+See [the adapter notices](client_bridge/THIRD_PARTY_NOTICES.md). Gameplay mods,
+including NoClip, ESP and ImGui menus, are not included.
+
 ## C# package inventory
 
 The source project references NuGet packages; it does not vendor their source

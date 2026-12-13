@@ -1,0 +1,42 @@
+{
+  "build": "1.0.1.1",
+  "snapshot": "dumps/pid17372/SilverPalaceClient-Win64-Shipping.exe.raw",
+  "functions": {
+    "get_ini": {
+      "rva": "0x5b47000",
+      "kind": "RVA in main executable; not file offset",
+      "prefix": "48895c240848896c2410488974241857415641574883ec40",
+      "status": "derived from saved runtime image; native hook validated and config overrides observed in live PID 11092 on 2026-12-14"
+    },
+    "get_endpoint": {
+      "rva": "0x5b44a70",
+      "kind": "RVA in main executable; not file offset",
+      "prefix": "48895c2408488974241048897c2418554154415541564157",
+      "status": "derived from saved runtime image; native hook validated and loopback bootstrap request observed in live PID 11092 on 2026-12-14"
+    },
+    "assign_wide": {
+      "rva": "0x1293710",
+      "kind": "RVA in main executable; not file offset",
+      "prefix": "48895c24084889742410574883ec20488bfa488bf1483911",
+      "status": "derived from saved runtime image; resolver validation and output assignment used in live PID 11092 on 2026-12-14"
+    }
+  },
+  "fstring_layout": "pointer at 0, count at 8, capacity at 12, 16 bytes; derived from native implementations",
+  "ini_directory_configs": 3,
+  "installed_content": {
+    "pak_manager_get_rva": "0x4b86bb0; call target in saved exec wrapper VA 0x144b704bc",
+    "mount_single_rva": "0x4b86ec0; call target in saved TickMountPaks VA 0x144b87f6a",
+    "native_signature": "PakMountExt.Get() returns UObject pointer; single mount takes that object and const FString pointer and returns bool, derived from wrapper/call instructions",
+    "object_array_rva": "0xc60b460 from local SDK and existing validated native build profile; object identity is checked before each mount",
+    "status": "2026-12-14 PID 5520: native engine accepted 79 of 79 archives; shader compilation finished; prologue map rendered with player and NPCs",
+    "manifest": "locally generated relative paths, sizes and SHA-256; existing archives only; no key material"
+  },
+  "ownership": "GetIniConfig consumes filename/section/key. Capture identity before the original call; assign output using engine allocator.",
+  "reflection_frame": {
+    "code_offset": "0x20 from snapshot instruction 0x14165b690: mov rax, [rcx+0x20] followed by bytecode fetch",
+    "locals_offset": "0x28 from snapshot instruction 0x14165b6fa: mov r8, [rcx+0x28] followed by property offset addition",
+    "native_exec_slot": "0xd8 from the local 5.4.1-0+UE5-SilverPalace SDK UFunction layout",
+    "status": "static build-specific derivation; runtime dispatch not yet verified"
+  },
+  "runtime_status": "2026-12-14 PID 5520: native hooks and event retry hook installed; 79 archives accepted; local C# gate login and map 205001001001 entry/finish succeeded; player and NPCs observed in the rendered prologue map. No resource copies or key registration. Translation fallback messages remain. See docs/VALIDATION.md; private runtime captures are not distributed."
+}
