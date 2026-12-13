@@ -1,0 +1,142 @@
+{
+  "client_sha256": "A100D60C3FD46452060778BCB6931C290382A3A83080717EE4E717EEBCDA0B45",
+  "catalog_sha256": "6ea318d250b52e5acb3732ad852d85797c725ed6fd892bda577f558add44e704",
+  "source_tables": {
+    "p_itemtable": {
+      "json_sha256": "bda71e5cdb1bd200bc54ee0526e23384b2ab63b21b5b5d238ac25b9c2dcbc20a",
+      "data_sha256": "ac8396094e8af13ad344699fb746884d3ca8fe8e76bb2ca36c508806e8e02119"
+    },
+    "p_charactertable": {
+      "json_sha256": "3deab3c381c23e639af17bdb500eaed67cb0879dcea322f99a600b487a79ddd8",
+      "data_sha256": "127c9b06bbe0616230d5593650c7bea74cac15d6eb90882393edcc32244505f4"
+    },
+    "p_mapdatatable": {
+      "json_sha256": "7be065e06779d68db2a2b714353bd6a5eaa5e87ccc88c73aec97e93f79a898e0",
+      "data_sha256": "f36aa7d172247094f5747d0b627d123158246ca553cce1db02eee7be4b2fb518"
+    },
+    "p_taskslist": {
+      "json_sha256": "2a8e70b7a2ae7702c6ac3201e885e9e9584fbbd781359a1d404afffcab4ddfbb",
+      "data_sha256": "15fbc558f11853a48b265c7c4a0cbb082c20dd6c2797e138f0f2c591e8255634"
+    },
+    "p_tasksteps": {
+      "json_sha256": "8b3a8020c443ac4725bd5b502176a809eb9f01b48363b52519b235bf7c641c62",
+      "data_sha256": "5178934d607c4b965c0e7e303b30e8b594bf7f9c6b506134c4d9c70beb6fb411"
+    },
+    "p_taskactions": {
+      "json_sha256": "9a58c41f61a779375e16ee883350634ec107360b3e55a336d792bb6e2d45c25c",
+      "data_sha256": "eb2f3442d546782064da6c152cad202b1859836a9881c297a560277915618b5e"
+    },
+    "c_taskconfigreadtarget": {
+      "json_sha256": "607c1249d1be197d1a0ed3f2fb7d480cba597e67e40afff4e9a82d1af8834be1",
+      "data_sha256": "bb07d37395295f7d7c38424f355d948a7b0c9d1a59ff77965b56cff064d7ba71"
+    },
+    "c_tasktaskuitable": {
+      "json_sha256": "284d8abfa8224d8e347d523e6c0e01b1f4f41de92229e3d07fdd96cb1ddfa3b4",
+      "data_sha256": "c1c8d68eb05e3cf94396aadd5a9f35c114131a9705e825b619679f9a0e09bc91"
+    },
+    "c_task_en": {
+      "json_sha256": "25149d56cfd985a2438e73ecbf70b948225f12c5c25a194f178a171a01843fcc",
+      "data_sha256": "5845874154e9fdfd0a6441114117a2ce405ea1e8ccba525955d72d35b2268725"
+    },
+    "c_worlddata": {
+      "json_sha256": "42699b74d89ab81833192d41411067d11f05d08cc8a7658bd1a9d0d98d556dc1",
+      "data_sha256": "90506fc664ace8a20f69166b9d892aa1faf0baec59c5ca3638976b8e5a168f21"
+    },
+    "p_characterconstconfig": {
+      "json_sha256": "188947b1e3afb85922ecd2b246495c2c4e39c32c10d6378e6019caf0bc4c47a8",
+      "data_sha256": "d0d826db854de3f4aa6ed85b69db1bfc77c340da2320b4036474dc12f4fb726e"
+    },
+    "p_taskaccepttable": {
+      "json_sha256": "b65616936c3e68bf8523abc29b8d2d363437d887ac400deca1b164c02979d0e5",
+      "data_sha256": "2298cbcdffbf06360aed544a2ad10297ef881a68c3b9f9ba524a8ba7667bbdc9"
+    },
+    "p_taskacceptcond": {
+      "json_sha256": "8d324f94cfefa5146872a26255a4de11849d5dd78da04770f16740b39daf4789",
+      "data_sha256": "89768f1394ff4db780263bd3963a86d8609b509c55509ca8f390fc2229134997"
+    },
+    "p_taskacceptcondtype": {
+      "json_sha256": "5d2637f404e0022d426ff6a93c0ab50fb2eef19d0dd60d5d3fb4855c2b75dcf2",
+      "data_sha256": "b9f8c8a2c441e4f4e8e8eedeacf5ff24b4220cbb5fbb61fd741150ba8c52087d"
+    },
+    "c_scenarioinstancetable": {
+      "json_sha256": "de592402f99250630c2bdae7e931769ec75df58e1939e089da89ab0ddce88e7f",
+      "data_sha256": "c3b76898f42d376bc1e7d3e306d2c4acb3b6beaf804cb7c7cdba7fc2d7cecbba"
+    },
+    "c_c_30190_nodetable_h": {
+      "json_sha256": "ea09bbf0b40acc19b1f680deb0635e318d816a73f1457056b4c13edb2afaea4a",
+      "data_sha256": "35d964ca4f92cb2eeb6b718eca57c9bb5705d7151610bd43cf864efba5de586a"
+    },
+    "c_c_30190_nodecontenttable_h": {
+      "json_sha256": "80e4ede958f75d24b2ba9573ee9c848e6233c141a440446d491a7d1b9477209d",
+      "data_sha256": "7ee3de478ce7297b672bdebb1de516677881b1465df3055ac4e3498106d36f31"
+    },
+    "c_battlefieldsystemtable": {
+      "json_sha256": "b9f69276ceeffe68ba6d30b081bce8c7777a39e6a14950e86e3100d190f86de4",
+      "data_sha256": "27aecfadc6fea5279bf4d46ef098d8b16466a08f7c495d1b9b899a00d1e6a6ff"
+    },
+    "p_taskslist_questmain": {
+      "json_sha256": "06026c592e438ba6ce6ecb654a7f0e1cbdfa2d865f73e0bf2ee56662d8c33adf",
+      "data_sha256": "cb023532bd3a40a36384d8a58d7e1fb6569cd75a043f8dc8a7b19f0d1e94f3e0"
+    },
+    "p_tasksteps_questmain": {
+      "json_sha256": "af1dc91497f1ea89d83d74c12d6aa85b8764c1a16ae1588cafa4646166ca6132",
+      "data_sha256": "a707bba19715b3fab0799cbfa40aa060af01b65edefebf887822598b50b4389a"
+    },
+    "p_taskactions_questmain": {
+      "json_sha256": "5466b198d4f55b0cc2eabddb35693609d2e72b5c4571be74d0a1f02cdaf7001e",
+      "data_sha256": "5f85b4747c3d1698614cf100a8655774419442a7574f468b10fcc5b71d8e267e"
+    },
+    "p_tasklocalvar_questmain": {
+      "json_sha256": "db662015c603d01c3164423f6420975555092b67f50c05596386ef94684c1963",
+      "data_sha256": "4042464a1669015311814351ce42215674f88c8bcbfb085394d863921911a1cd"
+    },
+    "p_taskslist_poiquest": {
+      "json_sha256": "6dcadc93f3adfb54989a86083be5a2905095815e9847d8b88e76a1472e3cc285",
+      "data_sha256": "260334022aa6815f3c15797d91bf2b9ac9a43bb47af51cae6adef03a150958ed"
+    },
+    "p_tasksteps_poiquest": {
+      "json_sha256": "1c29dd57ddd81a8afff5c3a22dc90d7575fb4853e17b36e387d4d4fbb8123ea3",
+      "data_sha256": "60285b2e527450a8398d3c34cd15576c130ab8198ff1c78263809787a8d40f38"
+    },
+    "p_taskactions_poiquest": {
+      "json_sha256": "85a0ba0c8815d3219ee88037832e7b342fc66a70ef099a09cc90d607ec5fd38f",
+      "data_sha256": "036cd8bfc1d4d54ac94717d3cd25347d81b47033a34b9ec21855084a2a7ff096"
+    },
+    "p_tasklocalvar_poiquest": {
+      "json_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "data_sha256": "5128e44ab2351acc8ee9bda27a58e91a15b0bc5c133e83363bb27cdc154d3644"
+    },
+    "p_taskslist_wanted": {
+      "json_sha256": "82ead4c5d792aa64124f17f94a2156508c986c9466c2b1656e7472ea751b0941",
+      "data_sha256": "2ab10544ffc56e03445da1a7f5659a4ea05bb667a74e3b1b73d7f9ed5fb65cbb"
+    },
+    "p_tasksteps_wanted": {
+      "json_sha256": "dc8c2d9828237ad04b2f22d2ccc18d1b11581ffd6bacce47ef5f60dfbc2725c7",
+      "data_sha256": "0ba92e1254a2c35b63ab99de04655a54df8a4b8255780c3c9f651207305446da"
+    },
+    "p_taskactions_wanted": {
+      "json_sha256": "50565d04c2569d9d247dd2ffcc81405f39aa753607f1458f5a76b65f59240599",
+      "data_sha256": "53394f2a08f8ff4138ad4c8cb7ce427754d95270ccb3a3aed24f84cc26366445"
+    },
+    "p_tasklocalvar_wanted": {
+      "json_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "data_sha256": "97b6fbddf3606470edcbcfd688dd23410f8e389c90ee1db6f019ab9db2f47035"
+    },
+    "p_taskslist_dailytask": {
+      "json_sha256": "0e6d126a1cf3424af3a772a93574df7c310655ef5f4280fb9ee3959ee8040db6",
+      "data_sha256": "b3eddb0262f0c6c1efd85e1fbe3117756b7135624b19d89c37315b66f3563e07"
+    },
+    "p_tasksteps_dailytask": {
+      "json_sha256": "db3175be82ce245f61310a5a70a78ec3ec1978a2f6ce7b9959b8dcda67b6f46b",
+      "data_sha256": "0f80fb14a7ec07516ad096e9737f87ceb546ce398c079624d9d014b7c48c6739"
+    },
+    "p_taskactions_dailytask": {
+      "json_sha256": "8a8773b3d9a4a4e01ab1247123c0772958714901db831fd25749b7217509a6c7",
+      "data_sha256": "538f3ba35c563d963f305d844dbd5568c0fd6e38dabd3a0dc351e90352997ef5"
+    },
+    "p_tasklocalvar_dailytask": {
+      "json_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "data_sha256": "82c80590aa1c9e1c78e06f2ded82d538d2f344a0b3daa3ee93336542ae5a94ba"
+    }
+  }
+}

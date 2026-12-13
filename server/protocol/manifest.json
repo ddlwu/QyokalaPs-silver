@@ -1,0 +1,33 @@
+{
+  "client_sha256": "A100D60C3FD46452060778BCB6931C290382A3A83080717EE4E717EEBCDA0B45",
+  "descriptor_sha256": "aceb951b20e954891b52c79cc46d905f9e211c432f6bde189309ba4e7762161a",
+  "source_metadata_sha256": "1917fb14ecf742dccc53b430ae4a3202d0e548b2a43836568bf2860d238885d0",
+  "message_count": 1277,
+  "enum_count": 74,
+  "source": "analysis\\native_protocol_schema.json",
+  "source_layout": {
+    "source": "https://github.com/starwing/lua-protobuf/blob/0.4.2/pb.h",
+    "evidence_dump": "dumps/full17372b",
+    "name_header_bytes": 16,
+    "type_bytes": 112,
+    "type_field_table": 24,
+    "type_oneof_table": 72,
+    "type_oneof_count": 96,
+    "type_flags": 104,
+    "field_bytes": 40,
+    "field_number": 24,
+    "field_flags": 32,
+    "table_entry_bytes": 24,
+    "entry_key": 8,
+    "entry_value": 16
+  },
+  "original_source_filenames_unknown": true,
+  "explicit_lua_defaults_retained_in_source_metadata": true,
+  "client_command_bindings": {
+    "count": 980,
+    "source": "analysis\\local_scripts_decompiled\\ProtoMsgId.lua",
+    "sha256": "40c9b12cb18eeddb6feef519eb579e88a6657c061b69907efce9466637db2bfa"
+  },
+  "original_source_recovered_at": "analysis/client_proto_source",
+  "commands_sha256": "c545c40f6e3c4adcc257fa49bf53860103e04fbed9402323dc974a536abdeaad"
+}
