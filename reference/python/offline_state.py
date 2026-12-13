@@ -30,14 +30,14 @@ class OfflineState:
     def give(self, role, item, count):
         definition = self.content.items.get(item)
         if definition is None or not 0 < count <= 1_000_000:
-            raise ValueError("ID item tidak dikenal atau jumlah di luar batas 1-1000000.")
+            raise ValueError("Unknown item ID or quantity outside the 1-1000000 range.")
         limit = definition.get("HoldLimit", 0)
         if not 0 < limit <= 0xFFFFFFFF:
-            raise ValueError("Batas kepemilikan item ini belum diketahui.")
+            raise ValueError("This item's inventory limit is unknown.")
         row = self.db.execute("SELECT count FROM offline_inventory WHERE role=? AND item=?", (role,item)).fetchone()
         current = row[0] if row else 0
         if current > limit or count > limit - current:
-            raise ValueError("Jumlah melebihi HoldLimit item: " + str(limit))
+            raise ValueError("Quantity exceeds the item's HoldLimit: " + str(limit))
         with self.db:
             self.db.execute("INSERT INTO offline_inventory VALUES(?,?,?) ON CONFLICT(role,item) DO UPDATE SET count=excluded.count", (role,item,current+count))
         return {"item_id": item, "item_num": current+count, "is_new": not current}
@@ -64,7 +64,7 @@ class OfflineState:
             exists = self.db.execute("SELECT 1 FROM offline_chat_conversation WHERE role=? AND peer=?", (role,BOT_ROLE_ID)).fetchone()
             if not exists:
                 self.db.execute("INSERT INTO offline_chat_conversation(role,peer) VALUES(?,?)", (role,BOT_ROLE_ID))
-                self._message(role,BOT_ROLE_ID,role,"Qyokala Bot siap. Ketik /help atau /give all.")
+                self._message(role,BOT_ROLE_ID,role,"Qyokala Bot is ready. Type /help or /give all.")
 
     def _message(self, role, sender, receiver, content, kind=1, emoji=0):
         sent = int(time.time())

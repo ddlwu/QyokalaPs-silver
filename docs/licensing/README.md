@@ -1,76 +1,77 @@
 # Qyokala Community License 1.0
 
-Lisensi ini ditetapkan oleh pemegang hak pada **13 Desember 2026** setelah
-persetujuan naskah. Naskah resmi lengkap berada di [LICENSE](../../LICENSE).
-Identitasnya adalah `LicenseRef-Qyokala-Community-1.0`.
+The rights holder adopted this license on **December 13, 2026**, after approving
+its wording. The complete authoritative text is in [LICENSE](../../LICENSE).
+Its identifier is `LicenseRef-Qyokala-Community-1.0`.
 
-Ini lisensi custom source-available. Source tersedia untuk dipelajari dan
-dikembangkan sesuai ketentuannya; pembatasan komersial berarti lisensi ini
-bukan open source menurut [Open Source Definition](https://opensource.org/osd).
-Lisensi ini bukan AGPL, GPL, atau PolyForm yang tidak diubah.
+This is a custom source-available license. Source can be studied and developed
+under its terms; its commercial restrictions mean it is not open source under
+the [Open Source Definition](https://opensource.org/osd). It is not AGPL, GPL,
+or an unmodified PolyForm license.
 
-## Penggunaan komunitas
+## Community use
 
-| Kegiatan | Ketentuan |
+| Activity | Terms |
 | --- | --- |
-| Penggunaan dan modifikasi pribadi secara lokal | Boleh secara nonkomersial. Modifikasi yang hanya digunakan sendiri secara lokal tidak wajib dipublikasikan. |
-| Membagikan fork gratis | Boleh; penerima harus memperoleh source lengkap, perubahan dan kebutuhan build dengan lisensi yang sama. |
-| Mengoperasikan server gratis bagi orang lain | Boleh; setiap pengguna harus ditawari source lengkap versi yang benar-benar dijalankan. |
-| Donasi sukarela tanpa imbalan | Boleh, termasuk donasi berkala yang tetap sukarela. |
-| Donasi yang membeli VIP, item, fitur atau prioritas | Dilarang; bukan Donasi Sukarela menurut lisensi. |
-| Menjual build, installer, akses, akun, langganan atau hosting berbasis project | Tidak diizinkan oleh lisensi komunitas. |
-| Monetisasi melalui iklan, sponsorship berbayar atau afiliasi | Tidak diizinkan oleh lisensi komunitas. |
+| Private local use and modification | Permitted for noncommercial use. Changes used only privately and locally do not have to be published. |
+| Sharing a free fork | Permitted; recipients must receive complete source, changes, and build requirements under the same license. |
+| Operating a free server for others | Permitted; every user must be offered complete source for the version actually running. |
+| Voluntary donations without benefits | Permitted, including recurring donations that remain voluntary. |
+| Donations purchasing VIP status, items, features, or priority | Prohibited; these are not Voluntary Donations under the license. |
+| Selling builds, installers, access, accounts, subscriptions, or project-based hosting | Not authorized by the community license. |
+| Monetization through advertising, paid sponsorships, or affiliate arrangements | Not authorized by the community license. |
 
-Nominal donasi tidak dibatasi. Lisensi juga tidak otomatis membatasinya sebesar
-biaya hosting. Namun akses, fitur dan prioritas layanan tidak boleh bergantung
-pada donasi, dan pembayaran terselubung tidak menjadi sah hanya karena disebut
-donasi. Ucapan terima kasih sederhana tanpa iklan atau manfaat yang dibeli
-diperbolehkan. Ketentuan lengkap ada pada bagian 3–4 LICENSE.
+Donation amounts have no stated ceiling. The license does not automatically cap
+them at hosting costs. Access, features, and service priority must not depend on
+donations, and disguised payments do not become permitted merely by being called
+donations. A simple acknowledgement without purchased advertising or benefits
+is permitted. See sections 3–4 of LICENSE for the complete terms.
 
-## Source lengkap
+## Complete source
 
-Distribusi harus memberikan source lengkap kepada penerima pada saat yang
-sama. Layanan jaringan harus menawarkan akses source versi yang dijalankan,
-bukan hanya tautan ke source upstream yang berbeda dari versi server.
+Distributions must provide complete source to recipients at the same time.
+Network services must offer source for the version actually running, rather
+than merely linking to an upstream version different from the deployed server.
 
-Source meliputi perubahan, script build, informasi versi dependency dan
-template konfigurasi yang diperlukan. Credential, private key, informasi
-pemain, log, database pribadi serta aset pihak ketiga yang tidak berhak
-didistribusikan tidak wajib dibuka. Pengecualian tersebut tidak membolehkan
-penahanan kode yang dicakup atau petunjuk build tanpa rahasia.
+Source includes changes, build scripts, dependency-version information, and
+required configuration templates. Credentials, private keys, player information,
+logs, private databases, and third-party assets that cannot be redistributed
+do not have to be disclosed. These exclusions do not permit withholding covered
+code or non-secret build instructions.
 
-Pemberitahuan hak cipta/lisensi tetap disertakan, perubahan diidentifikasi,
-dan fork tidak boleh mengaku sebagai project resmi atau mendapat dukungan
-pengembang asli tanpa hak untuk menyatakan demikian.
+Copyright/license notices must remain, changes must be identified, and forks
+must not claim to be official projects or endorsed by the Original Developer
+without authorization.
 
-## Pengecualian komersial pengembang asli
+## Original Developer's commercial exception
 
-Pengembang asli yang dimaksud adalah individu **lvmqay (Qyokala)** pada
-[repository asli](https://github.com/lvmqay/QyokalaPs-silver). Menjadi pembuat
-fork, kontributor, maintainer atau operator server tidak memberikan status
-atau pengecualian komersial tersebut.
+The Original Developer is **lvmqay (Qyokala)** in the
+[original repository](https://github.com/lvmqay/QyokalaPs-silver). Becoming a
+fork author, contributor, maintainer, or server operator does not confer that
+status or commercial exception.
 
-Pengembang asli tetap dapat menjual atau memonetisasi materi miliknya maupun
-materi yang secara terpisah telah memperoleh izin komersial yang cukup.
-Ketentuan ini tidak memindahkan hak cipta pihak lain dan tidak otomatis
-memberikan hak komersial atas kontribusi luar, tambahan fork, dependency,
-client game atau materi game. Izin tambahan kontributor harus disepakati
-secara tegas; lisensi ini tidak menyisipkan pengalihan hak atau CLA otomatis.
+The Original Developer may still sell or monetize material they own or have
+separate, sufficient commercial permission to use. These terms do not transfer
+third-party copyrights or automatically provide commercial rights over outside
+contributions, fork additions, dependencies, the game client, or game material.
+Additional contributor permissions must be explicitly agreed; the license does
+not introduce an automatic copyright assignment or contributor agreement.
 
-## Cakupan dan dokumen lain
+## Scope and related documents
 
-Kode backend dan adapter koneksi client, script, tes dan dokumentasi original dicakup sebatas hak yang
-dimiliki atau dikuasakan kepada Pemberi Lisensi. `server/protocol/` dan
-`server/content/` dikecualikan secara default, kecuali suatu file asli secara
-terpisah dan tegas diidentifikasi sebagai dicakup. Pengecualian tersebut bukan
-izin baru atau pembatasan tambahan atas hak dari lisensi lain atau hukum.
+Original backend and client-connection adapter code, scripts, tests, and
+documentation are covered only to the extent owned or authorized by a Licensor.
+`server/protocol/` and `server/content/` are excluded by default unless an
+original file is separately and expressly identified as covered. These
+exclusions neither create new permission nor add restrictions to rights
+available under another license or applicable law.
 
-Metadata hasil analisis client pada `client_bridge/include/bridge/BuildProfile.h`,
-`client_bridge/build-profile-provenance.json` dan `client_bridge/manifests/`
-memiliki pengecualian yang sama. Dependency pada `client_bridge/third_party/`
-tetap memakai lisensi asalnya.
+Client-derived metadata in `client_bridge/include/bridge/BuildProfile.h`,
+`client_bridge/build-profile-provenance.json`, and `client_bridge/manifests/`
+has the same exclusion. Dependencies under `client_bridge/third_party/`
+retain their original licenses.
 
-Dependency dan materi pihak ketiga mempertahankan ketentuan masing-masing;
-lihat [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md). Dokumen ini adalah
-penjelasan berbahasa Indonesia. Jika ringkasan berbeda dari naskah resmi,
-gunakan ketentuan lengkap dalam [LICENSE](../../LICENSE).
+Dependencies and third-party material retain their respective terms; see
+[THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md). This document is an
+explanatory guide. If this summary differs from the authoritative text,
+use the complete terms in [LICENSE](../../LICENSE).

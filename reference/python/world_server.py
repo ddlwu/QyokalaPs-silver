@@ -77,7 +77,7 @@ def main():
         else:
             asyncio.run(supervise(options))
     except KeyboardInterrupt:
-        print("QyokalaPs-silver dihentikan.")
+        print("QyokalaPs-silver stopped.")
     except (OSError, RuntimeError, ValueError) as error:
         print(str(error), file=sys.stderr)
         raise SystemExit(1)

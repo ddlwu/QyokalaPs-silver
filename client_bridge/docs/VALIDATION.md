@@ -1,36 +1,37 @@
-# Hasil uji 14 Desember 2026
+# Test results — December 14, 2026
 
-Source adapter dibangun dengan MSVC 19.51.36252.0, konfigurasi Release x64.
-Tiga pemeriksaan CTest lulus. Tes memeriksa kontrak konfigurasi, kepemilikan
-string native, dan dispatch refleksi sintetis; hasil itu dipisahkan dari uji game.
+Adapter source was built with MSVC 19.51.36252.0 in Release x64 configuration.
+All three CTest checks passed. They cover configuration contracts, native
+string ownership, and synthetic reflection dispatch; those results are
+separate from game testing.
 
-Sesi game PID 5520 dibuka melalui launcher official dan watcher adapter.
-DLL yang diuji memiliki SHA-256
+Game session PID 5520 was started through the official launcher and adapter
+watcher. The tested DLL had SHA-256
 `be4ae81fd67b391e08f8e19e8d7969db7125260113cee3d9ac041232fa25ffcf`.
-Hash ini mengidentifikasi artifact sesi tersebut, bukan jaminan seluruh build
-ulang akan byte-identik karena path/debug metadata build dapat berbeda.
+This hash identifies that session's artifact, not a guarantee that rebuilt
+binaries will be byte-identical: build paths and debug metadata may differ.
 
-Alur yang diamati langsung:
+Directly observed flow:
 
-- Manifest 79 arsip diverifikasi terhadap file instalasi yang ada.
-- Fungsi native mula-mula belum siap; percobaan ulang pada callback game lolos.
-- Engine menerima 79 arsip, tanpa penolakan, melalui pengelola pak normalnya.
-- Kompilasi shader selesai dan layar login tampil.
-- Backend C# membalas enter/finish map `205001001001` dengan `result=0`.
-- UID 1337, karakter laki-laki, NPC, tangga serta penanda quest terlihat di map.
-- Pengguna mengonfirmasi “berhasil dan work”.
+- A manifest of 79 archives was verified against the existing installation.
+- Native functions were initially unavailable; retrying from a game callback succeeded.
+- The engine accepted all 79 archives without rejection through its normal pak manager.
+- Shader compilation completed and the login screen appeared.
+- The C# backend returned `result=0` for map `205001001001` entry and finish.
+- UID 1337, the male protagonist, NPCs, stairs, and quest markers appeared in the map.
+- The user confirmed success.
 
-Tidak ada resource yang disalin untuk jalur DLL ini dan tidak ada resource key
-yang didaftarkan. SHA-256 147 file inti instalasi di luar `Saved` tetap sama.
-Resource patch di `Saved` memiliki inventaris berbeda dari baseline lama;
-contoh patch yang diperiksa dibuat sebelum sesi ini. Tidak ada klaim seluruh
-resource `Saved` mendapat perbandingan hash lengkap sebelum/sesudah.
+This DLL flow copied no resources and registered no resource keys. SHA-256
+hashes of 147 core installation files outside `Saved` remained unchanged.
+Patch resources under `Saved` differed from an older inventory; inspected
+examples predated this session. No complete before/after hash comparison of
+all `Saved` resources is claimed.
 
-Fallback `TransInfo` masih terlihat. Savepoint dan sejumlah handler gameplay
-masih belum lengkap. Uji input gerak otomatis belum cukup untuk mengatribusikan
-perubahan koordinat tertentu. Campaign lengkap, kota/open world, combat dan bos
-belum tercakup dalam keberhasilan ini.
+`TransInfo` fallbacks remain visible. Savepoints and several gameplay handlers
+are incomplete. Automated movement input was insufficient to attribute a
+specific coordinate change. A complete campaign, city/open-world content,
+combat, and bosses are outside this verified result.
 
-Log lokal dapat dibaca di
-`%LOCALAPPDATA%\QyokalaPS\ClientBridge\Logs\5520.jsonl` dan `25868.jsonl`.
-Capture server/save tidak disertakan dalam checkpoint source ini.
+Local logs are available at
+`%LOCALAPPDATA%\QyokalaPS\ClientBridge\Logs\5520.jsonl` and `25868.jsonl`.
+Server captures and saves are not included in this source checkpoint.

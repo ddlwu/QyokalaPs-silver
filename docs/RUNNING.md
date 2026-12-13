@@ -1,10 +1,10 @@
-# Menjalankan backend
+# Running the backend
 
-Build client acuan adalah 1.0.1.1. Backend dapat berjalan tanpa game; koneksi game memerlukan bootstrap lokal yang cocok. Server tidak mengubah instalasi official.
+The reference client build is 1.0.1.1. The backend can run without the game; connecting a game requires compatible local bootstrap integration. The server does not modify the official installation.
 
-## Build dan start
+## Build and start
 
-Gunakan .NET SDK 10.0.302 dari root checkout:
+Use .NET SDK 10.0.302 from the repository root:
 
 ```powershell
 dotnet restore QyokalaPs-silver.slnx --locked-mode
@@ -13,43 +13,43 @@ dotnet run --project tests/Qyokala.Server.Tests -c Release --no-restore
 .\Start-Private-Server.cmd
 ```
 
-Jangan menjalankan backend Python atau relay lama pada port yang sama. Jika bind gagal, server baru membersihkan listener miliknya dan tidak menghentikan proses lain.
+Do not run the older Python backend or relays on the same ports. If binding fails, the new server cleans up its own listeners without stopping another process.
 
-Launcher memakai `publish/win-x64/Qyokala.Server.exe` bila tersedia. Setelah mengubah source, publish ulang agar tidak menjalankan executable lama. Alternatif pengembangan adalah `dotnet run --project src/Qyokala.Server -c Release -- ...`.
+The launcher uses `publish/win-x64/Qyokala.Server.exe` when available. Republish after source changes so it does not run an outdated executable. For development, use `dotnet run --project src/Qyokala.Server -c Release -- ...`.
 
-## Publish Windows mandiri
+## Self-contained Windows publish
 
 ```powershell
 dotnet publish src/Qyokala.Server -c Release -r win-x64 --self-contained true -o publish/win-x64
 .\publish\win-x64\Qyokala.Server.exe --database server/state/offline.sqlite3
 ```
 
-Seluruh folder publish diperlukan, termasuk `data`, library SQLite native dan runtime .NET yang dibundel. Python dan instalasi runtime .NET tambahan tidak diperlukan pada PC tujuan.
+The entire publish directory is required, including `data`, the native SQLite library, and the bundled .NET runtime. The destination PC needs neither Python nor a separately installed .NET runtime.
 
-## Opsi
+## Options
 
 ```powershell
 dotnet run --project src/Qyokala.Server -c Release -- --ports 30000-30060 --gate-port 30014 --http-port 31080 --database server/state/offline.sqlite3 --capture logs/session-csharp.jsonl
 ```
 
-| Opsi | Perilaku |
+| Option | Behavior |
 | --- | --- |
-| `--database PATH` | Satu SQLite untuk seluruh state; path relatif terhadap working directory. |
-| `--capture PATH` | JSONL; default timestamp di `logs/`. |
-| `--ports SPEC` | Maksimum 64 port TCP/UDP, misalnya `30014` atau `30000-30060`. |
-| `--gate-port PORT` | Harus termasuk port listener. |
-| `--http-port PORT` | Harus berbeda dari gate. |
-| `--data DIR` | Direktori data; default `data` di samping assembly. |
-| `--stop-after SECONDS` | Smoke test 1–3600 detik. |
-| `--check` | Memeriksa HTTP proses aktif; bukan bukti gameplay. |
-| `--no-udp-heartbeat-ack` | Diagnostik; acknowledgement aktif secara default. |
+| `--database PATH` | One SQLite file for all state; relative paths use the working directory. |
+| `--capture PATH` | JSONL output; defaults to a timestamped file in `logs/`. |
+| `--ports SPEC` | At most 64 TCP/UDP ports, such as `30014` or `30000-30060`. |
+| `--gate-port PORT` | Must be one of the listener ports. |
+| `--http-port PORT` | Must differ from the gateway ports. |
+| `--data DIR` | Data directory; defaults to `data` beside the assembly. |
+| `--stop-after SECONDS` | A 1–3600-second smoke test. |
+| `--check` | Checks HTTP on the active process; not gameplay proof. |
+| `--no-udp-heartbeat-ack` | Diagnostic option; acknowledgements are enabled by default. |
 
-**Ctrl+C** menutup layanan dengan tertib. File `<database>.lock` mencegah dua runtime C# memakai save yang sama; lock OS dilepas saat proses menutup handle. Keberadaan file setelah exit tidak membuktikan proses masih berjalan. Mekanisme ini tidak mengunci backend Python lama yang belum memakainya.
+**Ctrl+C** shuts down services cleanly. A `<database>.lock` file prevents two C# runtimes from using the same save; the OS lock is released when the process closes its handle. The file's presence after exit does not prove a process is still running. This mechanism does not lock an older Python backend that does not implement it.
 
-## Save dan hasil pemeriksaan
+## Saves and interpreting results
 
-Hentikan server lama lalu gunakan C# backup CLI sebelum mencoba save lama. Schema versi nol dari Python diterima tanpa reset progres. Pilih file database baru untuk cerita dari awal. Perintah lengkap ada di [DATABASE.md](DATABASE.md).
+Stop the old server and use the C# backup CLI before testing an existing save. Version-zero Python schemas are accepted without resetting progress. Choose a new database file to start the story again. See [DATABASE.md](DATABASE.md) for commands.
 
-`SERVER_READY` berarti listener aktif; `TRANSPORT_ESTABLISHED` berarti handshake selesai. Periksa `result_code` pada `APPLICATION_REPLIED`: nonzero tetap berarti operasi ditolak. `APPLICATION_INCOMPLETE` berarti belum ada handler. `UDP_LOCATION_PERSISTED` membuktikan laporan posisi tersimpan, bukan otomatis membuktikan input gerak berhasil.
+`SERVER_READY` means listeners are active; `TRANSPORT_ESTABLISHED` means the handshake completed. Inspect `result_code` in `APPLICATION_REPLIED`: a nonzero value still means the operation was rejected. `APPLICATION_INCOMPLETE` means a handler is missing. `UDP_LOCATION_PERSISTED` proves a position report was stored, not that movement input worked.
 
-Jalur DLL dengan resource dari instalasi asal sudah berhasil masuk map prolog; panduan dan batasnya ada di [CLIENT-CLEAN.md](CLIENT-CLEAN.md). Source adapter ada di `client_bridge/`. Jalankan `Build-ClientBridge.cmd`, kemudian `Start-Private-Client.cmd` saat backend siap dan launcher official terbuka dengan game tertutup. Script client akan meminta folder instalasi. Client staging lama masih memiliki ekstensi Lua; `/battle` bergantung pada ekstensi itu dan belum menggantikan native combat. Error asset/subtitle/audio perlu dipisahkan dari error protokol; sukses transport tidak melengkapi resource yang belum tersedia.
+The DLL flow using resources from the original installation has entered the prologue map; see [CLIENT-CLEAN.md](CLIENT-CLEAN.md) for instructions and limitations. Adapter source is in `client_bridge/`. Run `Build-ClientBridge.cmd`, then `Start-Private-Client.cmd` once the backend is ready and the official launcher is open with the game closed. The client script requests the installation directory. The old staging client still has Lua extensions; `/battle` depends on one and does not replace native combat. Separate asset/subtitle/audio errors from protocol errors: successful transport does not supply missing resources.

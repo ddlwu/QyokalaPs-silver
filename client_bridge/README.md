@@ -1,32 +1,32 @@
 # Qyokala Client Bridge 0.1
 
-## Penjelasan sederhana
+## Simple explanation
 
-Adapter ini menghubungkan game yang dibuka launcher official ke backend C# lokal.
-Bayangkan game sebagai hotel: launcher membuka pintunya, DLL mengarahkan tamu ke
-resepsionis lokal, dan backend C# melayani login, karakter serta masuk map.
-Resource adalah isi gudang yang sudah ada; engine diberi daftar lokasi arsip
-agar dapat memakainya langsung.
+This adapter connects a game started by the official launcher to the local C# backend.
+Think of the game as a hotel: the launcher opens the door, the DLL directs guests
+to local reception, and C# handles login, character data, and map entry.
+Resources are supplies already in the warehouse; the engine receives a list of
+existing archives so it can use them directly.
 
-Alur sesi yang sudah berhasil diuji:
+The successfully tested session followed this sequence:
 
-1. `QyokalaConnect.exe` memeriksa hash build game dan backend localhost.
-2. Watcher mengenali rantai proses launcher official, wrapper, lalu game.
-3. Watcher memuat DLL di proses game dan menjalankan pekerja inisialisasinya.
-4. DLL mengganti konfigurasi koneksi di memori dan menunggu fungsi engine valid.
-5. Engine menerima 79 arsip dari lokasi instalasi asal, tanpa salinan resource.
-6. Setelah shader selesai dikompilasi, login dan map prolog dijalankan melalui C#.
+1. `QyokalaConnect.exe` checked the game build hashes and localhost backend.
+2. The watcher identified the official launcher, wrapper, and game process chain.
+3. The watcher loaded the DLL into the game and started its initialization worker.
+4. The DLL changed connection configuration in memory and waited for validated engine functions.
+5. The engine accepted 79 archives at their original installation paths, without resource copies.
+6. After shader compilation, login and prologue map entry completed through C#.
 
-DLL dipertahankan sampai proses game berakhir. Tutup game untuk mengakhiri efek
-sesi. Engine tetap dapat membuat cache/config/log normalnya; payload game tidak
-ditulis oleh adapter. Pemeriksaan SHA-256 pada 147 file inti di luar `Saved`
-menunjukkan tidak ada perubahan. Subtitle dan beberapa handler gameplay belum
-lengkap; hasil masuk map tidak berarti seluruh campaign sudah selesai.
+The DLL remains loaded until the game exits. Close the game to end its session
+effects. The engine can still write its normal caches, configuration, and logs;
+the adapter does not write game payloads. SHA-256 checks on 147 core files
+outside `Saved` found no changes. Subtitles and some gameplay handlers remain
+incomplete; map entry does not establish a complete campaign.
 
-Source adapter ini diterbitkan bersama backend pada `client_bridge/`.
-Mod gameplay seperti NoClip, ESP dan ImGui tidak disertakan. Kode original
-memakai [Qyokala Community License 1.0](../LICENSE); metadata client dan
-dependency mengikuti pengecualian pada [notice](THIRD_PARTY_NOTICES.md).
+Adapter source is published alongside the backend under `client_bridge/`.
+Gameplay mods such as NoClip, ESP, and ImGui are excluded. Original code uses the
+[Qyokala Community License 1.0](../LICENSE); client metadata and dependencies
+retain the exclusions described in the [notices](THIRD_PARTY_NOTICES.md).
 
 Experimental C++20 x64 adapter for the C# backend. The 2026-12-14 installed-content
 test mounted 79 existing archives without resource copies, completed shader
@@ -43,11 +43,12 @@ close the game to remove its runtime hooks.
 
 `QyokalaConnect.exe` checks the local backend, target build and access to the
 game's existing Saved data. If Windows requires administrator access it requests
-UAC consent. It then creates its own game process, resumes its loader, verifies
-the mapped system loader, loads only the adjacent `QyokalaClientBridge.dll`,
-verifies its exported worker entry in the mapped DLL, starts that worker, and
-waits for the DLL's verified-ready event. Failed initialization stops that
-newly created process. It does not attach to arbitrary running PIDs.
+UAC consent. In `--game` mode it creates its own game process, resumes its loader,
+verifies the mapped system loader, loads only the adjacent
+`QyokalaClientBridge.dll`, verifies its exported worker entry in the mapped DLL,
+starts that worker, and waits for the DLL's verified-ready event. Failed
+initialization stops that newly created process. It does not attach to arbitrary
+running PIDs.
 
 The `--attach-official` mode accepts only a unique running child with the
 verified `SilverPalaceLauncherGlobal.exe` → `SilverPalaceClient.exe` → target
@@ -61,9 +62,9 @@ game session open. This mode is intended for the game started with the visible
 Requirements: Windows x64, MSVC C++20, CMake 3.25 or newer. This workspace uses
 CMake 4.3.1-msvc1 and Visual Studio 18. No network dependency download is required.
 
-Cara praktis dari root checkout adalah menjalankan `Build-ClientBridge.cmd`.
-Script tersebut menemukan CMake, melakukan build dan tes, lalu memasang paket.
-Untuk cara manual, jalankan perintah berikut dari folder `client_bridge/`:
+For the simpler build flow, run `Build-ClientBridge.cmd` from the repository root.
+It discovers CMake, builds and tests the source, then installs the package.
+For a manual build, run these commands from `client_bridge/`:
 
 ```powershell
 cmake -S . -B build -G "Visual Studio 18 2026" -A x64
@@ -72,30 +73,29 @@ ctest --test-dir build -C Release --output-on-failure
 cmake --install build --config Release --prefix package
 ```
 
-Install CMake menyertakan `Qyokala.InstalledContent.tsv` dari manifest build
-yang sudah diuji. Isinya hanya path relatif, ukuran dan hash; DLL memverifikasi
-arsip lokal sebelum melakukan mount. Runtime tidak memerlukan Python.
+CMake installs `Qyokala.InstalledContent.tsv` from the tested build manifest.
+It contains only relative paths, sizes, and hashes; the DLL validates local
+archives before mounting them. The runtime does not require Python.
 
-Pemeriksaan arsip terpisah sebelum membuka game bersifat opsional dan memakai
-Python 3.11 atau lebih baru:
+An optional archive check before starting the game requires Python 3.11 or newer:
 
 ```powershell
 python scripts/prepare_installed_content.py --install "<install>" --check-only
 ```
 
-`<install>` adalah folder yang berisi `SilverPalaceClient.exe` dan subfolder
-`SilverPalace`. Alat memeriksa build dan hash 79 arsip terhadap metadata
-`manifests/prologue-1.0.1.1.tsv`. Tanpa `--check-only`, alat menulis manifest
-kecil di `package/`.
-File game dibaca saja. Jika hash berbeda, hentikan penggunaan manifest lama dan
-perbarui metadata dari hasil riset build yang sebenarnya.
+`<install>` is the directory containing `SilverPalaceClient.exe` and the
+`SilverPalace` subdirectory. The tool checks the build and 79 archive hashes
+against `manifests/prologue-1.0.1.1.tsv`. Without `--check-only`, it writes a
+small manifest to `package/`. Game files are read only. If a hash differs, stop
+using the old manifest and update metadata from research on the actual build.
 
 The CRT and MinHook are linked statically. The package contains the launcher, one
-bridge DLL, a local-server INI, the archive manifest and notices. Backend C#
-remains separate. Dari root checkout, jalankan `Start-Private-Server.cmd`,
-buka launcher official dengan game masih tertutup, lalu jalankan
-`Start-Private-Client.cmd`. Helper meminta folder instalasi, memeriksa koneksi,
-dan memulai watcher. Ia tidak memulai atau menghentikan backend secara otomatis.
+bridge DLL, a local-server INI, the archive manifest and notices. The C# backend
+remains separate. From the repository root, run `Start-Private-Server.cmd`,
+open the official launcher with the game still closed, then run
+`Start-Private-Client.cmd`. The helper requests the installation directory,
+checks the connection, and starts the watcher. It does not automatically start
+or stop the backend.
 
 ```powershell
 .\package\QyokalaConnect.exe --describe
@@ -123,10 +123,10 @@ launcher within ten minutes:
 .\package\QyokalaConnect.exe --watch-official "<install>\SilverPalace\Binaries\Win64\SilverPalaceClient-Win64-Shipping.exe"
 ```
 
-Untuk mengulang hasil sukses: jalankan backend C#, buka launcher official,
-jalankan `--watch-official`, setujui UAC bila diminta, lalu klik **Start Game**.
-Biarkan shader selesai dan pilih **Login Online** pada menu lokal.
-`--watch-official` adalah jalur yang teruji; `--game` langsung masih eksperimental.
+To repeat the successful flow, start the C# backend, open the official launcher,
+run `--watch-official`, approve UAC if requested, then click **Start Game**.
+Wait for shaders to finish and select **Login Online** in the local menu.
+`--watch-official` is the tested path; direct `--game` startup remains experimental.
 
 `--check` validates disk identities and local HTTP only. It does not prove the
 client has materialized native functions, asset mounting works, or login/map
@@ -162,13 +162,13 @@ completed shader compilation and displayed the prologue map. See
 The installed-content manifest is installed from the committed build template.
 The optional Python helper validates the same metadata against the installation.
 The manifest contains relative paths, archive sizes and SHA-256 hashes, and
-copies no resource files. The current
-manifest describes 79 existing base/prologue archives. It is installation
-specific and must be regenerated after a resource update. The component retains
-the engine's archive acceptance and encryption checks and registers no keys.
-`CONTENT_MOUNT_ACCEPTED` records a native successful return; it does not establish
-that a particular map or subtitle loaded. `CONTENT_MOUNT_REJECTED` and
-`CONTENT_MOUNT_UNAVAILABLE` keep rejected/unknown paths visible in diagnostics.
+copies no resource files. It describes 79 existing base/prologue archives and is
+installation-specific; it must be regenerated after a resource update. The
+component retains the engine's archive acceptance and encryption checks and
+registers no keys. `CONTENT_MOUNT_ACCEPTED` records a native successful return;
+it does not establish that a particular map or subtitle loaded.
+`CONTENT_MOUNT_REJECTED` and `CONTENT_MOUNT_UNAVAILABLE` keep rejected/unknown
+paths visible in diagnostics.
 
 The native ABI was derived from saved runtime instructions. GetIniConfig consumes
 filename, section and key input strings; their identities are captured before

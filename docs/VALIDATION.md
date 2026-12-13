@@ -1,89 +1,115 @@
-# Bukti validasi
+# Validation evidence
 
-## DLL dengan resource instalasi asal — 14 Desember 2026
+## DLL using original installation resources — December 14, 2026
 
-Pengujian sesi DLL berhasil melewati layar biru kosong dan masuk map prolog.
-Game dibuka dari launcher official; adapter terpisah dimuat ke proses game.
-Tidak ada resource 8,7 GB yang disalin untuk jalur ini.
+The DLL session progressed beyond the empty blue screen and entered the
+prologue map. The official launcher started the game, and a separate adapter
+loaded into its process. This flow copied no 8.7 GB resource profile.
 
-- Build native Release x64 dengan MSVC berhasil; 3 pemeriksaan CTest lulus.
-- Manifest memeriksa 79 arsip lokal. Log engine adapter mencatat `accepted=79,rejected=0`.
-- Kondisi awal fungsi mount belum siap dapat dicoba lagi melalui callback pada thread game, tanpa memanggil alamat yang belum tervalidasi.
-- Kompilasi shader mencapai selesai, layar login tampil, lalu backend C# menyelesaikan account/role/map.
-- `SC_ENTER_MAP` dan `SC_FIN_ENTER_MAP` mengembalikan `result=0` untuk map `205001001001`.
-- Karakter laki-laki, NPC, tangga dan penanda quest terlihat pada UID `1337`. Pengguna menyatakan “berhasil dan work”.
-- Backend menerima laporan lokasi UDP. Uji tombol gerak otomatis belum cukup untuk mengatribusikan perubahan koordinat tertentu.
-- SHA-256 147 file inti instalasi di luar `Saved` tetap identik. Inventaris resource `Saved` pada baseline lama sudah berbeda akibat patch yang teramati dibuat sebelum sesi uji ini; tidak ada klaim seluruh resource `Saved` dibandingkan penuh sebelum/sesudah.
+- The native Release x64 build succeeded with MSVC; all three CTest checks passed.
+- The manifest verified 79 local archives. Adapter logs recorded `accepted=79,rejected=0`.
+- Initially unavailable mount bindings were retried from a callback on the game thread, without calling unvalidated addresses.
+- Shader compilation completed, the login screen appeared, and C# handled account/role/map flows.
+- `SC_ENTER_MAP` and `SC_FIN_ENTER_MAP` returned `result=0` for map `205001001001`.
+- The male protagonist, NPCs, stairs, and quest markers appeared with UID `1337`. The user confirmed success.
+- The backend received UDP location reports. Automated movement input was insufficient to attribute a specific coordinate change.
+- SHA-256 hashes of 147 core installation files outside `Saved` remained identical. The older `Saved` baseline already differed because observed patches predated this session; no complete before/after hash comparison of all `Saved` resources is claimed.
 
-Subtitle masih memuat fallback `TransInfo`; savepoint unlock/sync tetap menghasilkan
-error unsupported. Hasil masuk map ini tidak membuktikan seluruh quest, combat,
-bos atau konten kota/open world sudah lengkap. Runtime capture, save pemain dan
-binary adapter tidak dimasukkan ke Git. Source koneksi sekarang tersedia pada
-`client_bridge/`, disertai helper build dan launcher; mod gameplay tetap dikecualikan.
+Subtitles still contain `TransInfo` fallbacks; savepoint unlock/sync still
+return unsupported errors. Map entry does not establish complete quests,
+combat, bosses, or city/open-world content. Runtime captures, player saves, and
+adapter binaries are not committed. Connection source is in `client_bridge/`
+with build and launcher helpers; gameplay mods remain excluded.
 
-## Publikasi source adapter — 14 Desember 2026
+## Adapter source publication — December 14, 2026
 
-Source di `client_bridge/` berasal dari checkpoint adapter lokal `5616232`.
-Penyesuaian publikasi menambahkan pemasangan manifest/lisensi pada paket,
-memperbarui deskripsi status CLI dan menyediakan helper build serta launcher.
-Algoritma hook/mount yang dipakai pada sesi map di atas tidak diubah.
+Source in `client_bridge/` came from local adapter checkpoint `5616232`.
+Publication changes installed the manifest/license into the package, updated
+CLI status descriptions, and added build/launcher helpers. Hook/mount
+algorithms used by the map session above were unchanged.
 
-- Helper build diuji melalui Windows PowerShell, dari checkout publik tanpa memakai output build adapter lokal lama.
-- CMake memilih Visual Studio 18 2026, MSVC 19.51.36252.0, Release x64; build berhasil dan ketiga CTest lulus.
-- Instalasi paket menghasilkan connector, DLL, INI, manifest serta notice/lisensi. Manifest hanya metadata; tidak ada resource game dalam paket.
-- `Start-Private-Client.cmd -GameDirectory "<install>" -CheckOnly` berhasil memverifikasi identitas file dan HTTP backend aktif dengan exit code `0`.
-- Hash 11 file dependency native cocok dengan inventaris vendored. Daftar file commit tidak memuat binary, log, save, dump, arsip game maupun source mod gameplay.
+- The build helper was tested through Windows PowerShell from the public checkout, without using the older local adapter's build output.
+- CMake selected Visual Studio 18 2026 and MSVC 19.51.36252.0, Release x64; the build and all three CTests passed.
+- Package installation produced the connector, DLL, INI, manifest, notices, and licenses. The manifest contains metadata only; no game resources are packaged.
+- `Start-Private-Client.cmd -GameDirectory "<install>" -CheckOnly` verified file identities and the active HTTP backend, exiting with code `0`.
+- Hashes of 11 native dependency files matched the vendor inventory. The commit included no binaries, logs, saves, dumps, game archives, or gameplay-mod source.
 
-Mode `-CheckOnly` tidak menjalankan atau memasang DLL pada game. Build paket
-publik ini belum diuji sebagai sesi map baru; bukti runtime map tetap berasal
-dari sesi sebelumnya yang dijelaskan di atas. Tes C# sebelumnya tetap 500
-assertion; publikasi adapter ini tidak mengubah implementasi backend.
+`-CheckOnly` does not launch a game or load a DLL into it. This public package
+build was not tested in a new map session; map evidence remains from the earlier
+session above. The previous C# result remains 500 assertions; publishing the
+adapter did not change the backend implementation.
 
 ## C#
 
-Windows 11 x64, .NET SDK 10.0.302. Build Release berhasil tanpa warning/error. Publish `win-x64 --self-contained true` berhasil.
+Windows 11 x64, .NET SDK 10.0.302. The Release build completed without warnings
+or errors. Publishing `win-x64 --self-contained true` succeeded.
 
-Executable hasil publish juga diuji langsung pada port/database sementara: `SERVER_READY`, kemudian `SERVER_STOPPED` dengan exit code `0`. CLI C# `db status` menghasilkan `quick_check=ok`; `db backup` membuat snapshot save migrasi dan memverifikasi integritasnya. Restore solution dalam locked mode tetap konsisten setelah publish Windows.
+The published executable was also tested on temporary ports and a temporary
+database: `SERVER_READY`, followed by `SERVER_STOPPED` with exit code `0`.
+The C# `db status` CLI returned `quick_check=ok`; `db backup` created a
+migration-save snapshot and verified its integrity. Locked-mode solution
+restore remained consistent after Windows publishing.
 
 ```powershell
 dotnet run --project tests/Qyokala.Server.Tests -c Release
 ```
 
-Hasil: **500 assertion lulus**, termasuk **117 pertukaran request/respons sintetis** dari implementasi sebelum migrasi. Perbandingan memeriksa command dan isi protobuf secara semantik, mengabaikan timestamp runtime serta representasi field default yang ekuivalen. Fixture menggunakan data/kunci sesi sintetis, bukan capture pemain atau resource key game.
+Result: **500 assertions passed**, including **117 synthetic request/response
+exchanges** from the pre-migration implementation. Comparisons check command
+IDs and protobuf content semantically, ignoring runtime timestamps and
+equivalent default-field representations. Fixtures use synthetic data/session
+keys, not player captures or game resource keys.
 
-Cakupan:
+Coverage:
 
-- KDF BLAKE2b dan byte AES-GCM cocok dengan referensi. Tag invalid tidak mengonsumsi sequence; replay TCP ditolak.
-- Envelope, varint dan port dibatasi; input terpotong serta envelope duplikat ditolak.
-- Startup, karakter/tim, atribut, settings, quest/action, chat, inventory dan fitur cocok dengan referensi.
-- Settings tepat 1 MiB diterima; merge yang melampaui batas ditolak dengan rollback data dan versi.
-- Tim tidak dimiliki, atribut level belum diketahui, world tracking ID salah dan variable tidak dideklarasikan ditolak.
-- Save schema versi nol, inventory, karakter dan quest bertahan pada reopen; backup serta integritas SQLite diperiksa.
-- Client socket menjalankan X25519/ClientFinished, account/role/map, notifikasi kedatangan, heartbeat TCP dan location UDP terenkripsi pada port ephemeral.
-- Replay UDP, nonce reuse, cached duplicate reply, clock server dan arah kunci diperiksa.
-- HTTP Kestrel menerima awalan `/1.0/Release/`, mempertahankan nama field kontrak, dan mencatat method/path/status tanpa query string. Rute opsional yang belum diimplementasikan tetap mengembalikan 404.
+- BLAKE2b KDF and AES-GCM bytes match the reference. Invalid tags do not consume sequences; TCP replay is rejected.
+- Envelopes, varints, and ports are bounded; truncated input and duplicate envelopes are rejected.
+- Startup, characters/teams, attributes, settings, quests/actions, chat, inventory, and features match the reference.
+- Exactly 1 MiB of settings is accepted; merges exceeding the limit are rejected with value/version rollback.
+- Unowned teams, unknown level attributes, incorrect world-tracking IDs, and undeclared variables are rejected.
+- Version-zero saves, inventory, characters, and quests survive database reopening; backups and SQLite integrity are checked.
+- Socket clients perform X25519/ClientFinished, account/role/map flows, arrival notifications, TCP heartbeats, and encrypted UDP locations over ephemeral ports.
+- UDP replay, nonce reuse, cached duplicate replies, server clocks, and key direction are checked.
+- Kestrel HTTP accepts the `/1.0/Release/` prefix, preserves contract field names, and logs method/path/status without query strings. Unimplemented optional routes still return 404.
 
-`reference/python` hanya untuk audit/perbandingan. C# tidak menjalankannya dan fixture sudah di-commit. Satu bug lama diperbaiki saat membentuk fixture: descriptor `FriendRelationData` tidak memiliki field `is_online`.
+`reference/python` is retained for audit/comparison only. C# does not execute it,
+and the fixture is committed. One older bug was fixed while generating the
+fixture: the `FriendRelationData` descriptor has no `is_online` field.
 
-## Client lokal sesudah migrasi
+## Local client after migration
 
-Client staging 1.0.1.1 diuji dengan backend C# dan salinan save cerita lama. Save asal tetap utuh. Yang diamati:
+Staging client 1.0.1.1 was tested against C# with a copy of an older story save.
+The original save remained intact. Observations:
 
-- Handshake TCP terenkripsi serta heartbeat TCP/UDP terautentikasi.
-- Account/role/map login sampai Airship tampil.
-- Protagonis laki-laki `1002` terlihat; native log menunjukkan `AttrDataNum=63`, `HP=7056000`, `MAXHP=7056000` dalam satuan protokol.
-- Quest `10001` type `1` tetap pada step `1000116`, tujuan “Discuss a plan with your partner”. Tidak di-reset saat migrasi.
-- Posisi save dibaca dan location UDP tersimpan. Tes input gerak sesi ini belum menghasilkan perubahan koordinat yang terbukti; event location bukan bukti gerakan baru.
-- UI menunjukkan ping hijau `0ms` dan clock server tidak lagi memakai template nol.
+- Encrypted TCP handshake and authenticated TCP/UDP heartbeats.
+- Account/role/map login until the Airship appeared.
+- Male protagonist `1002` was visible; native logs showed `AttrDataNum=63`, `HP=7056000`, and `MAXHP=7056000` in protocol units.
+- Quest `10001`, type `1`, remained at step `1000116`, objective “Discuss a plan with your partner”. Migration did not reset it.
+- Saved positions were read and UDP locations persisted. This session's movement-input test did not establish a coordinate change; location events do not prove new movement.
+- The UI showed green `0ms` ping, and the server clock no longer used the zero-valued template.
 
-Startup lanjutan menghasilkan **dua respons unsupported**, `result=100`, untuk `CS_SAVEPOINT_UNLOCK` dan `CS_SAVEPOINT_SYNC`; client mencatat error savepoint. Tidak ditemukan exception internal backend pada sesi yang diperiksa. Semua operasi gameplay belum dapat dinyatakan sukses.
+Further startup generated **two unsupported responses**, `result=100`, for
+`CS_SAVEPOINT_UNLOCK` and `CS_SAVEPOINT_SYNC`; the client logged savepoint
+errors. No internal backend exception was found in the inspected session.
+These observations do not establish success for every gameplay operation.
 
-Client tersebut masih memakai konfigurasi dan ekstensi Lua staging, termasuk localization, resume dan diagnostik. Tidak ada mod DLL dimuat dalam pengujian backend. Hasil ini **belum membuktikan client bersih**. Resource/audio/shader dan komponen SDK client masih menulis error tersendiri.
+That client still used staging configuration and Lua extensions, including
+localization, resume, and diagnostics. No mod DLL was loaded in this backend
+test. The result **does not establish an unmodified client**. Resource/audio/
+shader components and the client SDK continued to report separate errors.
 
-## Batas gameplay
+## Gameplay limitations
 
-Tes Python sebelum migrasi pernah membuktikan gerakan di DarkFactory, `/give all` menghasilkan 3485 item, serta `/battle` mengaktifkan HUD/input serangan melalui ekstensi client. Itu bukan bukti combat native C# pada client bersih. Handler inventory/chat C# diperiksa melalui fixture.
+Pre-migration Python tests previously established movement in DarkFactory,
+3,485 items from `/give all`, and attack HUD/input activation through a client
+extension using `/battle`. Those results do not establish native C# combat on an
+unmodified client. C# inventory/chat handlers are checked through fixtures.
 
-Spawn bos, damage musuh, seluruh cutscene/subtitle dan campaign sampai open world **belum terverifikasi**. Data battle terenkripsi, temporary team tertentu, savepoint dan sebagian resource belum lengkap. Handler tidak mengarang sukses, hadiah quest atau statistik musuh.
+Boss spawning, enemy damage, all cutscenes/subtitles, and the campaign through
+the open world **remain unverified**. Encrypted battle data, some temporary
+teams, savepoints, and some resources are incomplete. Handlers do not fabricate
+success, quest rewards, or monster statistics.
 
-Log runtime, save pemain, dump, client dan mod tidak masuk Git. Pengujian profil terpisah berikutnya dicatat di [CLIENT-CLEAN.md](CLIENT-CLEAN.md).
+Runtime logs, player saves, dumps, game clients, and mods are excluded from Git.
+Subsequent separate-profile testing is documented in
+[CLIENT-CLEAN.md](CLIENT-CLEAN.md).

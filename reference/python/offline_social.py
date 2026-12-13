@@ -10,7 +10,7 @@ COMMANDS = {
     "CS_CHAT_GET_CONV_LIST", "CS_CHAT_CREATE_CONV", "CS_CHAT_DEL_CONV", "CS_CHAT_GET_MSG_LIST",
     "CS_CHAT_SEND_MSG", "CS_CHAT_CLEAR_UNREAD", "CS_ITEM_BAG_GET_LIST",
 }
-HELP = "/give all | /give <item_id> <jumlah> | /inventory | /quest list | /battle | /battle stop"
+HELP = "/give all | /give <item_id> <quantity> | /inventory | /quest list | /battle | /battle stop"
 
 
 class OfflineSocial(Replies):
@@ -102,19 +102,19 @@ class OfflineSocial(Replies):
             changes = self.state.give_all(self.role)
             reason = self.catalog.pool.FindEnumTypeByName("msg.EnmItemReason").values_by_name["ENM_ITEM_CHANGE_GM"].number
             notifications = [self.reply("SC_ITEM_BAG_CHANGE_NTF",reason=reason,items=changes[i:i+128]) for i in range(0,len(changes),128)]
-            return f"/give all: {len(changes)} item diperbarui. Maksimal 999 per ID, mengikuti HoldLimit; tersimpan lokal.", notifications
+            return f"/give all: {len(changes)} items updated. Up to 999 per ID, subject to HoldLimit; saved locally.", notifications
         if len(parts)==3 and parts[0]=="/give":
             if not parts[1].isdigit() or not parts[2].isdigit() or len(parts[1])>10 or len(parts[2])>10:
-                raise ValueError("Gunakan /give <item_id> <jumlah>.")
+                raise ValueError("Use /give <item_id> <quantity>.")
             item = self.state.give(self.role,int(parts[1]),int(parts[2]))
             reason = self.catalog.pool.FindEnumTypeByName("msg.EnmItemReason").values_by_name["ENM_ITEM_CHANGE_GM"].number
-            return f"Item {item['item_id']}: jumlah sekarang {item['item_num']}.", [self.reply("SC_ITEM_BAG_CHANGE_NTF",reason=reason,items=[item])]
+            return f"Item {item['item_id']}: current quantity {item['item_num']}.", [self.reply("SC_ITEM_BAG_CHANGE_NTF",reason=reason,items=[item])]
         if parts == ["/inventory"]:
-            return f"Inventori lokal: {len(self.state.items(self.role))} ID item.", []
+            return f"Local inventory: {len(self.state.items(self.role))} item IDs.", []
         if parts[0]=="/quest" and self.quests is not None:
             return self.quests.command(self.role,parts[1:])
         if parts==["/battle"]:
-            return "[offline-practice:enter] Mode latihan serangan. Gunakan /battle stop untuk kembali.", []
+            return "[offline-practice:enter] Attack practice mode. Use /battle stop to return.", []
         if parts==["/battle","stop"]:
-            return "[offline-practice:leave] Mode eksplorasi.", []
-        return "Qyokala Bot: perintah tidak dikenal. " + HELP, []
+            return "[offline-practice:leave] Exploration mode.", []
+        return "Qyokala Bot: unknown command. " + HELP, []

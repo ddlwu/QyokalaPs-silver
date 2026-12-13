@@ -1,12 +1,12 @@
-# Referensi sebelum migrasi
+# Pre-migration reference
 
-`python/` adalah implementasi sebelum migrasi dan unit test-nya, disimpan untuk audit serta pembentukan fixture regresi sintetis. Source produksi berada di `src/Qyokala.Server`. Launcher utama, administrasi SQLite, transport, HTTP dan gameplay berjalan di C#; tidak memanggil Python.
+`python/` contains the pre-migration implementation and its unit tests, retained for audits and synthetic regression-fixture generation. Production source is in `src/Qyokala.Server`. The main launcher, SQLite administration, transport, HTTP, and gameplay run in C# without invoking Python.
 
-Data protokol/konten bersama berada di `server/`. Untuk membentuk ulang fixture pengembangan secara opsional:
+Shared protocol/content data is in `server/`. To optionally regenerate the development fixture:
 
 ```powershell
 python -m pip install -r reference/python/requirements.txt
 python -B scripts/development/build_parity_fixture.py
 ```
 
-Fixture yang di-commit sudah cukup untuk menjalankan pengujian C# tanpa Python. Hash dan hasil capture game lama tidak menjadi bukti kompatibilitas client bersih.
+The committed fixture is sufficient to run C# tests without Python. Historical game hashes and captures do not prove compatibility with an unmodified client.

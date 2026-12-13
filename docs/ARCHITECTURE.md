@@ -1,12 +1,12 @@
-# Arsitektur C#
+# C# architecture
 
-Satu proses .NET 10 menjalankan Kestrel untuk bootstrap HTTP dan `TcpListener`/`UdpClient` untuk SilverNet. Runtime tidak memakai subprocess Python, adapter ke backend lain, atau library mod game.
+One .NET 10 process runs Kestrel for HTTP bootstrap and `TcpListener`/`UdpClient` for SilverNet. The runtime uses no Python subprocess, adapter to another backend, or game-mod library.
 
 ```mermaid
 flowchart LR
     Client[Client 1.0.1.1] -->|HTTP| HTTP[Kestrel bootstrap]
-    Client -->|TCP / UDP terenkripsi| Gate[Gate + GateSession]
-    Gate --> Schema[Catalog protobuf]
+    Client -->|Encrypted TCP / UDP| Gate[Gate + GateSession]
+    Gate --> Schema[Protobuf catalog]
     Gate --> App[GameApplication]
     App --> Features[Quest / startup / social / position / team]
     Features --> Store[ProfileStore]
@@ -14,31 +14,31 @@ flowchart LR
     Store --> DB[(SQLite)]
 ```
 
-| Source di `src/Qyokala.Server` | Tanggung jawab |
+| Source under `src/Qyokala.Server` | Responsibility |
 | --- | --- |
-| `Program.cs`, `ServerOptions.cs` | CLI, lifecycle, validasi opsi dan shutdown. |
-| `HttpBootstrap.cs` | Kontrak HTTP dengan casing JSON yang diharapkan client. |
-| `Transport/Session.cs` | X25519, BLAKE2b, AES-GCM, sequence, heartbeat dan replay UDP. |
-| `Transport/Gate.cs` | Listener, deadline, batas koneksi, routing dan JSONL. |
-| `Protocol/Catalog.cs`, `Wire.cs`, `Message.cs` | Hash/schema build, codec protobuf dan envelope berbatas. |
-| `Gameplay/GameApplication.cs` | State machine login/map, karakter/tim dan dispatcher transaksi. |
-| `Gameplay/Quests.cs` | Quest, action, variable, tracking dan notifikasi. |
-| `Gameplay/Startup.cs` | State awal serta pengaturan yang digabung secara transaksional. |
-| `Gameplay/State.cs`, `Social.cs` | Inventory, chat lokal dan bot. |
-| `Gameplay/WorldPosition.cs` | Posisi map dan checkpoint transform terverifikasi. |
-| `Gameplay/Content.cs`, `Features.cs` | Konten terikat build dan handler fitur tambahan. |
-| `Storage/ProfileStore.cs`, `DatabaseCommands.cs` | SQLite, savepoint transaksi, status dan backup. |
+| `Program.cs`, `ServerOptions.cs` | CLI, lifecycle, option validation, and shutdown. |
+| `HttpBootstrap.cs` | HTTP contracts with the JSON casing expected by the client. |
+| `Transport/Session.cs` | X25519, BLAKE2b, AES-GCM, sequences, heartbeats, and UDP replay handling. |
+| `Transport/Gate.cs` | Listeners, deadlines, connection limits, routing, and JSONL. |
+| `Protocol/Catalog.cs`, `Wire.cs`, `Message.cs` | Build hashes/schemas, protobuf codec, and bounded envelopes. |
+| `Gameplay/GameApplication.cs` | Login/map state machine, characters/teams, and transactional dispatch. |
+| `Gameplay/Quests.cs` | Quests, actions, variables, tracking, and notifications. |
+| `Gameplay/Startup.cs` | Initial state and transactionally merged settings. |
+| `Gameplay/State.cs`, `Social.cs` | Inventory, local chat, and the bot. |
+| `Gameplay/WorldPosition.cs` | Map positions and verified checkpoint transforms. |
+| `Gameplay/Content.cs`, `Features.cs` | Build-specific content and additional feature handlers. |
+| `Storage/ProfileStore.cs`, `DatabaseCommands.cs` | SQLite, transaction savepoints, status, and backups. |
 
-`server/` sekarang berisi data: descriptor, command ID, katalog, profil build, kontrak deklaratif dan schema SQL. `reference/python` merupakan arsip audit; tidak diimpor atau dijalankan oleh C#.
+`server/` contains data: descriptors, command IDs, the catalog, build profiles, declarative contracts, and the SQL schema. `reference/python` is an audit archive; C# neither imports nor executes it.
 
-State login adalah `connected → account → role → map_ready → entered`. Request map memeriksa role, map dan fase. Tim harus memakai instance karakter yang dimiliki. UDP location hanya diterima setelah masuk world dan harus cocok dengan map sesi. Koordinat UE adalah centimeter, Z ke atas; rotasi scene adalah pitch/yaw/roll derajat.
+Login states are `connected → account → role → map_ready → entered`. Map requests validate the role, map, and phase. Teams must reference owned character instances. UDP locations are accepted only after entering the world and must match the session map. Unreal Engine coordinates use centimeters with Z up; scene rotations use pitch/yaw/roll in degrees.
 
-Jaringan berjalan asynchronous. Akses satu koneksi SQLite diserialisasi dengan `ProfileStore.Sync`; reader ditutup sebelum query mengembalikan snapshot. Request aplikasi memakai transaksi dan savepoint bertingkat. Settings diperiksa setelah merge sebelum commit. Batas lokal: 16 koneksi, deadline TCP 45 detik, frame 4 MiB, dan replay window UDP 64 paket.
+Networking is asynchronous. Access to the single SQLite connection is serialized through `ProfileStore.Sync`; readers close before queries return snapshots. Application requests use transactions and nested savepoints. Settings are validated after merging and before committing. Local limits are 16 connections, a 45-second TCP deadline, 4 MiB frames, and a 64-packet UDP replay window.
 
-Handshake menghasilkan kunci sesi baru. AES-GCM memeriksa AAD dan sequence sebelum counter receive maju. Duplikat UDP terautentikasi mendapat acknowledgement cache yang sama. Disposal sesi diserialisasi dengan pemrosesan UDP.
+The handshake generates fresh session keys. AES-GCM validates AAD and sequence values before advancing the receive counter. Authenticated UDP duplicates receive the same cached acknowledgement. Session disposal is serialized with UDP processing.
 
-Manifest memverifikasi hash descriptor/command/konten dan identitas build. Sebelas atribut protagonis laki-laki level 1 memakai integer rasio `1e-4` dari kalkulasi client yang diamati. Karakter/level lain ditolak; formula progression dan atribut monster tidak ditebak.
+Manifests verify descriptor/command/content hashes and build identity. Eleven attributes for the level-1 male protagonist use integer ratios of `1e-4`, based on observed client calculations. Other characters/levels are rejected; progression formulas and monster attributes are not guessed.
 
-Log berisi command, schema, field yang hadir, jumlah elemen berulang, result code, event transport, dan stack exception internal. Payload chat, password, token serta private key sesi tidak dicetak. Error unsupported, request tanpa handler dan exception internal dibedakan.
+Logs include commands, schemas, present fields, repeated-element counts, result codes, transport events, and internal exception stacks. Chat payloads, passwords, tokens, and session private keys are not printed. Unsupported operations, requests without handlers, and internal exceptions remain distinct.
 
-Dependency dipin: [BouncyCastle.Cryptography 2.6.2](https://www.nuget.org/packages/BouncyCastle.Cryptography/2.6.2), [Google.Protobuf 3.33.5](https://www.nuget.org/packages/Google.Protobuf/3.33.5), [Microsoft.Data.Sqlite 10.0.10](https://www.nuget.org/packages/Microsoft.Data.Sqlite/10.0.10), dan [SQLitePCLRaw.bundle_e_sqlite3 3.0.2](https://www.nuget.org/packages/SQLitePCLRaw.bundle_e_sqlite3/3.0.2). Paket native SQLite dikunci terpisah agar tidak memakai dependency native lama yang ditolak pemeriksaan restore.
+Pinned dependencies: [BouncyCastle.Cryptography 2.6.2](https://www.nuget.org/packages/BouncyCastle.Cryptography/2.6.2), [Google.Protobuf 3.33.5](https://www.nuget.org/packages/Google.Protobuf/3.33.5), [Microsoft.Data.Sqlite 10.0.10](https://www.nuget.org/packages/Microsoft.Data.Sqlite/10.0.10), and [SQLitePCLRaw.bundle_e_sqlite3 3.0.2](https://www.nuget.org/packages/SQLitePCLRaw.bundle_e_sqlite3/3.0.2). Native SQLite packages are locked separately to avoid the older native dependency rejected during restore validation.

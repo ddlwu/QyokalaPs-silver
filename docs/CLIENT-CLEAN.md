@@ -1,141 +1,192 @@
-# Client lokal dengan payload official tetap utuh
+# Local client with official game payloads preserved
 
-## Metode terkini: adapter DLL per sesi
+## Current method: a per-session DLL adapter
 
-Pada 14 Desember 2026, game dari launcher official berhasil login ke backend C#
-dan menampilkan map prolog melalui adapter DLL terpisah. DLL mendaftarkan 79
-arsip yang sudah berada di instalasi. Jalur ini tidak memakai profil salinan
-resource 8,7 GB.
+On December 14, 2026, the game started through the official launcher logged in to
+the C# backend and displayed the prologue map using a separate DLL adapter.
+The DLL registered 79 archives already present in the installation. This path
+does not use the older profile containing 8.7 GB of copied resources.
 
-Urutannya adalah verifikasi build, pemuatan DLL ke child game dari launcher
-official, pengalihan bootstrap ke localhost di memori, mount resource asal,
-kompilasi shader, lalu login dan masuk map. Fungsi mount yang belum siap tidak
-dipanggil; validasi dicoba lagi dari callback game pada thread yang sesuai.
-Manifest hanya berisi path relatif, ukuran dan hash file. Engine tetap memakai
-pemeriksaan arsip normalnya dan adapter tidak mendaftarkan resource key baru.
+The flow is build verification, DLL loading into the official launcher's child
+game process, in-memory bootstrap redirection to localhost, mounting original
+resources, shader compilation, login, and map entry. Mount functions are not
+called before they are ready; validation retries from a game callback on the
+appropriate thread. The manifest contains only relative paths, file sizes, and
+hashes. The engine retains its normal archive checks, and the adapter registers
+no new resource keys.
 
-Log menunjukkan seluruh 79 arsip diterima tanpa penolakan. C# membalas enter
-dan finish map `205001001001` dengan `result=0`. Karakter laki-laki, NPC, tangga
-serta penanda quest terlihat pada UID `1337`; pengguna mengonfirmasi berhasil.
-SHA-256 147 file inti di luar `Saved` tetap identik. Subtitle, savepoint, battle
-dan konten kota belum lengkap; lihat [VALIDATION.md](VALIDATION.md).
+Logs show all 79 archives accepted without rejection. C# returned `result=0`
+for map `205001001001` entry and finish. The male protagonist, NPCs, stairs, and
+quest markers appeared with UID `1337`; the user confirmed success. SHA-256
+hashes of 147 core files outside `Saved` remained identical. Subtitles,
+savepoints, battle, and city content remain incomplete; see
+[VALIDATION.md](VALIDATION.md).
 
-### Mengulang pengujian
+### Repeat the test
 
-1. Jalankan backend dan tunggu `SERVER_READY`.
-2. Buka launcher official dengan game masih tertutup.
-3. Dari paket adapter lokal, jalankan `QyokalaConnect.exe --check <client.exe>`,
-   kemudian `QyokalaConnect.exe --watch-official <client.exe>`.
-4. Setujui UAC jika diminta, klik **Start Game** dalam sepuluh menit, lalu tunggu
-   kompilasi shader selesai dan pilih **Login Online** pada menu lokal.
+1. Start the backend and wait for `SERVER_READY`.
+2. Open the official launcher with the game still closed.
+3. From the local adapter package, run `QyokalaConnect.exe --check <client.exe>`,
+   then `QyokalaConnect.exe --watch-official <client.exe>`.
+4. Approve UAC if requested, click **Start Game** within ten minutes, wait for
+   shader compilation, and select **Login Online** in the local menu.
 
-Gunakan tanda kutip untuk path yang mengandung spasi. Path executable lengkap
-dan contoh perintah ada di [README](../README.md#menjalankan-client-dengan-paket-adapter-terpisah).
-Source adapter tersedia pada [`client_bridge/`](../client_bridge/). Jalankan
-`Build-ClientBridge.cmd` sekali untuk menyiapkan paket, lalu gunakan
-`Start-Private-Client.cmd` dari root checkout. Binary hasil build, file game
-dan mod gameplay tidak dimasukkan ke Git.
+Quote paths containing spaces. The full executable path and example commands
+are in the [README](../README.md#run-the-client-with-the-adapter-package).
+Adapter source is available in [`client_bridge/`](../client_bridge/). Run
+`Build-ClientBridge.cmd` once to prepare the package, then use
+`Start-Private-Client.cmd` from the repository root. Generated binaries, game
+files, and gameplay mods are not committed to Git.
 
-Log adapter berada di `%LOCALAPPDATA%\QyokalaPS\ClientBridge\Logs\<pid>.jsonl`.
-Marker yang dapat diperiksa adalah `CONTENT_MANIFEST_READY`,
-`OFFICIAL_BRIDGE_READY`, `CONTENT_MOUNT_FINISHED`, kemudian schema/result
-login dan map pada log C#. `CONTENT_BINDINGS_WAITING` memuat detail RVA,
-proteksi memori dan prefix yang diamati; alamat yang belum cocok tidak dipakai.
-Kondisi binding belum siap dapat terjadi sebelum marker ready dan bukan bukti
-bahwa mount sudah berhasil.
+Adapter logs are stored at
+`%LOCALAPPDATA%\QyokalaPS\ClientBridge\Logs\<pid>.jsonl`.
+Useful markers include `CONTENT_MANIFEST_READY`, `OFFICIAL_BRIDGE_READY`,
+and `CONTENT_MOUNT_FINISHED`, followed by login/map schemas and results in
+the C# log. `CONTENT_BINDINGS_WAITING` records the observed RVA, memory
+protection, and instruction prefix; mismatched addresses are not used.
+Bindings may be unavailable before readiness, which does not prove that
+mounting has succeeded.
 
-Tutup game untuk mengakhiri hook sesi; adapter tidak mendukung hot-unload.
-Hentikan watcher lokal sebelum membuka sesi official biasa. Cache/config/log
-normal milik game dapat tetap ditulis ke direktori runtime-nya.
+Close the game to end session hooks; the adapter does not support hot-unload.
+Stop the local watcher before starting a normal official session. The game may
+still write its normal caches, configuration, and logs to its runtime directory.
 
-## Riwayat profil salinan
+## Historical copied-resource profile
 
-Integrasi lokal memakai profil di luar instalasi official. Profil memakai salinan file mandiri, bukan hard link atau junction, serta satu paket konfigurasi tambahan berisi tepat dua INI. Tidak ada injector, DLL mod, script gameplay tambahan atau patch binary pada profil ini. **Pengguna mengonfirmasi berhasil masuk map dan bergerak; subtitle masih bermasalah.** Ini belum merupakan client tanpa konfigurasi tambahan atau campaign official lengkap.
+An earlier integration used a profile outside the official installation. It
+contained independent file copies, rather than hard links or junctions, and one
+additional configuration package containing exactly two INIs. That profile had
+no injector, mod DLL, additional gameplay scripts, or binary patches.
+**The user confirmed map entry and movement; subtitles remained problematic.**
+This was neither a client without additional configuration nor a complete
+official campaign.
 
-## Pengujian profil terpisah
+## Separate-profile test
 
-Salinan 398 file, total 8.704.335.091 byte, diverifikasi terhadap file sumber lokal. Pemeriksaan penuh launcher C# memverifikasi 383 hash EXE/DLL/archive dan pasangan sumbernya. Ini bukti kesamaan dengan instalasi yang terpasang, bukan hash rilis vendor yang diperoleh secara independen.
+Copies of 398 files, totaling 8,704,335,091 bytes, were verified against their
+local source files. The C# launcher's full check verified 383 EXE/DLL/archive
+hashes and their source counterparts. This establishes equivalence to the
+installed files, not independently obtained vendor release hashes.
 
-Percobaan argumen `-ini:` pada executable instalasi belum menghasilkan koneksi. Percobaan profil dengan INI loose saja keluar dengan kode 0 tanpa login. Mekanisme yang sudah menghasilkan bootstrap adalah paket konfigurasi **di profil workspace**, dengan `BaseVersion.ini` dan `WindowsLauncher.ini` saja. Paket game sumber tidak ditulis ulang. Profil memakai konfigurasi akun lokal; kredensial official tidak disalin.
+An `-ini:` argument test against the installed executable did not establish a
+connection. A profile with loose INIs alone exited with code 0 without login.
+The successful bootstrap used a configuration package **in the workspace
+profile**, containing only `BaseVersion.ini` and `WindowsLauncher.ini`.
+Original game packages were not rewritten. The profile used local account
+configuration; official credentials were not copied.
 
-Computer Use mengamati layar login build 1.0.1.1. Client native meminta `/1.0/Release/query_client_url` dan `/1.0/Release/server_info` ke C# dengan respons 200. Permintaan `/1.0/Release/query_quality_device` mendapat 404 karena kontraknya belum diimplementasikan; layar login tetap termuat. Setelah pengguna menangani dialog Windows, log C# mencatat account/role login, `CS_ENTER_MAP`, `CS_FIN_ENTER_MAP` dan location UDP. Pengguna mengonfirmasi gerakan langsung pada 14 Desember 2026; ini dibedakan dari pengujian input otomatis.
+Computer Use observed the build 1.0.1.1 login screen. The native client requested
+`/1.0/Release/query_client_url` and `/1.0/Release/server_info` from C# and
+received HTTP 200. `/1.0/Release/query_quality_device` returned 404 because its
+contract was not implemented; the login screen still loaded. After the user
+handled Windows dialogs, C# logs recorded account/role login, `CS_ENTER_MAP`,
+`CS_FIN_ENTER_MAP`, and UDP locations. The user directly confirmed movement
+on December 14, 2026; this is distinct from automated input testing.
 
-Resource profil masih subset resource dasar yang dikenali. Resource kota, subtitle dan data battle yang belum tersedia tidak dipulihkan oleh perubahan bootstrap ini. Launcher/profil salinan terdahulu, manifest privatnya, paket konfigurasi, log native dan file game tetap di workspace lokal. Source adapter DLL yang lebih baru tersedia pada `client_bridge/`.
+Profile resources remained a recognized base-resource subset. Bootstrap changes
+did not restore missing city resources, subtitles, or battle data. The earlier
+profile launcher, its private manifest, configuration package, native logs, and
+game files remain local. The newer DLL adapter source is in `client_bridge/`.
 
-## Temuan
+## Findings
 
-Pengujian C# memakai client staging di luar instalasi official. Staging memiliki tambahan bootstrap, chat/practice, localization, resume dan diagnostik. Sebagian file adalah hard link atau junction ke instalasi; mengedit file terhubung dapat mengubah sumber. Staging lama tidak boleh dianggap client bersih.
+C# testing used a staging client outside the official installation. Staging
+included extra bootstrap, chat/practice, localization, resume, and diagnostic
+components. Some files were hard links or junctions into the installation;
+editing a linked file can change its source. The old staging environment must
+not be treated as an unmodified client.
 
-Bootstrap teramati melalui `CPPUtil.GetClientUrlQueryUrl` → native `USPFunctionLibrary.GetClientUrlEndpoint` → HTTP `/query_client_url`. `AuthRequired` membaca `BaseVersion.ini`, bagian `ClientVersion`, key `IsAuth`. Belum ada argumen command line override endpoint yang dibuktikan bekerja pada build ini; mekanisme yang diuji memakai konfigurasi per profil.
+Bootstrap was observed through `CPPUtil.GetClientUrlQueryUrl` → native
+`USPFunctionLibrary.GetClientUrlEndpoint` → HTTP `/query_client_url`.
+`AuthRequired` reads `BaseVersion.ini`, section `ClientVersion`, key
+`IsAuth`. No command-line endpoint override has been proven on this build;
+the earlier tested mechanism used per-profile configuration.
 
-## Batas komponen profil salinan terdahulu
+## Historical copied-profile component boundaries
 
 ```mermaid
 flowchart LR
-    Launcher[Launcher sesi terpisah] --> Verify[Verifikasi build dan manifest]
-    Verify --> Session[Bootstrap sesi lokal]
-    Session --> Client[File client official tetap utuh]
-    Client --> Backend[Backend C# localhost]
-    Launcher --> State[Save dan log di workspace]
+    Launcher[Separate-session launcher] --> Verify[Build and manifest verification]
+    Verify --> Session[Local-session bootstrap]
+    Session --> Client[Unmodified official client files]
+    Client --> Backend[Localhost C# backend]
+    Launcher --> State[Workspace saves and logs]
 ```
 
-Launcher C# menyimpan profil, manifest dan log di luar folder instalasi game. Ia memeriksa build, daftar payload, hash binary, paket dua INI serta kontrak backend localhost, lalu membuka salinan executable yang identik. Save tetap di SQLite backend. Mode normal memakai launcher official dan direktori instalasi asal; profil lokal tidak mempunyai langkah untuk menulis atau memulihkan byte instalasi.
+The C# launcher stores profiles, manifests, and logs outside the installation.
+It checks the build, payload list, binary hashes, two-INI package, and localhost
+backend contract, then starts an identical executable copy. Saves remain in
+backend SQLite. Normal mode uses the official launcher and original installation;
+the local profile has no step that writes or restores installation bytes.
 
-Hash sebelum/sesudah membandingkan payload EXE/DLL/PAK/IoStore/signature/INI instalasi. **2.002 file tidak berubah**, tanpa file ditambah, dihapus atau berubah hash. Cache, log dan konfigurasi runtime di `Saved` dipisahkan dari cakupan payload. Pengujian ini membuktikan bootstrap gameplay lokal; belum membuktikan bahwa seluruh komponen SDK client berhenti menghubungi layanan eksternal atau bahwa game normal sudah diuji sampai login official.
+Before/after hashes covered installation EXE/DLL/PAK/IoStore/signature/INI
+payloads. **2,002 files were unchanged**, with no additions, removals, or hash
+changes. Runtime caches, logs, and configuration under `Saved` were outside the
+payload scope. This proved local gameplay bootstrap; it did not prove that all
+client SDK components stopped contacting external services or that normal
+official login had been tested.
 
-## Memindahkan tanggung jawab
+## Moving responsibilities
 
-| Ekstensi staging | Target pengganti | Status |
+| Staging extension | Replacement target | Status |
 | --- | --- | --- |
-| Bootstrap | Konfigurasi profil di luar instalasi. | Account/role/map terlihat di log; pengguna mengonfirmasi masuk dan bergerak. |
-| Chat command | Handler chat/inventory C#. | Tersedia; `/give all` memakai pesan chat normal. |
-| Practice battle | Protokol combat dan data battle native. | Belum lengkap; `/battle` lama masih memerlukan ekstensi. |
-| Resume | Born position, transform, quest dan checkpoint konsisten dari server. | Persistensi tersedia; lifecycle scene client bersih perlu diuji. |
-| Localization/dialog | Resource bahasa/subtitle asli sesuai build. | Tidak dapat dilengkapi dengan string tebakan. |
-| Logger client | Log native/server dan observasi read-only saat riset. | JSONL server tersedia; logger Lua staging bukan target produksi. |
+| Bootstrap | Profile configuration outside the installation. | Account/role/map logs and user-confirmed entry/movement. |
+| Chat commands | C# chat/inventory handlers. | Available; `/give all` uses normal chat messages. |
+| Practice battle | Native combat protocol and battle data. | Incomplete; the older `/battle` still requires an extension. |
+| Resume | Consistent server-provided spawn position, transform, quests, and checkpoints. | Persistence exists; scene lifecycle with an unmodified client needs testing. |
+| Localization/dialogue | Original language/subtitle resources matching the build. | Cannot be completed using guessed strings. |
+| Client logger | Native/server logs and read-only research observations. | Server JSONL is available; the staging Lua logger is not the production target. |
 
-## Kekurangan nyata
+## Known limitations
 
-### Pengalihan jaringan lama
+### Historical network redirection
 
-Pada 14 Desember 2026 ditemukan empat entri `hosts` lama yang memetakan domain
-gate official `pd-release-asia-gatesvr01` sampai `04.silverpalacegame.com` ke
-`127.0.0.1`. Ini pengaturan Windows di luar cakupan hash payload game. Repair file
-game tidak menghapusnya. Akibatnya client dari launcher official terhubung ke C#,
-meminta resource key, menerima notifikasi tanpa daftar key dan menutup koneksi.
+On December 14, 2026, four old `hosts` entries mapped official gateway domains
+`pd-release-asia-gatesvr01` through `04.silverpalacegame.com` to
+`127.0.0.1`. These Windows settings are outside game-payload hashing.
+Repairing game files does not remove them. Consequently, the client from the
+official launcher connected to C#, requested resource keys, received a
+notification without a key list, and closed the connection.
 
-Empat entri tersebut sudah dipulihkan melalui helper terpisah setelah persetujuan
-UAC pengguna, dengan backup dan verifikasi hasil. Resolusi DNS keempat domain tidak
-lagi loopback. Bootstrap produksi tidak boleh mengubah `hosts`, proxy, DNS global
-atau file game: konfigurasi koneksi harus terbatas pada sesi yang diluncurkan.
+A separate helper restored those four entries after the user's UAC approval,
+with a backup and result verification. DNS resolution for all four domains
+was no longer loopback. Production bootstrap must keep connection settings
+within the launched session rather than changing `hosts`, proxies, global
+DNS, or game files.
 
-### Adapter DLL
+### DLL adapter
 
-Adapter C++20 telah diuji langsung dengan resource dari lokasi official dan
-berhasil masuk map prolog. Metadata native dipusatkan per build dengan
-pemeriksaan hash, image range dan prefix instruksi. Fungsi mount yang belum
-siap semula membuat loading berhenti; percobaan ulang dari callback game
-menyelesaikan masalah tersebut pada build yang diuji. Source adapter
-tersedia di `client_bridge/`; binary dibangun lokal. Mod gameplay tetap terpisah.
+The C++20 adapter was tested directly with resources at their official
+installation locations and entered the prologue map. Native metadata is
+centralized by build, with hash, image-range, and instruction-prefix checks.
+Mount functions were initially unavailable and loading stalled; retrying from
+a game callback resolved that issue on the tested build. Adapter source is in
+`client_bridge/`; binaries are built locally. Gameplay mods remain separate.
 
-### Gameplay dan resource
+### Gameplay and resources
 
-Savepoint unlock/sync masih unsupported. Katalog belum memuat tabel instance/template savepoint untuk validasi map dan state. ID dari request client saja tidak cukup untuk menyatakan fitur lengkap.
+Savepoint unlock/sync remain unsupported. The catalog lacks savepoint
+instance/template tables for map and state validation. Client-provided IDs
+alone are insufficient to establish a complete implementation.
 
-Sesi profil terbaru juga menghasilkan unsupported untuk `CS_REQ_CHECK_TELEPORT`,
-`CS_ROOKIE_GUIDE_EVENT_MODIFY_REQ` dan `CS_ROOKIE_GUIDE_STEP_COMPLETE_REQ`. Laporan
-berhasil masuk/bergerak tidak menghapus batas handler tersebut.
+The latest profile session also returned unsupported results for
+`CS_REQ_CHECK_TELEPORT`, `CS_ROOKIE_GUIDE_EVENT_MODIFY_REQ`, and
+`CS_ROOKIE_GUIDE_STEP_COMPLETE_REQ`. Successful entry/movement reports do not
+remove those handler limitations.
 
-Battle prolog membutuhkan atribut terenkripsi, termasuk row `attr_id=15` pada encounter yang diteliti. Data terverifikasi, konteks dekripsi build, sebagian resource/subtitle dan konten kota belum tersedia. Migrasi C# mempertahankan error eksplisit; statistik monster tidak direka.
+Prologue battle requires encrypted attributes, including `attr_id=15` in the
+researched encounter. Verified data, build-specific decryption context, some
+resources/subtitles, and city content are unavailable. The C# migration
+preserves explicit errors; monster statistics are not fabricated.
 
-## Pekerjaan lanjutan
+## Further work
 
-1. Buat baseline hash file executable/library/config dan inventaris archive; simpan manifest di workspace tanpa mengubah instalasi.
-2. Buktikan bootstrap per sesi pada build yang sama, kemudian periksa jalur normal setelah semua komponen lokal ditutup.
-3. Uji login/role/map tanpa PAK gameplay/translation/practice tambahan. Pisahkan kegagalan bootstrap, protokol dan resource.
-4. Lengkapi savepoint, state cerita, temporary team dan data battle native dari artifact nyata. Uji save/load serta perpindahan scene sebelum melepas ekstensi resume.
-5. Uji quest, subtitle/cutscene, serangan, damage, bos dan keluar-masuk game. Hash instalasi harus tetap sama dan game normal tidak memerlukan repair.
+1. Establish executable/library/configuration hash baselines and an archive inventory; store manifests outside the installation.
+2. Verify per-session bootstrap on the same build, then test the normal path after closing local components.
+3. Test login/role/map without additional gameplay/translation/practice PAKs. Separate bootstrap, protocol, and resource failures.
+4. Complete savepoints, story state, temporary teams, and native battle data from actual artifacts. Test saves and scene transitions before removing resume extensions.
+5. Test quests, subtitles/cutscenes, attacks, damage, bosses, and game restarts. Installation hashes must remain unchanged, and normal play must not require repair.
 
-Pengujian DLL saat ini sudah membuktikan login dan map prolog tanpa ekstensi
-staging serta tanpa salinan resource. Kriteria quest, subtitle, combat, bos dan
-campaign di atas tetap perlu pengujian tersendiri.
+Current DLL testing has established login and prologue entry without staging
+extensions or resource copies. Quests, subtitles, combat, bosses, and the
+campaign still require separate verification.

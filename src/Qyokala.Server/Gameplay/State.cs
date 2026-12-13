@@ -10,13 +10,13 @@ public sealed class State(ProfileStore db, Content content)
     public Message[] Items(long role) => db.Query("SELECT item,count FROM offline_inventory WHERE role=$p0 AND count>0 ORDER BY item", role).Select(r => Of(("item_id", r.I("item")), ("item_num", r.I("count")))).ToArray();
     public Message Give(long role, long id, long count)
     {
-        if (!content.Items.TryGetValue(id, out var definition) || count is <= 0 or > 1_000_000) throw new ArgumentException("ID item tidak dikenal atau jumlah di luar batas 1-1000000.");
-        var limit = definition.I("HoldLimit"); if (limit is <= 0 or > uint.MaxValue) throw new ArgumentException("Batas kepemilikan item ini belum diketahui.");
+        if (!content.Items.TryGetValue(id, out var definition) || count is <= 0 or > 1_000_000) throw new ArgumentException("Unknown item ID or quantity outside the 1-1000000 range.");
+        var limit = definition.I("HoldLimit"); if (limit is <= 0 or > uint.MaxValue) throw new ArgumentException("This item's inventory limit is unknown.");
         Message? result = null;
         db.Atomic(() =>
         {
             var current = db.Query("SELECT count FROM offline_inventory WHERE role=$p0 AND item=$p1", role, id).FirstOrDefault()?.I("count") ?? 0;
-            if (current > limit || count > limit - current) throw new ArgumentException("Jumlah melebihi HoldLimit item: " + limit);
+            if (current > limit || count > limit - current) throw new ArgumentException("Quantity exceeds the item's HoldLimit: " + limit);
             db.Execute("INSERT INTO offline_inventory VALUES($p0,$p1,$p2) ON CONFLICT(role,item) DO UPDATE SET count=excluded.count", role, id, current + count);
             result = Of(("item_id", id), ("item_num", current + count), ("is_new", current == 0));
         }); return result!;
@@ -42,7 +42,7 @@ public sealed class State(ProfileStore db, Content content)
         db.Atomic(() =>
         {
             if (db.Query("SELECT 1 FROM offline_chat_conversation WHERE role=$p0 AND peer=$p1", role, Bot).Length != 0) return;
-            db.Execute("INSERT INTO offline_chat_conversation(role,peer) VALUES($p0,$p1)", role, Bot); AddMessage(role, Bot, role, "Qyokala Bot siap. Ketik /help atau /give all.");
+            db.Execute("INSERT INTO offline_chat_conversation(role,peer) VALUES($p0,$p1)", role, Bot); AddMessage(role, Bot, role, "Qyokala Bot is ready. Type /help or /give all.");
         });
     }
     public Message AddMessage(long role, long sender, long receiver, string text, long kind = 1, long emoji = 0)

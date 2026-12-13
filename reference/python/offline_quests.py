@@ -63,11 +63,11 @@ class OfflineQuests(QuestPersistence, Replies):
     def begin(self,role,kind,task):
         definition=self.state.content.tasks.get((kind,task))
         if kind not in self.state.content.task_types or definition is None or not definition.get("steps"):
-            raise ValueError("Quest tidak ditemukan pada data build ini.")
+            raise ValueError("Quest was not found in this build's data.")
         first=definition["steps"][0]
         step=self.state.content.steps.get((kind,first))
         if step is None or step.get("origin_task_id")!=task:
-            raise ValueError("Definisi langkah awal quest belum lengkap.")
+            raise ValueError("The initial quest step definition is incomplete.")
         with self.state.db:
             self.state.db.execute("INSERT INTO offline_quest VALUES(?,?,?,?,?,0) ON CONFLICT(role,type,task) DO NOTHING",(role,kind,task,first,int(definition.get("ActiveState",0)==1)))
         return self.data(role,kind,task)[0]
@@ -104,7 +104,7 @@ class OfflineQuests(QuestPersistence, Replies):
             try:
                 existing=self.data(self.role,request.task_type,request.task_id)
                 if existing and existing[1] or name=="CS_TASK_ACTIVATE_REQ" and existing is None:
-                    raise ValueError("Quest aktif tidak ditemukan atau sudah selesai.")
+                    raise ValueError("The quest is not active or has already finished.")
                 data=self.begin(self.role,request.task_type,request.task_id)
                 with self.state.db:
                     self.state.db.execute("UPDATE offline_quest SET activated=1 WHERE role=? AND type=? AND task=?",(self.role,request.task_type,request.task_id))
@@ -161,13 +161,13 @@ class OfflineQuests(QuestPersistence, Replies):
     def advance(self,role,kind,task):
         current=self.data(role,kind,task)
         if current is None or current[1]:
-            raise ValueError("Quest aktif tidak ditemukan.")
+            raise ValueError("No active quest was found.")
         steps=self.state.content.tasks[(kind,task)]["steps"]
         index=steps.index(current[0]["current_step"]["step_id"])
         finished=index+1>=len(steps)
         next_step=steps[index] if finished else steps[index+1]
         if (kind,next_step) not in self.state.content.steps:
-            raise ValueError("Definisi langkah berikutnya belum tersedia.")
+            raise ValueError("The next quest step definition is unavailable.")
         with self.state.db:
             self.state.db.execute("UPDATE offline_quest SET step=?,finished=? WHERE role=? AND type=? AND task=?",(next_step,int(finished),role,kind,task))
         data,_=self.data(role,kind,task)
@@ -180,17 +180,17 @@ class OfflineQuests(QuestPersistence, Replies):
                 if self.data(role,kind,next_task) is None:
                     successor=self.begin(role,kind,next_task)
                     notifications.append(self.notification(successor,"ETASK_ACTION_UPDATE_TYPE_NEW"))
-        return f"Quest {task}: {'selesai (hadiah quest belum diimplementasikan)' if finished else 'step '+str(next_step)}.",notifications
+        return f"Quest {task}: {'finished (quest rewards are not implemented)' if finished else 'step '+str(next_step)}.",notifications
 
     def command(self,role,parts):
         if parts==["list"]:
             active=self.state.db.execute("SELECT type,task,step FROM offline_quest WHERE role=? AND finished=0 ORDER BY type,task LIMIT 8",(role,)).fetchall()
-            return ("Quest aktif: "+", ".join(f"{t} (type {k}, step {s})" for k,t,s in active) if active else "Belum ada quest aktif. /quest start <id> [type]; /quest next <id> [type]."),[]
+            return ("Active quests: "+", ".join(f"{t} (type {k}, step {s})" for k,t,s in active) if active else "No active quests. /quest start <id> [type]; /quest next <id> [type]."),[]
         if len(parts) in (2,3) and parts[0] in ("start","next") and all(x.isdigit() and len(x)<=10 for x in parts[1:]):
             task=int(parts[1]);kind=int(parts[2]) if len(parts)==3 else 1
             if parts[0]=="start":
                 existing=self.data(role,kind,task)
-                if existing and existing[1]:raise ValueError("Quest sudah selesai; progres tidak dihapus.")
+                if existing and existing[1]:raise ValueError("The quest has already finished; progress was preserved.")
                 data=self.begin(role,kind,task)
                 actions=self.state.content.steps[(kind,data["current_step"]["step_id"])].get("actions",[])
                 # This profile includes three concrete map packages verified by the
@@ -201,8 +201,8 @@ class OfflineQuests(QuestPersistence, Replies):
                 if len(destinations)==1 and next(iter(destinations)) in available_maps:
                     destination=next(iter(destinations))
                     self.state.store.set_setting("quest_initial_map_"+str(role),str(destination).encode())
-                    note=f" Masuk ulang untuk membuka map {destination}."
-                return f"Quest {task} siap untuk pengujian.{note} Cutscene memerlukan resource asli.",([] if existing else [self.notification(data,"ETASK_ACTION_UPDATE_TYPE_NEW")])
+                    note=f" Log in again to load map {destination}."
+                return f"Quest {task} is ready for testing.{note} Cutscenes require the original resources.",([] if existing else [self.notification(data,"ETASK_ACTION_UPDATE_TYPE_NEW")])
             text,notifications=self.advance(role,kind,task)
-            return "DEBUG: langkah dilewati manual. "+text,notifications
-        return "/quest list | /quest start <id> [type] | /quest next <id> [type] (debug: melewati langkah)",[]
+            return "DEBUG: quest step skipped manually. "+text,notifications
+        return "/quest list | /quest start <id> [type] | /quest next <id> [type] (debug: skip a step)",[]

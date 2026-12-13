@@ -16,7 +16,7 @@ try {
         }
     }
     if ([string]::IsNullOrWhiteSpace($GameDirectory)) {
-        $GameDirectory = Read-Host 'Folder instalasi yang berisi SilverPalaceClient.exe'
+        $GameDirectory = Read-Host 'Installation directory containing SilverPalaceClient.exe'
     }
     $GameDirectory = $GameDirectory.Trim().Trim('"')
     if ([string]::IsNullOrWhiteSpace($GameDirectory)) { throw 'Game installation directory is required.' }

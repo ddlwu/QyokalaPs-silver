@@ -32,7 +32,7 @@ try
             var gate = new Gate(port, catalog, content, db, log, capacity, options.UdpAck, stop.Token); gates.Add(gate); gate.Start();
         }
         await http.StartAsync(stop.Token); log.Write("SERVER_READY", Of(("backend", "csharp"), ("database", options.Database), ("gate", options.GatePort), ("http", options.HttpPort), ("client_sha256", Catalog.ClientSha256)));
-        Console.WriteLine($"QyokalaPs-silver C#\nSQLite: {options.Database}\nLog: {options.Log}\nCtrl+C untuk berhenti.");
+        Console.WriteLine($"QyokalaPs-silver C#\nSQLite: {options.Database}\nLog: {options.Log}\nPress Ctrl+C to stop.");
         try { await Task.Delay(Timeout.Infinite, stop.Token); } catch (OperationCanceledException) when (stop.IsCancellationRequested) { }
     }
     finally

@@ -30,20 +30,20 @@ public sealed class Quests(Catalog catalog, ProfileStore db, Content content, lo
     }
     public Message Begin(long kind, long task)
     {
-        if (!content.TaskTypes.ContainsKey(kind) || !content.Tasks.TryGetValue((kind, task), out var definition) || definition.Numbers("steps").Length == 0) throw new ArgumentException("Quest tidak ditemukan pada data build ini.");
+        if (!content.TaskTypes.ContainsKey(kind) || !content.Tasks.TryGetValue((kind, task), out var definition) || definition.Numbers("steps").Length == 0) throw new ArgumentException("Quest was not found in this build's data.");
         var first = definition.Numbers("steps")[0]; var step = content.Step(kind, first);
-        if (step == null || step.I("origin_task_id") != task) throw new ArgumentException("Definisi langkah awal quest belum lengkap.");
+        if (step == null || step.I("origin_task_id") != task) throw new ArgumentException("The initial quest step definition is incomplete.");
         db.Execute("INSERT INTO offline_quest VALUES($p0,$p1,$p2,$p3,$p4,0) ON CONFLICT(role,type,task) DO NOTHING", role, kind, task, first, definition.I("ActiveState") == 1 ? 1 : 0);
         return Data(kind, task)!.Value.Data;
     }
     public Envelope Notification(Message data, string eventName) => R("SC_NTF_TASK_PROGRESS_UPDATE", ("updated_data", data), ("updateType", catalog.Enum("EnmTaskActionUpdateType", eventName)));
     public (string Text, List<Envelope> Notifications) Advance(long kind, long task)
     {
-        var current = Data(kind, task); if (current == null || current.Value.Finished) throw new ArgumentException("Quest aktif tidak ditemukan.");
+        var current = Data(kind, task); if (current == null || current.Value.Finished) throw new ArgumentException("No active quest was found.");
         var steps = content.Tasks[(kind, task)].Numbers("steps"); var index = Array.IndexOf(steps, current.Value.Data.Child("current_step").I("step_id"));
         if (index < 0) throw new ProtocolException("Stored quest step is outside its task");
         var finished = index + 1 >= steps.Length; var next = finished ? steps[index] : steps[index + 1];
-        if (content.Step(kind, next) == null) throw new ArgumentException("Definisi langkah berikutnya belum tersedia.");
+        if (content.Step(kind, next) == null) throw new ArgumentException("The next quest step definition is unavailable.");
         List<Envelope> notifications = [];
         db.Atomic(() =>
         {
@@ -53,7 +53,7 @@ public sealed class Quests(Catalog catalog, ProfileStore db, Content content, lo
             db.Execute("DELETE FROM offline_quest_track WHERE role=$p0 AND type=$p1 AND task=$p2", role, kind, task);
             foreach (var successor in content.Tasks[(kind, task)].Numbers("next_tasks").Distinct()) if (Data(kind, successor) == null) notifications.Add(Notification(Begin(kind, successor), "ETASK_ACTION_UPDATE_TYPE_NEW"));
         });
-        return ($"Quest {task}: {(finished ? "selesai (hadiah quest belum diimplementasikan)" : "step " + next)}.", notifications);
+        return ($"Quest {task}: {(finished ? "finished (quest rewards are not implemented)" : "step " + next)}.", notifications);
     }
     public List<Envelope> SettleMap(long map)
     {
@@ -97,7 +97,7 @@ public sealed class Quests(Catalog catalog, ProfileStore db, Content content, lo
                 var response = name.Replace("CS_", "SC_", StringComparison.Ordinal).Replace("_REQ", "_RSP", StringComparison.Ordinal);
                 try
                 {
-                    var existing = Data(kind, task); if (existing?.Finished == true || name == "CS_TASK_ACTIVATE_REQ" && existing == null) throw new ArgumentException("Quest aktif tidak ditemukan atau sudah selesai.");
+                    var existing = Data(kind, task); if (existing?.Finished == true || name == "CS_TASK_ACTIVATE_REQ" && existing == null) throw new ArgumentException("The quest is not active or has already finished.");
                     var data = Begin(kind, task); db.Execute("UPDATE offline_quest SET activated=1 WHERE role=$p0 AND type=$p1 AND task=$p2", role, kind, task); data["is_activated"] = true;
                     List<Envelope> replies = [R(response, ("result", 0), ("task_id", task), ("task_type", kind))];
                     if (existing == null || name == "CS_TASK_ACTIVATE_REQ") replies.Add(Notification(data, existing == null ? "ETASK_ACTION_UPDATE_TYPE_NEW" : "ETASK_ACTION_UPDATE_TYPE_ACTIVATE")); return replies;
@@ -180,18 +180,18 @@ public sealed class Quests(Catalog catalog, ProfileStore db, Content content, lo
         if (parts.SequenceEqual(["list"]))
         {
             var active = db.Query("SELECT type,task,step FROM offline_quest WHERE role=$p0 AND finished=0 ORDER BY type,task LIMIT 8", role);
-            return (active.Length == 0 ? "Belum ada quest aktif. /quest start <id> [type]; /quest next <id> [type]." : "Quest aktif: " + string.Join(", ", active.Select(q => $"{q.I("task")} (type {q.I("type")}, step {q.I("step")})")), []);
+            return (active.Length == 0 ? "No active quests. /quest start <id> [type]; /quest next <id> [type]." : "Active quests: " + string.Join(", ", active.Select(q => $"{q.I("task")} (type {q.I("type")}, step {q.I("step")})")), []);
         }
         if (parts.Length is 2 or 3 && parts[0] is "start" or "next" && parts.Skip(1).All(p => p.Length <= 10 && p.All(char.IsAsciiDigit)))
         {
             var task = long.Parse(parts[1]); var kind = parts.Length == 3 ? long.Parse(parts[2]) : 1;
-            if (parts[0] == "next") { var next = Advance(kind, task); return ("DEBUG: langkah dilewati manual. " + next.Text, next.Notifications); }
-            var existing = Data(kind, task); if (existing?.Finished == true) throw new ArgumentException("Quest sudah selesai; progres tidak dihapus."); var data = Begin(kind, task);
+            if (parts[0] == "next") { var next = Advance(kind, task); return ("DEBUG: quest step skipped manually. " + next.Text, next.Notifications); }
+            var existing = Data(kind, task); if (existing?.Finished == true) throw new ArgumentException("The quest has already finished; progress was preserved."); var data = Begin(kind, task);
             var destinations = (content.Step(kind, data.Child("current_step").I("step_id"))?.Numbers("actions") ?? []).Select(a => content.Action(kind, a)).Where(a => a?.I("server_target_type") == 4).Select(a => long.TryParse(a!.Text("server_param1"), out var n) ? n : 0).Where(n => n != 0).Distinct().ToArray();
             var note = "";
-            if (destinations.Length == 1 && content.AvailableMaps.Contains(destinations[0])) { db.SetSetting("quest_initial_map_" + role, Encoding.ASCII.GetBytes(destinations[0].ToString())); note = $" Masuk ulang untuk membuka map {destinations[0]}."; }
-            return ($"Quest {task} siap untuk pengujian.{note} Cutscene memerlukan resource asli.", existing == null ? [Notification(data, "ETASK_ACTION_UPDATE_TYPE_NEW")] : []);
+            if (destinations.Length == 1 && content.AvailableMaps.Contains(destinations[0])) { db.SetSetting("quest_initial_map_" + role, Encoding.ASCII.GetBytes(destinations[0].ToString())); note = $" Log in again to load map {destinations[0]}."; }
+            return ($"Quest {task} is ready for testing.{note} Cutscenes require the original resources.", existing == null ? [Notification(data, "ETASK_ACTION_UPDATE_TYPE_NEW")] : []);
         }
-        return ("/quest list | /quest start <id> [type] | /quest next <id> [type] (debug: melewati langkah)", []);
+        return ("/quest list | /quest start <id> [type] | /quest next <id> [type] (debug: skip a step)", []);
     }
 }
