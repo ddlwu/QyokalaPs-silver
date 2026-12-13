@@ -1,81 +1,67 @@
-# Integrasi SQLite
+# Integrasi database
 
-Semua state server mandiri memakai satu file SQLite, default `server/state/offline.sqlite3`. Modul `sqlite3` sudah termasuk Python; tidak perlu MySQL, PostgreSQL, ORM, atau server database tambahan.
+Backend C# memakai satu file **SQLite**, default `server/state/offline.sqlite3`. `Microsoft.Data.Sqlite` digunakan langsung tanpa ORM atau service database tambahan. Library native disertakan dalam publish Windows.
 
-## Alur integrasi
+## Koneksi dan transaksi
 
-`ProfileStore` di `server/offline_application.py` memiliki satu koneksi dengan timeout lock 5 detik dan `PRAGMA foreign_keys=ON`. Koneksi itu diteruskan ke `WorldService`, `OfflineGameplay`, `OfflineState`, serta handler quest/chat/posisi. Operasi tulis memakai transaksi `with connection:` dan parameter SQL. Penanganan aplikasi berjalan pada event loop yang sama; koneksi ini tidak dibagikan ke worker thread.
+`Storage/ProfileStore.cs` membuka koneksi dengan `ForeignKeys=true`, timeout 5 detik dan pooling nonaktif. Gate menyerialisasi akses dengan `ProfileStore.Sync`. Query mengembalikan snapshot dan menutup reader; SQL memakai parameter `$p0`, `$p1`, dan seterusnya.
 
-`server/world_server.py --database PATH` memilih file untuk seluruh aplikasi. Path relatif dihitung dari working directory perintah. Direktori induk dibuat jika belum ada.
+Schema idempotent ada di `server/schema.sql`. Save Python dengan `PRAGMA user_version=0` diterima, lalu versi ditetapkan ke `1`. Versi di atas `1` ditolak. Perubahan schema berikutnya tetap memerlukan migration eksplisit dan backup.
 
-```powershell
-.\.venv\Scripts\python.exe -B scripts\db_admin.py init --database "server/state/offline.sqlite3"
-.\.venv\Scripts\python.exe -B scripts\db_admin.py status --database "server/state/offline.sqlite3"
+Transaksi memakai savepoint bertingkat melalui `ProfileStore.Atomic`. Request aplikasi dibungkus transaksi. Settings diperiksa setelah merge; kegagalan membatalkan nilai dan versi sekaligus.
+
+Contoh query dari handler yang sudah berada di bawah lock aplikasi:
+
+```csharp
+var row = db.Query(
+    "SELECT count FROM offline_inventory WHERE role=$p0 AND item=$p1",
+    roleId, itemId).FirstOrDefault();
+long count = row?.I("count") ?? 0;
 ```
 
-`init` memakai kelas runtime yang sama untuk membuat tabel dan profil awal; bukan schema SQL tiruan. `status` membuka database read-only, menjalankan `PRAGMA quick_check`, dan menampilkan jumlah baris. Skema menggunakan `CREATE TABLE IF NOT EXISTS`; belum ada sistem migration lintas versi otomatis.
+Handler persisten memakai instance `ProfileStore` yang sama, menjaga role pada key dan memvalidasi nilai sebelum menulis. Mengganti SQLite menjadi database jaringan memerlukan migrasi storage/query/transaksi, bukan hanya connection string.
 
-## Tabel dan pemiliknya
+## Tabel
 
-| Tabel | Data |
+| Tabel | Isi |
 | --- | --- |
-| `qy_player` | Role lokal, nama, nama kedua, dan map terakhir. |
-| `qy_character` | Instance karakter yang dimiliki, ID karakter build, dan level. |
-| `qy_team` | Snapshot `TeamData` protobuf dan active slot; mengacu ke role. |
-| `offline_inventory` | Jumlah item per `(role,item)`, dengan batas jumlah dan `HoldLimit`. |
-| `offline_chat_conversation` | Status percakapan dan read sequence per peer. |
-| `offline_chat_message` | Pesan lokal dan sequence auto-increment. |
-| `offline_quest` | Step aktif, activation, dan status selesai. |
-| `offline_quest_action` | Progress action per quest. |
-| `offline_quest_variable` | Nilai variable yang diminta untuk disimpan. |
-| `offline_quest_track` | Quest yang dilacak per world map. |
-| `offline_position` | Koordinat integer `x,y,z` per role dan map. |
-| `local_feature_setting` | Pengaturan fitur, bahasa, dan pilihan map quest dalam bentuk BLOB. |
-| `local_role` | Skema aplikasi account dasar yang juga dipakai oleh tes transport lokal. |
+| `qy_player` | Role lokal, nama dan map terakhir. |
+| `qy_character` | Instance karakter, role, ID konten dan level. |
+| `qy_team` | BLOB protobuf `msg.TeamData` dan active slot. |
+| `qy_setting_version`, `qy_setting_module` | Versi pengaturan per role/modul. |
+| `qy_setting_entry`, `qy_custom_setting` | Nilai BLOB dan versi custom setting. |
+| `offline_inventory` | Jumlah item per role/ID sesuai `HoldLimit`. |
+| `offline_chat_conversation`, `offline_chat_message` | Percakapan lokal, read sequence dan pesan. |
+| `offline_quest` | Task, step, activation dan status selesai. |
+| `offline_quest_action`, `offline_quest_variable` | Progress action dan variable persisten. |
+| `offline_quest_track` | Quest per world ID `C_WorldData`, bukan ID package map. |
+| `offline_position` | Koordinat integer centimeter, Z ke atas. |
+| `local_feature_setting` | Bahasa, pilihan fitur dan map quest. |
+| `local_role` | Tabel kompatibilitas aplikasi account lama. |
 
-Profil world normal memakai `qy_player` dengan role lokal `1337`. Role ini adalah kebijakan offline satu profil. Instance karakter dan ID tim/slot dialokasikan server; ID konten seperti karakter/map diambil dari katalog build. Login name tidak membuat save slot atau akun multiplayer baru.
+Role `1337`, tim dan slot adalah kebijakan satu profil lokal. ID konten berasal dari katalog build. Login name bukan akun multiplayer. Profil baru membuat protagonis laki-laki level 1 dan quest pembuka; profil lama tidak di-reset. BLOB tim dibaca dengan descriptor build, bukan dianggap JSON.
 
-`qy_team.data` berisi protobuf `msg.TeamData`. Gunakan descriptor dari `ProtocolCatalog` saat membacanya. Jangan menganggap BLOB tersebut JSON atau mengedit byte secara langsung. Setiap perubahan tim divalidasi terhadap karakter yang dimiliki dan batas slot sebelum disimpan.
+Batas settings lokal: 32 modul, 256 key per modul, 256 custom key, 4096 byte per nilai dan total nilai 1 MiB. Ini kebijakan penyimpanan server, bukan batas official yang diklaim dari client.
 
-## Menambah fitur yang persisten
+## Administrasi C#
 
-Ambil koneksi dari `ProfileStore`, bukan membuka database dengan path hard-coded di masing-masing handler. Pertahankan role ID pada key dan jalankan validasi sebelum transaksi. Contoh pola query untuk data yang sudah ada:
-
-```python
-def inventory_count(store, role_id, item_id):
-    row = store.connection.execute(
-        "SELECT count FROM offline_inventory WHERE role=? AND item=?",
-        (role_id, item_id),
-    ).fetchone()
-    return row[0] if row else 0
-```
-
-Saat menambah tabel, sediakan primary key, constraint, transaksi, dan tes reopen database. Jika mengubah tabel yang sudah ada, buat migration eksplisit dan backup sebelum mengubah schema. Mengganti SQLite dengan database jaringan memerlukan perubahan repository/storage layer, transaksi/upsert, dan pengujian; mengganti URL saja belum didukung.
-
-## Backup dan restore
-
-Backup menggunakan SQLite backup API sehingga tetap merupakan snapshot database yang konsisten, termasuk transaksi yang sudah committed. Output baru wajib belum ada agar backup sebelumnya tidak tertimpa:
+Setelah build:
 
 ```powershell
-.\.venv\Scripts\python.exe -B scripts\db_admin.py backup --output "logs/backups/save-01.sqlite3"
+dotnet src/Qyokala.Server/bin/Release/net10.0/Qyokala.Server.dll db init --database server/state/offline.sqlite3
+dotnet src/Qyokala.Server/bin/Release/net10.0/Qyokala.Server.dll db status --database server/state/offline.sqlite3
+dotnet src/Qyokala.Server/bin/Release/net10.0/Qyokala.Server.dll db backup --database server/state/offline.sqlite3 --destination logs/backups/save-01.sqlite3
 ```
 
-Untuk restore, hentikan server, simpan salinan database saat ini, lalu salin file backup ke path `--database` yang akan dipakai. Jalankan `status` untuk memeriksa integritas sebelum startup. Hindari mengganti file database saat server atau editor masih membuka write transaction.
+Executable hasil publish menerima argumen `db` yang sama. `init` membuat schema; profil dibuat ketika sesi aplikasi pertama dibentuk. `status` membuka read-only, memeriksa integritas dan menghitung tabel utama. `backup` memakai SQLite backup API lalu `quick_check`; tujuan harus belum ada.
 
-Tidak ada importer otomatis dari format save backend lain. Snapshot mandiri membuat state karakter/tim sendiri; file database pemain dan backup runtime tidak disertakan dalam Git.
+Migrasi tanpa menyentuh save asal:
 
-## Pemeriksaan manual read-only
-
-```python
-import sqlite3
-from contextlib import closing
-from pathlib import Path
-
-path = Path("server/state/offline.sqlite3").resolve()
-with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as db:
-    print(db.execute("PRAGMA quick_check").fetchall())
-    print(db.execute("SELECT id,map FROM qy_player").fetchall())
-    print(db.execute("SELECT role,item,count FROM offline_inventory LIMIT 10").fetchall())
+```powershell
+# Hentikan backend lama terlebih dahulu.
+.\publish\win-x64\Qyokala.Server.exe db backup --database server/state/save-lama.sqlite3 --destination server/state/save-csharp.sqlite3
+.\publish\win-x64\Qyokala.Server.exe db status --database server/state/save-csharp.sqlite3
+.\publish\win-x64\Qyokala.Server.exe --database server/state/save-csharp.sqlite3
 ```
 
-Database menyimpan chat dan progress lokal. `.gitignore` mengabaikan state, SQLite, log, dump, dan backup agar data runtime tidak ikut commit.
+Restore dilakukan setelah server ditutup. Pertahankan backup save saat ini, pilih backup dengan integritas valid, lalu jalankan memakai file tersebut atau salinan baru. Jangan mengganti file di bawah koneksi aktif. Tidak ada importer otomatis save backend lain. Save, chat, log dan backup diabaikan Git.

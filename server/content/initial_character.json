@@ -1,0 +1,86 @@
+{
+  "client_sha256": "a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45",
+  "character_id": 1002,
+  "level": 1,
+  "break_level": 0,
+  "attributes": [
+    {
+      "attrib_type": 101,
+      "total_base": 7056000,
+      "total_add": 0,
+      "total_multi": 0
+    },
+    {
+      "attrib_type": 102,
+      "total_base": 428000,
+      "total_add": 0,
+      "total_multi": 0
+    },
+    {
+      "attrib_type": 103,
+      "total_base": 347000,
+      "total_add": 0,
+      "total_multi": 0
+    },
+    {
+      "attrib_type": 104,
+      "total_base": 500,
+      "total_add": 0,
+      "total_multi": 0
+    },
+    {
+      "attrib_type": 105,
+      "total_base": 5000,
+      "total_add": 0,
+      "total_multi": 0
+    },
+    {
+      "attrib_type": 113,
+      "total_base": 10000,
+      "total_add": 0,
+      "total_multi": 0
+    },
+    {
+      "attrib_type": 1001,
+      "total_base": 7056000,
+      "total_add": 0,
+      "total_multi": 0
+    },
+    {
+      "attrib_type": 1149,
+      "total_base": 10000,
+      "total_add": 0,
+      "total_multi": 0
+    },
+    {
+      "attrib_type": 1164,
+      "total_base": 1000000,
+      "total_add": 0,
+      "total_multi": 0
+    },
+    {
+      "attrib_type": 1204,
+      "total_base": 500,
+      "total_add": 0,
+      "total_multi": 0
+    },
+    {
+      "attrib_type": 1205,
+      "total_base": 5000,
+      "total_add": 0,
+      "total_multi": 0
+    }
+  ],
+  "world_time": {
+    "minutes": 0,
+    "weather": 1
+  },
+  "provenance": {
+    "captured_utc": "2026-12-13T14:37:50.622Z",
+    "client_log_sha256": "27fdd70745b30a993c0843eb99ea27c80de892f2f2188b89a7213bee177f8655",
+    "calculation": "s_PlayerDetailData_CharacterData.BuildCharacterLevelAttributeDataMap and FillCharacterCurrentValueAttributeDataMap, captured from the local character attribute_data_map before server attribute application",
+    "wire_units": "PBAttribDataElem totals are integers with ratio 1e-4 in OutsideAttributeData.ParseProtocol",
+    "weather": "P_GameTimeTable row 5 supports weather 1; C_GameWeatherConfig row 1 is Sunny. Midnight is this server initial-time policy.",
+    "scope": "Only male protagonist 1002 level 1 break 0, with no equipment or upgrades. Other builds and levels are unsupported."
+  }
+}

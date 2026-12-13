@@ -7,17 +7,21 @@ This is a partial application, not an implementation of every official system.
 from __future__ import annotations
 
 import json
+import time
 from pathlib import Path
 
 from offline_content import ContentCatalog
+from initial_character import InitialCharacter
+from offline_quests import OfflineQuests
+from offline_state import OfflineState
 from offline_messages import Replies
 from silvernet_frames import FrameError
 from silvernet_session import CAPTURED_BUILD
+from startup_state import StartupState
 
 
 class WorldService(Replies):
     EMPTY_READS = {
-        "CS_REQ_SETTING": "SC_RES_SETTING",
         "CS_REQ_REDPOINT_LIST": "SC_RES_REDPOINT_LIST",
         "CS_UNLOCK_DATA_GET": "SC_UNLOCK_DATA_GET",
         "CS_LIMIT_GROUP_REQ": "SC_LIMIT_GROUP_RES",
@@ -27,29 +31,47 @@ class WorldService(Replies):
         "CS_CONSTELLATION_QUERY_REQ": "SC_CONSTELLATION_QUERY_RSP",
     }
 
-    def __init__(self, catalog, store, connection_id, address, port, *, content=None):
+    def __init__(self, catalog, store, connection_id, address, port, *, content=None, quests=None):
         super().__init__(catalog)
         self.store, self.db = store, store.connection
         self.connection_id, self.address, self.port = connection_id, address, port
         self.content = content or ContentCatalog()
-        self.profile = json.loads((Path(__file__).parent / "build_profile.json").read_text(encoding="utf-8"))
+        self.profile = json.loads((Path(__file__).resolve().parents[2] / "server/build_profile.json").read_text(encoding="utf-8"))
         if self.profile["client_sha256"].lower() != CAPTURED_BUILD.client_sha256.lower():
             raise FrameError("world profile and protocol build identities differ")
         self.allowed_maps = set(self.profile["available_map_ids"])
         if not self.allowed_maps <= set(self.content.maps):
             raise FrameError("world profile contains unknown map IDs")
         self.map_id = self.profile["initial_map_id"]
+        start = self.profile["initial_quest"]
+        kind, task = start["task_type"], start["task_id"]
+        definition = self.content.tasks.get((kind, task))
+        if not definition or not definition.get("steps"):
+            raise FrameError("initial quest is not present in the build content")
+        first = self.content.steps.get((kind, definition["steps"][0]), {})
+        arrivals = {a.get("server_param1") for aid in first.get("actions", [])
+                    if (a := self.content.actions.get((kind, aid), {})).get("server_target_type") == 4}
+        if arrivals != {str(self.map_id)}:
+            raise FrameError("initial quest arrival and initial map differ")
+        self.quests = quests or OfflineQuests(catalog, OfflineState(store, self.content))
         self.phase = "connected"
         self.role_id = 1337
         with self.db:
             self.db.execute("CREATE TABLE IF NOT EXISTS qy_player (id INTEGER PRIMARY KEY, name BLOB NOT NULL, second_name BLOB NOT NULL, map INTEGER NOT NULL)")
             self.db.execute("CREATE TABLE IF NOT EXISTS qy_character (instance INTEGER PRIMARY KEY AUTOINCREMENT, role INTEGER NOT NULL REFERENCES qy_player(id), character INTEGER NOT NULL, level INTEGER NOT NULL CHECK(level>=1), UNIQUE(role,character))")
             self.db.execute("CREATE TABLE IF NOT EXISTS qy_team (role INTEGER PRIMARY KEY REFERENCES qy_player(id), data BLOB NOT NULL, active_slot INTEGER NOT NULL)")
-            self.db.execute("INSERT OR IGNORE INTO qy_player VALUES(?,?,?,?)", (self.role_id, b"Qyokala", b"Offline", self.map_id))
+            created = self.db.execute("INSERT OR IGNORE INTO qy_player VALUES(?,?,?,?)", (self.role_id, b"Qyokala", b"Offline", self.map_id)).rowcount == 1
             self.db.execute("INSERT OR IGNORE INTO qy_character(role,character,level) VALUES(?,?,1)", (self.role_id, self.content.protagonist_male))
             member = self.db.execute("SELECT instance,character FROM qy_character WHERE role=? ORDER BY instance LIMIT 1", (self.role_id,)).fetchone()
             team = self.catalog.message("msg.TeamData", team_id=1, name=b"Qyokala", member_data=[{"member_slot_id": 1, "inst_id": member[0], "character_id": member[1]}])
             self.db.execute("INSERT OR IGNORE INTO qy_team VALUES(?,?,?)", (self.role_id, team.SerializeToString(), 1))
+            if created:
+                self.quests.begin(self.role_id, kind, task)
+        self.initial_character = InitialCharacter()
+        if self.initial_character.data["character_id"] != self.content.protagonist_male:
+            raise FrameError("initial attributes do not match the protagonist content")
+        self.startup = StartupState(catalog, self.db, self.role_id,
+                                    world_time=self.initial_character.world_time)
 
     def enum(self, name, value):
         return self.catalog.pool.FindEnumTypeByName("msg." + name).values_by_name[value].number
@@ -90,6 +112,13 @@ class WorldService(Replies):
             raise FrameError("requested map is outside the verified build profile")
         return value
 
+    def task_data(self):
+        result = {"processing_tasks": [], "finished_tasks": []}
+        for kind, task in self.db.execute("SELECT type,task FROM offline_quest WHERE role=? ORDER BY type,task", (self.role_id,)):
+            data, finished = self.quests.data(self.role_id, kind, task)
+            result["finished_tasks" if finished else "processing_tasks"].append(data)
+        return result
+
     def handle(self, envelope):
         entry = self.catalog.commands.get(envelope.header_fields.get(2))
         if entry is None or entry["message_type"] is None:
@@ -99,7 +128,7 @@ class WorldService(Replies):
         if name == "CS_ACCOUNT_LOGIN":
             self.phase = "account"
             return [self.reply("SC_ACCOUNT_LOGIN", result=0, connect_identify_id=self.connection_id,
-                               world_id=1, userid=b"local", brief_role={"role_id": self.role_id})]
+                               world_id=1, timestamp=int(time.time()), userid=b"local", brief_role={"role_id": self.role_id})]
         if self.phase == "connected":
             raise FrameError("account login required")
         if name == "CS_ROLE_LOGIN":
@@ -129,11 +158,24 @@ class WorldService(Replies):
                                role_info={"base_info": {"role_id": self.role_id, "role_name": row[0],
                                           "second_role_name": row[1], "gender": self.enum("EnmGender", "ENM_GENDER_MALE"),
                                           "role_name_inited": True, "level_data": {"team_level": 1}},
-                                          "map_info": {}, "global_conf": {}}, task_data={})]
+                                          "map_info": {}, "global_conf": {}}, task_data=self.task_data())]
         if name == "CS_REQ_CHARACTER_LIST":
             characters = [{"inst_id": inst, "character_id": char, "level": level}
                           for inst, char, level in self.db.execute("SELECT instance,character,level FROM qy_character WHERE role=? ORDER BY instance", (self.role_id,))]
             return [self.reply("SC_RES_CHARACTER_LIST", result=0, list=characters)]
+        if name == "CS_OUTSIDE_ATTRIB_QUERY":
+            owned = {inst: (char, level) for inst, char, level in self.db.execute(
+                "SELECT instance,character,level FROM qy_character WHERE role=?", (self.role_id,))}
+            requested = list(request.inst_id) or list(owned)
+            if len(requested) > 128 or len(set(requested)) != len(requested) or not set(requested) <= owned.keys():
+                return [self.reply("SC_OUTSIDE_ATTRIB_QUERY", result=self.code("ENM_TEXT_PARAM_NOT_VALID"))]
+            characters = []
+            for instance in requested:
+                attributes = self.initial_character.attributes(*owned[instance])
+                if attributes is None:
+                    return [self.reply("SC_OUTSIDE_ATTRIB_QUERY", result=self.code("ENM_TEXT_CMD_FORBIDDEN_BY_SERVER"))]
+                characters.append({"inst_id": instance, "attrib_data": attributes})
+            return [self.reply("SC_OUTSIDE_ATTRIB_QUERY", result=0, data=characters)]
         if name == "CS_CHARACTER_TEAMS":
             data, _ = self.team()
             return [self.reply("SC_CHARACTER_TEAMS", result=0, teams=[data], cur_team=self.current_team())]
@@ -151,6 +193,9 @@ class WorldService(Replies):
             return [self.reply("SC_PAK_KEY_NTF", result=0, is_finished=True)]
         if name == "CS_IDLE_STATE_REPORT_REQ":
             return [self.reply("SC_IDLE_STATE_REPORT_RSP", result=0, is_idle=request.is_idle)]
+        startup = self.startup.handle(name, request)
+        if startup is not None:
+            return startup
         if name in self.EMPTY_READS:
             response = self.EMPTY_READS[name]
             return [self.reply(response, result=0)]

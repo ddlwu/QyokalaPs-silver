@@ -17,6 +17,17 @@ from offline_server import OfflineGate
 
 
 class ResumeTests(unittest.TestCase):
+    def test_position_resumes_without_a_quest_map_override(self):
+        self.store.set_setting("quest_initial_map_1337", b"")
+        self.game.observe(self.envelope("SC_FIN_ENTER_MAP", map_id=205001001001))
+        self.game.handle(self.envelope("CS_LOCATION_SYNC", map_id=205001001001,
+                                      location={"x": -3400, "y": -700, "z": 1100}))
+        response = self.game.normalize_world_reply(self.envelope("SC_MAP_READY_NTF", map_id=205001001001))
+        message = self.catalog.decode(response.header_fields[2], response.body)
+        self.assertEqual(message.map_id, 205001001001)
+        self.assertEqual((message.last_logout_location.x, message.last_logout_location.y,
+                          message.last_logout_location.z), (-3400, -700, 1100))
+
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory(prefix="qyokala-resume-")
         self.path = Path(self.directory.name) / "state.sqlite3"

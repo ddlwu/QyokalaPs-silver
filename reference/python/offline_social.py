@@ -61,7 +61,7 @@ class OfflineSocial(Replies):
             if len(request.uid_list)>64:
                 return [self.reply("SC_FRIEND_RELATION_QUERY_RSP",result=self.code("ENM_TEXT_PARAM_NOT_VALID"))]
             return [self.reply("SC_FRIEND_RELATION_QUERY_RSP",result=0,relation_list=[
-                {"uid":uid,"relation_flags":16 if uid==self.role else 1 if uid==BOT_ROLE_ID else 0,"is_online":uid==BOT_ROLE_ID}
+                {"uid":uid,"relation_flags":16 if uid==self.role else 1 if uid==BOT_ROLE_ID else 0}
                 for uid in dict.fromkeys(request.uid_list) if uid])]
         if name == "CS_CHAT_GET_CONV_LIST":
             return [self.reply("SC_CHAT_GET_CONV_LIST",convs=[self.state.conversation(self.role)] if self.state.conversation_visible(self.role) else [])]

@@ -1,0 +1,18 @@
+CREATE TABLE IF NOT EXISTS local_role (role_id INTEGER PRIMARY KEY AUTOINCREMENT, singleton INTEGER NOT NULL UNIQUE CHECK(singleton = 1), role_name BLOB NOT NULL, second_role_name BLOB NOT NULL);
+CREATE TABLE IF NOT EXISTS local_feature_setting (name TEXT PRIMARY KEY, value BLOB NOT NULL);
+CREATE TABLE IF NOT EXISTS offline_inventory (role INTEGER, item INTEGER, count INTEGER NOT NULL CHECK(count BETWEEN 0 AND 4294967295), PRIMARY KEY(role,item));
+CREATE TABLE IF NOT EXISTS offline_chat_conversation (role INTEGER, peer INTEGER, visible INTEGER NOT NULL DEFAULT 1, read_seq INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(role,peer));
+CREATE TABLE IF NOT EXISTS offline_chat_message (seq INTEGER PRIMARY KEY AUTOINCREMENT, role INTEGER NOT NULL, sender INTEGER NOT NULL, receiver INTEGER NOT NULL, kind INTEGER NOT NULL, content TEXT NOT NULL, emoji INTEGER NOT NULL, sent INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS offline_chat_role_seq ON offline_chat_message(role,seq);
+CREATE TABLE IF NOT EXISTS offline_quest (role INTEGER, type INTEGER, task INTEGER, step INTEGER NOT NULL, activated INTEGER NOT NULL, finished INTEGER NOT NULL, PRIMARY KEY(role,type,task));
+CREATE TABLE IF NOT EXISTS offline_quest_action (role INTEGER, type INTEGER, task INTEGER, action INTEGER, progress INTEGER NOT NULL, PRIMARY KEY(role,type,task,action));
+CREATE TABLE IF NOT EXISTS offline_quest_variable (role INTEGER, type INTEGER, task INTEGER, var INTEGER, value INTEGER NOT NULL, PRIMARY KEY(role,type,task,var));
+CREATE TABLE IF NOT EXISTS offline_quest_track (role INTEGER, map INTEGER, type INTEGER, task INTEGER, PRIMARY KEY(role,map));
+CREATE TABLE IF NOT EXISTS offline_position (role INTEGER, map INTEGER, x INTEGER NOT NULL, y INTEGER NOT NULL, z INTEGER NOT NULL, PRIMARY KEY(role,map));
+CREATE TABLE IF NOT EXISTS qy_setting_version (role INTEGER PRIMARY KEY REFERENCES qy_player(id), version INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS qy_setting_module (role INTEGER NOT NULL REFERENCES qy_player(id), module INTEGER NOT NULL, version INTEGER NOT NULL, PRIMARY KEY(role,module));
+CREATE TABLE IF NOT EXISTS qy_setting_entry (role INTEGER NOT NULL, module INTEGER NOT NULL, key INTEGER NOT NULL, value BLOB NOT NULL, PRIMARY KEY(role,module,key), FOREIGN KEY(role,module) REFERENCES qy_setting_module(role,module));
+CREATE TABLE IF NOT EXISTS qy_custom_setting (role INTEGER NOT NULL REFERENCES qy_player(id), key INTEGER NOT NULL, value BLOB NOT NULL, version INTEGER NOT NULL, PRIMARY KEY(role,key));
+CREATE TABLE IF NOT EXISTS qy_player (id INTEGER PRIMARY KEY, name BLOB NOT NULL, second_name BLOB NOT NULL, map INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS qy_character (instance INTEGER PRIMARY KEY AUTOINCREMENT, role INTEGER NOT NULL REFERENCES qy_player(id), character INTEGER NOT NULL, level INTEGER NOT NULL CHECK(level>=1), UNIQUE(role,character));
+CREATE TABLE IF NOT EXISTS qy_team (role INTEGER PRIMARY KEY REFERENCES qy_player(id), data BLOB NOT NULL, active_slot INTEGER NOT NULL);

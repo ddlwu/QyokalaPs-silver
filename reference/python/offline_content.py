@@ -11,7 +11,7 @@ from silvernet_session import CAPTURED_BUILD
 
 class ContentCatalog:
     def __init__(self, directory: Path | None = None):
-        directory = directory or Path(__file__).resolve().parent / "content"
+        directory = directory or Path(__file__).resolve().parents[2] / "server/content"
         manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
         path = directory / "catalog.json"
         if path.stat().st_size > 16 * 1024 * 1024:

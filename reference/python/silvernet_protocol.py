@@ -13,7 +13,7 @@ from silvernet_frames import FrameError
 from silvernet_proto import Envelope
 from silvernet_session import CAPTURED_BUILD
 
-PROTOCOL_DIRECTORY = Path(__file__).resolve().parent / "protocol"
+PROTOCOL_DIRECTORY = Path(__file__).resolve().parents[2] / "server/protocol"
 
 
 class ProtocolCatalog:
@@ -61,6 +61,15 @@ class ProtocolCatalog:
         if entry["message_type"] is not None:
             message = self.decode(command, envelope.body)
             result["present_fields"] = [field.name for field, _ in message.ListFields()]
+            if entry["name"].startswith("SC_"):
+                for name in ("result", "ret"):
+                    if name in message.DESCRIPTOR.fields_by_name:
+                        value = getattr(message, name)
+                        result[name + "_code"] = value
+                        result[name + "_name"] = self.result_name(value)
+                result["repeated_counts"] = {field.name: len(value) for field, value in message.ListFields() if field.is_repeated}
+                result["message_fields"] = {field.name: [child.name for child, _ in value.ListFields()]
+                    for field, value in message.ListFields() if field.message_type is not None and not field.is_repeated}
         return result
 
     def result_name(self, result: int) -> str | None:

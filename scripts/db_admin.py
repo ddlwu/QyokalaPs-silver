@@ -10,7 +10,7 @@ import sqlite3
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "server"))
+sys.path.insert(0, str(ROOT / "reference/python"))
 from offline_application import ProfileStore
 from offline_gameplay import OfflineGameplay
 from silvernet_protocol import ProtocolCatalog

@@ -13,7 +13,7 @@ from silvernet_frames import (
     MSG_PROTO, MSG_SERVER_HELLO, FrameError, encode_frame,
 )
 from silvernet_proto import Envelope, write_varint
-from silvernet_session import CAPTURED_BUILD, GateSession
+from silvernet_session import CAPTURED_BUILD, GateSession, build_heartbeat_ack
 
 MAX_FRAME_BYTES = 4 * 1024 * 1024
 
@@ -178,7 +178,7 @@ class OfflineGate(asyncio.DatagramProtocol):
                     features = NewBuildFeatures(self.catalog, self.profiles)
                     gameplay = OfflineGameplay(self.catalog, self.profiles)
                     world = WorldService(self.catalog, self.profiles, connection_id, self.bind, self.tcp_port,
-                                         content=gameplay.state.content)
+                                         content=gameplay.state.content, quests=gameplay.quests)
                     session.gameplay = gameplay
             observed = False
             while not self.closed:
@@ -188,7 +188,12 @@ class OfflineGate(asyncio.DatagramProtocol):
                     observed = True
                     self.event(kind="CLIENT_APPLICATION_OBSERVED", dir="client", conn_id=connection_id, type=kind)
                 if kind == MSG_HEARTBEAT:
-                    await self._write(writer, session.send.seal(MSG_HEARTBEAT, CAPTURED_BUILD.heartbeat_ack))
+                    acknowledgement = build_heartbeat_ack()
+                    await self._write(writer, session.send.seal(MSG_HEARTBEAT, acknowledgement))
+                    if not getattr(session, "time_sync_reported", False):
+                        session.time_sync_reported = True
+                        self.event(kind="TIME_SYNC_SENT", dir="server", conn_id=connection_id,
+                                   server_unix_ms=int.from_bytes(acknowledgement[:8], "big"))
                     continue
                 if kind != MSG_PROTO:
                     continue
@@ -213,8 +218,10 @@ class OfflineGate(asyncio.DatagramProtocol):
                     reply, _ = application.handle(envelope)
                     replies = [reply] if reply is not None else None
                 if replies is None:
+                    summary = (self.catalog.summary(envelope) if self.catalog is not None
+                               else {"command": envelope.header_fields.get(2)})
                     self.event(kind="APPLICATION_INCOMPLETE", dir="client", conn_id=connection_id,
-                               command=envelope.header_fields.get(2))
+                               **summary)
                     continue
                 for reply in replies:
                     if world is not None:
@@ -254,7 +261,7 @@ async def run(bind, tcp_port, udp_port, event, ports=None, login_probe_code=None
     from silvernet_protocol import ProtocolCatalog
     from offline_application import ProfileStore
     catalog = ProtocolCatalog()
-    profiles = ProfileStore(database or Path(__file__).parent / "state/offline.sqlite3")
+    profiles = ProfileStore(database or Path(__file__).resolve().parents[2] / "server/state/offline.sqlite3")
     gates = [OfflineGate(bind, p, p, event, catalog=catalog, profiles=profiles,
                          world_service=True, login_probe_code=login_probe_code,
                          udp_heartbeat_echo=udp_heartbeat_echo) for p in (ports or [tcp_port])]

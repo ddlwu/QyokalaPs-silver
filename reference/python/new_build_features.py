@@ -1,4 +1,4 @@
-"""Build-bound feature state for the independent QyokaPS application.
+"""Build-bound feature state for the independent QyokalaPs-silver application.
 
 Command bindings and messages come from the installed ProtoMsgId.luac and native
 descriptors. Empty inventories describe this local profile's initial ownership.

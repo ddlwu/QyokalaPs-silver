@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Qyokala.Server/Qyokala.Server.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Qyokala.Server.Tests/Qyokala.Server.Tests.csproj" />
+  </Folder>
+</Solution>

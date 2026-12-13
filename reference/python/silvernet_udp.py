@@ -4,6 +4,8 @@ Observed in local authenticated transport traces: connection ID BE64, nonce LE64
 four zero bytes, connection ID as GCM AAD, and a 17-byte plaintext starting with 2.
 The worker options at RVA 0x4949b20 select request type 2 and reply type 3.
 The reply decoder at RVA 0x4959730 accepts two BE64 words after the type byte.
+The first echoes the client timestamp for RTT; the second supplies server time.
+RVA 0x494a220 calculates Unix milliseconds (FDateTime epoch 1970, scale 1000).
 Provenance: analysis/udp_worker_region.asm, captured client A100D60C...0B45.
 Application type 1: logs/20261213-124929-716272-gate.jsonl authenticated
 probe, decoded with the build-matched CS_LocationSync descriptor.
@@ -11,6 +13,7 @@ probe, decoded with the build-matched CS_LocationSync descriptor.
 from __future__ import annotations
 
 import hashlib
+import time
 
 from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -64,7 +67,9 @@ class UdpHeartbeatChannel:
             if self.send_sequence >= 1 << 64:
                 raise FrameError("UDP send sequence exhausted")
             send_nonce = self.send_sequence.to_bytes(8, "little") + bytes(4)
-            acknowledgement = bytes([HEARTBEAT_REPLY_TYPE]) + plaintext[1:]
+            server_time_ms = time.time_ns() // 1_000_000
+            acknowledgement = (bytes([HEARTBEAT_REPLY_TYPE]) + plaintext[1:9]
+                               + server_time_ms.to_bytes(8, "big"))
             response = self.connection + send_nonce + self.send.encrypt(send_nonce, acknowledgement, self.connection)
             self.send_sequence += 1
         out_of_order = sequence < self.highest_received

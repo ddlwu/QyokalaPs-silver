@@ -12,7 +12,7 @@ import urllib.request
 from offline_http import serve
 from offline_server import parse_ports, run
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 
 async def supervise(options):

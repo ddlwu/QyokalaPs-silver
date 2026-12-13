@@ -1,15 +1,20 @@
 import asyncio
+import json
 from pathlib import Path
 import tempfile
+import time
 import unittest
 
 from offline_application import ProfileStore
 from offline_server import OfflineGate
-from silvernet_frames import MSG_PROTO
+from silvernet_frames import MSG_PROTO, FrameError
 from silvernet_proto import Envelope
+from silvernet_proto import read_fields
 from silvernet_protocol import ProtocolCatalog
 import test_offline_server as transport_test
 from world_service import WorldService
+from startup_state import READS
+from initial_character import InitialCharacter
 
 
 class WorldServiceTests(unittest.TestCase):
@@ -34,6 +39,8 @@ class WorldServiceTests(unittest.TestCase):
 
     def login(self):
         account = self.request("CS_ACCOUNT_LOGIN")[0]
+        # SC_Account_Login.timestamp is Unix seconds in the recovered schema.
+        self.assertLess(abs(account.timestamp - time.time()), 5)
         role = account.brief_role.role_id
         login = self.request("CS_ROLE_LOGIN", role_id=role)[0]
         return role, login.map_id
@@ -80,6 +87,107 @@ class WorldServiceTests(unittest.TestCase):
         self.world = WorldService(self.catalog, self.store, 456, "127.0.0.1", 30014)
         team, _ = self.world.team()
         self.assertEqual((team.name, team.member_data[0].inst_id), (b"Saved team", instance))
+
+    def test_startup_requests_have_schema_valid_replies_and_explicit_clock_zero(self):
+        self.login()
+        for request, (response, _) in READS.items():
+            with self.subTest(request=request):
+                message = self.request(request)[0]
+                self.assertEqual(message.DESCRIPTOR.full_name,
+                                 self.catalog.commands[self.catalog.ids[response]]["message_type"])
+        command = self.catalog.ids["CS_GAMETIME_ALIGN_REQ"]
+        reply = self.world.handle(Envelope({1: 1, 2: command}, b""))[0]
+        clock = self.catalog.decode(reply.header_fields[2], reply.body)
+        present = {f.number for f in read_fields(reply.body)}
+        self.assertTrue({clock.DESCRIPTOR.fields_by_name[n].number for n in ("cur_time", "cur_weather")} <= present)
+        self.assertTrue(self.request("CS_HUNT_BOOK_QUERY_REQ")[0].HasField("book"))
+
+    def test_settings_merge_round_trip_and_reopen(self):
+        self.login()
+        self.assertEqual(self.request("CS_REQ_SET_SETTING", version=7,
+            changes=[{"module_type": 1, "sub_version": 2, "settings": [{"key": 1, "value": b"one"}]}],
+            custom_settings=[{"key": 5, "value": b"custom", "version": 3}])[0].result, 0)
+        self.assertEqual(self.request("CS_REQ_SET_SETTING", version=7,
+            changes=[{"module_type": 1, "sub_version": 3, "settings": [{"key": 2, "value": b"two"}]}])[0].result, 0)
+        self.store.close()
+        self.store = ProfileStore(self.path)
+        self.world = WorldService(self.catalog, self.store, 456, "127.0.0.1", 30014)
+        self.login()
+        response = self.request("CS_REQ_SETTING")[0]
+        self.assertEqual((response.version, response.modules[0].sub_version), (7, 3))
+        self.assertEqual([(e.key, e.value) for e in response.modules[0].settings], [(1, b"one"), (2, b"two")])
+        self.assertEqual(response.custom_settings[0].value, b"custom")
+
+    def test_invalid_and_aggregate_settings_updates_roll_back(self):
+        self.login()
+        self.world.startup.MAX_MODULES = 1
+        first = {"module_type": 1, "settings": [{"key": 1, "value": b"ok"}]}
+        self.assertEqual(self.request("CS_REQ_SET_SETTING", version=1, changes=[first])[0].result, 0)
+        second = {"module_type": 2, "settings": [{"key": 1, "value": b"reject"}]}
+        self.assertNotEqual(self.request("CS_REQ_SET_SETTING", version=2, changes=[second])[0].result, 0)
+        duplicate = {"module_type": 1, "settings": [{"key": 1, "value": b"a"}, {"key": 1, "value": b"b"}]}
+        self.assertNotEqual(self.request("CS_REQ_SET_SETTING", version=3, changes=[duplicate])[0].result, 0)
+        saved = self.request("CS_REQ_SETTING")[0]
+        self.assertEqual((saved.version, len(saved.modules), saved.modules[0].settings[0].value), (1, 1, b"ok"))
+
+    def test_initial_attributes_come_from_verified_profile_and_preserve_instance(self):
+        self.login()
+        characters = self.request("CS_REQ_CHARACTER_LIST")[0].list
+        response = self.request("CS_OUTSIDE_ATTRIB_QUERY")[0]
+        self.assertEqual(response.result, 0)
+        self.assertEqual(response.data[0].inst_id, characters[0].inst_id)
+        captured = self.world.initial_character.attributes(characters[0].character_id, characters[0].level)
+        self.assertEqual([(a.attrib_type, a.total_base, a.total_add, a.total_multi) for a in response.data[0].attrib_data],
+                         [(a["attrib_type"], a["total_base"], a["total_add"], a["total_multi"]) for a in captured])
+        self.assertEqual(self.request("CS_GAMETIME_ALIGN_REQ")[0].cur_weather,
+                         self.world.initial_character.world_time["cur_weather"])
+
+    def test_unknown_attribute_owner_or_level_cannot_reuse_initial_profile(self):
+        self.login()
+        self.assertNotEqual(self.request("CS_OUTSIDE_ATTRIB_QUERY", inst_id=[999999])[0].result, 0)
+        self.assertIsNone(self.world.initial_character.attributes(self.world.content.protagonist_female, 1))
+        self.assertIsNone(self.world.initial_character.attributes(self.world.content.protagonist_male, 2))
+        with self.store.connection:
+            self.store.connection.execute("UPDATE qy_character SET level=2 WHERE role=?", (self.world.role_id,))
+        self.assertEqual(self.request("CS_OUTSIDE_ATTRIB_QUERY")[0].result,
+                         self.world.code("ENM_TEXT_CMD_FORBIDDEN_BY_SERVER"))
+
+    def test_initial_attribute_content_rejects_corruption_and_other_builds(self):
+        source = Path(__file__).resolve().parents[2] / "server/content"
+        directory = Path(self.directory.name) / "content"
+        directory.mkdir()
+        for name in ("initial_character.json", "initial_character_manifest.json"):
+            (directory / name).write_bytes((source / name).read_bytes())
+        data = directory / "initial_character.json"
+        data.write_bytes(data.read_bytes() + b" ")
+        with self.assertRaises(FrameError):
+            InitialCharacter(directory)
+        data.write_bytes((source / data.name).read_bytes())
+        manifest = directory / "initial_character_manifest.json"
+        value = json.loads(manifest.read_text())
+        value["client_sha256"] = "0" * 64
+        manifest.write_text(json.dumps(value))
+        with self.assertRaises(FrameError):
+            InitialCharacter(directory)
+
+    def test_new_story_profile_is_seeded_once_and_progress_survives_reopen(self):
+        role, map_id = self.login()
+        start = self.world.profile["initial_quest"]
+        kind, task = start["task_type"], start["task_id"]
+        definition = self.world.content.tasks[(kind, task)]
+        self.request("CS_ENTER_MAP", role_id=role, map_id=map_id)
+        finished = self.request("CS_FIN_ENTER_MAP", role_id=role, map_id=map_id)[0]
+        active = finished.task_data.processing_tasks[0]
+        self.assertEqual((active.task_type, active.task_id, active.current_step.step_id),
+                         (kind, task, definition["steps"][0]))
+        self.assertTrue(active.is_activated)
+        with self.store.connection:
+            self.store.connection.execute("UPDATE offline_quest SET step=? WHERE role=? AND type=? AND task=?",
+                                          (definition["steps"][1], role, kind, task))
+        self.store.close()
+        self.store = ProfileStore(self.path)
+        self.world = WorldService(self.catalog, self.store, 456, "127.0.0.1", 30014)
+        self.assertEqual(self.world.quests.data(role, kind, task)[0]["current_step"]["step_id"], definition["steps"][1])
 
 
 class IndependentNetworkTests(unittest.IsolatedAsyncioTestCase):

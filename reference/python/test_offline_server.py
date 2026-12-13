@@ -8,6 +8,7 @@ import hashlib
 import json
 import socket
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -24,7 +25,7 @@ from silvernet_proto import Envelope, read_fields, write_varint
 from silvernet_session import CAPTURED_BUILD, CipherState, GateSession, derive_keys
 from silvernet_protocol import ProtocolCatalog
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 
 
 class CryptoTests(unittest.TestCase):
@@ -228,7 +229,10 @@ class OfflineGateTests(unittest.IsolatedAsyncioTestCase):
         await writer.drain()
         message_type, body = await self.read_frame(reader)
         self.assertEqual(message_type, MSG_HEARTBEAT)
-        self.assertEqual(receive.open(message_type, body), bytes(12))
+        acknowledgement = receive.open(message_type, body)
+        self.assertEqual(len(acknowledgement), 12)
+        self.assertLess(abs(int.from_bytes(acknowledgement[:8], "big") - time.time_ns() // 1_000_000), 5000)
+        self.assertEqual(acknowledgement[8:], bytes(4))
 
     async def test_fresh_handshake_fragmentation_and_heartbeat(self):
         reader, writer, send, receive, hello = await self.handshake(fragmented=True)

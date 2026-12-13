@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import unittest
+from unittest.mock import patch
 
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
@@ -24,9 +25,12 @@ class UdpTests(unittest.TestCase):
         wire, metadata = self.channel.process(self.packet(0))
         self.assertIsNone(wire)
         self.assertEqual(metadata["word_1_be64"], 1797132819996)
-        wire, _ = self.channel.process(self.packet(1), echo=True)
+        server_time_ms = 1797172664000
+        with patch("silvernet_udp.time.time_ns", return_value=server_time_ms * 1_000_000):
+            wire, _ = self.channel.process(self.packet(1), echo=True)
         self.assertEqual(len(wire), 53)
-        self.assertEqual(AESGCM(self.send_key).decrypt(wire[8:20], wire[20:], self.connection), b"\x03" + self.payload[1:])
+        acknowledgement = AESGCM(self.send_key).decrypt(wire[8:20], wire[20:], self.connection)
+        self.assertEqual(acknowledgement, b"\x03" + self.payload[1:9] + server_time_ms.to_bytes(8, "big"))
         duplicate, metadata = self.channel.process(self.packet(1), echo=True)
         self.assertEqual(duplicate, wire)
         self.assertTrue(metadata["duplicate"])

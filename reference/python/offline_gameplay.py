@@ -10,6 +10,7 @@ from offline_world import OfflineWorld
 from offline_battle_data import OfflineBattleData
 from silvernet_frames import FrameError
 from silvernet_proto import Envelope
+from offline_messages import encode_message
 
 
 @lru_cache(maxsize=1)
@@ -46,15 +47,14 @@ class OfflineGameplay:
     def normalize_world_reply(self,envelope):
         if not self.social.role:return envelope
         raw=self.state.store.setting("quest_initial_map_"+str(self.social.role))
-        if not raw:return envelope
-        if not raw.isdigit() or len(raw)>20:raise FrameError("invalid persisted quest map")
-        target=int(raw)
-        if target not in {205001001001,520001001001,900001001001}:raise FrameError("quest map assets have not been verified")
         catalog=self.social.catalog
         command=envelope.header_fields.get(2)
         names={catalog.ids[name] for name in ("SC_ROLE_LOGIN","SC_MAP_READY_NTF","SC_ENTER_MAP","SC_FIN_ENTER_MAP")}
         if command not in names:return envelope
         message=catalog.decode(command,envelope.body)
+        if raw and (not raw.isdigit() or len(raw)>20):raise FrameError("invalid persisted quest map")
+        target=int(raw) if raw else message.map_id
+        if target not in {205001001001,520001001001,900001001001}:raise FrameError("quest map assets have not been verified")
         message.map_id=target
         if "world_map_id" in message.DESCRIPTOR.fields_by_name:message.world_map_id=target
         for field in ("current_savepoint","savepoint_id"):
@@ -74,4 +74,4 @@ class OfflineGameplay:
                 data,finished=self.quests.data(self.social.role,kind,task)
                 rows=message.task_data.finished_tasks if finished else message.task_data.processing_tasks
                 rows.add(**data)
-        return Envelope(envelope.header_fields,message.SerializeToString())
+        return Envelope(envelope.header_fields,encode_message(message))

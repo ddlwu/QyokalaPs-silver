@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import time
 from dataclasses import dataclass
 
 from cryptography.exceptions import InvalidTag
@@ -60,6 +61,15 @@ CAPTURED_BUILD = BuildProfile(
     observed_login_reply_identifier=10002,
     observed_login_reply_value=208,
 )
+
+
+def build_heartbeat_ack():
+    """TCP decoder RVA 0x4956d00: BE64 Unix ms, BE32 RTT microseconds.
+
+    The former zero template was a capture fixture, not a usable server clock.
+    RTT is unknown for an empty request and remains zero rather than fabricated.
+    """
+    return (time.time_ns() // 1_000_000).to_bytes(8, "big") + bytes(4)
 
 
 @dataclass(frozen=True)
