@@ -1,6 +1,6 @@
 # QyokalaPs-silver
 
-A local Silver Palace private-server backend in **C# / .NET 10**, with a **C++20 / x64 DLL** connection adapter. HTTP bootstrap, encrypted TCP/UDP gateways, gameplay handlers, and SQLite run in one backend process. The backend runtime does not invoke Python or another server executable. This repository includes server and adapter source code and interoperability metadata; game files and gameplay mods are excluded.
+A local Silver Palace private-server backend in **C# / .NET 10**, with a **C++20 / x64 DLL** connection adapter. HTTP bootstrap, encrypted TCP/UDP gateways, gameplay handlers, and SQLite run in one backend process. Client preparation and administration tools are also C#. This repository includes server and adapter source code and interoperability metadata; game files and gameplay mods are excluded.
 
 Reference client build: **1.0.1.1**, executable SHA-256 `a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45`. Other builds have not been verified.
 
@@ -43,13 +43,19 @@ Distribute the entire publish directory, including `data` and native libraries. 
 ## Scope and status
 
 - X25519 handshake, BLAKE2b KDF, AES-GCM, TCP sequences, the UDP replay window, and TCP/UDP clocks follow the reference build's protocol.
-- Account/role/map flows, the level-1 male protagonist, teams, initial state, module/custom settings, quests/actions/variables/tracking, inventory, and the chat bot run in C# with SQLite.
-- Python saves use the same tables and protobuf BLOBs. C# opened a copy of an existing save without resetting its stored quest step or changing the original save.
-- New profiles start on the Airship with quest `10001`, type `1`, according to the content catalog. Existing profiles do not receive a story reset.
-- C# validation passed **500 assertions**, including **117 synthetic reference exchanges**, version-prefixed native HTTP requests, encrypted TCP/UDP sockets, SQLite rollback, and database reopening.
+- Account/role/map flows, characters/teams, module/custom settings, quests/actions/variables/tracking, native wallets and instance inventories, crafting, and the chat bot run in C# with SQLite. See [economy and quest rewards](docs/ECONOMY.md).
+- Earlier saves use compatible tables and protobuf BLOBs. C# opened a copy of an existing save without resetting its stored quest step or changing the original save.
+- New profiles start on the Airship with quest `10001`, type `1`, according to the content catalog. Existing progress is preserved; an interrupted battle-wait step with an authored failure checkpoint replays that encounter on the next login.
+- The current source build passed **838 assertions with six local official-ciphertext fixtures and compatibility checks on a city-save backup**. The 117 historical exchanges replay with explicit economy and battle corrections. Coverage includes encrypted TCP/UDP sockets, attributes, temporary teams, map travel, economy/crafting/gems, collectible ownership, tutorial-report persistence, six derived server-action rules, SQLite rollback, and reopening. Local official-session fixtures and saves are not distributed.
 - The staging client logged in, loaded the male protagonist, and continued its quest using the C# backend.
 
-**The official campaign remains incomplete.** DLL integration has logged in and entered the prologue map without patching official game payloads or copying 8.7 GB of resources. Savepoint unlock/sync still return unsupported errors. Encrypted battle data, boss spawning, complete subtitles, and some resources remain unavailable. `/battle` supports an older staging-client extension; it does not provide complete native combat. `/give all` fills ordinary inventory according to `HoldLimit`, rather than granting every equipment or progression entry.
+**The official campaign remains incomplete.** DLL integration has reached the city without patching official game payloads or copying 8.7 GB of resources. Savepoint unlock/sync still return unsupported errors. Complete subtitle coverage and later quest/map progression remain unverified or unfinished. `/battle` supports an older staging-client extension; it does not provide complete native combat. `/give all` now grants supported stacks, native currency balances, equipment/motive instances, and supported character/recipe unlocks. It reports gated effects and does not unlock every progression system. The new economy implementation has passed backend checks and save-copy migration checks; live game UI verification remains pending.
+
+The [C# content audit](docs/ECONOMY.md#audit-and-verification) inventories 3,485 item definitions and 964 quest definitions. Its [latest coverage report](docs/content-coverage-quest-items-20261214.json) records 2,940 grantable and 545 gated definitions; 28 server action types remain unimplemented. Six new action mappings are derived from authored data and still await gameplay verification. See [quest actions and collectibles](docs/QUEST-ACTIONS.md). Currency example commands are `/give 1 100000`, `/give 770002 300`, and `/wallet`.
+
+The current battle handlers reply to encounter registration and send context-bound encrypted attribute data for eleven recovered official rows, including the missing boss row `15`. Native-format checks and genuine captured ciphertext comparisons pass. The [prologue story temporary team](docs/TEMPORARY-TEAMS.md) now activates with both authored members and preserves protagonist gender. Other temporary-team sources and later maps remain incomplete. Read-only observation also recorded the official city, Mind Palace, and subsequent story map transitions. See [BATTLE-RESEARCH.md](docs/BATTLE-RESEARCH.md).
+
+The user has now completed the prologue boss in the private session, and the backend recorded a successful battle result. The subsequent grave-scene stall was traced to rejected map travel. [Story map transitions](docs/STORY-MAP-TRAVEL.md) now follow the installed quest destinations. Resuming the accepted destination after restart has reached city map 211001001001, completed the prologue, and activated introduction scenario 20025. The earlier in-session switch still needs investigation; subtitle coverage and later city progression remain under user testing. This is not a complete-campaign claim.
 
 On **December 14, 2026**, the per-session DLL adapter mounted **79 of 79 archives** directly from the installation, completed shader compilation, and displayed the player and NPCs in prologue map `205001001001`, UID `1337`. The backend recorded successful login and map entry/finish responses, and the user confirmed success. SHA-256 checks found no changes to **147 official core files outside `Saved`**. Some subtitles still display `TransInfo` fallbacks. See [CLIENT-CLEAN.md](docs/CLIENT-CLEAN.md) and [VALIDATION.md](docs/VALIDATION.md) for evidence and limitations.
 
@@ -68,6 +74,11 @@ The adapter does not write patches to official EXE, DLL, or archive files. The g
 
 ## Run the client with the adapter package
 
+An experimental [launch without UAC](docs/NO-UAC-CLIENT.md) keeps SDK/cache data
+in a separate writable directory and runs the installed wrapper with the
+caller's existing token. This path has entered the prologue map against C#;
+its gameplay and browser limitations are documented separately.
+
 Complete adapter source is available in [`client_bridge/`](client_bridge/), including CMake, native dependencies, tests, build metadata, and the resource manifest. The adapter connects the client to the local backend and mounts resources already installed on the user's PC. NoClip, ESP, ImGui, and other gameplay mods are excluded.
 
 For the first build, install **Visual Studio with Desktop development with C++**, the Windows SDK, and CMake. The tested native environment is Visual Studio 18 / MSVC 19.51 x64. From the repository root:
@@ -76,7 +87,7 @@ For the first build, install **Visual Studio with Desktop development with C++**
 .\Build-ClientBridge.cmd
 ```
 
-The script discovers CMake, builds the DLL and connector, runs three native tests, and installs the package to `client_bridge/package/`. The small manifest is installed automatically. Python is not required to build or run the client. Game files and resources are not copied. A failed build stops the remaining steps. See the [adapter README](client_bridge/README.md) for manual commands and build limitations.
+The script discovers CMake, builds the DLL and connector, runs five native tests, and installs the package to `client_bridge/package/`. The small manifest is installed automatically. Game files and resources are not copied. A failed build stops the remaining steps. See the [adapter README](client_bridge/README.md) for manual commands and build limitations.
 
 Once the package is ready:
 
@@ -109,9 +120,17 @@ To return to a normal session, close the game and local watcher before starting 
 dotnet run --project tests/Qyokala.Server.Tests -c Release
 ```
 
-Tests use temporary databases and ephemeral ports. The obsolete Python backend, duplicate database CLI, and one-time migration scripts have been removed from the current source tree. The 117 committed reference exchanges remain available without a Python runtime; see [fixture provenance](tests/Fixtures/README.md). Database administration uses the C# `db` commands documented in [DATABASE.md](docs/DATABASE.md).
+The bundled server suite passed 813 assertions using temporary databases and ephemeral ports. The 117 committed reference exchanges are self-contained; see [fixture provenance](tests/Fixtures/README.md). Database administration uses the C# `db` commands documented in [DATABASE.md](docs/DATABASE.md).
 
-The only remaining Python source is the optional [archive verification helper](client_bridge/scripts/prepare_installed_content.py). It checks the installed build and 79 archive hashes independently before a game session. CMake already installs the manifest, and the DLL performs its own validation, so Python is not required for server/client builds, C# tests, database administration, or gameplay startup.
+The source tree contains no Python scripts. The optional [C# client preparation CLI](src/Qyokala.ClientTools/README.md) verifies the installed build and archives, prepares manifests, and validates an operator-provided private key catalog. It replaces the former preparation helpers without copying game resources:
+
+```powershell
+dotnet run --project src/Qyokala.ClientTools -c Release -- installed --install "<game installation>" --check-only
+dotnet run --project src/Qyokala.ClientTools -c Release -- resources --install "<game installation>" --keyring "<private verified key catalog>"
+dotnet run --project tests/Qyokala.ClientTools.Tests -c Release
+```
+
+Generated keys and package output are local and ignored by Git. The resource-key catalog is not distributed. The client-tool tests passed 20 assertions; local read-only preparation hashed 695 installed PAKs and validated coverage for 579 dynamic key GUIDs without copying resources. Third-party native dependencies are marked as vendored for GitHub language statistics; original C++ adapter source remains classified as C++.
 
 - [Running the server](docs/RUNNING.md)
 - [Database integration and backups](docs/DATABASE.md)

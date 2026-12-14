@@ -1,6 +1,9 @@
 .venv/
 __pycache__/
 *.py[cod]
+*.py
+*.pyi
+*.ipynb
 build/
 **/bin/
 **/obj/
@@ -39,3 +42,5 @@ tools/
 *.pfx
 client_bridge/package/
 client_bridge/runs/
+Qyokala.ResourceKeys.tsv
+Qyokala.ResourcePreparation.json

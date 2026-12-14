@@ -1,6 +1,7 @@
 #include "bridge/Bridge.h"
 #include "bridge/BuildProfile.h"
 #include "bridge/Reflection.h"
+#include "bridge/PrivateUserData.h"
 #include <exception>
 #include <stdexcept>
 #include <sstream>
@@ -22,6 +23,8 @@ DWORD WINAPI Initialize(void*) {
         bridge::Log("BOOTSTRAP_LOADING", "runtime test required; no disk payload changes");
         const auto executable = bridge::ModulePath(nullptr);
         bridge::VerifyClient(executable);
+        bridge::ConfigurePrivateUserData();
+        bridge::InstallBootstrapTrace();
         const auto config = bridge::ReadConfig(bridge::ModulePath(self_module).parent_path() / L"Qyokala.ClientBridge.ini");
         bridge::ConfigureInstalledContent(bridge::ModulePath(self_module).parent_path() / L"Qyokala.InstalledContent.tsv");
         auto image = GetModuleHandleW(nullptr);
@@ -67,6 +70,7 @@ DWORD WINAPI Initialize(void*) {
         state.store(bridge::State::hooks_ready, std::memory_order_release);
         Signal(L"Ready");
         while (!stopping.load(std::memory_order_acquire)) {
+            bridge::PollBootstrapTrace();
             const auto& counters = mode == Mode::native ? bridge::Statistics() : bridge::ReflectionStatistics();
         bridge::Log("BRIDGE_COUNTERS", "ini_calls=" + std::to_string(counters.ini_calls.load()) + ",ini_overrides=" + std::to_string(counters.ini_overrides.load()) + ",endpoint_calls=" + std::to_string(counters.endpoint_calls.load()) + ",endpoint_overrides=" + std::to_string(counters.endpoint_overrides.load()) + ",rejected_reads=" + std::to_string(counters.rejected_reads.load()));
             Sleep(5000);

@@ -1,5 +1,6 @@
 #include "bridge/Bridge.h"
 #include "bridge/BuildProfile.h"
+#include "bridge/ResourceKeys.h"
 #include <MinHook.h>
 #include <algorithm>
 #include <charconv>
@@ -8,11 +9,16 @@
 #include <sstream>
 #include <stdexcept>
 #include <vector>
+#include <cstring>
+#include <iterator>
+#include <set>
 
 namespace bridge {
 namespace {
 struct Archive { std::filesystem::path path; std::uint64_t size; std::string hash; };
 std::vector<Archive> archives;
+std::vector<ResourceKey> resource_keys;
+std::atomic<bool> content_prepared{false};
 std::atomic<unsigned> content_state{0};
 std::atomic<std::uint64_t> next_attempt{0};
 std::atomic<std::uint64_t> last_binding_log{0};
@@ -67,6 +73,10 @@ bool InvokeMount(void* callback, void* manager, FString* path, bool* result) noe
     __try { *result = reinterpret_cast<bool(*)(void*, const FString*)>(callback)(manager, path); return true; }
     __except(EXCEPTION_EXECUTE_HANDLER) { return false; }
 }
+bool InvokeRegister(void* callback, void* manager, FString* guid, FString* key, bool* result) noexcept {
+    __try { *result = reinterpret_cast<bool(*)(void*, const FString*, const FString*)>(callback)(manager, guid, key); return true; }
+    __except(EXCEPTION_EXECUTE_HANDLER) { return false; }
+}
 void* InvokeManager(void* callback) noexcept {
     __try { return reinterpret_cast<void*(*)()>(callback)(); }
     __except(EXCEPTION_EXECUTE_HANDLER) { return nullptr; }
@@ -96,47 +106,104 @@ void InstallInstalledContentTick() {
 void ConfigureInstalledContent(const std::filesystem::path& manifest) {
     std::ifstream input(manifest, std::ios::binary);
     if (!input) { Log("CONTENT_DISABLED", "No installed-content manifest beside DLL"); return; }
-    if (std::filesystem::file_size(manifest) > 65536) throw std::runtime_error("Content manifest exceeds size bound");
+    if (std::filesystem::file_size(manifest) > 2097152) throw std::runtime_error("Content manifest exceeds size bound");
     const auto executable = ModulePath(nullptr);
     const auto install = std::filesystem::canonical(executable.parent_path().parent_path().parent_path().parent_path());
-    const auto content_root = install / L"SilverPalace" / L"Saved" / L"PersistentDownloadDir" / L"Paks";
+    const std::array roots{install / L"SilverPalace" / L"Content" / L"Paks",
+        install / L"SilverPalace" / L"Saved" / L"PersistentDownloadDir" / L"Paks",
+        install / L"SilverPalace" / L"Saved" / L"Paks"};
+    std::vector<ResourceKey> prepared_keys;
+    const auto key_file = manifest.parent_path() / L"Qyokala.ResourceKeys.tsv";
+    if (std::filesystem::exists(key_file)) {
+        if (std::filesystem::file_size(key_file) > 131072) throw std::runtime_error("Resource key manifest exceeds bound");
+        std::ifstream key_input(key_file, std::ios::binary);
+        if (!key_input) throw std::runtime_error("Cannot read local resource key manifest");
+        const std::string text{std::istreambuf_iterator<char>(key_input), std::istreambuf_iterator<char>()};
+        if (key_input.bad()) throw std::runtime_error("Incomplete resource key manifest read");
+        prepared_keys = ParseResourceKeys(text);
+    }
+    std::set<std::wstring> known_guids;
+    for (const auto& key : prepared_keys) known_guids.insert(key.guid);
     std::vector<Archive> validated;
+    unsigned hash_checked = 0, metadata_checked = 0;
+    Log("CONTENT_VALIDATION_BEGIN", "prepared SHA-256 manifest; timestamp-bound rows reuse the external preparer's full hash check");
     std::string line;
     while (std::getline(input, line)) {
         if (!line.empty() && line.back() == '\r') line.pop_back();
         if (line.empty() || line.front() == '#') continue;
-        if (validated.size() >= 128 || line.size() > 2048) throw std::runtime_error("Content manifest count/line exceeds bound");
+        if (validated.size() >= 2048 || line.size() > 2048) throw std::runtime_error("Content manifest count/line exceeds bound");
         const auto first = line.find('\t'), second = line.find('\t', first == std::string::npos ? first : first + 1);
         if (first == std::string::npos || second == std::string::npos) throw std::runtime_error("Malformed content manifest row");
         const auto relative = std::filesystem::path(line.substr(0, first));
         if (relative.is_absolute() || relative.has_root_name() || relative.extension() != L".pak") throw std::runtime_error("Unexpected content manifest path");
         for (const auto& part : relative) if (part == L"..") throw std::runtime_error("Content manifest path traversal");
         const auto path = std::filesystem::canonical(install / relative);
-        if (!Inside(path, content_root)) throw std::runtime_error("Content path outside installed resource directory");
+        if (!std::any_of(roots.begin(), roots.end(), [&](const auto& root) { return Inside(path, root); }))
+            throw std::runtime_error("Content path outside installed resource directories");
         std::uint64_t size = 0;
         const auto number = std::string_view(line).substr(first + 1, second - first - 1);
         const auto parsed = std::from_chars(number.data(), number.data() + number.size(), size);
-        const auto hash = line.substr(second + 1);
+        const auto third = line.find('\t', second + 1);
+        const auto hash = line.substr(second + 1, third == std::string::npos ? third : third - second - 1);
         if (parsed.ec != std::errc{} || parsed.ptr != number.data() + number.size() || !size || size > 2147483648ULL ||
             hash.size() != 64 || hash.find_first_not_of("0123456789abcdef") != std::string::npos ||
-            !std::filesystem::is_regular_file(path) || std::filesystem::file_size(path) != size || HashFile(path) != hash)
+            !std::filesystem::is_regular_file(path) || std::filesystem::file_size(path) != size)
             throw std::runtime_error("Installed archive differs from prepared manifest");
+        if (third != std::string::npos) {
+            std::uint64_t expected_time = 0;
+            const auto time = std::string_view(line).substr(third + 1);
+            const auto parsed_time = std::from_chars(time.data(), time.data() + time.size(), expected_time);
+            WIN32_FILE_ATTRIBUTE_DATA attributes{};
+            if (parsed_time.ec != std::errc{} || parsed_time.ptr != time.data() + time.size() || !expected_time ||
+                !GetFileAttributesExW(path.c_str(), GetFileExInfoStandard, &attributes))
+                throw std::runtime_error("Prepared archive timestamp is invalid");
+            const auto actual_time = (static_cast<std::uint64_t>(attributes.ftLastWriteTime.dwHighDateTime) << 32) | attributes.ftLastWriteTime.dwLowDateTime;
+            if (actual_time != expected_time) throw std::runtime_error("Archive changed since the external SHA-256 check; prepare content again");
+            ++metadata_checked;
+        } else {
+            if (HashFile(path) != hash) throw std::runtime_error("Installed archive SHA-256 differs");
+            ++hash_checked;
+        }
         if (std::any_of(validated.begin(), validated.end(), [&](const Archive& a) { return Equal(a.path.wstring(), path.wstring()); }))
             throw std::runtime_error("Duplicate content archive");
+        std::array<std::uint8_t, profile::pak_footer_size> footer{};
+        std::ifstream pak(path, std::ios::binary);
+        if (size < footer.size() || !pak.seekg(-static_cast<std::streamoff>(footer.size()), std::ios::end) ||
+            !pak.read(reinterpret_cast<char*>(footer.data()), static_cast<std::streamsize>(footer.size())))
+            throw std::runtime_error("Installed PAK footer unavailable");
+        std::uint32_t magic = 0, version = 0;
+        std::memcpy(&magic, footer.data() + 17, sizeof(magic));
+        std::memcpy(&version, footer.data() + 21, sizeof(version));
+        if (magic != profile::pak_magic || version != profile::pak_version) throw std::runtime_error("Unsupported installed PAK layout");
+        std::wostringstream digits;
+        digits << std::uppercase << std::hex << std::setfill(L'0');
+        for (std::size_t i = 0; i < 16; i += 4) {
+            std::uint32_t word = 0;
+            std::memcpy(&word, footer.data() + i, sizeof(word));
+            digits << std::setw(8) << word;
+        }
+        const auto guid = digits.str();
+        if (guid != std::wstring(32, L'0') && !known_guids.contains(guid))
+            throw std::runtime_error("Installed resource key is missing for GUID " + Utf8(guid));
         validated.push_back({path, size, hash});
+        if (validated.size() % 64 == 0) Log("CONTENT_VALIDATION_PROGRESS", "archives=" + std::to_string(validated.size()));
     }
     if (!input.eof() || validated.empty()) throw std::runtime_error("Incomplete installed-content manifest");
     archives = std::move(validated);
-    Log("CONTENT_MANIFEST_READY", "archives=" + std::to_string(archives.size()) + "; existing files only; no copies or key registration");
+    resource_keys = std::move(prepared_keys);
+    content_prepared.store(true, std::memory_order_release);
+    Log("CONTENT_MANIFEST_READY", "archives=" + std::to_string(archives.size()) + ",dynamic_keys=" + std::to_string(resource_keys.size()) +
+        ",runtime_hash_checks=" + std::to_string(hash_checked) + ",prepared_timestamp_checks=" + std::to_string(metadata_checked) + "; key values omitted from logs");
 }
 void TryMountInstalledContent() noexcept {
-    if (archives.empty() || content_state.load(std::memory_order_acquire) != 0) return;
+    if (!content_prepared.load(std::memory_order_acquire) || archives.empty() || content_state.load(std::memory_order_acquire) != 0) return;
     const auto now = GetTickCount64();
     auto due = next_attempt.load(std::memory_order_relaxed);
     if (now < due || !next_attempt.compare_exchange_strong(due, now + 250, std::memory_order_relaxed)) return;
     try {
         auto get = Native(profile::pak_manager);
         auto mount = Native(profile::mount_installed_pak);
+        auto register_key = resource_keys.empty() ? nullptr : Native(profile::register_pak_key);
         unsigned idle = 0;
         if (!content_state.compare_exchange_strong(idle, 1, std::memory_order_acq_rel)) return;
         auto manager = InvokeManager(get);
@@ -145,6 +212,18 @@ void TryMountInstalledContent() noexcept {
             reinterpret_cast<std::uintptr_t>(vtable) < reinterpret_cast<std::uintptr_t>(GetModuleHandleW(nullptr)) ||
             reinterpret_cast<std::uintptr_t>(vtable) >= reinterpret_cast<std::uintptr_t>(GetModuleHandleW(nullptr)) + profile::image_size)
             throw std::runtime_error("Pak manager identity is not plausible");
+        unsigned registered = 0;
+        for (const auto& key : resource_keys) {
+            if (!LiveObject(manager)) throw std::runtime_error("Pak manager was replaced during key registration");
+            FString guid{const_cast<wchar_t*>(key.guid.c_str()), static_cast<std::int32_t>(key.guid.size() + 1), static_cast<std::int32_t>(key.guid.size() + 1)};
+            FString value{const_cast<wchar_t*>(key.base64.c_str()), static_cast<std::int32_t>(key.base64.size() + 1), static_cast<std::int32_t>(key.base64.size() + 1)};
+            bool accepted = false;
+            if (!InvokeRegister(register_key, manager, &guid, &value, &accepted) || !accepted)
+                throw std::runtime_error("Native resource-key registration rejected GUID " + Utf8(key.guid) + "; restart required; registration has no unregister API");
+            ++registered;
+            Log("RESOURCE_KEY_REGISTERED", "guid=" + Utf8(key.guid));
+        }
+        Log("RESOURCE_KEYS_READY", "registered=" + std::to_string(registered) + "; values omitted");
         Log("CONTENT_MOUNT_BEGIN", "archives=" + std::to_string(archives.size()) + ",thread=" + std::to_string(GetCurrentThreadId()) + "; game configuration callback");
         unsigned mounted = 0, failed = 0;
         for (const auto& archive : archives) {

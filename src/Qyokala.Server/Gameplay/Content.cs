@@ -13,6 +13,13 @@ public sealed class Content
     public Dictionary<long, Message> Maps { get; }
     public Dictionary<long, Message> Worlds { get; }
     public Dictionary<long, Message> TaskTypes { get; }
+    public Dictionary<long, Message> BattleFields { get; }
+    public Dictionary<long, Message> BattleAttributes { get; }
+    public TemporaryCharacterContent TemporaryCharacters { get; }
+    public EconomyContent Economy { get; }
+    public OwnedAttributeContent OwnedAttributes { get; }
+    public CollectibleContent Collectibles { get; }
+    public QuestActionContent QuestActions { get; }
     public Dictionary<(long Type, long Id), Message> Tasks { get; } = [];
     public Dictionary<(long Type, long Id), Message> Steps { get; } = [];
     public Dictionary<(long Type, long Id), Message> Actions { get; } = [];
@@ -24,8 +31,23 @@ public sealed class Content
         var directory = Path.Combine(dataDirectory, "content"); var manifest = Message.Json(File.ReadAllBytes(Path.Combine(directory, "manifest.json")));
         Tables = Message.Json(Catalog.VerifiedFile(directory, "catalog.json", manifest, "catalog_sha256", 16 * 1024 * 1024));
         Items = Index("p_itemtable"); Characters = Index("p_charactertable"); Maps = Index("p_mapdatatable"); Worlds = Index("c_worlddata"); TaskTypes = Index("c_taskconfigreadtarget");
+        Economy = new(directory, Items);
+        Collectibles = new(directory, Economy.UseEffects);
+        QuestActions = new(directory);
+        OwnedAttributes = new(directory);
+        if (OwnedAttributes.Characters.Keys.Any(p => !Characters.ContainsKey(p.Character)) || !OwnedAttributes.Equipment.Keys.ToHashSet().SetEquals(Economy.MainEquipment.Keys.Concat(Economy.SubEquipment.Keys)) || !OwnedAttributes.Motives.Keys.ToHashSet().SetEquals(Economy.Motives.Keys)) throw new ProtocolException("Owned attribute references differ from the item catalog");
+        BattleFields = Index("c_battlefieldsystemtable");
+        var battleManifest = Message.Json(File.ReadAllBytes(Path.Combine(directory, "battle_attributes_manifest.json")));
+        var battleRows = Message.Json(Catalog.VerifiedFile(directory, "battle_attributes.json", battleManifest, "battle_attributes_sha256", 1024 * 1024));
+        if (!string.Equals(battleRows.Text("client_sha256"), Catalog.ClientSha256, StringComparison.OrdinalIgnoreCase)) throw new ProtocolException("Battle attribute build identity differs");
+        var attributesById = battleRows.Rows("rows");
+        if (attributesById.Length is < 1 or > 4096) throw new ProtocolException("Battle attribute row count exceeds bound");
+        foreach (var row in attributesById) BattleDataCodec.ValidateRow(row);
+        BattleAttributes = attributesById.ToDictionary(row => row.I("AttributeID"));
+        TemporaryCharacters = new(directory);
         var constants = Tables.Rows("p_characterconstconfig").ToDictionary(r => r.Text("Key"), r => r.I("Value")); Male = constants["MaleMainCharacterID"];
         if (!Characters.ContainsKey(Male) || !Characters.ContainsKey(constants["FemaleMainCharacterID"])) throw new ProtocolException("Protagonist content is inconsistent");
+        if (TemporaryCharacters.Profiles.Keys.Any(key => !Characters.ContainsKey(key.Character))) throw new ProtocolException("Temporary profile references an unknown character");
         foreach (var suffix in new[] { "", "_questmain", "_poiquest", "_wanted", "_dailytask" })
         {
             Add(Tasks, "p_taskslist" + suffix); Add(Steps, "p_tasksteps" + suffix); Add(Actions, "p_taskactions" + suffix);
@@ -61,5 +83,5 @@ public sealed class Content
     }
     public Message? Step(long kind, long id) => Steps.GetValueOrDefault((kind, id));
     public Message? Action(long kind, long id) => Actions.GetValueOrDefault((kind, id));
-    public Message[]? Attributes(long character, long level) => character == Male && level == InitialCharacter.I("level") ? InitialCharacter.Rows("attributes").Select(a => a.Copy()).ToArray() : null;
+    public Message[]? Attributes(long character, long level) => OwnedAttributes.Build(character, level, 0);
 }

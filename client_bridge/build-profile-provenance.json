@@ -19,6 +19,13 @@
       "kind": "RVA in main executable; not file offset",
       "prefix": "48895c24084889742410574883ec20488bfa488bf1483911",
       "status": "derived from saved runtime image; resolver validation and output assignment used in live PID 11092 on 2026-12-14"
+    },
+    "register_pak_key": {
+      "rva": "0x4b87770",
+      "kind": "RVA in main executable; not file offset",
+      "prefix": "405553574154488d6c24c14881ec98000000488b050f4e91",
+      "derivation": "execRegisterPakKey VA 0x144b707d6 calls this implementation; two const FString arguments and bool return confirmed by the local SDK",
+      "runtime_status": "2026-12-14 PID 692: current module/prefix validated, 579 native registrations accepted; no key values logged"
     }
   },
   "fstring_layout": "pointer at 0, count at 8, capacity at 12, 16 bytes; derived from native implementations",
@@ -38,5 +45,17 @@
     "native_exec_slot": "0xd8 from the local 5.4.1-0+UE5-SilverPalace SDK UFunction layout",
     "status": "static build-specific derivation; runtime dispatch not yet verified"
   },
-  "runtime_status": "2026-12-14 PID 5520: native hooks and event retry hook installed; 79 archives accepted; local C# gate login and map 205001001001 entry/finish succeeded; player and NPCs observed in the rendered prologue map. No resource copies or key registration. Translation fallback messages remain. See docs/VALIDATION.md; private runtime captures are not distributed."
+  "runtime_status": "2026-12-14 PID 5520: native hooks and event retry hook installed; 79 archives accepted; local C# gate login and map 205001001001 entry/finish succeeded; player and NPCs observed in the rendered prologue map. No resource copies or key registration. Translation fallback messages remain. See docs/VALIDATION.md; private runtime captures are not distributed.",
+  "resource_runtime_20261214": {
+    "pid": 692,
+    "registered_dynamic_keys": 579,
+    "accepted_paks": 695,
+    "rejected_paks": 0,
+    "local_uid": 1337,
+    "visible_text_verified": [
+      "Indonesian loading description",
+      "Indonesian prologue Synopsis"
+    ],
+    "remaining": "Full quest, dialogue/cutscene and combat coverage is not verified; savepoint unlock/sync returned result 100."
+  }
 }

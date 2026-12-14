@@ -1,5 +1,85 @@
 # Validation evidence
 
+## C# preparation tools and publication checks — December 14, 2026
+
+The complete solution restored in locked mode and built in Release. The
+public, self-contained server suite passed **813 assertions**, including the
+117 historical exchanges. The optional private fixtures/save-copy checks
+reported below are not needed to run those bundled tests.
+
+Both former preparation scripts have been replaced by
+`src/Qyokala.ClientTools`, a C# console project using only .NET base class
+libraries. Its independent suite passed **20 synthetic assertions**. Local
+read-only verification checked the 79-archive template, then hashed all
+**695 installed PAKs** and validated coverage for **579 dynamic key GUIDs**.
+Generated manifest and key rows matched the previously prepared package,
+including ordering. No game payload was copied and the active game session
+was not restarted. This verifies preparation compatibility, not decryption
+of every asset or gameplay correctness.
+
+The native Release build succeeded and all **five CTest checks passed**.
+The current source tree contains no Python scripts; private key catalogs,
+generated key files, saves, captures, binaries, and gameplay mods remain
+outside publication. Historical results below describe earlier checkpoints.
+
+## Collectibles and derived server quest actions — December 14, 2026
+
+The C# Release build and self-contained publish succeeded. A complete run
+with six private ciphertext fixtures and city-save-copy checks passed
+**838 assertions**. The six new action mappings are derived from this build's
+authored tables and explicitly remain unverified in live gameplay. Tests
+cover the exact city parent/subquest IDs, preserving its first cutscene,
+world/interaction conditions, costs/rollback, and duplicate effect receipts.
+Books, skins, profile cosmetics, furniture, and supported creature ownership
+also have native-protocol checks. See [QUEST-ACTIONS.md](QUEST-ACTIONS.md).
+
+The user-requested restart launched the C# economy server and game without
+UAC. At 19:40 WIB the native session completed map entry; logs sent prologue
+reward updates of 40,000 Coins and 50 BindDiamond. The session later reported
+city action 110010600, which the older build did not handle. At 20:05 WIB the
+game was restarted with the new derived subquest handler. No game input was
+sent by the assistant. The later build's gameplay result awaits user testing.
+
+At 20:13 WIB the client completed map entry on the version-3 backend. Logs
+recorded action 110010600 starting child quest 11000; the child subsequently
+finished and the parent reached position-trigger step 11001121. No internal
+exceptions or transport rejections appeared in the inspected session.
+This is backend/client progression evidence; visible story accuracy remains
+for the user to assess.
+
+Later native rookie-guide reports lacked handlers. The staged version-4
+patch adds durable guide/condition state and exact retry acknowledgements,
+including the omitted-zero completion step. It passed the complete 838-check
+run and a further 268-check economy/guide/save-copy run using a fresh backup
+of the active city save. It has not interrupted or replaced that live session.
+
+## C# economy and city-save compatibility — December 14, 2026
+
+The Release build and self-contained Windows publish completed with zero
+warnings/errors. The bundled checks cover 658 assertions; six private
+ciphertext fixtures increase that to 676. Adding compatibility checks against
+a backup of the user's city save passed 683 assertions. The original backup
+remained hash-identical; map and quest steps were preserved in the upgraded
+copy. The active game and backend were not restarted for these checks.
+
+Coverage includes native wallets and aliases, holding limits, unique equipment
+and motive IDs, pagination/locks, level-up costs, equip/unequip, gem ownership
+and cost limits, crafting and rollback, exact system quest reward amounts,
+pending/retried receipts, and database reopen. Five independent offline native
+client-function combinations validate the C# owned-attribute merger. The 117
+historical exchanges now include explicit economy corrections instead of
+claiming that the earlier stack-only inventory was correct.
+
+The published C# executable started on separate TCP/UDP port 32014 and HTTP
+32080, passed its HTTP readiness check, stopped normally, and reported SQLite
+`quick_check=ok`. This smoke test establishes startup, not gameplay. The
+official shipping executable still hashes to
+`a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45`.
+
+The [coverage report](content-coverage-20261214.json) identifies all current
+gaps. New economy behavior still requires user testing through the game UI;
+the campaign remains incomplete. See [ECONOMY.md](ECONOMY.md).
+
 ## DLL using original installation resources — December 14, 2026
 
 The DLL session progressed beyond the empty blue screen and entered the

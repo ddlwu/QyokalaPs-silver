@@ -42,6 +42,22 @@ string Canonical(string type, Message message)
 }
 try
 {
+    for (var i = 0; i < args.Length; i++)
+    {
+        if (args[i] == "--economy-only") continue;
+        if (args[i] is not ("--battle-fixtures" or "--profile-fixture") || ++i >= args.Length) throw new ArgumentException("Tests accept --economy-only, --battle-fixtures <local-file>, and --profile-fixture <SQLite-backup>");
+    }
+    EconomyChecks.Run(catalog, content, data, temp, Check);
+    CollectibleChecks.Run(catalog, content, data, temp, Check);
+    QuestServerActionChecks.Run(catalog, content, data, temp, Check);
+    RookieGuideChecks.Run(catalog, content, data, temp, Check);
+    var profileArgument = Array.IndexOf(args, "--profile-fixture");
+    if (profileArgument >= 0)
+    {
+        if (profileArgument + 1 >= args.Length) throw new ArgumentException("Missing profile fixture path");
+        ProfileCopyChecks.Run(Path.GetFullPath(args[profileArgument + 1]), catalog, content, data, temp, Check);
+    }
+    if (args.Contains("--economy-only", StringComparer.Ordinal)) { Console.WriteLine($"PASS: {passed} economy assertions."); return; }
     var c = fixture.Child("crypto"); var keys = SessionCrypto.Derive(Hex(c, "client_hello"), Hex(c, "server_hello"), Hex(c, "shared"));
     foreach (var (name, actual) in new[] { ("client_rx_tcp", keys.ClientRxTcp), ("client_tx_tcp", keys.ClientTxTcp), ("client_rx_udp", keys.ClientRxUdp), ("client_tx_udp", keys.ClientTxUdp) }) Check(actual.SequenceEqual(Hex(c, name)), "KDF " + name);
     using (var cipher = new CipherState(keys.ClientRxTcp)) Check(cipher.Seal(5, "qyokala-test"u8.ToArray()).SequenceEqual(Hex(c, "sealed")), "AES-GCM reference bytes");
@@ -57,19 +73,67 @@ try
     using (var db = new ProfileStore(database, Path.Combine(data, "schema.sql")))
     {
         var app = new GameApplication(catalog, db, content, fixture.U("connection"), (int)fixture.I("port"));
+        var bulkGranted = false; string? bulkBotReply = null;
         foreach (var exchange in fixture.Rows("exchanges"))
         {
             var request = Envelope.Parse(Hex(exchange, "request")); var replies = app.Process(request) ?? throw new Exception("Missing migrated handler: " + exchange.Text("name"));
             var expected = exchange.List("replies").Cast<string>().Select(s => Envelope.Parse(Convert.FromHexString(s))).ToArray();
+            if (exchange.Text("name") == "CS_CHAT_SEND_MSG" && catalog.Decode(request).Text("content") == "/give all")
+            {
+                // Historical reference stored currencies and equipment as ordinary stacks.
+                // EconomyChecks covers the corrected native messages and persistence.
+                Check(replies[0].Command == expected[0].Command && catalog.Decode(replies[0]).I("result") == 0, "Bulk command retains successful chat acknowledgement");
+                Check(replies.Any(r => r.Command == catalog.Ids["SC_MONEY_UPDATE"]) && replies.Any(r => r.Command == catalog.Ids["SC_EQUIPMENT_ADD_NTF"]) && replies.Any(r => r.Command == catalog.Ids["SC_MOTIVE_ADD_NTF"]), "Bulk command emits native wallet and instance updates");
+                bulkBotReply = catalog.Decode(replies.Last()).Child("msg").Text("content"); bulkGranted = true;
+                Check(bulkBotReply.Contains("automatic or unavailable effects gated", StringComparison.Ordinal), "Bulk command reports incomplete automatic effects honestly");
+                continue;
+            }
+            if (bulkGranted && exchange.Text("name") == "CS_ITEM_BAG_GET_LIST")
+            {
+                var bag = catalog.Decode(replies.Single());
+                Check(bag.I("result") == 0 && bag.Rows("items").Any(r => r.I("item_id") == 21501018) && bag.Rows("items").All(r => !content.Economy.CurrencyItems.ContainsKey(r.I("item_id")) && content.Items[r.I("item_id")].I("UseType") is not (7 or 13)), "Post-grant bag contains gems and excludes currencies/instances");
+                continue;
+            }
             Check(replies.Count == expected.Length, exchange.Text("name") + " response count");
             for (var i = 0; i < replies.Count; i++)
             {
                 Check(replies[i].Command == expected[i].Command, exchange.Text("name") + " response ID");
-                var actual = Canonical(catalog.Type(replies[i].Command), catalog.Decode(replies[i])); var wanted = Canonical(catalog.Type(expected[i].Command), catalog.Decode(expected[i]));
+                if (exchange.Text("name") == "CS_GET_BATTLE_DATA_REQ")
+                {
+                    // The historical fixture deliberately returned unsupported (100).
+                    // The independently captured native row now replaces that gate.
+                    var prior = catalog.Decode(expected[i]); var actualBattle = catalog.Decode(replies[i]);
+                    Check(prior.I("result") == catalog.Code("ENM_TEXT_CMD_FORBIDDEN_BY_SERVER"), "Historical battle fixture records the former unsupported result");
+                    Check(actualBattle.I("result") == 0 && actualBattle.Rows("data").Length == 1 && actualBattle.Rows("data")[0].I("attr_id") == 15, "Former unsupported reference exchange now returns the recovered boss row");
+                    var payload = BattleDataCodec.Decrypt((ulong)GameApplication.Role, GameApplication.WorldId, 15, actualBattle.Rows("data")[0].Bytes("data"));
+                    Check(BattleDataCodec.DecodeRow(payload).All(pair => content.BattleAttributes[15].I(pair.Key) == Convert.ToInt64(pair.Value)), "Corrected reference battle exchange matches independently captured native content");
+                    continue;
+                }
+                var expectedMessage = catalog.Decode(expected[i]);
+                if (exchange.Text("name") == "CS_FIN_ENTER_MAP")
+                {
+                    var levels = expectedMessage.Child("role_info").Child("base_info").Child("level_data"); levels["world_level_max"] = 1; levels["world_level_cur"] = 1;
+                }
+                if (exchange.Text("name") == "CS_EQUIPMENT_DATA") { expectedMessage["page_cur"] = 1; expectedMessage["page_max"] = 1; }
+                if (exchange.Text("name") == "CS_COMPOSE_GET_RECIPES") expectedMessage["recipe_ids"] = content.Economy.Recipes.Values.Where(r => r.Flag("IsDefaultUnlock")).Select(r => r.I("ID")).Order().Cast<object>().ToArray();
+                if (exchange.Text("name") == "CS_PROFILE_FULL_DATA_REQ")
+                    foreach (var (kind, rows) in content.Collectibles.Cosmetics)
+                        expectedMessage["unlocked_" + kind + "_list"] = rows.Values.Where(r => r.Flag("DefaultUnlock")).Select(r => r.I("ID")).Order().Cast<object>().ToArray();
+                void CorrectProfileWorld(Message node)
+                {
+                    if (node.I("uid") == GameApplication.Role && node.ContainsKey("level")) node["world_level"] = 1;
+                    foreach (var value in node.Values.ToArray())
+                        if (value is Message child) CorrectProfileWorld(child);
+                        else if (value is IEnumerable<object> list) foreach (var nested in list.OfType<Message>()) CorrectProfileWorld(nested);
+                }
+                CorrectProfileWorld(expectedMessage);
+                if (bulkBotReply != null && exchange.Text("name") == "CS_CHAT_GET_MSG_LIST")
+                    foreach (var message in expectedMessage.Rows("msgs").Where(m => m.Text("content").StartsWith("/give all:", StringComparison.Ordinal))) message["content"] = bulkBotReply;
+                var actual = Canonical(catalog.Type(replies[i].Command), catalog.Decode(replies[i])); var wanted = Canonical(catalog.Type(expected[i].Command), expectedMessage);
                 if (actual != wanted) throw new Exception($"FAIL: {exchange.Text("name")} response {i}\nactual: {actual[..Math.Min(actual.Length, 2000)]}\nexpected: {wanted[..Math.Min(wanted.Length, 2000)]}"); passed++;
             }
         }
-        Check(db.Query("SELECT COUNT(*) AS n FROM offline_inventory")[0].I("n") == content.Items.Count, "Give all persisted");
+        Check(db.Query("SELECT COUNT(*) AS n FROM offline_inventory")[0].I("n") > 500 && db.Query("SELECT COUNT(*) AS n FROM qy_equipment")[0].I("n") == 1455 && db.Query("SELECT COUNT(*) AS n FROM qy_motive")[0].I("n") == 72, "Give all persists stack and instance inventories separately");
         var before = db.Query("SELECT step FROM offline_quest WHERE role=1337 AND type=1 AND task=10001")[0].I("step");
         _ = new GameApplication(catalog, db, content, 2, 30014); Check(db.Query("SELECT step FROM offline_quest WHERE role=1337 AND type=1 AND task=10001")[0].I("step") == before, "Reconnect keeps quest progress");
         Check(db.Query("PRAGMA foreign_key_check").Length == 0, "Foreign key integrity"); Check(db.Query("PRAGMA quick_check")[0].Text("quick_check") == "ok", "SQLite integrity");
@@ -77,7 +141,10 @@ try
         db.Execute("PRAGMA user_version=0"); // The Python save format did not set user_version.
     }
     using (var reopened = new ProfileStore(database, Path.Combine(data, "schema.sql")))
-    { Check(reopened.Query("SELECT COUNT(*) AS n FROM offline_inventory")[0].I("n") == content.Items.Count, "Reopen preserves inventory"); Check(reopened.Query("SELECT COUNT(*) AS n FROM qy_character")[0].I("n") == 1, "Reopen keeps male character"); Check(reopened.Query("PRAGMA user_version")[0].I("user_version") == 1, "Version-zero save schema migrated"); }
+    { Check(reopened.Query("SELECT COUNT(*) AS n FROM qy_equipment")[0].I("n") == 1455, "Reopen preserves instance inventory"); Check(reopened.Query("SELECT instance FROM qy_character WHERE character=$p0", content.Male).Length == 1, "Reopen keeps the original male character"); Check(reopened.Query("PRAGMA user_version")[0].I("user_version") == ProfileStore.SchemaVersion, "Version-zero save schema migrated"); }
+    var futureDatabase = Path.Combine(temp, "future-schema.sqlite3");
+    using (var future = new ProfileStore(futureDatabase, Path.Combine(data, "schema.sql"))) future.Execute("PRAGMA user_version=" + (ProfileStore.SchemaVersion + 1));
+    Reject(() => { using var unsupported = new ProfileStore(futureDatabase, Path.Combine(data, "schema.sql")); }, "Newer schema version is rejected before migration");
 
     using (var boundsDb = new ProfileStore(Path.Combine(temp, "bounds.sqlite3"), Path.Combine(data, "schema.sql")))
     {
@@ -94,7 +161,8 @@ try
         Check(boundsDb.Query("SELECT COUNT(*) AS n FROM qy_custom_setting")[0].I("n") == 0 && boundsDb.Query("SELECT version FROM qy_setting_version")[0].I("version") == 1, "Aggregate rejection rolls back version/data");
         var badTeam = Of(("team_id", 1), ("member_data", new[] { Of(("inst_id", 99999), ("character_id", content.Male), ("member_slot_id", 1)) }));
         Check(catalog.Decode(Call("CS_CHARACTER_UPDATE_TEAM", Of(("team_data", badTeam)))[0]).I("result") != 0, "Unowned team rejected");
-        boundsDb.Execute("UPDATE qy_character SET level=2"); Check(catalog.Decode(Call("CS_OUTSIDE_ATTRIB_QUERY", new())[0]).I("result") != 0, "Unknown level attributes remain gated");
+        boundsDb.Execute("UPDATE qy_character SET level=2"); Check(catalog.Decode(Call("CS_OUTSIDE_ATTRIB_QUERY", new())[0]).I("result") == 0, "Recovered level-two attributes are now available");
+        boundsDb.Execute("UPDATE qy_character SET level=81"); Check(catalog.Decode(Call("CS_OUTSIDE_ATTRIB_QUERY", new())[0]).I("result") != 0, "Undeclared level attributes remain gated");
         var worldId = content.Worlds.Keys.First(); var task = Of(("task_type", 1), ("task_id", 10001));
         Check(catalog.Decode(Call("CS_TASK_TRACK_REQ", Of(("world_map_id", worldId), ("task", task)))[0]).I("result") == 0, "Quest tracking uses world table ID");
         Check(catalog.Decode(Call("CS_TASK_TRACK_DATA_REQ", new())[0]).Rows("tracked").Length == 1, "Quest tracking persisted");
@@ -107,6 +175,154 @@ try
         update["var_id"] = uint.MaxValue; Check(catalog.Decode(Call("CS_TASK_LOCAL_VAR_UPDATE_REQ", update)[0]).I("result") != 0, "Undeclared quest variable rejected");
         Reject(() => app.UdpLocation(new(new() { [1] = 1, [2] = (ulong)catalog.Ids["CS_LOCATION_SYNC"] }, [])), "UDP before world entry");
     }
+
+    var battleFormat = Message.Json(File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "fixtures/battle_format.json")));
+    foreach (var vector in battleFormat.Rows("context_vectors"))
+        Check(BattleDataCodec.Context(Convert.ToUInt64(vector.Text("role_hex"), 16), (uint)vector.I("world"), (uint)vector.I("attribute")).SequenceEqual(Hex(vector, "context_hex")), "Battle context matches native emulation vector");
+    var bossRow = battleFormat.Child("row");
+    Check(BattleDataCodec.EncodeRow(bossRow).SequenceEqual(Hex(battleFormat, "protobuf_hex")), "Battle row encoding matches native-verified protobuf fields");
+    Check(BattleDataCodec.DecodeRow(Hex(battleFormat, "protobuf_hex")).All(pair => bossRow.I(pair.Key) == Convert.ToInt64(pair.Value)), "Battle row decoder covers all native fields");
+    Check(content.BattleAttributes[15].All(pair => bossRow.I(pair.Key) == Convert.ToInt64(pair.Value)), "Boss content matches independent official row capture");
+    var streamVector = battleFormat.Child("native_mode_2");
+    Check(BattleDataCodec.Decrypt(Convert.ToUInt64(streamVector.Text("role_hex"), 16), (uint)streamVector.I("world"), (uint)streamVector.I("attribute"), Hex(streamVector, "ciphertext_hex")).SequenceEqual(Hex(streamVector, "plaintext_hex")), "Battle stream decryption matches native instruction result");
+    Check(BattleDataCodec.Encrypt(Convert.ToUInt64(streamVector.Text("role_hex"), 16), (uint)streamVector.I("world"), (uint)streamVector.I("attribute"), Hex(streamVector, "plaintext_hex")).SequenceEqual(Hex(streamVector, "ciphertext_hex")), "Battle stream encryption matches native-verified bytes");
+    Reject(() => BattleDataCodec.Context(0, 1, 15), "Zero battle role context");
+    Reject(() => BattleDataCodec.Context(1337, 0, 15), "Zero battle world context");
+    Reject(() => BattleDataCodec.Encrypt(1337, 1, 15, []), "Empty battle plaintext");
+    Reject(() => BattleDataCodec.Decrypt(1337, 1, 15, new byte[17]), "Misaligned battle AES ciphertext");
+    var malformedRow = bossRow.Copy(); malformedRow["MAXHP"] = -1L; Reject(() => BattleDataCodec.EncodeRow(malformedRow), "Negative unsigned native battle attribute");
+    malformedRow = bossRow.Copy(); malformedRow["DEF_Pursue_Damage_Sub"] = (long)int.MinValue - 1; Reject(() => BattleDataCodec.EncodeRow(malformedRow), "Native signed battle attribute overflow");
+    var battleArgument = Array.IndexOf(args, "--battle-fixtures");
+    if (battleArgument >= 0)
+    {
+        var fixturePath = Path.GetFullPath(args[battleArgument + 1]); if (new FileInfo(fixturePath).Length > 1024 * 1024) throw new ProtocolException("Local battle fixtures exceed bound");
+        var official = Message.Json(File.ReadAllBytes(fixturePath));
+        foreach (var vector in official.Rows("rows"))
+        {
+            var role = Convert.ToUInt64(vector.Text("role_hex"), 16); var world = (uint)vector.I("world"); var attribute = (uint)vector.I("attribute");
+            var plain = Hex(vector, "plaintext_hex"); var encrypted = Hex(vector, "ciphertext_hex");
+            Check(BattleDataCodec.Decrypt(role, world, attribute, encrypted).SequenceEqual(plain), "C# decryption matches genuine local official ciphertext");
+            Check(BattleDataCodec.Encrypt(role, world, attribute, plain).SequenceEqual(encrypted), "C# encryption reproduces genuine local official ciphertext");
+            Check(BattleDataCodec.DecodeRow(plain).All(pair => vector.Child("row").I(pair.Key) == Convert.ToInt64(pair.Value)), "Genuine battle payload matches all independently captured native fields");
+        }
+    }
+
+    using (var battleDb = new ProfileStore(Path.Combine(temp, "battle.sqlite3"), Path.Combine(data, "schema.sql")))
+    {
+        List<(string Kind, Message Fields)> events = [];
+        var app = new GameApplication(catalog, battleDb, content, 17, 30014, (kind, fields) => events.Add((kind, fields.Copy())));
+        Envelope Request(string name, Message request) => new(new() { [1] = 1, [2] = (ulong)catalog.Ids[name] }, catalog.Encode(catalog.Type(catalog.Ids[name]), request));
+        Message Call(string name, Message request) => catalog.Decode((app.Process(Request(name, request)) ?? throw new Exception("Missing battle handler"))[0]);
+        Call("CS_ACCOUNT_LOGIN", new());
+        var enter = Of(("battle_type", catalog.Enum("EBattleType", "ENM_BATTLE_TYPE_BOSS")), ("battle_field_id", 1000001), ("battle_play_id", 1UL));
+        Check(Call("CS_ENTER_BATTLE", enter).I("ret") != 0, "Battle before map entry rejected with an explicit reply");
+        Call("CS_ROLE_LOGIN", Of(("role_id", GameApplication.Role)));
+        var mapId = content.Profile.I("initial_map_id");
+        Call("CS_ENTER_MAP", Of(("role_id", GameApplication.Role), ("map_id", mapId)));
+        Call("CS_FIN_ENTER_MAP", Of(("role_id", GameApplication.Role), ("map_id", mapId)));
+        var questBefore = battleDb.Query("SELECT step FROM offline_quest WHERE role=1337 AND type=1 AND task=10001")[0].I("step");
+        var registered = Call("CS_ENTER_BATTLE", enter); var retried = Call("CS_ENTER_BATTLE", enter);
+        Check(registered.I("ret") == 0 && registered.U("battle_uid") != 0 && registered.I("random_seed") > 0, "Known encounter receives a session UID and seed");
+        Check(retried.U("battle_uid") == registered.U("battle_uid") && retried.I("random_seed") == registered.I("random_seed"), "Battle retry preserves identity and seed");
+        var unknown = enter.Copy(); unknown["battle_field_id"] = uint.MaxValue;
+        Check(Call("CS_ENTER_BATTLE", unknown).I("ret") != 0, "Unknown battlefield rejected");
+        unknown = enter.Copy(); unknown["battle_type"] = catalog.Enum("EBattleType", "ENM_BATTLE_TYPE_MAX");
+        Check(Call("CS_ENTER_BATTLE", unknown).I("ret") != 0, "Battle enum sentinel rejected");
+        unknown = enter.Copy(); unknown["blackboard_group"] = 1L;
+        Check(Call("CS_ENTER_BATTLE", unknown).I("ret") != 0, "Unavailable blackboard content remains gated");
+        var play = Of(("type", 1), ("id", 1000001L), ("attr_ids", new long[] { 15 }), ("monsters", new long[] { 7010101 }));
+        var dataRequest = Of(("battle_key", 1L), ("play_data", play));
+        var provided = Call("CS_GET_BATTLE_DATA_REQ", dataRequest);
+        Check(provided.I("result") == 0 && provided.Rows("data").Length == 1 && provided.Rows("data")[0].I("attr_id") == 15, "Boss request receives the recovered encrypted official attribute row");
+        var bossPayload = BattleDataCodec.Decrypt((ulong)GameApplication.Role, GameApplication.WorldId, 15, provided.Rows("data")[0].Bytes("data"));
+        Check(BattleDataCodec.DecodeRow(bossPayload).All(pair => content.BattleAttributes[15].I(pair.Key) == Convert.ToInt64(pair.Value)), "Boss response decrypts in the advertised local role/world context");
+        Check(Call("CS_GET_BATTLE_DATA_REQ", dataRequest).Rows("data")[0].Bytes("data").SequenceEqual(provided.Rows("data")[0].Bytes("data")), "Battle-data retry produces stable payload bytes");
+        var inventory = Call("CS_ALL_BATTLE_DATA_REQ", new()).Rows("entries");
+        Check(inventory.Length == 1 && inventory[0].I("battle_key") == 1 && inventory[0].Numbers("attribute_ids").SequenceEqual([15L]), "Issued battle-data inventory tracks recovered rows");
+        play["id"] = 2L;
+        Check(Call("CS_GET_BATTLE_DATA_REQ", dataRequest).I("result") == catalog.Code("ENM_TEXT_PARAM_NOT_VALID"), "Issued key cannot change its play identity");
+        play["id"] = 1000001L; play["attr_ids"] = new object[] { 999999999L };
+        var absent = Call("CS_GET_BATTLE_DATA_REQ", dataRequest);
+        Check(absent.I("result") != 0 && absent.Rows("data").Length == 0, "Unrecovered official rows cannot be reported as successful data");
+        var missing = events.Single(e => e.Kind == "BATTLE_DATA_UNAVAILABLE").Fields;
+        Check(missing.Numbers("missing_attribute_ids").SequenceEqual([999999999L]) && missing.Numbers("monster_ids").SequenceEqual([7010101L]) && missing.U("conn_id") == 17 && missing.I("role_id") == GameApplication.Role, "Missing battle-data diagnostics identify the exact request and session");
+        play["attr_ids"] = new object[] { 15L, 15L };
+        Check(Call("CS_GET_BATTLE_DATA_REQ", dataRequest).I("result") == catalog.Code("ENM_TEXT_PARAM_NOT_VALID"), "Duplicate battle attribute IDs rejected");
+        var summary = GameplayDiagnostics.Request(catalog, Request("CS_GET_BATTLE_DATA_REQ", dataRequest))!;
+        Check(summary.Child("play_data").I("attr_id_count") == 2 && summary.Child("play_data").Numbers("monsters").SequenceEqual([7010101L]), "Gameplay diagnostics retain numeric battle content");
+        Check(GameplayDiagnostics.Request(catalog, Request("CS_ACCOUNT_LOGIN", new())) == null, "Gameplay diagnostics never dump account packets");
+        Check(Call("CS_CLEAR_BATTLE_DATA_REQ", Of(("battle_keys", new long[] { 1, 1 }))).I("result") != 0 && Call("CS_ALL_BATTLE_DATA_REQ", new()).Rows("entries").Length == 1, "Invalid battle-data clear preserves issued state");
+        Check(Call("CS_CLEAR_BATTLE_DATA_REQ", Of(("battle_keys", new long[] { 1 }))).I("remaining_count") == 0 && Call("CS_ALL_BATTLE_DATA_REQ", new()).Rows("entries").Length == 0, "Battle-data clear removes the selected issued group");
+        play["attr_ids"] = new object[] { 15L };
+        for (var key = 1; key <= 128; key++) { dataRequest["battle_key"] = (long)key; if (Call("CS_GET_BATTLE_DATA_REQ", dataRequest).I("result") != 0) throw new Exception("Valid battle-data group was rejected"); }
+        dataRequest["battle_key"] = 129L;
+        Check(Call("CS_GET_BATTLE_DATA_REQ", dataRequest).I("result") != 0 && Call("CS_ALL_BATTLE_DATA_REQ", new()).Rows("entries").Length == 128, "Issued battle-data group storage is bounded");
+        Check(Call("CS_CLEAR_BATTLE_DATA_REQ", Of(("clear_all", true))).I("remaining_count") == 0 && Call("CS_ALL_BATTLE_DATA_REQ", new()).Rows("entries").Length == 0, "Clear-all releases every issued group");
+        var leave = Of(("battle_uid", registered.U("battle_uid")), ("battle_type", enter.I("battle_type")), ("battle_field_id", enter.I("battle_field_id")), ("battle_play_id", 2UL), ("battle_result", catalog.Enum("EBattleResultType", "ENM_BATTLE_RESULT_TYPE_FORCE_FAIL")));
+        Check(Call("CS_LEAVE_BATTLE", leave).I("ret") != 0, "Mismatched battle leave rejected");
+        leave["battle_play_id"] = 1UL;
+        Check(Call("CS_LEAVE_BATTLE", leave).I("ret") == 0 && Call("CS_LEAVE_BATTLE", leave).I("ret") != 0, "Matched encounter closes only once");
+        Check(Call("CS_ENTER_BATTLE", enter).U("battle_uid") != registered.U("battle_uid"), "New encounter allocates a fresh session UID");
+        Check(battleDb.Query("SELECT step FROM offline_quest WHERE role=1337 AND type=1 AND task=10001")[0].I("step") == questBefore, "Encounter registration never skips story objectives");
+        Check(Call("CS_CHARACTER_CUR_TEAM_REQ", new()).I("result") == 0, "Current normal team works before character-teams query");
+        Check(Call("CS_SET_TMP_TEAM_REQ", new()).I("result") == 0, "Returning to normal team works before character-teams query");
+        var teamSource = Of(("src", 100010135UL), ("src_ext", 1UL));
+        var teamRequest = Of(("team_type", catalog.Enum("EnmTmpTeamType", "ENM_TMP_TEAM_TYPE_WORLD")), ("team_src", teamSource));
+        Check(Call("CS_SET_TMP_TEAM_REQ", teamRequest).I("result") != 0 && Call("CS_TMP_CHARACTER_LIST_REQ", new()).Rows("list").Length == 0, "Story team is gated before its authored quest interval");
+        battleDb.Execute("UPDATE offline_quest SET step=1000177 WHERE role=1337 AND type=1 AND task=10001");
+        var partnerRequest = Of(("team_type", teamRequest.I("team_type")), ("team_src", Of(("src", 100010146UL), ("src_ext", 1UL))));
+        var partnerTeam = catalog.Decode(app.Process(Request("CS_SET_TMP_TEAM_REQ", partnerRequest))!.Single(reply => catalog.Commands[reply.Command].Name == "SC_SET_TMP_TEAM_RSP")).Child("cur_team");
+        Check(partnerTeam.Child("team_data").I("team_id") == 12 && partnerTeam.Child("team_data").Rows("member_data").Single().I("character_id") == 1001, "Authored partner perspective uses the opposite-gender team before the boss transition");
+        var partnerAttributes = Call("CS_TMP_CHARACTER_LIST_REQ", new()).Rows("list").Single().Rows("attrib_data");
+        Check(partnerAttributes.Single(row => row.I("attrib_type") == 101).I("total_base") > 0 && partnerAttributes.Single(row => row.I("attrib_type") == 1001).I("total_base") > 0, "Partner training supplies positive recovered maximum and current health");
+        Check(Call("CS_SET_TMP_TEAM_REQ", new()).I("result") == 0, "Partner perspective can restore the owned team");
+        battleDb.Execute("UPDATE offline_quest SET step=1000176 WHERE role=1337 AND type=1 AND task=10001");
+        var queuedPartner = catalog.Decode(app.Process(Request("CS_SET_TMP_TEAM_REQ", partnerRequest))!.Single(reply => catalog.Commands[reply.Command].Name == "SC_SET_TMP_TEAM_RSP"));
+        Check(queuedPartner.I("result") == 0 && queuedPartner.Child("cur_team").Child("team_data").I("team_id") == 12, "Queued outgoing source survives the immediately following authored step");
+        Call("CS_SET_TMP_TEAM_REQ", new());
+        battleDb.Execute("UPDATE offline_quest SET step=1000186 WHERE role=1337 AND type=1 AND task=10001");
+        Check(Call("CS_SET_TMP_TEAM_REQ", partnerRequest).I("result") != 0, "Partner perspective is rejected after its authored final step");
+        var published = app.Process(Request("CS_SET_TMP_TEAM_REQ", teamRequest))!;
+        Check(published.Count == 2 && catalog.Commands[published[0].Command].Name == "SC_TMP_CHARACTER_ADD_NTF" && catalog.Commands[published[1].Command].Name == "SC_SET_TMP_TEAM_RSP", "Temporary characters are published before their team references");
+        var transitioned = catalog.Decode(published[1]); var temporaryTeam = transitioned.Child("cur_team"); var temporaryMembers = temporaryTeam.Child("team_data").Rows("member_data");
+        Check(transitioned.I("result") == 0 && temporaryTeam.Child("team_data").I("team_id") == 13 && temporaryMembers.Length == 2, "Verified Airship team includes both authored members");
+        battleDb.Execute("UPDATE offline_quest SET step=1000176 WHERE role=1337 AND type=1 AND task=10001");
+        Check(Call("CS_SET_TMP_TEAM_REQ", partnerRequest).I("result") != 0 && Call("CS_CHARACTER_CUR_TEAM_REQ", new()).Child("cur_team").Child("team_data").I("team_id") == 13, "Late outgoing source cannot replace the newly active story team");
+        battleDb.Execute("UPDATE offline_quest SET step=1000186 WHERE role=1337 AND type=1 AND task=10001");
+        Check(temporaryMembers[0].I("character_id") == content.Male && temporaryMembers[1].I("character_id") == 1001 && temporaryTeam.I("using_member_slot") == 1, "Story team preserves male protagonist and opposite-gender family member");
+        var temporaryList = Call("CS_TMP_CHARACTER_LIST_REQ", new()).Rows("list");
+        Check(temporaryList.Length == 2 && temporaryList.Select(row => row.I("inst_id")).Distinct().Count() == 2 && temporaryList.All(row => row.Rows("attrib_data").Length == 12), "Temporary character list includes distinct IDs and complete recovered training profiles");
+        var trainedHealth = temporaryList[0].Rows("attrib_data").Single(row => row.I("attrib_type") == 101);
+        Check(trainedHealth.I("total_base") == 43524744 && trainedHealth.I("total_add") == 10584000, "Temporary health matches recovered client level, motive and equipment reference");
+        var duplicateTeam = Call("CS_SET_TMP_TEAM_REQ", teamRequest).Child("cur_team");
+        Check(duplicateTeam.Child("team_data").Rows("member_data").Select(row => row.I("inst_id")).SequenceEqual(temporaryMembers.Select(row => row.I("inst_id"))), "Repeated story-team switch preserves transient character IDs");
+        Check(Call("CS_CHARACTER_TMP_TEAM_QUERY", Of(("team_type", teamRequest.I("team_type")), ("team_src", new[] { teamSource }))).Rows("tmp_team_data").Length == 1, "Active temporary-team query returns the matching source");
+        Check(Call("CS_OUTSIDE_ATTRIB_QUERY", Of(("inst_id", temporaryMembers.Select(row => row.I("inst_id")).ToArray()))).Rows("data").Length == 2, "Temporary IDs are supported by outside-attribute queries");
+        Check(Call("CS_CHARACTER_SWITCH_MEMBER", Of(("member_slot", 2))).I("member_slot") == 2 && Call("CS_CHARACTER_CUR_TEAM_REQ", new()).Child("cur_team").I("using_member_slot") == 2, "Temporary party member switch updates the active slot");
+        Check(Call("CS_CHARACTER_SWITCH_MEMBER", Of(("member_slot", 5))).I("result") != 0 && Call("CS_CHARACTER_CUR_TEAM_REQ", new()).Child("cur_team").I("using_member_slot") == 2, "Invalid temporary slot preserves the active member");
+        var restoredTeam = app.Process(Request("CS_SET_TMP_TEAM_REQ", new()))!;
+        Check(restoredTeam.Count == 2 && catalog.Commands[restoredTeam[1].Command].Name == "SC_TMP_CHARACTER_DEL_NTF" && Call("CS_TMP_CHARACTER_LIST_REQ", new()).Rows("list").Length == 0, "Normal-team restoration retires transient characters");
+        Check(Call("CS_CHARACTER_CUR_TEAM_REQ", new()).Child("cur_team").I("team_type") == 0 && battleDb.Query("SELECT instance FROM qy_character WHERE role=1337").Length == 1, "Temporary story team never replaces the owned-character database");
+        battleDb.Execute("UPDATE offline_quest SET step=1000195 WHERE role=1337 AND type=1 AND task=10001");
+        Check(Call("CS_SET_TMP_TEAM_REQ", teamRequest).I("result") != 0, "Expired story-team source is rejected");
+        battleDb.Execute("UPDATE offline_quest SET step=1000186 WHERE role=1337 AND type=1 AND task=10001");
+        foreach (var action in new long[] { 100017000, 100017700, 100017601, 100018000, 100018300 })
+            battleDb.Execute("INSERT INTO offline_quest_action VALUES(1337,1,10001,$p0,1) ON CONFLICT(role,type,task,action) DO UPDATE SET progress=1", action);
+        var recovered = app.Quests.RecoverInterruptedBattles();
+        Check(recovered.Length == 1 && recovered[0].I("previous_step") == 1000186 && recovered[0].I("restored_step") == 1000177, "Interrupted WaitBattle restores the authored earlier checkpoint");
+        Check(battleDb.Query("SELECT action FROM offline_quest_action WHERE role=1337 AND type=1 AND task=10001 AND action IN (100017700,100017601,100018000,100018300)").Length == 0, "Battle recovery clears only replayed encounter action progress");
+        Check(battleDb.Query("SELECT action FROM offline_quest_action WHERE role=1337 AND type=1 AND task=10001 AND action=100017000").Length == 1, "Battle recovery preserves earlier completed story actions");
+        Check(app.Quests.RecoverInterruptedBattles().Length == 0 && app.Quests.Data(1, 10001)!.Value.Data.Child("current_step").I("step_id") == 1000177, "Battle recovery is idempotent after restoring the checkpoint");
+        battleDb.Execute("UPDATE offline_quest SET step=1000176 WHERE role=1337 AND type=1 AND task=10001");
+        battleDb.Execute("INSERT INTO offline_quest_action VALUES(1337,1,10001,100017601,1)");
+        recovered = app.Quests.RecoverInterruptedBattles();
+        Check(recovered.Length == 1 && recovered[0].I("previous_step") == 1000176 && recovered[0].I("restored_step") == 1000177, "Reconnect during the introductory scene replays the completed start-battle action");
+        Check(battleDb.Query("SELECT action FROM offline_quest_action WHERE role=1337 AND type=1 AND task=10001 AND action=100017601").Length == 0, "Reconnect removes the stale start marker from the previous client session");
+        battleDb.Execute("UPDATE offline_quest SET step=1000176 WHERE role=1337 AND type=1 AND task=10001");
+        Check(app.Quests.RecoverInterruptedBattles().Length == 0, "A scene without a completed battle-start marker is not rolled back");
+    }
+
+    MapTravelChecks.Run(catalog, content, data, temp, Check);
 
     byte[] UdpPacket(ulong seq, byte[] plain)
     {
@@ -177,7 +393,7 @@ try
         for (var i = 0; i < 50 && !synced; i++) { await Task.Delay(20); lock (networkDb.Sync) synced = networkDb.Query("SELECT x FROM offline_position WHERE role=1337").FirstOrDefault()?.I("x") == 100; }
         Check(synced, "Real authenticated UDP position persisted after malformed application packet"); client.Close();
     }
-    Console.WriteLine($"PASS: {passed} assertions; 117 reference exchanges; encrypted TCP/UDP and SQLite tested.");
+    Console.WriteLine($"PASS: {passed} assertions; 117 historical exchanges replayed with explicit economy and battle corrections; encrypted TCP/UDP and SQLite tested.");
 }
 finally
 {

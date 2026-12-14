@@ -5,8 +5,9 @@ using static Qyokala.Server.Protocol.Message;
 
 namespace Qyokala.Server.Gameplay;
 
-public sealed class Quests(Catalog catalog, ProfileStore db, Content content, long role)
+public sealed partial class Quests(Catalog catalog, ProfileStore db, Content content, long role, Economy? economyService = null)
 {
+    private readonly Economy economy = economyService ?? new(catalog, db, content, role);
     private readonly Dictionary<(long Kind, long Task, long Var), long> sessionVariables = [];
     private Envelope R(string name, params (string, object)[] fields) => catalog.Reply(name, Of(fields));
     public (Message Data, bool Finished)? Data(long kind, long task)
@@ -27,6 +28,60 @@ public sealed class Quests(Catalog catalog, ProfileStore db, Content content, lo
             var state = Data(row.I("type"), row.I("task"))!.Value; (state.Finished ? finished : processing).Add(state.Data);
         }
         return Of(("processing_tasks", processing.ToArray()), ("finished_tasks", finished.ToArray()));
+    }
+    public List<Envelope> SettleRewards()
+    {
+        List<Envelope> changes = [];
+        foreach (var row in db.Query("SELECT type,task FROM offline_quest WHERE role=$p0 AND finished=1 ORDER BY type,task", role))
+        {
+            var reward = content.Tasks[(row.I("type"), row.I("task"))].I("reward_id");
+            if (reward > 0) changes.AddRange(economy.Reward($"quest:{row.I("type")}:{row.I("task")}", reward).Notifications);
+        }
+        return changes;
+    }
+    public Message[] RecoverInterruptedBattles()
+    {
+        // Matching P_TaskActions: 1001 waits for battle; 1014 starts a task battle.
+        List<Message> recovered = [];
+        foreach (var row in db.Query("SELECT type,task,step FROM offline_quest WHERE role=$p0 AND finished=0", role))
+        {
+            var kind = row.I("type"); var task = row.I("task"); var current = row.I("step");
+            var steps = content.Tasks[(kind, task)].Numbers("steps");
+            var currentIndex = Array.IndexOf(steps, current);
+            if (currentIndex < 0) throw new ProtocolException("Stored quest step is outside its task");
+            var first = -1; var last = -1;
+            for (var end = currentIndex; end < steps.Length && end - currentIndex <= 256; end++)
+            {
+                var definition = content.Step(kind, steps[end]); var rollback = definition?.I("rollback_step_when_fail") ?? 0;
+                if (rollback <= 0 || definition == null || !definition.Numbers("actions").Any(id => content.Action(kind, id)?.I("target_type") == 1001)) continue;
+                var start = Array.IndexOf(steps, rollback);
+                if (start < 0 || start >= end || end - start > 256 || content.Step(kind, rollback)?.I("origin_task_id") != task)
+                    throw new ProtocolException("Interrupted battle has an invalid authored rollback interval");
+                if (start > currentIndex) continue;
+                var starts = steps[start..(currentIndex + 1)].SelectMany(step => content.Step(kind, step)?.Numbers("actions") ?? [])
+                    .Where(action => content.Action(kind, action)?.I("target_type") == 1014).ToHashSet();
+                var alreadyStarted = db.Query("SELECT action,progress FROM offline_quest_action WHERE role=$p0 AND type=$p1 AND task=$p2", role, kind, task)
+                    .Any(action => action.I("progress") > 0 && starts.Contains(action.I("action")));
+                if (end != currentIndex && !alreadyStarted) continue;
+                first = start; last = end; break;
+            }
+            if (first < 0) continue;
+            var restored = steps[first];
+            var actions = steps[first..(last + 1)].SelectMany(step => content.Step(kind, step)?.Numbers("actions") ?? []).Distinct().ToArray();
+            if (actions.Length > 4096) throw new ProtocolException("Interrupted battle action count exceeds bound");
+            db.Atomic(() =>
+            {
+                foreach (var action in actions)
+                {
+                    db.Execute("DELETE FROM offline_quest_action WHERE role=$p0 AND type=$p1 AND task=$p2 AND action=$p3", role, kind, task, action);
+                    db.Execute("DELETE FROM qy_quest_signal WHERE role=$p0 AND type=$p1 AND task=$p2 AND action=$p3", role, kind, task, action);
+                    db.Execute("DELETE FROM qy_quest_pending WHERE role=$p0 AND type=$p1 AND task=$p2 AND action=$p3", role, kind, task, action);
+                }
+                db.Execute("UPDATE offline_quest SET step=$p0 WHERE role=$p1 AND type=$p2 AND task=$p3 AND finished=0", restored, role, kind, task);
+            });
+            recovered.Add(Of(("task_type", kind), ("task_id", task), ("previous_step", current), ("restored_step", restored), ("replayed_actions", actions.Length)));
+        }
+        return recovered.ToArray();
     }
     public Message Begin(long kind, long task)
     {
@@ -51,9 +106,11 @@ public sealed class Quests(Catalog catalog, ProfileStore db, Content content, lo
             notifications.Add(Notification(Data(kind, task)!.Value.Data, finished ? "ETASK_ACTION_UPDATE_TYPE_FINISH" : "ETASK_ACTION_UPDATE_TYPE_NORMAL"));
             if (!finished) return;
             db.Execute("DELETE FROM offline_quest_track WHERE role=$p0 AND type=$p1 AND task=$p2", role, kind, task);
+            var reward = content.Tasks[(kind, task)].I("reward_id");
+            if (reward > 0) notifications.AddRange(economy.Reward($"quest:{kind}:{task}", reward).Notifications);
             foreach (var successor in content.Tasks[(kind, task)].Numbers("next_tasks").Distinct()) if (Data(kind, successor) == null) notifications.Add(Notification(Begin(kind, successor), "ETASK_ACTION_UPDATE_TYPE_NEW"));
         });
-        return ($"Quest {task}: {(finished ? "finished (quest rewards are not implemented)" : "step " + next)}.", notifications);
+        return ($"Quest {task}: {(finished ? "finished; reward recorded locally" : "step " + next)}.", notifications);
     }
     public List<Envelope> SettleMap(long map)
     {
@@ -62,7 +119,7 @@ public sealed class Quests(Catalog catalog, ProfileStore db, Content content, lo
         {
             var kind = row.I("type"); var task = row.I("task");
             var required = (content.Step(kind, row.I("step"))?.Numbers("actions") ?? []).Select(id => content.Action(kind, id)).Where(a => a?.Flag("necessary") == true).Cast<Message>().ToArray();
-            var matched = required.Where(a => a.I("server_target_type") == 4 && a.Text("server_param1") == map.ToString(System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+            var matched = required.Where(a => a.I("server_target_type") is 4 or 46 && a.Text("server_param1") == map.ToString(System.Globalization.CultureInfo.InvariantCulture)).ToArray();
             if (matched.Length == 0) continue;
             db.Atomic(() =>
             {
@@ -72,6 +129,23 @@ public sealed class Quests(Catalog catalog, ProfileStore db, Content content, lo
             });
         }
         return notifications;
+    }
+    public bool AuthorizesMapTravel(long sourceMap, long destination)
+    {
+        if (!content.Maps.TryGetValue(sourceMap, out var source) || !content.AvailableMaps.Contains(destination)) return false;
+        var expected = destination.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        foreach (var quest in db.Query("SELECT type,task,step FROM offline_quest WHERE role=$p0 AND activated=1 AND finished=0", role))
+        {
+            var kind = quest.I("type"); var task = quest.I("task"); var step = content.Step(kind, quest.I("step"));
+            if (step?.I("origin_task_id") != task) continue;
+            foreach (var id in step.Numbers("actions"))
+            {
+                var action = content.Action(kind, id);
+                if (action?.I("origin_step") == quest.I("step") && action.Flag("necessary") && action.I("server_target_type") == 46 &&
+                    action.Text("server_param1") == expected && action.I("MapID") == source.I("WorldID")) return true;
+            }
+        }
+        return false;
     }
     private void SetAction(long kind, long task, long action, long progress) => db.Execute("INSERT INTO offline_quest_action VALUES($p0,$p1,$p2,$p3,$p4) ON CONFLICT(role,type,task,action) DO UPDATE SET progress=MAX(progress,excluded.progress)", role, kind, task, action, progress);
     private Message[] Variables(long kind, long task)
@@ -122,7 +196,17 @@ public sealed class Quests(Catalog catalog, ProfileStore db, Content content, lo
     private List<Envelope> UpdateAction(Message request)
     {
         var kind = request.I("task_type"); var id = request.I("action_id"); var progress = request.I("progress"); var action = content.Action(kind, id);
+        if (action != null && content.QuestActions.Rules.ContainsKey(action.I("server_target_type"))) return ServerActionReport(kind, id, progress, action);
         Envelope Reply(int result, long amount) => R("SC_TASK_ACTION_UPDATE", ("result", result), ("action_id", id), ("task_type", kind), ("progress", amount), ("max_progress", 1));
+        if (action?.I("server_target_type") == 46 && progress is 0 or 1)
+        {
+            var completed = db.Query("SELECT progress FROM offline_quest_action WHERE role=$p0 AND type=$p1 AND action=$p2", role, kind, id).FirstOrDefault();
+            if (completed?.I("progress") == 1) return [Reply(0, 1)];
+            foreach (var quest in db.Query("SELECT task,step FROM offline_quest WHERE role=$p0 AND type=$p1 AND finished=0", role, kind))
+                if (action.I("origin_step") == quest.I("step") && content.Step(kind, quest.I("step"))?.Numbers("actions").Contains(id) == true)
+                    return [Reply(0, 0)]; // Arrival is committed only by CS_FIN_ENTER_MAP.
+            return [Reply(catalog.Code("ENM_TEXT_PARAM_NOT_VALID"), 0)];
+        }
         if (action != null && action.I("server_target_type") == 0 && progress is 0 or 1)
         {
             var old = db.Query("SELECT progress FROM offline_quest_action WHERE role=$p0 AND type=$p1 AND action=$p2", role, kind, id).FirstOrDefault();
@@ -158,6 +242,8 @@ public sealed class Quests(Catalog catalog, ProfileStore db, Content content, lo
             results.Add(Of(("result", valid ? 0 : invalid), ("task", t)));
             if (!valid) continue;
             db.Execute("DELETE FROM offline_quest_action WHERE role=$p0 AND type=$p1 AND task=$p2", role, pair.Item1, pair.Item2);
+            db.Execute("DELETE FROM qy_quest_signal WHERE role=$p0 AND type=$p1 AND task=$p2", role, pair.Item1, pair.Item2);
+            db.Execute("DELETE FROM qy_quest_pending WHERE role=$p0 AND type=$p1 AND task=$p2", role, pair.Item1, pair.Item2);
             db.Execute("UPDATE offline_quest SET step=$p0,finished=0 WHERE role=$p1 AND type=$p2 AND task=$p3", d!.Numbers("steps")[0], role, pair.Item1, pair.Item2);
             notifications.Add(Notification(Data(pair.Item1, pair.Item2)!.Value.Data, "ETASK_ACTION_UPDATE_TYPE_RESET"));
         }

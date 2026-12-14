@@ -1,0 +1,52 @@
+{
+  "client_sha256": "a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45",
+  "battle_attributes_sha256": "bd58974e00412745a21cbba67504e692ccc4d37d497d27619028731fcfc68fc0",
+  "source": "Read-only decoded official battle manager snapshots from the matching executable on 2026-12-14; stable object/map identity and allocation checks. Numeric battle attributes only; no account/authentication data or asset binaries.",
+  "captured_rows": {
+    "4": {
+      "row_fields_sha256": "108f22e726ee3185881db93f07ae31bb5dfd6e6f8080db5e7c7fd5b99089759c",
+      "source_class": "SPBattleDataManager"
+    },
+    "7": {
+      "row_fields_sha256": "f646542875902aa3a98b60eab7da7a9165608513c5e1cc1f4fbabcd8c6861a13",
+      "source_class": "SPBattleDataManager"
+    },
+    "15": {
+      "row_fields_sha256": "48e3875a9bcc658c1b9a466fb838e0a9ba2d29ee42db3b289ef6023c5d14fc59",
+      "source_class": "SPBattleDataManager"
+    },
+    "17": {
+      "row_fields_sha256": "197056ac3f2595df15808e78ca6155f3a9911ee2d5a7e02e5bf3a4da31223325",
+      "source_class": "SPBattleDataManager"
+    },
+    "32001": {
+      "row_fields_sha256": "140eae8ed564a2590aacc4746cdac682d005cd0ac491833f844c4c00381620b0",
+      "source_class": "SPBattleDataManager"
+    },
+    "35001": {
+      "row_fields_sha256": "199607a359b1f0f89080ca69b1a3a369fd2baaf8984b9c8f3ed057760491efe6",
+      "source_class": "SPBattleDataManager"
+    },
+    "36007": {
+      "row_fields_sha256": "310d54f59c848a711c7179de1dcf0b5a3e05c3dd723c28f67c3cbb7a79abf179",
+      "source_class": "SPBattleDataManager"
+    },
+    "36008": {
+      "row_fields_sha256": "5bf11e8561763d715e6796f23406885c51e5b55683c51da08bccc958b5c6f4d5",
+      "source_class": "SPBattleDataManager"
+    },
+    "42001": {
+      "row_fields_sha256": "f363b660fbbd4bfce3728d31b262a8381a1e04355b0fb38d6af1101b163e4c9f",
+      "source_class": "SPBattleDataManager"
+    },
+    "42011": {
+      "row_fields_sha256": "af10bfa62fdf97186d4ef6407101ed1bbb94d70465609afc3ebd739ab9deedee",
+      "source_class": "SPBattleDataManager"
+    },
+    "42012": {
+      "row_fields_sha256": "b7973eb1845680cf51d08e424d6ab2e9c879e115c9fc5182cec39abb41e578e9",
+      "source_class": "SPBattleDataManager"
+    }
+  },
+  "live_private_client_verified": false
+}

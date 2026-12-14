@@ -33,12 +33,27 @@ public static class DatabaseCommands
         }
         using var check = source.CreateCommand(); check.CommandText = "PRAGMA quick_check"; var integrity = check.ExecuteScalar();
         Dictionary<string, object?> counts = [];
-        foreach (var table in new[] { "qy_player", "qy_character", "qy_team", "offline_inventory", "offline_quest", "offline_chat_message", "offline_position" })
+        foreach (var table in new[] { "qy_player", "qy_character", "qy_character_growth", "qy_character_skin", "qy_team", "offline_inventory", "qy_wallet", "qy_equipment", "qy_motive", "qy_recipe", "qy_progression", "qy_reward_receipt", "qy_asset_audit", "qy_unlock", "qy_book_read", "qy_furniture", "qy_silver_creature", "qy_guide_state", "qy_guide_event", "qy_quest_signal", "qy_quest_effect", "qy_quest_pending", "offline_quest", "offline_chat_message", "offline_position" })
         {
             using var exists = source.CreateCommand(); exists.CommandText = "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name=$name"; exists.Parameters.AddWithValue("$name", table);
             if (Convert.ToInt64(exists.ExecuteScalar()) == 0) { counts[table] = null; continue; }
             using var count = source.CreateCommand(); count.CommandText = "SELECT COUNT(*) FROM " + table; counts[table] = count.ExecuteScalar();
         }
-        Console.WriteLine(JsonSerializer.Serialize(new { database = path, quick_check = integrity, tables = counts }, new JsonSerializerOptions { WriteIndented = true }));
+        object[] Snapshot(string table, string sql)
+        {
+            if (!counts.TryGetValue(table, out var available) || available == null) return [];
+            using var command = source.CreateCommand(); command.CommandText = sql; using var reader = command.ExecuteReader(); List<object> rows = [];
+            while (reader.Read())
+            {
+                if (rows.Count >= 128) break;
+                Dictionary<string, object?> values = []; for (var i = 0; i < reader.FieldCount; i++) values[reader.GetName(i)] = reader.IsDBNull(i) ? null : reader.GetValue(i);
+                rows.Add(values);
+            }
+            return rows.ToArray();
+        }
+        var activeQuests = Snapshot("offline_quest", "SELECT role,type,task,step,activated FROM offline_quest WHERE finished=0 ORDER BY role,type,task LIMIT 128");
+        var pendingActions = Snapshot("qy_quest_pending", "SELECT role,type,task,action,reason FROM qy_quest_pending ORDER BY role,type,task,action LIMIT 128");
+        var pendingRewards = Snapshot("qy_reward_receipt", "SELECT role,source,reward,detail FROM qy_reward_receipt WHERE state='pending' ORDER BY role,source LIMIT 128");
+        Console.WriteLine(JsonSerializer.Serialize(new { database = path, quick_check = integrity, tables = counts, active_quests = activeQuests, pending_actions = pendingActions, pending_rewards = pendingRewards }, new JsonSerializerOptions { WriteIndented = true }));
     }
 }

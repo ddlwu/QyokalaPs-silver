@@ -5,6 +5,7 @@ namespace Qyokala.Server.Storage;
 
 public sealed class ProfileStore : IDisposable
 {
+    public const int SchemaVersion = 4;
     private readonly SqliteConnection connection;
     private int savepoint;
     public object Sync { get; } = new();
@@ -16,8 +17,8 @@ public sealed class ProfileStore : IDisposable
         connection.Open();
         try
         {
-            if (Query("PRAGMA user_version")[0].I("user_version") > 1) throw new ProtocolException("Database schema is newer than this server");
-            Atomic(() => { Execute(File.ReadAllText(schemaPath)); Execute("PRAGMA user_version=1"); });
+            if (Query("PRAGMA user_version")[0].I("user_version") > SchemaVersion) throw new ProtocolException("Database schema is newer than this server");
+            Atomic(() => { Execute(File.ReadAllText(schemaPath)); Execute("PRAGMA user_version=" + SchemaVersion); });
         }
         catch { connection.Dispose(); throw; }
     }

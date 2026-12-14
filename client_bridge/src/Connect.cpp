@@ -1,10 +1,12 @@
 #include "bridge/Bridge.h"
 #include "bridge/BuildProfile.h"
+#include "bridge/LocalLauncherHandoff.h"
 #include <psapi.h>
 #include <shellapi.h>
 #include <tlhelp32.h>
 #include <winhttp.h>
 #include <iostream>
+#include <memory>
 #include <stdexcept>
 #include <vector>
 
@@ -253,15 +255,64 @@ DWORD WatchOfficial(const std::filesystem::path& executable, const std::filesyst
     bridge::Log("OFFICIAL_CHILD_APPEARED", "pid=" + std::to_string(target.pid));
     return AttachOfficial(std::move(target), dll);
 }
-DWORD Launch(const std::filesystem::path& executable, const std::filesystem::path& dll) {
+OfficialChild WaitOwnedGame(HANDLE job, const std::filesystem::path& executable) {
+    struct ProcessIds { DWORD assigned; DWORD count; ULONG_PTR ids[64]; };
+    static_assert(offsetof(ProcessIds, ids) == 8);
+    const auto started = GetTickCount64();
+    while (GetTickCount64() - started < 120000) {
+        ProcessIds processes{};
+        if (!QueryInformationJobObject(job, JobObjectBasicProcessIdList, &processes, sizeof(processes), nullptr)) throw std::runtime_error("Cannot enumerate the new private client job");
+        if (processes.count > 64 || processes.assigned > 64) throw std::runtime_error("New private client process count exceeds bound");
+        if (!processes.count) throw std::runtime_error("Packaged-game wrapper exited before a game process could be attached");
+        OfficialChild selected{0, bridge::Handle{}};
+        for (DWORD index = 0; index < processes.count; ++index) {
+            const auto pid = static_cast<DWORD>(processes.ids[index]);
+            bridge::Handle candidate(OpenProcess(PROCESS_QUERY_INFORMATION | PROCESS_QUERY_LIMITED_INFORMATION | PROCESS_CREATE_THREAD | PROCESS_VM_OPERATION | PROCESS_VM_WRITE | PROCESS_VM_READ | SYNCHRONIZE, FALSE, pid));
+            if (!candidate) continue;
+            if (!bridge::Equal(ProcessImage(candidate.get()).wstring(), executable.wstring())) continue;
+            if (selected.process) throw std::runtime_error("Multiple target games appeared inside the new private client job");
+            selected.pid = pid; selected.process = std::move(candidate);
+        }
+        if (selected.process) return selected;
+        Sleep(25);
+    }
+    throw std::runtime_error("Packaged-game wrapper did not produce the validated game within two minutes");
+}
+std::filesystem::path PrepareUserDirectory(const std::filesystem::path& requested, const std::filesystem::path& executable) {
+    const auto text = requested.wstring();
+    if (text.empty() || text.size() > 1024 || text.find_first_of(L"\"\r\n") != std::wstring::npos) throw std::runtime_error("Invalid private user-data directory");
+    const auto absolute = std::filesystem::weakly_canonical(std::filesystem::absolute(requested));
+    const auto install = std::filesystem::canonical(executable.parent_path().parent_path().parent_path().parent_path());
+    for (auto parent = absolute; !parent.empty(); parent = parent.parent_path()) {
+        if (bridge::Equal(parent.wstring(), install.wstring())) throw std::runtime_error("Private user data must be outside the official installation");
+        if (parent == parent.root_path()) break;
+    }
+    std::filesystem::create_directories(absolute);
+    const auto resolved = std::filesystem::canonical(absolute);
+    const auto probe = resolved / (L".qyokala-write-probe-" + std::to_wstring(GetCurrentProcessId()) + L"-" + std::to_wstring(GetTickCount64()));
+    bridge::Handle file(CreateFileW(probe.c_str(), GENERIC_READ | GENERIC_WRITE, 0, nullptr, CREATE_NEW, FILE_ATTRIBUTE_TEMPORARY | FILE_FLAG_DELETE_ON_CLOSE, nullptr));
+    if (!file) throw std::runtime_error("Private user-data directory is not writable with the current token");
+    bridge::Log("PRIVATE_USER_DIRECTORY_READY", "outside official installation; no elevation requested");
+    return resolved;
+}
+DWORD Launch(const std::filesystem::path& executable, const std::filesystem::path& dll, const std::filesystem::path& user_directory = {}) {
+    const auto directory = executable.parent_path().parent_path().parent_path().parent_path();
+    auto entry = executable;
+    std::unique_ptr<bridge::LocalLauncherHandoff> handoff;
+    if (!user_directory.empty()) {
+        entry = std::filesystem::canonical(directory / bridge::profile::packaged_wrapper);
+        if (bridge::HashFile(entry) != bridge::profile::packaged_wrapper_sha256) throw std::runtime_error("Official packaged-game wrapper identity differs");
+        handoff = std::make_unique<bridge::LocalLauncherHandoff>(directory, user_directory);
+    }
     bridge::Handle job(CreateJobObjectW(nullptr, nullptr));
     if (!job) throw std::runtime_error("Cannot create client process job");
     JOBOBJECT_EXTENDED_LIMIT_INFORMATION limits{};
     limits.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
     if (!SetInformationJobObject(job.get(), JobObjectExtendedLimitInformation, &limits, sizeof(limits))) throw std::runtime_error("Cannot configure client job");
-    const auto command = L"\"" + executable.wstring() + L"\" -windowed -ResX=1280 -ResY=720";
+    auto command = L"\"" + entry.wstring() + L"\" -windowed -ResX=1280 -ResY=720";
+    if (!user_directory.empty()) command += L" -SaveToUserDir -UserDir=\"" + user_directory.wstring() + L"\"";
+    if (handoff) command += handoff->Arguments();
     std::vector<wchar_t> arguments(command.begin(), command.end()); arguments.push_back(0);
-    const auto directory = executable.parent_path().parent_path().parent_path().parent_path();
     SECURITY_ATTRIBUTES inherit{}; inherit.nLength = sizeof(inherit); inherit.bInheritHandle = TRUE;
     const auto native_log = bridge::LogDirectory() / (std::to_wstring(GetCurrentProcessId()) + L"-" + std::to_wstring(GetTickCount64()) + L"-client-native.log");
     bridge::Handle output(CreateFileW(native_log.c_str(), GENERIC_WRITE, FILE_SHARE_READ, &inherit, CREATE_NEW, FILE_ATTRIBUTE_NORMAL, nullptr));
@@ -278,19 +329,25 @@ DWORD Launch(const std::filesystem::path& executable, const std::filesystem::pat
     startup.StartupInfo.dwFlags = STARTF_USESTDHANDLES;
     startup.StartupInfo.hStdInput = input.get(); startup.StartupInfo.hStdOutput = output.get(); startup.StartupInfo.hStdError = output.get();
     PROCESS_INFORMATION process{};
-    const auto created = CreateProcessW(executable.c_str(), arguments.data(), nullptr, nullptr, TRUE, CREATE_SUSPENDED | EXTENDED_STARTUPINFO_PRESENT, nullptr, directory.c_str(), &startup.StartupInfo, &process);
+    const auto flags = CREATE_SUSPENDED | EXTENDED_STARTUPINFO_PRESENT | (handoff ? CREATE_UNICODE_ENVIRONMENT : 0);
+    const auto created = CreateProcessW(entry.c_str(), arguments.data(), nullptr, nullptr, TRUE, flags, handoff ? handoff->Environment() : nullptr, directory.c_str(), &startup.StartupInfo, &process);
     const auto create_error = GetLastError(); DeleteProcThreadAttributeList(startup.lpAttributeList);
     if (!created) throw std::runtime_error("CreateProcess failed: " + std::to_string(create_error));
     bridge::Handle process_handle(process.hProcess), primary_thread(process.hThread);
     try {
         if (!AssignProcessToJobObject(job.get(), process_handle.get())) throw std::runtime_error("Cannot contain the new client process");
+        bridge::Log("CLIENT_CREATED", "pid=" + std::to_string(process.dwProcessId));
+        if (ResumeThread(primary_thread.get()) == static_cast<DWORD>(-1)) throw std::runtime_error("Cannot start the owned client loader");
+        if (!user_directory.empty()) {
+            auto child = WaitOwnedGame(job.get(), executable);
+            bridge::Log("OWNED_WRAPPER_CHILD_VERIFIED", "wrapper_pid=" + std::to_string(process.dwProcessId) + ",game_pid=" + std::to_string(child.pid));
+            process.dwProcessId = child.pid; process_handle = std::move(child.process);
+        }
         const auto prefix = L"Local\\QyokalaBridge-";
         const auto pid = std::to_wstring(process.dwProcessId);
         bridge::Handle ready(CreateEventW(nullptr, TRUE, FALSE, (std::wstring(prefix) + L"Ready-" + pid).c_str()));
         bridge::Handle failed(CreateEventW(nullptr, TRUE, FALSE, (std::wstring(prefix) + L"Failed-" + pid).c_str()));
         if (!ready || !failed) throw std::runtime_error("Cannot create bridge readiness events");
-        bridge::Log("CLIENT_CREATED", "pid=" + std::to_string(process.dwProcessId));
-        if (ResumeThread(primary_thread.get()) == static_cast<DWORD>(-1)) throw std::runtime_error("Cannot start the owned client loader");
         const auto load_library = WaitForSystemLoader(process_handle.get(), process.dwProcessId);
         const auto dll_path = dll.wstring();
         const auto path_bytes = (dll_path.size() + 1) * sizeof(wchar_t);
@@ -332,8 +389,12 @@ int wmain(int argc, wchar_t** argv) {
         if (argc == 2 && std::wstring_view(argv[1]) == L"--describe") {
             std::cout << "QyokalaClientBridge 0.1\nTarget build: 1.0.1.1, x64\nPrologue login and map entry verified on 2026-12-14; full campaign remains incomplete.\nNo hosts/proxy changes; no on-disk game payload edits.\n"; return 0;
         }
-        if (argc != 3 || (std::wstring_view(argv[1]) != L"--check" && std::wstring_view(argv[1]) != L"--game" && std::wstring_view(argv[1]) != L"--attach-official" && std::wstring_view(argv[1]) != L"--watch-official")) {
-            std::wcerr << L"QyokalaConnect --check <client.exe>\nQyokalaConnect --game <client.exe>\nQyokalaConnect --attach-official <client.exe>\nQyokalaConnect --watch-official <client.exe>\n"; return 2;
+        const auto mode = argc > 1 ? std::wstring_view(argv[1]) : std::wstring_view{};
+        const bool private_user_directory = mode == L"--game-userdir";
+        const bool no_elevation = private_user_directory || argc == 4 && std::wstring_view(argv[3]) == L"--no-elevation";
+        if ((private_user_directory ? argc != 4 : argc != 3 && !no_elevation) ||
+            (mode != L"--check" && mode != L"--game" && mode != L"--attach-official" && mode != L"--watch-official" && !private_user_directory)) {
+            std::wcerr << L"QyokalaConnect --check <client.exe> [--no-elevation]\nQyokalaConnect --game <client.exe> [--no-elevation]\nQyokalaConnect --game-userdir <client.exe> <private-data-directory>\nQyokalaConnect --attach-official <client.exe> [--no-elevation]\nQyokalaConnect --watch-official <client.exe> [--no-elevation]\n"; return 2;
         }
         bridge::OpenLog();
         const auto executable = std::filesystem::canonical(argv[2]);
@@ -345,7 +406,15 @@ int wmain(int argc, wchar_t** argv) {
         bridge::Log("CLIENT_FILES_VERIFIED", "dll_sha256=" + bridge::HashFile(dll));
         CheckBackend(config.http_port);
         if (std::wstring_view(argv[1]) == L"--check") { std::cout << "File identity and local HTTP check passed. Game was not launched.\n"; return 0; }
-        if (SavedDataNeedsElevation(executable)) return static_cast<int>(RunElevated(executable, argv[1]));
+        if (private_user_directory) {
+            const auto user_directory = PrepareUserDirectory(argv[3], executable);
+            bridge::Log("NO_ELEVATION_LAUNCH", "using the caller token and engine UserDir arguments; no UAC or security setting changes");
+            return static_cast<int>(Launch(executable, dll, user_directory));
+        }
+        if (SavedDataNeedsElevation(executable)) {
+            if (no_elevation) throw std::runtime_error("Current token cannot write the installed SDK user data; --no-elevation forbids a UAC request. Use a private user-data directory or an already permitted session.");
+            return static_cast<int>(RunElevated(executable, argv[1]));
+        }
         if (std::wstring_view(argv[1]) == L"--attach-official") return static_cast<int>(AttachOfficial(FindOfficialChild(executable), dll));
         if (std::wstring_view(argv[1]) == L"--watch-official") return static_cast<int>(WatchOfficial(executable, dll));
         return static_cast<int>(Launch(executable, dll));

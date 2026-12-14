@@ -9,6 +9,7 @@ using static Qyokala.Server.Protocol.Message;
 try
 {
     if (args.FirstOrDefault() == "db") { DatabaseCommands.Run(args[1..]); return; }
+    if (args.FirstOrDefault() == "content") { ContentCommands.Run(args[1..]); return; }
     var options = ServerOptions.Parse(args);
     if (options.Check)
     {

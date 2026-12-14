@@ -1,0 +1,57 @@
+{
+  "client_sha256": "a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45",
+  "collectibles_sha256": "94ed8f858ff1f820e42a19c8bfc4ebb2d8a33d7188c948b6438d32d9aa664743",
+  "sources": [
+    {
+      "table": "p_headicontable",
+      "rows": 58,
+      "source_sha256": "68a8d8ad0e8a9e1805d39a8fba838b5386a28391ae1fec5a7b040aad81305b5b"
+    },
+    {
+      "table": "p_headframetable",
+      "rows": 8,
+      "source_sha256": "ab1d75c10d129533c85503866c45866dc675b4721293007c6dbe00e0cb9a5c60"
+    },
+    {
+      "table": "p_titletable",
+      "rows": 12,
+      "source_sha256": "3db091e55474cfede4ca6c9d2d47ac42f98cfcb0c52c51d64f141169bff67da0"
+    },
+    {
+      "table": "p_profiledecorationtable",
+      "rows": 10,
+      "source_sha256": "49a372b217af6ff90d1d357629501c1c5821ee9595c22812686cce11e66fc40a"
+    },
+    {
+      "table": "p_characterskintable",
+      "rows": 24,
+      "source_sha256": "24dc25673578ac815199d7025eb30af129d31064174d96a10b9a0505bc37fe6d"
+    },
+    {
+      "table": "c_collectionbookcontenttable",
+      "rows": 288,
+      "source_sha256": "dc2a8d6f9295f0f83acfd5034c3843633deebd24094b52e0b28cdde8dd91709e"
+    },
+    {
+      "table": "p_homedecorationitemtable",
+      "rows": 243,
+      "source_sha256": "b7837be7809b332ed64be7a52d71c5015ca6e23632b21264984543be27b816c6"
+    },
+    {
+      "table": "p_silvercreaturegrowthtable",
+      "rows": 11,
+      "source_sha256": "c4594fc126ac3181643d8ce1ab500f74e93c35c8794774e31f55bf1b83084808"
+    },
+    {
+      "table": "p_guideplatformtable",
+      "rows": 343,
+      "source_sha256": "07202418020373d3de03a80df5e8778b03697bb32e00dd0ed287baf015acc557"
+    },
+    {
+      "table": "c_guidesteptable",
+      "rows": 824,
+      "source_sha256": "c5a4217683d084990ecb344e2ae840ea82bf9048cb3e3774a1467f57b766f547"
+    }
+  ],
+  "provenance": "Build-matched identifier, ownership, and unlock mappings only; no book text, textures, original scripts, account data, or keys."
+}

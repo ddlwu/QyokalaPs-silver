@@ -1,0 +1,426 @@
+{
+  "client_sha256": "a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45",
+  "provenance": "Independent full native client-function combinations, executed offline. Numerical results only.",
+  "reference_sha256": "f7af622d54f8a80bff68bc71020f4b50db73964ec75624477cf372b028f8610a",
+  "cases": [
+    {
+      "character": 1002,
+      "level": 1,
+      "break_level": 0,
+      "motive": 0,
+      "equipment": [],
+      "attributes": [
+        {
+          "attrib_type": 101,
+          "total_base": 7056000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 102,
+          "total_base": 428000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 103,
+          "total_base": 347000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 104,
+          "total_base": 500,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 105,
+          "total_base": 5000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 113,
+          "total_base": 10000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1001,
+          "total_base": 7056000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1149,
+          "total_base": 10000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1164,
+          "total_base": 1000000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1204,
+          "total_base": 500,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1205,
+          "total_base": 5000,
+          "total_add": 0,
+          "total_multi": 0
+        }
+      ]
+    },
+    {
+      "character": 1001,
+      "level": 1,
+      "break_level": 0,
+      "motive": 12031001,
+      "equipment": [],
+      "attributes": [
+        {
+          "attrib_type": 101,
+          "total_base": 8376000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 102,
+          "total_base": 659000,
+          "total_add": 0,
+          "total_multi": 800
+        },
+        {
+          "attrib_type": 103,
+          "total_base": 347000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 104,
+          "total_base": 500,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 105,
+          "total_base": 5000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 113,
+          "total_base": 10000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1001,
+          "total_base": 8376000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1149,
+          "total_base": 10000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1164,
+          "total_base": 1000000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1204,
+          "total_base": 500,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1205,
+          "total_base": 5000,
+          "total_add": 0,
+          "total_multi": 0
+        }
+      ]
+    },
+    {
+      "character": 1002,
+      "level": 20,
+      "break_level": 0,
+      "motive": 12031001,
+      "equipment": [
+        71201011,
+        71201012,
+        71201013,
+        71201014,
+        72205015
+      ],
+      "attributes": [
+        {
+          "attrib_type": 101,
+          "total_base": 15015696,
+          "total_add": 3528000,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 102,
+          "total_base": 1396016,
+          "total_add": 805500,
+          "total_multi": 2050
+        },
+        {
+          "attrib_type": 103,
+          "total_base": 1335950,
+          "total_add": 248000,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 104,
+          "total_base": 3000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 105,
+          "total_base": 7800,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 113,
+          "total_base": 10000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 301,
+          "total_base": 1500,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 317,
+          "total_base": 450,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1001,
+          "total_base": 18543696,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1149,
+          "total_base": 10000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1164,
+          "total_base": 1000000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1204,
+          "total_base": 500,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1205,
+          "total_base": 5000,
+          "total_add": 0,
+          "total_multi": 0
+        }
+      ]
+    },
+    {
+      "character": 1004,
+      "level": 40,
+      "break_level": 2,
+      "motive": 12051001,
+      "equipment": [
+        72205015
+      ],
+      "attributes": [
+        {
+          "attrib_type": 101,
+          "total_base": 28020288,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 102,
+          "total_base": 2530114,
+          "total_add": 0,
+          "total_multi": 2400
+        },
+        {
+          "attrib_type": 103,
+          "total_base": 3416454,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 104,
+          "total_base": 3000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 105,
+          "total_base": 7500,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 113,
+          "total_base": 10000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 301,
+          "total_base": 1500,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1001,
+          "total_base": 28020288,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1149,
+          "total_base": 10000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1164,
+          "total_base": 1000000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1204,
+          "total_base": 500,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1205,
+          "total_base": 5000,
+          "total_add": 0,
+          "total_multi": 0
+        }
+      ]
+    },
+    {
+      "character": 101,
+      "level": 80,
+      "break_level": 6,
+      "motive": 12051001,
+      "equipment": [
+        71201011,
+        71201012,
+        71201013,
+        71201014,
+        72205015
+      ],
+      "attributes": [
+        {
+          "attrib_type": 101,
+          "total_base": 53732352,
+          "total_add": 3528000,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 102,
+          "total_base": 5791000,
+          "total_add": 805500,
+          "total_multi": 2850
+        },
+        {
+          "attrib_type": 103,
+          "total_base": 7652391,
+          "total_add": 248000,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 104,
+          "total_base": 3000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 105,
+          "total_base": 7800,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 113,
+          "total_base": 10000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 301,
+          "total_base": 1500,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 317,
+          "total_base": 450,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1001,
+          "total_base": 57260352,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1149,
+          "total_base": 10000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1164,
+          "total_base": 1000000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1204,
+          "total_base": 500,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1205,
+          "total_base": 5000,
+          "total_add": 0,
+          "total_multi": 0
+        }
+      ]
+    }
+  ]
+}

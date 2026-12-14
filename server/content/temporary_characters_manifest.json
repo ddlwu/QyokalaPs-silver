@@ -1,0 +1,21 @@
+{
+  "client_sha256": "a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45",
+  "temporary_characters_sha256": "a1daa03a508c6d3d58cc872cfbd385d1ae0d24ba45b765e488a6d319866db0a7",
+  "source": "Matching-client tables plus offline execution of recovered level, equipment, motive and outside-attribute routines. Active temporary talent attribute nodes are added from P_TmpTalentTable and P_TalentAttributeContentTable. Fixed attributes remain client-filled. No official account data, asset binaries or original client scripts are distributed.",
+  "reference_output_sha256": "41e5995869346e995538e59dbaaa4e065d237bd4bb1f1506e0d849cfa3501ffc",
+  "reference_script_sha256": "55c478f5550a8f3df070f68e090b9122e3def33e3bc4211de5de5ab5c8d8c357",
+  "client_script_sha256": {
+    "OutsideAttributeData": "c2d0cf7d7ee17d33d91c5c75e1e5961bd013ce26e21191180766e8022d8ab348",
+    "OutsideAttributeContainer": "b31526cd229355698f3a9945a31dca804fd898f86505a891304dd06c8343ffb2",
+    "OutsideAttributeBriefData": "da7800fdd88e51649d6dc5870024155148473a4c7659f38f61ee821b4a9035ac",
+    "CharacterData": "7028a20fcb8ae5a9522156c124c26f985bf47f86ce03b5c91bd3db27bb9c839c",
+    "EquipmentData": "613a785b1d249765b0973642366972ab4cbe7c87fe270fa0bbb84ebeac2e3cf0",
+    "CharacterEquipmentData": "9090a0dd1f860269193f9a42f64bef6f006bc0b6671f5d13d2e3ff71f8b2d427",
+    "s_PlayerDetailData_CharacterData": "90dd30d5be643703d57649113b0f28aab3dc47839e95e1054414e4db1d807f8e",
+    "s_CSM_PDD_MotiveData": "d7ac666cec9148e3813cec0dbabb54af3114d9da0531e40a1a35b7d8cee48bbf",
+    "s_CSM_PDD_CharacterTempData": "be269b0a25b1627fe07caabfde0d7104ce9f799fa99af62ffc56cb839ffa9a58",
+    "s_CSM_PDD_TalentData": "a4a93e2e2400115203db411df6f865a8fa638b6ded6d38e97167d69f89a350cf",
+    "DataEnumTypeConfig": "a35f154e20183c6241b94548863ef129ea00ac84ede383c1da917a2ada3567a7"
+  },
+  "runtime_status": "Team 13 transition validated in private-client PID 13108; source 100010146/team 12 requires a subsequent live replay."
+}

@@ -1,0 +1,91 @@
+{
+  "provenance": "Matching-build native pure-function emulation. Row 15 independently read from a stable official native manager. No live private-client verification.",
+  "context_vectors": [
+    {
+      "role_hex": "539",
+      "world": 1,
+      "attribute": 15,
+      "context_hex": "00df2ac23a1594160fd34a477ad8164ab7"
+    },
+    {
+      "role_hex": "539",
+      "world": 1,
+      "attribute": 17,
+      "context_hex": "00302b4490c08002447e6781d1b8469e99"
+    },
+    {
+      "role_hex": "539",
+      "world": 1,
+      "attribute": 42011,
+      "context_hex": "025c0c306f877402c78dc417ce99f3dd9f"
+    },
+    {
+      "role_hex": "539",
+      "world": 1,
+      "attribute": 42012,
+      "context_hex": "00384bb1cb8d5ccac7b0ec500555d229f0"
+    },
+    {
+      "role_hex": "1",
+      "world": 1,
+      "attribute": 15,
+      "context_hex": "02f8c951290ffe6cc7366f57a75e6d428b"
+    },
+    {
+      "role_hex": "8000000000000007",
+      "world": 42,
+      "attribute": 15,
+      "context_hex": "009b536d68afe13cdb3956597bd02a589c"
+    }
+  ],
+  "row": {
+    "AttributeID": 15,
+    "AttributeGrowthID": 101,
+    "MAXHP": 7000,
+    "ATK": 24,
+    "Def": 200,
+    "DEF_Tenacity": 9999,
+    "MaxStun": 10000,
+    "ATK_Slash_Spec": 0,
+    "ATK_Strike_Spec": 0,
+    "ATK_Pierce_Spec": 0,
+    "ATK_Fire_Spec": 0,
+    "ATK_Ice_Spec": 0,
+    "ATK_Thunder_Spec": 0,
+    "ATK_Gravity_Spec": 0,
+    "ATK_Radiation_Spec": 0,
+    "ATK_Burst_Spec": 0,
+    "DEF_BloodElement_Silver": 0,
+    "DEF_BloodElement_BlackIron": 0,
+    "DEF_BloodElement_Fire": 0,
+    "DEF_BloodElement_Ice": 0,
+    "DEF_BloodElement_Thunder": 0,
+    "DEF_BloodElement_Gravity": 0,
+    "DEF_BloodElement_Radiation": 0,
+    "Stagger_Max": 999999999,
+    "Stagger_RecoveryDelay": 5,
+    "Stagger_RecoveryRate": 60,
+    "Stagger_ProtectionTime": 0,
+    "Stagger_TriggerCount": 0,
+    "Counterattack_Max": 0,
+    "Counterattack_RecoveryDelay": 0,
+    "Counterattack_RecoveryRate": 0,
+    "Counterattack_ProtectionTime": 0,
+    "Counterattack_Multiplier": 1,
+    "DEF_AbnElem_Threshold": 2000,
+    "ATK_PursueScale_Damage": 0,
+    "DEF_PursueScale_Damage_Sub": 0,
+    "ATK_Pursue_Damage": 0,
+    "DEF_Pursue_Damage_Sub": 0,
+    "DEF_ElementDamage_Res": 10000
+  },
+  "protobuf_hex": "100f186520d836281830c80138904e408f4e48904ed801ff93ebdc03e00105e8013c980201a002d00f",
+  "native_mode_2": {
+    "role_hex": "539",
+    "world": 1,
+    "attribute": 42011,
+    "ciphertext_hex": "f3fef17611d379cdf31ad9436c941eb8eb587117631a4c962f067cf9596492ec3c3926565b986aa909704652710f3339a798b0d1f49156c096a161cd9b0b8d76c3507c9482e1f5b6ce6264e0b846c8ae11a141d9fe303464033b2d471a0e8a8c487b15987fb16d442645d8603831f914dd44f18771",
+    "plaintext_hex": "100f186520d836281830c80138904e408f4e48904e500058006000680070007800800100880100900100a00100a80100b00100b80100c00100c80100d00100d801ff93ebdc03e00105e8013cf00100f80100800200880200900200980201a002d00fa80200b00200b80200c00200c80200",
+    "native_emulation_verified": true
+  }
+}

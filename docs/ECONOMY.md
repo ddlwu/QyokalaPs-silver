@@ -1,0 +1,156 @@
+# Economy, inventory, and quest rewards
+
+The [quest-action and collectible continuation](QUEST-ACTIONS.md) supersedes
+the initial coverage figures below: 2,940 item definitions now have grant
+handlers, 545 remain gated, 126 of 128 reward references have handlers, and
+28 server action types remain unimplemented. Six derived action rules await
+gameplay verification. The earlier counts below document the initial economy
+checkpoint rather than current coverage.
+
+The runtime implementation is C# in `src/Qyokala.Server/Gameplay/Economy*.cs`.
+It shares the existing process, authenticated protocol, transaction boundary,
+and SQLite connection. It does not start Python, execute client Lua, load a
+gameplay mod, or modify the official installation.
+
+## Build-bound content
+
+The installed client is version 1.0.1.1, resources 1.0.1.5, executable SHA-256
+`a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45`.
+`economy.json` and `owned_attributes.json` have separate SHA-256 manifests and
+are checked before listeners start. Numerical reference results were prepared
+offline from matching client functions. The server consumes JSON directly;
+the research scripts and original client scripts are not runtime dependencies.
+
+| Metadata | Count |
+| --- | ---: |
+| Item definitions | 3,485 |
+| Currency types / item aliases | 14 / 15 |
+| Main / sub equipment templates | 175 / 1,280 |
+| Motive templates | 72 |
+| Ordinary gem definitions | 21 |
+| Crafting recipe definitions | 190 |
+| Quest definitions / steps / actions | 964 / 6,667 / 9,713 |
+| Character attribute profiles | 2,580 |
+
+Character profiles cover 30 templates at the 86 level/break combinations
+actually declared by the client, up to level 80. Equipment profiles cover
+unrefined equipment; motive profiles cover level 1, break 0, refine 1.
+Fixed attributes and battle affixes remain client-filled. Five independent
+full native-function combinations check the C# attribute merger, including
+equipped characters and higher levels.
+
+Definition counts do not establish playable campaigns or working item effects.
+The current audit identifies 2,495 definitions with grant handlers and 990
+gated definitions. Of 128 distinct quest reward references, 126 are present
+and 118 have handlers for every component. Missing reward IDs are 92140001
+and 92140002. Remaining reward effects include automatic book and character
+skin operations. Random drop previews are not used as actual loot weights.
+
+## Player commands
+
+Open the local bot conversation and send:
+
+```text
+/help
+/wallet
+/inventory
+/give 1 100000
+/give 770002 300
+/give 12031001 1
+/give 71201011 1
+/give all
+/quest list
+```
+
+`1` is the verified Coins item; `770002` maps to BindDiamond. Names and IDs
+come from build metadata, not an assumed currency scheme. Grants respect
+the item's holding limit. `/give all` brings supported stacks and currencies
+up to 999 and creates at least one instance per supported equipment/motive
+template. It unlocks supported characters/recipes without replacing the
+selected protagonist or automatically changing the team. Repeating it does
+not multiply instances. Unsupported automatic effects and automatic reward
+expansion are counted as gated in its reply.
+
+The commands do not grant every progression system or unlock every quest.
+`/quest next` remains an explicitly labelled debug skip and must not be used
+as evidence that a story sequence works.
+
+## Implemented protocol behavior
+
+- Currency grants and costs persist in `qy_wallet`, emit absolute balances
+  through `SC_MONEY_UPDATE`, and appear in the next map-login snapshot.
+  Currency aliases share one balance; they are absent from the stack bag.
+- Materials and ordinary gems use the stack bag. Motives and equipment use
+  unique persisted IDs, their native query messages, bounded pagination,
+  and native addition notifications. Equipment/motive lock state persists.
+- Equip, unequip, and replacement validate ownership, slots, character level,
+  and motive identity. Character ownership and outside-attribute notifications
+  are synchronized. Unknown upgrade/enchantment states remain gated.
+- Character level-up validates the four actual experience materials, rarity
+  costs, coins, break cap, and world cap. Exact costs are spent atomically.
+  Requests that overshoot the current cap are rejected without spending;
+  unobserved server-side recycling rules are not guessed. Breakthrough uses
+  the declared material, currency, and world requirements.
+- Ordinary gems are validated through normal team updates. Each gem must be
+  owned and occur once per team. Slot bounds, element conditions, and the
+  cumulative 1/2/4 slot costs follow client configuration; the world budget
+  is enforced. Wanted-mode gems are a separate, unfinished system.
+- Crafting lists default and acquired recipes, validates selected material
+  groups against the recipe, spends materials/coins, and grants the result
+  in one transaction. Unsupported result effects roll back the entire craft.
+- Supported fixed reward boxes and recipe items can be used. Unknown item
+  effects return an explicit error and preserve the item.
+
+## Quest rewards and save compatibility
+
+Quest completion invokes the same grant service. Its source key is
+`quest:<type>:<task>`. A unique receipt and nested SQLite savepoints prevent
+duplicate rewards, including repeated packets and reconnects. A reward that
+cannot be applied completely is stored as `pending` with its actual reason;
+no partial currency/material grants escape the transaction. Completion and
+the next authored quest still proceed.
+
+On map entry, completed quests lacking a successful receipt are processed.
+This recovers rewards missed by earlier backend versions. A pending reward
+can retry after its data or capacity problem is resolved. Resetting a quest
+does not erase its successful reward receipt.
+
+Additive schema version 2 initialization retains older saves. Earlier backend
+builds reject the upgraded version; use a pre-upgrade backup to downgrade.
+Legacy currency stacks
+migrate to a single wallet using the highest known balance across aliases,
+not their sum; the former bulk grant created duplicate alias stacks.
+Legacy raw equipment vouchers are not expanded into millions of instances.
+They remain stored until `/give all` creates the corresponding usable
+instance and removes that raw stack. Back up a save before upgrading.
+
+`qy_asset_audit` records committed grants/costs with source, item, delta,
+resulting count, and timestamp. `qy_reward_receipt` stores exact pending
+reasons. JSONL includes bounded economy request IDs/counts, native replies,
+and exception diagnostics; resource keys and account secrets are excluded.
+
+## Audit and verification
+
+All commands below run C#:
+
+```powershell
+dotnet build src/Qyokala.Server -c Release
+dotnet src/Qyokala.Server/bin/Release/net10.0/Qyokala.Server.dll content audit --output logs/content-audit.json
+dotnet run --project tests/Qyokala.Server.Tests -c Release
+dotnet publish src/Qyokala.Server -c Release -r win-x64 --self-contained true -o publish/win-x64
+```
+
+The audit output file must not already exist. The committed
+[content coverage report](content-coverage-20261214.json) lists every quest,
+gated item, reward issue, and server action type. It currently identifies
+34 server action types whose behavior is not implemented; only validated
+client reports and authored map arrival/travel types are handled. Quest
+acceptance conditions, savepoints, NPC/puzzle systems, shops, gacha, and the
+full campaign still require work. This is not an official-parity claim.
+
+Validation: 658 bundled assertions; 676 with six local ciphertext fixtures;
+683 with those fixtures plus compatibility checks on a backup of the user's
+city save. The source backup remains hash-identical. A self-contained server
+started and stopped on separate localhost ports with `quick_check=ok`.
+These new economy features have not been tested through the live game UI.
+The active city session was left running for the user to control.

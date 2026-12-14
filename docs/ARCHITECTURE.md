@@ -24,12 +24,21 @@ flowchart LR
 | `Gameplay/GameApplication.cs` | Login/map state machine, characters/teams, and transactional dispatch. |
 | `Gameplay/Quests.cs` | Quests, actions, variables, tracking, and notifications. |
 | `Gameplay/Startup.cs` | Initial state and transactionally merged settings. |
-| `Gameplay/State.cs`, `Social.cs` | Inventory, local chat, and the bot. |
+| `Gameplay/State.cs`, `Social.cs` | Local chat, conversations, and bot command routing. |
+| `Gameplay/Economy*.cs` | Wallets, materials, native instances, crafting, gems, growth, and transactional rewards. |
+| `Gameplay/OwnedAttributeContent.cs` | Build-validated numeric attribute profiles and composition. |
+| `ContentCommands.cs` | Read-only C# content coverage audit. |
 | `Gameplay/WorldPosition.cs` | Map positions and verified checkpoint transforms. |
 | `Gameplay/Content.cs`, `Features.cs` | Build-specific content and additional feature handlers. |
 | `Storage/ProfileStore.cs`, `DatabaseCommands.cs` | SQLite, transaction savepoints, status, and backups. |
 
 `server/` contains data: descriptors, command IDs, the catalog, build profiles, declarative contracts, and the SQL schema. The legacy Python backend and one-time migration tools were removed after the C# migration. Committed [reference fixtures](../tests/Fixtures/README.md) remain self-contained; C# neither imports nor executes Python.
+
+`src/Qyokala.ClientTools` is a separate BCL-only C# console tool for read-only
+installation validation and preparation of local manifests/key files. It is
+not loaded by the gameplay server. Its shared build identity is copied from
+the native `BuildProfile.h`; it has its own synthetic filesystem/key tests.
+No Python source remains in the repository.
 
 Login states are `connected → account → role → map_ready → entered`. Map requests validate the role, map, and phase. Teams must reference owned character instances. UDP locations are accepted only after entering the world and must match the session map. Unreal Engine coordinates use centimeters with Z up; scene rotations use pitch/yaw/roll in degrees.
 
@@ -37,7 +46,7 @@ Networking is asynchronous. Access to the single SQLite connection is serialized
 
 The handshake generates fresh session keys. AES-GCM validates AAD and sequence values before advancing the receive counter. Authenticated UDP duplicates receive the same cached acknowledgement. Session disposal is serialized with UDP processing.
 
-Manifests verify descriptor/command/content hashes and build identity. Eleven attributes for the level-1 male protagonist use integer ratios of `1e-4`, based on observed client calculations. Other characters/levels are rejected; progression formulas and monster attributes are not guessed.
+Manifests verify descriptor/command/content hashes and build identity. Owned-character profiles cover the client's 30 templates and 86 authored level/break combinations; equipment/motive contributions are independently checked against native-function reference combinations. Values use integer ratios of `1e-4`. Unsupported upgrade states remain gated. Native battle rows and temporary story profiles retain their separate manifests. See [economy implementation and limits](ECONOMY.md).
 
 Logs include commands, schemas, present fields, repeated-element counts, result codes, transport events, and internal exception stacks. Chat payloads, passwords, tokens, and session private keys are not printed. Unsupported operations, requests without handlers, and internal exceptions remain distinct.
 

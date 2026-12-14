@@ -75,18 +75,18 @@ cmake --install build --config Release --prefix package
 
 CMake installs `Qyokala.InstalledContent.tsv` from the tested build manifest.
 It contains only relative paths, sizes, and hashes; the DLL validates local
-archives before mounting them. The runtime does not require Python.
+archives before mounting them.
 
-An optional archive check before starting the game requires Python 3.11 or newer:
+An optional C# archive check is available from the repository root:
 
 ```powershell
-python scripts/prepare_installed_content.py --install "<install>" --check-only
+dotnet run --project src/Qyokala.ClientTools -c Release -- installed --install "<install>" --check-only
 ```
 
 `<install>` is the directory containing `SilverPalaceClient.exe` and the
 `SilverPalace` subdirectory. The tool checks the build and 79 archive hashes
 against `manifests/prologue-1.0.1.1.tsv`. Without `--check-only`, it writes a
-small manifest to `package/`. Game files are read only. If a hash differs, stop
+small manifest to `client_bridge/package/`. Game files are read only. If a hash differs, stop
 using the old manifest and update metadata from research on the actual build.
 
 The CRT and MinHook are linked statically. The package contains the launcher, one
@@ -160,12 +160,14 @@ completed shader compilation and displayed the prologue map. See
   a temporary binding failure makes no mount call and can be retried.
 
 The installed-content manifest is installed from the committed build template.
-The optional Python helper validates the same metadata against the installation.
+The optional C# preparation CLI validates the same metadata against the installation.
 The manifest contains relative paths, archive sizes and SHA-256 hashes, and
 copies no resource files. It describes 79 existing base/prologue archives and is
 installation-specific; it must be regenerated after a resource update. The
 component retains the engine's archive acceptance and encryption checks and
-registers no keys. `CONTENT_MOUNT_ACCEPTED` records a native successful return;
+The legacy template registers no keys. For the complete installed set, the
+[private resource preparation flow](../docs/RESOURCE-KEYS.md) registers only
+operator-supplied nonzero GUID keys. `CONTENT_MOUNT_ACCEPTED` records a native successful return;
 it does not establish that a particular map or subtitle loaded.
 `CONTENT_MOUNT_REJECTED` and `CONTENT_MOUNT_UNAVAILABLE` keep rejected/unknown
 paths visible in diagnostics.
@@ -180,8 +182,8 @@ in the live client.
 Logs go to `%LOCALAPPDATA%\QyokalaPS\ClientBridge\Logs\<pid>.jsonl` and exclude
 credentials, resource keys, full request bodies and official login tokens.
 
-The current component mounts the manifest's existing base/prologue resources
-through the game's normal pak manager. It registers no encryption keys. Complete
+The component mounts existing resources through the game's normal pak manager.
+It can register operator-supplied resource keys from an ignored local manifest. Complete
 subtitle/dialog content, unsupported gameplay handlers and other encrypted
 resource groups remain outside the verified result.
 

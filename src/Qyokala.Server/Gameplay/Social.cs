@@ -4,16 +4,16 @@ using static Qyokala.Server.Protocol.Message;
 
 namespace Qyokala.Server.Gameplay;
 
-public sealed class Social(Catalog catalog, State state, Quests quests, long role)
+public sealed class Social(Catalog catalog, State state, Quests quests, Economy economy, long role)
 {
     public Message Profile { get; set; } = new();
-    private const string Help = "/give all | /give <item_id> <quantity> | /inventory | /quest list | /battle | /battle stop";
-    private static readonly HashSet<string> Commands = ["CS_PROFILE_QUERY_REQ", "CS_FRIEND_LIST_REQ", "CS_FRIEND_RELATION_QUERY_REQ", "CS_CHAT_GET_CONV_LIST", "CS_CHAT_CREATE_CONV", "CS_CHAT_DEL_CONV", "CS_CHAT_GET_MSG_LIST", "CS_CHAT_SEND_MSG", "CS_CHAT_CLEAR_UNREAD", "CS_ITEM_BAG_GET_LIST"];
+    private const string Help = "/give all | /give <item_id> <quantity> | /wallet | /inventory | /quest list | /battle | /battle stop";
+    private static readonly HashSet<string> Commands = ["CS_PROFILE_QUERY_REQ", "CS_FRIEND_LIST_REQ", "CS_FRIEND_RELATION_QUERY_REQ", "CS_CHAT_GET_CONV_LIST", "CS_CHAT_CREATE_CONV", "CS_CHAT_DEL_CONV", "CS_CHAT_GET_MSG_LIST", "CS_CHAT_SEND_MSG", "CS_CHAT_CLEAR_UNREAD"];
     private Envelope R(string name, params (string, object)[] fields) => catalog.Reply(name, Of(fields));
     private Message ProfileFor(long uid)
     {
         if (uid == State.Bot) return Of(("uid", State.Bot), ("name", Encoding.UTF8.GetBytes("Qyokala Bot")), ("level", 1), ("world_level", 1), ("platform_data", new Message()), ("introduction", Encoding.UTF8.GetBytes("Local server command bot. /help")));
-        var p = Profile.Copy(); p["uid"] = role; p["platform_data"] = new Message(); return p;
+        var p = economy.ProfileData(Profile); p["uid"] = role; p["platform_data"] = new Message(); return p;
     }
     public List<Envelope>? Handle(string name, Message request)
     {
@@ -21,7 +21,6 @@ public sealed class Social(Catalog catalog, State state, Quests quests, long rol
         var invalid = catalog.Code("ENM_TEXT_PARAM_NOT_VALID"); var uids = request.Numbers("uid_list");
         switch (name)
         {
-            case "CS_ITEM_BAG_GET_LIST": return [R("SC_ITEM_BAG_GET_LIST", ("result", 0), ("items", state.Items(role)))];
             case "CS_PROFILE_QUERY_REQ":
                 if (uids.Length > 64) return [R("SC_PROFILE_QUERY_RSP", ("result", invalid))];
                 return [R("SC_PROFILE_QUERY_RSP", ("result", 0), ("query_result_list", uids.Distinct().Select(uid => Of(("result", uid == role || uid == State.Bot ? 0 : invalid), ("profile_data", uid == role || uid == State.Bot ? ProfileFor(uid) : Of(("uid", uid))))).ToArray()))];
@@ -57,15 +56,16 @@ public sealed class Social(Catalog catalog, State state, Quests quests, long rol
         var reason = catalog.Enum("EnmItemReason", "ENM_ITEM_CHANGE_GM");
         if (parts.SequenceEqual(["/give", "all"]))
         {
-            var changes = state.GiveAll(role); var notifications = changes.Chunk(128).Select(items => R("SC_ITEM_BAG_CHANGE_NTF", ("reason", reason), ("items", items))).ToList();
-            return ($"/give all: {changes.Length} items updated. Up to 999 per ID, subject to HoldLimit; saved locally.", notifications);
+            return economy.GiveAll();
         }
         if (parts.Length == 3 && parts[0] == "/give")
         {
             if (parts.Skip(1).Any(p => p.Length > 10 || p.Length == 0 || !p.All(char.IsAsciiDigit))) throw new ArgumentException("Use /give <item_id> <quantity>.");
-            var item = state.Give(role, long.Parse(parts[1]), long.Parse(parts[2])); return ($"Item {item.I("item_id")}: current quantity {item.I("item_num")}.", [R("SC_ITEM_BAG_CHANGE_NTF", ("reason", reason), ("items", new[] { item }))]);
+            var id = long.Parse(parts[1]); var quantity = long.Parse(parts[2]); var notifications = economy.Grant(id, quantity, "gm:give", reason);
+            return ($"Granted item {id}, quantity {quantity}; saved locally.", notifications);
         }
-        if (parts.SequenceEqual(["/inventory"])) return ($"Local inventory: {state.Items(role).Length} item IDs.", []);
+        if (parts.SequenceEqual(["/inventory"])) return ($"Local inventory: {economy.Bag().Length} stacks, {economy.Equipment().Length} equipment instances, {economy.Motives().Length} motives.", []);
+        if (parts.SequenceEqual(["/wallet"])) return ("Wallet: " + string.Join(", ", economy.Wallet().Select(m => $"type {m.I("type")} = {m.I("amount")}")), []);
         if (parts[0] == "/quest") return quests.Command(parts[1..]);
         // Compatibility with the existing staged client's command extension only.
         // A clean client still needs the native combat protocol; this is not proof of combat support.

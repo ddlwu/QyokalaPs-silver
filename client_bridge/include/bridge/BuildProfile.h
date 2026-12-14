@@ -1,11 +1,22 @@
 #pragma once
 #include <array>
 #include <cstdint>
+#include <cstddef>
 namespace bridge::profile {
 inline constexpr wchar_t executable[] = L"SilverPalaceClient-Win64-Shipping.exe";
 inline constexpr char executable_sha256[] = "a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45";
 inline constexpr wchar_t base_library[] = L"SilverPalaceClient-Win64-ShippingBase.dll";
 inline constexpr char base_library_sha256[] = "e653a4c3847d6e999549267ececaa9cdae10d0c7c74245ca7f029b8c2fa3b0f1";
+// Official packaged-game wrapper, read-only SHA-256 verification on 2026-12-14.
+// Both wrapper and game manifests request asInvoker, not elevation.
+inline constexpr wchar_t packaged_wrapper[] = L"SilverPalaceClient.exe";
+inline constexpr char packaged_wrapper_sha256[] = "b329aee451985c9ccab6053acaa322b88c589179a4679dfd49b4ee06a8cb438a";
+// Launcher D6300 handoff constants, mirrored in the matching game image.
+// AES-192-CBC + PKCS7 and Base64; these are binary protocol constants,
+// not an official account ticket or a publisher RSA private key.
+inline constexpr char launcher_ui_sha256[] = "459d9b3100a4ce0a58daf7d1cc19b9a705a84ab351f447dcd7d0ec08702cdcad";
+inline constexpr std::array<unsigned char, 24> launcher_handoff_key{'v','s','0','U','9','J','o','1','I','z','3','T','p','E','f','n','T','O','R','H','m','7','E','h'};
+inline constexpr std::array<unsigned char, 16> launcher_handoff_iv{'1','a','O','R','F','g','5','t','C','2','A','T','5','M','B','M'};
 inline constexpr std::uint32_t image_size = 0xe5e2000;
 struct Function { std::uint32_t rva; std::array<std::uint8_t, 24> prefix; };
 inline constexpr std::uint32_t ini_function_cache = 0xc8c0890;
@@ -26,6 +37,12 @@ inline constexpr Function process_event{0x1659450, {0x40,0x55,0x56,0x57,0x41,0x5
 // PakMountExt.Get and its ordinary single-archive mount implementation.
 // Derived from saved native wrappers at VA 0x144b704a0 and 0x144b87f64.
 inline constexpr Function pak_manager{0x4b86bb0, {0x48,0x81,0xec,0xc8,0x00,0x00,0x00,0x48,0x8b,0x05,0xda,0x59,0x91,0x07,0x48,0x33,0xc4,0x48,0x89,0x84,0x24,0xb0,0x00,0x00}};
+// execRegisterPakKey VA 0x144b707d6 calls this native implementation.
+// Saved build dump + ThirdParty_parameters.hpp: FString GUID, FString Base64 key.
+inline constexpr Function register_pak_key{0x4b87770, {0x40,0x55,0x53,0x57,0x41,0x54,0x48,0x8d,0x6c,0x24,0xc1,0x48,0x81,0xec,0x98,0x00,0x00,0x00,0x48,0x8b,0x05,0x0f,0x4e,0x91}};
+inline constexpr std::size_t pak_footer_size = 221;
+inline constexpr std::uint32_t pak_magic = 0x5a6f12e1;
+inline constexpr std::uint32_t pak_version = 11;
 inline constexpr Function mount_installed_pak{0x4b86ec0, {0x48,0x8b,0xc4,0x55,0x53,0x48,0x8d,0x68,0xa1,0x48,0x81,0xec,0x88,0x00,0x00,0x00,0x48,0x89,0x70,0x10,0x48,0x89,0x78,0x18}};
 inline constexpr Function config_string{0x13a8f00, {0x48,0x89,0x5c,0x24,0x18,0x55,0x56,0x41,0x54,0x41,0x56,0x41,0x57,0x48,0x83,0xec,0x30,0x4d,0x8b,0xe1,0x4d,0x8b,0xf8,0x4c}};
 inline constexpr Function get_ini{0x5b47000, {0x48, 0x89, 0x5c, 0x24, 0x08, 0x48, 0x89, 0x6c, 0x24, 0x10, 0x48, 0x89, 0x74, 0x24, 0x18, 0x57, 0x41, 0x56, 0x41, 0x57, 0x48, 0x83, 0xec, 0x40}};

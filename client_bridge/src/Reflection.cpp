@@ -2,6 +2,7 @@
 #include "bridge/BuildProfile.h"
 #include <algorithm>
 #include <cwchar>
+#include <sstream>
 #include <stdexcept>
 #include <utility>
 
@@ -85,7 +86,15 @@ ReflectionBindings FindReflectionBindings(HMODULE image) {
         NativeExec callback = nullptr;
         const auto slot = reinterpret_cast<void**>(static_cast<std::byte*>(function) + profile::native_exec_slot);
         std::uint32_t flags = 0;
-        if (!ReadMemory(static_cast<std::byte*>(function) + profile::function_flags, &flags, sizeof(flags)) || !(flags & 0x400) || !ReadMemory(slot, &callback, sizeof(callback)) || reinterpret_cast<std::uintptr_t>(callback) != base + expected_exec || !Writable(slot, sizeof(void*))) throw std::runtime_error("Reflection native function identity mismatch");
+        if (!ReadMemory(static_cast<std::byte*>(function) + profile::function_flags, &flags, sizeof(flags)) || !(flags & 0x400) || !ReadMemory(slot, &callback, sizeof(callback)) || reinterpret_cast<std::uintptr_t>(callback) != base + expected_exec || !Writable(slot, sizeof(void*))) {
+            std::ostringstream detail;
+            detail << "Reflection native function identity mismatch; cache_rva=0x" << std::hex << cache
+                << ",function=0x" << reinterpret_cast<std::uintptr_t>(function) << ",flags=0x" << flags
+                << ",callback=0x" << reinterpret_cast<std::uintptr_t>(callback) << ",expected=0x" << base + expected_exec;
+            MEMORY_BASIC_INFORMATION allocation{};
+            if (callback && VirtualQuery(reinterpret_cast<void*>(callback), &allocation, sizeof(allocation))) detail << ",allocation=0x" << reinterpret_cast<std::uintptr_t>(allocation.AllocationBase) << ",protection=0x" << allocation.Protect;
+            throw std::runtime_error(detail.str());
+        }
         MEMORY_BASIC_INFORMATION region{};
         if (!VirtualQuery(reinterpret_cast<void*>(callback), &region, sizeof(region)) || region.AllocationBase != image || region.State != MEM_COMMIT || (region.Protect & (PAGE_GUARD | PAGE_NOACCESS)) || !(region.Protect & (PAGE_EXECUTE | PAGE_EXECUTE_READ | PAGE_EXECUTE_READWRITE | PAGE_EXECUTE_WRITECOPY))) throw std::runtime_error("Reflection callback is not executable inside the verified image");
         return {slot, callback};

@@ -1,0 +1,11 @@
+{
+  "client_sha256": "a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45",
+  "rules_sha256": "aa7375bfc264eafbf5cd1d14eee7baf19dab97b2ce3a3b851e111c1d839afe15",
+  "source_sha256": {
+    "p_taskactions_questmain": "5f85b4747c3d1698614cf100a8655774419442a7574f468b10fcc5b71d8e267e",
+    "p_taskslist_questmain": "cb023532bd3a40a36384d8a58d7e1fb6569cd75a043f8dc8a7b19f0d1e94f3e0",
+    "p_taskactions_poiquest": "036cd8bfc1d4d54ac94717d3cd25347d81b47033a34b9ec21855084a2a7ff096",
+    "p_taskslist_poiquest": "260334022aa6815f3c15797d91bf2b9ac9a43bb47af51cae6adef03a150958ed"
+  },
+  "client_default_action_source_sha256": "330d823780dc1d99694548251411e7092a81062ff2ad6ff77a030adc93c16f5a"
+}

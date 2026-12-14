@@ -58,14 +58,17 @@ void Install(Bindings bindings, Config config) {
     if (original_ini || original_endpoint) throw std::runtime_error("Bridge hook initialization is not repeatable");
     settings = std::move(config); assign_wide = bindings.assign;
     const auto init = MH_Initialize();
-    if (init != MH_OK) throw std::runtime_error("MinHook init failed: " + std::to_string(init));
+    if (init != MH_OK && init != MH_ERROR_ALREADY_INITIALIZED) throw std::runtime_error("MinHook init failed: " + std::to_string(init));
     LPVOID first = nullptr, second = nullptr;
     if (const auto status = MH_CreateHook(reinterpret_cast<LPVOID>(bindings.get_ini), reinterpret_cast<LPVOID>(&IniHook), &first); status != MH_OK) {
-        MH_Uninitialize(); throw std::runtime_error("INI hook creation failed: " + std::to_string(status));
+        if (init == MH_OK) MH_Uninitialize();
+        throw std::runtime_error("INI hook creation failed: " + std::to_string(status));
     }
     original_ini = reinterpret_cast<GetIni>(first);
     if (const auto status = MH_CreateHook(reinterpret_cast<LPVOID>(bindings.get_endpoint), reinterpret_cast<LPVOID>(&EndpointHook), &second); status != MH_OK) {
-        MH_RemoveHook(reinterpret_cast<LPVOID>(bindings.get_ini)); MH_Uninitialize(); original_ini = nullptr;
+        MH_RemoveHook(reinterpret_cast<LPVOID>(bindings.get_ini));
+        if (init == MH_OK) MH_Uninitialize();
+        original_ini = nullptr;
         throw std::runtime_error("Endpoint hook creation failed: " + std::to_string(status));
     }
     original_endpoint = reinterpret_cast<GetEndpoint>(second);

@@ -25,6 +25,7 @@ public sealed class EventLog : IDisposable
 }
 public sealed class Gate : IAsyncDisposable
 {
+    private const int MapReadyDispatchDelayMs = 50; // Loopback scheduling policy, not an official game timing constant.
     private readonly TcpListener listener;
     private readonly UdpClient udp;
     private readonly CancellationTokenSource stopping;
@@ -96,7 +97,7 @@ public sealed class Gate : IAsyncDisposable
             if (!clients.TryAdd(id, context)) throw new ProtocolException("Connection ID collision");
             await Write(stream, Wire.Frame(2, session.ServerHello)); (kind, body) = await Read(stream); if (kind != 3) throw new ProtocolException("Expected ClientFinished");
             await Write(stream, session.Finish(body));
-            lock (context.Sync) context.App = new(catalog, db, content, id, Port);
+            lock (context.Sync) context.App = new(catalog, db, content, id, Port, log.Write);
             log.Write("TRANSPORT_ESTABLISHED", Of(("conn_id", id))); var timeReported = false;
             while (!stopping.IsCancellationRequested)
             {
@@ -107,11 +108,20 @@ public sealed class Gate : IAsyncDisposable
                     if (!timeReported) { timeReported = true; log.Write("TIME_SYNC_SENT", Of(("conn_id", id), ("server_unix_ms", BinaryPrimitives.ReadInt64BigEndian(ack)))); } continue;
                 }
                 var envelope = Envelope.Parse(plain); var summary = catalog.Summary(envelope); summary["conn_id"] = id; log.Write("APPLICATION_SCHEMA", summary);
+                var gameplay = GameplayDiagnostics.Request(catalog, envelope);
+                if (gameplay != null) { gameplay["conn_id"] = id; log.Write("APPLICATION_GAMEPLAY_REQUEST", gameplay); }
                 List<Envelope>? replies; lock (context.Sync) replies = context.App.Process(envelope);
                 if (replies == null) { log.Write("APPLICATION_INCOMPLETE", summary); continue; }
+                var previousReply = 0;
                 foreach (var reply in replies)
                 {
+                    // Local transport policy: let the client finish registering its
+                    // travel callbacks before delivering the independent ready event.
+                    if (previousReply == catalog.Ids["SC_ENTER_MAP"] && reply.Command == catalog.Ids["SC_MAP_READY_NTF"])
+                        await Task.Delay(MapReadyDispatchDelayMs, stopping.Token);
                     await Write(stream, session.Send.Seal(5, reply.Encode())); var meta = catalog.Summary(reply); meta["conn_id"] = id; log.Write("APPLICATION_REPLIED", meta);
+                    if (GameplayDiagnostics.Reply(catalog, reply) is { } economyReply) { economyReply["conn_id"] = id; log.Write("APPLICATION_ECONOMY_REPLY", economyReply); }
+                    previousReply = reply.Command;
                 }
             }
         }

@@ -6,7 +6,7 @@ The C# backend uses one **SQLite** file, defaulting to `server/state/offline.sql
 
 `Storage/ProfileStore.cs` opens a connection with `ForeignKeys=true`, a five-second timeout, and pooling disabled. The gate serializes access through `ProfileStore.Sync`. Queries return snapshots and close readers; SQL uses parameters such as `$p0` and `$p1`.
 
-The idempotent schema is in `server/schema.sql`. Python saves with `PRAGMA user_version=0` are accepted and upgraded to version `1`. Versions above `1` are rejected. Future schema changes still require explicit migrations and backups.
+The idempotent schema is in `server/schema.sql`. Saves with `PRAGMA user_version=0`, `1`, `2`, or `3` are accepted and upgraded transactionally to schema version `4`. Versions above `4` are rejected. Older backend builds reject the newer version, preventing silent reuse of incompatible inventory semantics. Keep a backup before upgrading or downgrading.
 
 Transactions use nested savepoints through `ProfileStore.Atomic`. Application requests are wrapped in transactions. Settings are validated after merging; failures roll back both values and versions.
 
@@ -41,7 +41,35 @@ Persistent handlers use the same `ProfileStore` instance, include the role in th
 
 Role `1337`, teams, and slots follow a single-local-profile policy. Content IDs come from the build catalog. A login name is not a multiplayer account. New profiles create the level-1 male protagonist and opening quest; existing profiles are not reset. Team BLOBs are decoded with the build descriptors, not treated as JSON.
 
+Accepted story travel uses `local_feature_setting.pending_map_travel_<role>`
+to retain a bounded ASCII source/target pair until arrival. This records intent;
+`qy_player.map` remains the committed source until a matching map-finish request.
+Reconnect revalidates the intent against the active quest and resumes its target.
+Arrival atomically commits the map, completes the matching quest action and
+removes the intent. Do not manually set this field to unlock unrelated maps.
+See [story map transitions](STORY-MAP-TRAVEL.md).
+
 Local settings limits are 32 modules, 256 keys per module, 256 custom keys, 4096 bytes per value, and 1 MiB of total values. These are server storage policies, not claimed official client limits.
+
+The C# economy adds `qy_wallet`, `qy_equipment`, `qy_motive`, `qy_progression`,
+`qy_character_growth`, `qy_recipe`, `qy_reward_receipt`, and `qy_asset_audit`.
+Wallets store absolute balances by verified money type; equipment/motives
+have persistent instance IDs. Reward receipts prevent repeated grants and
+record pending failures. Successful quest receipts survive quest resets.
+Initialization adds tables without replacing existing progress. Legacy currency
+aliases migrate using their highest known stack balance. See
+[economy migration and reward semantics](ECONOMY.md#quest-rewards-and-save-compatibility).
+
+Version 3 also stores `qy_unlock`, `qy_book_read`, `qy_character_skin`,
+`qy_furniture`, `qy_silver_creature`, `qy_quest_signal`, `qy_quest_effect`,
+and `qy_quest_pending`. Quest effects and signals have separate lifetimes:
+checkpoint replay removes stale signals without duplicating committed item
+effects. `db status` reports bounded active/pending quest and reward rows
+without opening the database for writing. See [quest action diagnostics](QUEST-ACTIONS.md).
+
+Version 4 adds `qy_guide_state` and `qy_guide_event` for native rookie-guide
+start/completion reports and persisted condition indices. Duplicate reports
+are idempotent; older event snapshots do not erase completed conditions.
 
 ## C# administration
 

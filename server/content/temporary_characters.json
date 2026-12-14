@@ -1,0 +1,830 @@
+{
+  "client_sha256": "a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45",
+  "world_level": 1,
+  "world_sources": [
+    {
+      "src": 100010135,
+      "src_ext": 1,
+      "world_id": 205,
+      "task_id": 10001,
+      "task_type": 1,
+      "valid_steps": [
+        1000177,
+        1000176,
+        1000180,
+        1000183,
+        1000186,
+        1000188
+      ],
+      "transition_steps": [],
+      "team_id": 13
+    },
+    {
+      "src": 100010146,
+      "src_ext": 1,
+      "world_id": 205,
+      "task_id": 10001,
+      "task_type": 1,
+      "valid_steps": [
+        1000139,
+        1000140,
+        1000143,
+        1000145,
+        10001450,
+        10001025,
+        1000146,
+        10001001,
+        10001002,
+        10001003,
+        10001004,
+        10001005,
+        10001006,
+        10001007,
+        10001008,
+        100010080,
+        10001009,
+        10001026,
+        10001010,
+        10001011,
+        10001012,
+        10001013,
+        10001014,
+        10001015,
+        10001016,
+        10001017,
+        10001018,
+        10001019,
+        10001020,
+        10001021,
+        10001022,
+        10001023,
+        10001024,
+        1000157,
+        1000159,
+        1000160,
+        1000162,
+        1000163,
+        1000165,
+        1000167,
+        1000168,
+        1000170,
+        1000177
+      ],
+      "transition_steps": [
+        1000176
+      ],
+      "team_id": 12
+    }
+  ],
+  "teams": [
+    {
+      "ID": 6,
+      "TmpCharacters": [
+        1006001
+      ],
+      "TaskType": 1,
+      "TemporaryLiquidRatio": 0
+    },
+    {
+      "ID": 12,
+      "TmpCharacters": [
+        1009001
+      ],
+      "TaskType": 1,
+      "TemporaryLiquidRatio": 0
+    },
+    {
+      "ID": 13,
+      "TmpCharacters": [
+        1011001,
+        1011002
+      ],
+      "TaskType": 1,
+      "TemporaryLiquidRatio": 0,
+      "SelectMainCharacter": 1
+    }
+  ],
+  "characters": [
+    {
+      "ID": 1006001,
+      "CharacterID": 1001,
+      "GenderAdaptiveType": 1,
+      "TrainingGroupID": 1006001,
+      "ShowID": 1
+    },
+    {
+      "ID": 1009001,
+      "CharacterID": 1002,
+      "GenderAdaptiveType": 2,
+      "TrainingGroupID": 1009001,
+      "ShowID": 1
+    },
+    {
+      "ID": 1011001,
+      "CharacterID": 1001,
+      "GenderAdaptiveType": 1,
+      "TrainingGroupID": 1011001,
+      "Affixes": [
+        20002
+      ],
+      "ShowID": 1
+    },
+    {
+      "ID": 1011002,
+      "CharacterID": 1002,
+      "GenderAdaptiveType": 2,
+      "TrainingGroupID": 1011002,
+      "Affixes": [
+        20002
+      ],
+      "ShowID": 1
+    }
+  ],
+  "training": [
+    {
+      "ID": 8,
+      "GroupID": 1006001,
+      "WorldLevel": 1,
+      "Level": 1,
+      "TalentDataID": 1001,
+      "MotiveDataID": 100105101,
+      "ConstellationType": 2,
+      "Constellation": 0,
+      "HPRate": 10000
+    },
+    {
+      "ID": 13,
+      "GroupID": 1009001,
+      "WorldLevel": 1,
+      "Level": 20,
+      "TalentDataID": 1020,
+      "MotiveDataID": 100205120,
+      "MainEquipmentDataID": 10020020,
+      "SubEquipmentID1": 10020120,
+      "SubEquipmentID2": 10020220,
+      "SubEquipmentID3": 10020320,
+      "SubEquipmentID4": 10020420,
+      "ConstellationType": 2,
+      "Constellation": 0,
+      "HPRate": 10000
+    },
+    {
+      "ID": 14,
+      "GroupID": 1011001,
+      "WorldLevel": 1,
+      "Level": 40,
+      "TalentDataID": 1040,
+      "MotiveDataID": 100105140,
+      "MainEquipmentDataID": 10010040,
+      "SubEquipmentID1": 10010140,
+      "SubEquipmentID2": 10010240,
+      "SubEquipmentID3": 10010340,
+      "SubEquipmentID4": 10010440,
+      "ConstellationType": 2,
+      "Constellation": 0,
+      "HPRate": 10000
+    },
+    {
+      "ID": 15,
+      "GroupID": 1011002,
+      "WorldLevel": 1,
+      "Level": 40,
+      "TalentDataID": 1040,
+      "MotiveDataID": 100205140,
+      "MainEquipmentDataID": 10020040,
+      "SubEquipmentID1": 10020140,
+      "SubEquipmentID2": 10020240,
+      "SubEquipmentID3": 10020340,
+      "SubEquipmentID4": 10020440,
+      "ConstellationType": 2,
+      "Constellation": 0,
+      "HPRate": 10000
+    }
+  ],
+  "profiles": [
+    {
+      "tmp_character_id": 1006001,
+      "character_id": 1001,
+      "attributes": [
+        {
+          "attrib_type": 101,
+          "total_base": 9336000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 102,
+          "total_base": 869000,
+          "total_add": 0,
+          "total_multi": 2400
+        },
+        {
+          "attrib_type": 103,
+          "total_base": 347000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 104,
+          "total_base": 1220,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 105,
+          "total_base": 5000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 113,
+          "total_base": 10000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 317,
+          "total_base": 1000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1001,
+          "total_base": 9336000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1149,
+          "total_base": 10000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1164,
+          "total_base": 1000000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1204,
+          "total_base": 500,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1205,
+          "total_base": 5000,
+          "total_add": 0,
+          "total_multi": 0
+        }
+      ]
+    },
+    {
+      "tmp_character_id": 1006001,
+      "character_id": 1002,
+      "attributes": [
+        {
+          "attrib_type": 101,
+          "total_base": 9336000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 102,
+          "total_base": 869000,
+          "total_add": 0,
+          "total_multi": 2400
+        },
+        {
+          "attrib_type": 103,
+          "total_base": 347000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 104,
+          "total_base": 1220,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 105,
+          "total_base": 5000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 113,
+          "total_base": 10000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 317,
+          "total_base": 1000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1001,
+          "total_base": 9336000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1149,
+          "total_base": 10000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1164,
+          "total_base": 1000000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1204,
+          "total_base": 500,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1205,
+          "total_base": 5000,
+          "total_add": 0,
+          "total_multi": 0
+        }
+      ]
+    },
+    {
+      "tmp_character_id": 1009001,
+      "character_id": 1001,
+      "attributes": [
+        {
+          "attrib_type": 101,
+          "total_base": 19568976,
+          "total_add": 3528000,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 102,
+          "total_base": 2324405,
+          "total_add": 805500,
+          "total_multi": 3230
+        },
+        {
+          "attrib_type": 103,
+          "total_base": 1335950,
+          "total_add": 248000,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 104,
+          "total_base": 500,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 105,
+          "total_base": 5300,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 113,
+          "total_base": 10000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 317,
+          "total_base": 610,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1001,
+          "total_base": 23096976,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1149,
+          "total_base": 10000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1164,
+          "total_base": 1000000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1204,
+          "total_base": 500,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1205,
+          "total_base": 5000,
+          "total_add": 0,
+          "total_multi": 0
+        }
+      ]
+    },
+    {
+      "tmp_character_id": 1009001,
+      "character_id": 1002,
+      "attributes": [
+        {
+          "attrib_type": 101,
+          "total_base": 19568976,
+          "total_add": 3528000,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 102,
+          "total_base": 2324405,
+          "total_add": 805500,
+          "total_multi": 3230
+        },
+        {
+          "attrib_type": 103,
+          "total_base": 1335950,
+          "total_add": 248000,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 104,
+          "total_base": 500,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 105,
+          "total_base": 5300,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 113,
+          "total_base": 10000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 317,
+          "total_base": 610,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1001,
+          "total_base": 23096976,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1149,
+          "total_base": 10000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1164,
+          "total_base": 1000000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1204,
+          "total_base": 500,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1205,
+          "total_base": 5000,
+          "total_add": 0,
+          "total_multi": 0
+        }
+      ]
+    },
+    {
+      "tmp_character_id": 1011001,
+      "character_id": 1001,
+      "attributes": [
+        {
+          "attrib_type": 101,
+          "total_base": 43524744,
+          "total_add": 10584000,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 102,
+          "total_base": 5082323,
+          "total_add": 2334500,
+          "total_multi": 4500
+        },
+        {
+          "attrib_type": 103,
+          "total_base": 3348897,
+          "total_add": 744000,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 104,
+          "total_base": 500,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 105,
+          "total_base": 5840,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 113,
+          "total_base": 10000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 317,
+          "total_base": 1882,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1001,
+          "total_base": 54108744,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1149,
+          "total_base": 10000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1164,
+          "total_base": 1000000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1204,
+          "total_base": 500,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1205,
+          "total_base": 5000,
+          "total_add": 0,
+          "total_multi": 0
+        }
+      ]
+    },
+    {
+      "tmp_character_id": 1011001,
+      "character_id": 1002,
+      "attributes": [
+        {
+          "attrib_type": 101,
+          "total_base": 43524744,
+          "total_add": 10584000,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 102,
+          "total_base": 5082323,
+          "total_add": 2334500,
+          "total_multi": 4500
+        },
+        {
+          "attrib_type": 103,
+          "total_base": 3348897,
+          "total_add": 744000,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 104,
+          "total_base": 500,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 105,
+          "total_base": 5840,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 113,
+          "total_base": 10000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 317,
+          "total_base": 1882,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1001,
+          "total_base": 54108744,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1149,
+          "total_base": 10000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1164,
+          "total_base": 1000000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1204,
+          "total_base": 500,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1205,
+          "total_base": 5000,
+          "total_add": 0,
+          "total_multi": 0
+        }
+      ]
+    },
+    {
+      "tmp_character_id": 1011002,
+      "character_id": 1001,
+      "attributes": [
+        {
+          "attrib_type": 101,
+          "total_base": 43524744,
+          "total_add": 10584000,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 102,
+          "total_base": 5082323,
+          "total_add": 2334500,
+          "total_multi": 4500
+        },
+        {
+          "attrib_type": 103,
+          "total_base": 3348897,
+          "total_add": 744000,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 104,
+          "total_base": 500,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 105,
+          "total_base": 5840,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 113,
+          "total_base": 10000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 317,
+          "total_base": 1882,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1001,
+          "total_base": 54108744,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1149,
+          "total_base": 10000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1164,
+          "total_base": 1000000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1204,
+          "total_base": 500,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1205,
+          "total_base": 5000,
+          "total_add": 0,
+          "total_multi": 0
+        }
+      ]
+    },
+    {
+      "tmp_character_id": 1011002,
+      "character_id": 1002,
+      "attributes": [
+        {
+          "attrib_type": 101,
+          "total_base": 43524744,
+          "total_add": 10584000,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 102,
+          "total_base": 5082323,
+          "total_add": 2334500,
+          "total_multi": 4500
+        },
+        {
+          "attrib_type": 103,
+          "total_base": 3348897,
+          "total_add": 744000,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 104,
+          "total_base": 500,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 105,
+          "total_base": 5840,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 113,
+          "total_base": 10000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 317,
+          "total_base": 1882,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1001,
+          "total_base": 54108744,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1149,
+          "total_base": 10000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1164,
+          "total_base": 1000000,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1204,
+          "total_base": 500,
+          "total_add": 0,
+          "total_multi": 0
+        },
+        {
+          "attrib_type": 1205,
+          "total_base": 5000,
+          "total_add": 0,
+          "total_multi": 0
+        }
+      ]
+    }
+  ]
+}

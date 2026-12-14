@@ -3,6 +3,6 @@
   "client_sha256": "a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45",
   "initial_map_id": 205001001001,
   "initial_quest": {"task_type": 1, "task_id": 10001},
-  "available_map_ids": [520001001001, 205001001001, 900001001001],
-  "provenance": "Map IDs were verified in this build's local content tables. Archive availability must be checked in each user's client."
+  "available_map_ids": [520001001001, 205001001001, 900001001001, 211001001001, 100001001001],
+  "provenance": "Map IDs and default transforms come from the matching P_MapDataTable. The two SP_OW_Main map variants were also observed in the official client on 2026-12-14. Cross-map entry requires an active authored quest destination; archive availability must still be checked in each user's client."
 }

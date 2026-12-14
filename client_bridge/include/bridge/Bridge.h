@@ -48,6 +48,8 @@ bool Equal(std::wstring_view a, std::wstring_view b) noexcept;
 const wchar_t* IniOverride(std::wstring_view file, std::wstring_view section, std::wstring_view key, std::int32_t directory) noexcept;
 Config ReadConfig(const std::filesystem::path& ini);
 void OpenLog();
+void InstallBootstrapTrace();
+void PollBootstrapTrace() noexcept;
 void Log(std::string_view event, std::string_view detail = {}) noexcept;
 std::filesystem::path LogDirectory();
 void VerifyClient(const std::filesystem::path& executable);

@@ -1,0 +1,15 @@
+{
+  "client_sha256": "a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45",
+  "owned_attributes_sha256": "941e222b26a337939389f36aa8d275fac8128725b602158bc5c72f7a28bfe899",
+  "reference_output_sha256": "4448d61ac402fe15fde36d7c52f00c96a44d5a77f1d3bff3af8d842349cc1362",
+  "client_script_sha256": {
+    "OutsideAttributeData": "89c2976e221de8102c4e076a6a67c7cb7dfa848f69594ac29fe0979def0d309d",
+    "OutsideAttributeContainer": "7f909ed21196606bd6ebae36e54423d9b7327dcbd209d5a7b9d448d79b57ba8a",
+    "CharacterData": "7c69bf43758a3b562bee588ebffbd0b84f9aba4e897c63e2d040a71a34d4adb2",
+    "s_PlayerDetailData_CharacterData": "895005dad0f6e6dbb3eccb2924a82db60df92da9ffd77e71146803eac8bb70de",
+    "EquipmentData": "3691eac86da1d4867f64a029206c7d37e03cc5b6a7a14b92a983e808b65dc52f",
+    "CharacterEquipmentData": "7b561205c3c3cf12de444496d016aebec8c737076bc8944db9a9cf65f5837e7e",
+    "s_CSM_PDD_MotiveData": "b05a76a886cc58e4dcee4b694c84ba9215d2b45e48e5f11a465a995034d8d112"
+  },
+  "provenance": "Offline execution of matching client attribute functions: all 30 character templates at all 86 declared level/break combinations, all 1455 unrefined equipment templates, and all 72 motives at level/refine 1. Fixed battle attributes and affixes remain client-filled. No Lua, assets, keys, or account data are included."
+}

@@ -1,0 +1,113 @@
+{
+  "client_sha256": "a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45",
+  "economy_sha256": "064ba6491ee70d8cf6a83628a78a9bbf535f4517b63048ad44900ba2eb228bd5",
+  "provenance": "Numerical metadata decoded from installed build 1.0.1.1, resources 1.0.1.5. System reward namespace retained explicitly; mono rewards remain separate.",
+  "sources": [
+    {
+      "table": "p_moneytable",
+      "rows": 14,
+      "source_sha256": "5e23cd5b17f822f2d147e1f8b057d7d423a4861ea2a4bdb62e031a2ba2128864"
+    },
+    {
+      "table": "p_droptable_system",
+      "rows": 1507,
+      "source_sha256": "b197f3d316bf294fb0d42f93816e21c1760780cb4eef07c7b9ac983404f0ee3c"
+    },
+    {
+      "table": "p_droptable_mono",
+      "rows": 27,
+      "source_sha256": "af12baef25e2fa32db7cededebb4b02c0f864bb276c335629d6ac9caf46fd53b"
+    },
+    {
+      "table": "p_mainequipmenttable",
+      "rows": 175,
+      "source_sha256": "e39fbe4dc3017cd6b4538eb9cb764b0076bdd49fcf1cec7015c5f971002263ae"
+    },
+    {
+      "table": "p_subequipmenttable",
+      "rows": 1280,
+      "source_sha256": "7c00fab03feaecafa247306927c759345562c21d45cc309338fcd9d5af635f05"
+    },
+    {
+      "table": "p_motivetable",
+      "rows": 72,
+      "source_sha256": "8adc4f9fa2cba9eb3c6043037db580bd9d5006c9934536f7fd643c407bf84c2a"
+    },
+    {
+      "table": "p_gemtable",
+      "rows": 21,
+      "source_sha256": "c817ea5ef49fd10d5c1d2e3fef3c4f3486cab1f0c967e0f5cd1877ca662f600a"
+    },
+    {
+      "table": "p_gemglobalconfig",
+      "rows": 2,
+      "source_sha256": "9cb4235430347dc5802eee5403d8172f230429905606d73fdad37f8bcf1201fb"
+    },
+    {
+      "table": "p_teamleveltable",
+      "rows": 80,
+      "source_sha256": "c95d5c0851f26f4021809da0bf17ffc269d8d0832f8c74204e6453f47bbff517"
+    },
+    {
+      "table": "p_worldleveltable",
+      "rows": 7,
+      "source_sha256": "0a8586725e180d385c3aa459fe972550262fde749a6aefb8dca3307b5b828039"
+    },
+    {
+      "table": "p_itemcomposerecipetable",
+      "rows": 190,
+      "source_sha256": "83d37a7391331bc599c00c2569bc3df3924d4532eaf0895612b17cc6a6bdd9ca"
+    },
+    {
+      "table": "p_itemcomposecosttable",
+      "rows": 205,
+      "source_sha256": "5e719a6b22624c4aaac82f4d7dfb8fa236846b97c0e5724bf781c431e65bc80c"
+    },
+    {
+      "table": "p_decomposeitemtable",
+      "rows": 2,
+      "source_sha256": "65c0a881dd94b9f7c26e2f8f7e0caa1b8e64ad335e8b77a8b4a7845d6fc77b0e"
+    },
+    {
+      "table": "p_decomposemotivetable",
+      "rows": 2,
+      "source_sha256": "fea3f8d447baf2a079cf9d81a1c99665495e0236afcd1ffedbcf47b4f826fef4"
+    },
+    {
+      "table": "p_equipmentconstconfig",
+      "rows": 21,
+      "source_sha256": "cc0adffb1d82da2939c7eaec1650ea62434ea2132811518f0de225cd43e3d034"
+    },
+    {
+      "table": "p_motiveconstconfig",
+      "rows": 16,
+      "source_sha256": "b781348052f12e627bca6945b91412f02874e98ab215a186c1c80e46674078dd"
+    },
+    {
+      "table": "p_levelupcosttable",
+      "rows": 160,
+      "source_sha256": "e110083042669709c83f4a4e989d996de21995530df5d267485da5199a9cfdeb"
+    },
+    {
+      "table": "p_leveluptemplatetable",
+      "rows": 86,
+      "source_sha256": "f38b0606c2693d7b83aa024b2b4f627f7e7d941ef4d071eb9f6c1f6de35a3512"
+    },
+    {
+      "table": "p_breaktemplatetable",
+      "rows": 147,
+      "source_sha256": "0329ad6342ba07eb5a539787544e253c5b7271a98fc8e6c489fb78702688ce2b"
+    },
+    {
+      "table": "p_breaklimittable",
+      "rows": 7,
+      "source_sha256": "d8780156fd2962807b62fbb2273bafdb227b0eb23f3aedc11b0782c8acd1c88d"
+    },
+    {
+      "table": "p_subequipmentsuittable",
+      "rows": 16,
+      "source_sha256": "b31038b4bcf082b4fb1ec1c1d1e0369acadb79d1943e7e2c8500b3a5636c3d64"
+    }
+  ],
+  "enum_source_sha256": "f7633fb5a3809504fa1c7a3802686752825cb3ad4df40cb0bfa8f0e530172d37"
+}

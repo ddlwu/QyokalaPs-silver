@@ -1,0 +1,89 @@
+using Qyokala.Server.Gameplay;
+using Qyokala.Server.Protocol;
+using Qyokala.Server.Storage;
+using static Qyokala.Server.Protocol.Message;
+
+internal static class QuestServerActionChecks
+{
+    public static void Run(Catalog catalog, Content content, string data, string temp, Action<bool, string> check)
+    {
+        const long role = GameApplication.Role, city = 100001001001, storyCity = 211001001001;
+        void Scenario(string name, Action<ProfileStore, Economy, Quests> run)
+        {
+            using var db = new ProfileStore(Path.Combine(temp, "quest-action-" + name + ".sqlite3"), Path.Combine(data, "schema.sql"));
+            _ = new GameApplication(catalog, db, content, 77, 32014); db.Execute("DELETE FROM offline_quest");
+            var economy = new Economy(catalog, db, content, role); var quests = new Quests(catalog, db, content, role, economy) { CurrentMap = city };
+            run(db, economy, quests);
+            check(db.Query("PRAGMA quick_check")[0].Text("quick_check") == "ok", "Quest action scenario integrity: " + name);
+        }
+        Message Report(Quests quests, long id, long progress = 1) => catalog.Decode(quests.Handle("CS_TASK_ACTION_UPDATE", Of(("task_type", 1), ("action_id", id), ("progress", progress)))![0]);
+        void Stage(ProfileStore db, Quests quests, long action, long kind = 1)
+        {
+            var definition = content.Action(kind, action)!; var task = content.Step(kind, definition.I("origin_step"))!.I("origin_task_id");
+            quests.Begin(kind, task); db.Execute("UPDATE offline_quest SET step=$p0,activated=1 WHERE role=$p1 AND type=$p2 AND task=$p3", definition.I("origin_step"), role, kind, task);
+        }
+        Scenario("grant-spend", (db, economy, quests) =>
+        {
+            Stage(db, quests, 3101700300);
+            check(Report(quests, 3101700300, 0).I("progress") == 0 && economy.Stack(21400012) == 0, "Authored interaction must signal before quest item grant");
+            check(Report(quests, 3101700300).I("progress") == 1 && economy.Stack(21400012) == 1, "Authored type-one item pair grants its exact quest item");
+            check(Report(quests, 3101700300).I("progress") == 1 && economy.Stack(21400012) == 1, "Repeated quest grant packet cannot duplicate the item");
+            Stage(db, quests, 3101704000);
+            check(Report(quests, 3101704000).I("progress") == 1 && economy.Stack(21400012) == 0, "Authored matching removal spends the quest item once");
+            check(Report(quests, 3101704000).I("progress") == 1 && economy.Stack(21400012) == 0, "Repeated quest spend packet is idempotent");
+            // Simulate an authored checkpoint replay; effect receipts survive progress rewind.
+            Stage(db, quests, 3101700300); db.Execute("DELETE FROM offline_quest_action WHERE action=3101700300");
+            check(Report(quests, 3101700300).I("progress") == 1 && economy.Stack(21400012) == 0, "Checkpoint replay cannot grant a second copy of an already consumed quest item");
+        });
+        Scenario("atomic-cost", (db, economy, quests) =>
+        {
+            var gm = catalog.Enum("EnmItemReason", "ENM_ITEM_CHANGE_GM"); Stage(db, quests, 310152000);
+            economy.Grant(21400001, 1, "fixture:quest-cost", gm);
+            check(Report(quests, 310152000).I("progress") == 0 && economy.Stack(21400001) == 1, "Incomplete multi-item cost rolls back every earlier deduction");
+            check(db.Query("SELECT reason FROM qy_quest_pending WHERE action=310152000").Length == 1 && db.Query("SELECT 1 FROM qy_quest_effect WHERE action=310152000").Length == 0, "Blocked quest cost has a diagnostic and no successful effect receipt");
+            foreach (var id in new[] { 21400002L, 21400003L, 21400004L }) economy.Grant(id, 1, "fixture:quest-cost", gm);
+            quests.Pump(city);
+            check(new[] { 21400001L, 21400002L, 21400003L, 21400004L }.All(id => economy.Stack(id) == 0) && db.Query("SELECT 1 FROM qy_quest_effect WHERE action=310152000").Length == 1, "Previously signalled action retries atomically when the missing costs arrive");
+        });
+        Scenario("owned-condition", (db, economy, quests) =>
+        {
+            Stage(db, quests, 1100206101); quests.Pump(city);
+            check(db.Query("SELECT 1 FROM offline_quest_action WHERE action=1100206101 AND progress=1").Length == 0, "Owned-character item predicate cannot be completed by a forged progress flag");
+            check(Report(quests, 1100206101).I("progress") == 0, "Unsatisfied ownership predicate remains waiting after a client report");
+            economy.Grant(11041004, 1, "fixture:owned-character", catalog.Enum("EnmItemReason", "ENM_ITEM_CHANGE_GM")); quests.Pump(city);
+            check(db.Query("SELECT 1 FROM offline_quest_action WHERE action=1100206101 AND progress=1").Length == 1, "Quest ownership predicates count the actual owned character rather than a removed voucher");
+        });
+        Scenario("level-condition", (db, economy, quests) =>
+        {
+            Stage(db, quests, 999890100); db.Execute("UPDATE qy_progression SET level=19"); quests.Pump(city);
+            check(db.Query("SELECT 1 FROM offline_quest_action WHERE action=999890100 AND progress=1").Length == 0, "Team level nineteen cannot satisfy the authored level-twenty gate");
+            db.Execute("UPDATE qy_progression SET level=20"); quests.Pump(city);
+            check(db.Query("SELECT 1 FROM offline_quest_action WHERE action=999890100 AND progress=1").Length == 1, "Actual persisted team level satisfies the authored gate");
+        });
+        Scenario("city-subquest", (db, economy, quests) =>
+        {
+            Stage(db, quests, 110010600);
+            check(Report(quests, 110010600).I("result") != 0 && quests.Data(1, 11000) == null, "City subquest cannot start from a different world");
+            quests.CurrentMap = storyCity;
+            check(Report(quests, 110010600, 0).I("progress") == 0 && quests.Data(1, 11000) == null, "Parent client action must signal before starting the authored subquest");
+            check(Report(quests, 110010600).I("progress") == 1 && quests.Data(1, 11000) is { Finished: false } child && child.Data.Child("current_step").I("step_id") == 1100100, "City parent starts the exact authored subquest and preserves its first cutscene step");
+            var before = quests.Data(1, 11000)!.Value.Data.Child("current_step").I("step_id"); Report(quests, 110010600); quests.Pump(storyCity);
+            check(quests.Data(1, 11000)!.Value.Data.Child("current_step").I("step_id") == before && db.Query("SELECT COUNT(*) AS n FROM offline_quest WHERE type=1 AND task=11000")[0].I("n") == 1, "Repeated parent signal cannot reset or fast-forward its child cutscene");
+            quests.CurrentMap = city; check(Report(quests, 110010600).I("progress") == 1, "Late duplicate action acknowledgement survives leaving the original world");
+        });
+        Scenario("cross-namespace-wait", (db, economy, quests) =>
+        {
+            var action = content.Actions.Values.Single(a => a.I("server_target_type") == 20 && a.Text("server_param1") == "9034" && a.Text("server_param2") == "2");
+            Stage(db, quests, action.I("ID")); quests.Pump(city);
+            check(db.Query("SELECT 1 FROM offline_quest_action WHERE action=$p0 AND progress=1", action.I("ID")).Length == 0, "Finished-subquest predicate waits for the declared namespace");
+            quests.Begin(2, 9034); db.Execute("UPDATE offline_quest SET finished=1 WHERE type=2 AND task=9034"); quests.Pump(city);
+            check(db.Query("SELECT 1 FROM offline_quest_action WHERE action=$p0 AND progress=1", action.I("ID")).Length == 1, "Type-one parent observes completion of the authored type-two child");
+        });
+        Scenario("unknown", (db, economy, quests) =>
+        {
+            Stage(db, quests, 7010000600); List<Message> diagnostics = []; quests.Diagnostic = (_, message) => diagnostics.Add(message); quests.Pump(city);
+            check(db.Query("SELECT 1 FROM offline_quest_action WHERE action=7010000600 AND progress=1").Length == 0 && diagnostics.Any(m => m.I("server_target_type") == 7), "Unknown server actions stay incomplete and publish an exact diagnostic");
+            var count = diagnostics.Count; quests.Pump(city); check(diagnostics.Count == count, "Unchanged pending action reasons do not flood the log");
+        });
+    }
+}
