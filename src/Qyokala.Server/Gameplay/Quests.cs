@@ -132,7 +132,7 @@ public sealed partial class Quests(Catalog catalog, ProfileStore db, Content con
     }
     public bool AuthorizesMapTravel(long sourceMap, long destination)
     {
-        if (!content.Maps.TryGetValue(sourceMap, out var source) || !content.AvailableMaps.Contains(destination)) return false;
+        if (!content.Maps.TryGetValue(sourceMap, out var source) || !content.Travel.LoadableMaps.Contains(destination)) return false;
         var expected = destination.ToString(System.Globalization.CultureInfo.InvariantCulture);
         foreach (var quest in db.Query("SELECT type,task,step FROM offline_quest WHERE role=$p0 AND activated=1 AND finished=0", role))
         {
@@ -255,7 +255,8 @@ public sealed partial class Quests(Catalog catalog, ProfileStore db, Content con
     private List<Envelope> Track(string name, Message request)
     {
         var t = request.Child("task"); var kind = t.I("task_type"); var task = t.I("task_id"); var world = request.I("world_map_id");
-        var known = content.Worlds.Keys.Concat(content.Worlds.Values.Select(w => w.I("BelongWorldID"))).Where(w => w != 0).ToHashSet();
+        var known = content.Worlds.Keys.Concat(content.Worlds.Values.Select(w => w.I("BelongWorldID")))
+            .Concat(content.Travel.LoadableMaps.Select(id => content.Maps[id].I("WorldID"))).Where(w => w != 0).ToHashSet();
         var valid = known.Contains(world) && Data(kind, task) is { Finished: false };
         if (valid)
         {
@@ -278,7 +279,7 @@ public sealed partial class Quests(Catalog catalog, ProfileStore db, Content con
             var existing = Data(kind, task); if (existing?.Finished == true) throw new ArgumentException("The quest has already finished; progress was preserved."); var data = Begin(kind, task);
             var destinations = (content.Step(kind, data.Child("current_step").I("step_id"))?.Numbers("actions") ?? []).Select(a => content.Action(kind, a)).Where(a => a?.I("server_target_type") == 4).Select(a => long.TryParse(a!.Text("server_param1"), out var n) ? n : 0).Where(n => n != 0).Distinct().ToArray();
             var note = "";
-            if (destinations.Length == 1 && content.AvailableMaps.Contains(destinations[0])) { db.SetSetting("quest_initial_map_" + role, Encoding.ASCII.GetBytes(destinations[0].ToString())); note = $" Log in again to load map {destinations[0]}."; }
+            if (destinations.Length == 1 && content.Travel.LoadableMaps.Contains(destinations[0])) { db.SetSetting("quest_initial_map_" + role, Encoding.ASCII.GetBytes(destinations[0].ToString())); note = $" Log in again to load map {destinations[0]}."; }
             return ($"Quest {task} is ready for testing.{note} Cutscenes require the original resources.", existing == null ? [Notification(data, "ETASK_ACTION_UPDATE_TYPE_NEW")] : []);
         }
         return ("/quest list | /quest start <id> [type] | /quest next <id> [type] (debug: skip a step)", []);

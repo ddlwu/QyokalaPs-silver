@@ -39,6 +39,7 @@ public sealed partial class Economy(Catalog catalog, ProfileStore db, Content co
         if (use == Effect("AddEquipment") || use == Effect("AddMotive")) return db.Query("SELECT COUNT(*) AS n FROM " + (use == Effect("AddEquipment") ? "qy_equipment" : "qy_motive") + " WHERE role=$p0 AND template=$p1", role, parameter)[0].I("n");
         if (content.Collectibles.CosmeticEffects.TryGetValue(use, out var cosmetic)) return HasUnlock(cosmetic, parameter) ? 1 : 0;
         if (use == Effect("AddCharacterSkin")) return HasUnlock("character_skin", parameter) ? 1 : 0;
+        if (use == Effect("AddVehicleSkin")) return HasUnlock("vehicle_skin", parameter) ? 1 : 0;
         if (use == Effect("AddStamina") && definition.Flag("AutoUse")) return Energy().I("stamina");
         if (use == Effect("ConvertFurniture")) return FurnitureCount(parameter);
         if (use == Effect("AddSilverCreature")) return db.Query("SELECT COUNT(*) AS n FROM qy_silver_creature WHERE role=$p0 AND template=$p1", role, parameter)[0].I("n");
@@ -127,6 +128,11 @@ public sealed partial class Economy(Catalog catalog, ProfileStore db, Content co
             if (!content.Collectibles.CharacterSkins.TryGetValue(d.Numbers("Param").FirstOrDefault(), out var skin) || skin.I("UnlockItemID") != item) { reason = "character skin mapping unavailable"; return false; }
             foreach (var extra in skin.Numbers("UnlockGainItems")) if (!Supports(content, extra, chain, depth + 1, out reason)) return false;
             return true;
+        }
+        if (use == Effect("AddVehicleSkin"))
+        {
+            if (content.WorldMechanics.VehicleSkins.TryGetValue(d.Numbers("Param").FirstOrDefault(), out var skin) && skin.I("GoodsId") == item) return true;
+            reason = "vehicle skin mapping unavailable"; return false;
         }
         if (!d.Flag("AutoUse") || use == 0 || use == Effect("AddTeamExp")) return true;
         if (use == Effect("AddCharacter") && content.Characters.TryGetValue(d.Numbers("Param").FirstOrDefault(), out var character))
@@ -300,6 +306,7 @@ public sealed partial class Economy(Catalog catalog, ProfileStore db, Content co
     }
     public List<Envelope>? Handle(string name, Message request)
     {
+        var vehicles = Vehicles(name, request); if (vehicles != null) return vehicles;
         var newbie = NewbieMenus(name, request); if (newbie != null) return newbie;
         var achievements = AchievementMenus(name, request); if (achievements != null) return achievements;
         var store = StoreMenus(name, request); if (store != null) return store;

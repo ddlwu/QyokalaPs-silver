@@ -4,14 +4,15 @@ The [gameplay systems continuation](GAMEPLAY-SYSTEMS.md) adds saved teams,
 talents/constellations, savepoints, selection boxes, stamina, static shops,
 activity milestones, sign-in rewards, weapon skins and a configurable
 [gacha engine with labelled local defaults](GACHA.md).
-Its [latest audit](content-coverage-systems-20261214.json) records 2,941
-grantable definitions and 544 gated definitions. Grant coverage is not
+Its [latest audit](content-coverage-world-20261215.json) records 2,945
+grantable definitions and 540 gated definitions. Grant coverage is not
 usable-effect coverage or proof of gameplay.
 
 The [main-menu audit](MENU-AUDIT.md) adds Phase Plan and achievement rewards,
 monotonic objective state, changed-progress notifications, static Store
 transactions and complete authored Detective Talents node snapshots. Unknown
-conditions and effects remain gated. Schema 6 adds objective state; no new
+conditions and effects remain gated. Schema 7 retains objective state and adds
+owned vehicle instances and compatible skin rewards; no new
 runtime language or database service is required.
 
 The [quest-action and collectible continuation](QUEST-ACTIONS.md) supersedes

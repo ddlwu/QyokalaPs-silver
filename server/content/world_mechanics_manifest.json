@@ -1,0 +1,19 @@
+{
+  "client_sha256": "a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45",
+  "world_mechanics_sha256": "0bd19336b5f67ff3ecef7dc7934209c87c4fd37fc2ba9187e6cbc5249e44e67c",
+  "sources": [
+    {
+      "source_json_sha256": "e5f616662194470541018af9fbc360219a036410bebfc606934a75bee4964655",
+      "rows": 1,
+      "table": "p_vehicletable"
+    },
+    {
+      "source_json_sha256": "7511c8e96e3ad1868b59f659a8b0978cda46a2cc322fd3db8fe3b14c1d0f0e3a",
+      "rows": 3,
+      "table": "p_vehicleskintable"
+    }
+  ],
+  "game_time_source_sha256": "3ac0d8e94b55cdb04d6670dd1c9199b00d0806f59a5396a9520b1c776d849cd7",
+  "weather_enum_source_sha256": "a35f154e20183c6241b94548863ef129ea00ac84ede383c1da917a2ada3567a7",
+  "scope": "Numeric build-matched environment and vehicle metadata. Vehicle ownership behavior derived from native item/vehicle contracts; runtime verification required."
+}

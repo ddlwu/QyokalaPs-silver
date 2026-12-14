@@ -6,7 +6,14 @@ The C# backend uses one **SQLite** file, defaulting to `server/state/offline.sql
 
 `Storage/ProfileStore.cs` opens a connection with `ForeignKeys=true`, a five-second timeout, and pooling disabled. The gate serializes access through `ProfileStore.Sync`. Queries return snapshots and close readers; SQL uses parameters such as `$p0` and `$p1`.
 
-The idempotent schema is in `server/schema.sql`. Saves with `PRAGMA user_version=0` through `5` are accepted and upgraded transactionally to schema version `6`. Versions above `6` are rejected. Older backend builds reject the newer version, preventing silent reuse of incompatible inventory semantics. Keep a backup before upgrading or downgrading.
+The local save uses SQLite WAL mode with `synchronous=FULL`. A passive reader
+can retain a consistent snapshot while gameplay commits newer data. This
+prevents a diagnostic read from holding the writer behind a rollback-journal
+read lock. WAL mode must be supported by the chosen local save location.
+Use the `db backup` command or SQLite's backup API for a live save; copying
+only the `.sqlite3` file can omit committed pages still in its `-wal` file.
+
+The idempotent schema is in `server/schema.sql`. Saves with `PRAGMA user_version=0` through `6` are accepted and upgraded transactionally to schema version `7`. Versions above `7` are rejected. Older backend builds reject the newer version, preventing silent reuse of incompatible inventory semantics. Keep a backup before upgrading or downgrading.
 
 Transactions use nested savepoints through `ProfileStore.Atomic`. Application requests are wrapped in transactions. Settings are validated after merging; failures roll back both values and versions.
 
@@ -27,6 +34,7 @@ Persistent handlers use the same `ProfileStore` instance, include the role in th
 | --- | --- |
 | `qy_player` | Local role, name, and last map. |
 | `qy_character` | Character instances, role, content ID, and level. |
+| `qy_vehicle` | Owned vehicle instances, unique per role/template. |
 | `qy_team` | `msg.TeamData` protobuf BLOB and active slot. |
 | `qy_setting_version`, `qy_setting_module` | Settings versions per role/module. |
 | `qy_setting_entry`, `qy_custom_setting` | BLOB values and custom-setting versions. |
@@ -47,6 +55,13 @@ Persistent handlers use the same `ProfileStore` instance, include the role in th
 | `local_role` | Compatibility table for the older account application. |
 
 Role `1337`, teams, and slots follow a single-local-profile policy. Content IDs come from the build catalog. A login name is not a multiplayer account. New profiles create the level-1 male protagonist and opening quest; existing profiles are not reset. Team BLOBs are decoded with the build descriptors, not treated as JSON.
+
+Schema 7 adds `qy_vehicle`. Vehicle skins use `qy_unlock` kind `vehicle_skin`;
+`vehicle_equipped_<role>` validates the selected owned instance and skin.
+Bounded `world_clock_<role>` stores environment time, weather, lock and clock
+anchors. `parallel_return_<role>` retains the exact main-world/parallel-map
+pair and native return-position mode across interrupted loading. These settings
+live in `local_feature_setting`; they do not contain account credentials.
 
 Schema 6 adds objective state without resetting existing profiles. Reward
 claims use `qy_unlock` kinds `newbie_claim`, `newbie_stage_claim`,

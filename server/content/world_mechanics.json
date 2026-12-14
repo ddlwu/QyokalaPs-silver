@@ -1,0 +1,179 @@
+{
+  "client_sha256": "a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45",
+  "game_time_rate": 15.0,
+  "weather_types": {
+    "Sunny": 1,
+    "Rainy": 2,
+    "AfterRain": 3,
+    "Foggy": 4
+  },
+  "verified_story_levels": [
+    {
+      "level_path": "/Game/Maps/WC/QuestMain/dun_crematorium01_PV1_0.dun_crematorium01_PV1_0",
+      "story_map_ids": [
+        901001001001
+      ],
+      "sources": [
+        {
+          "archive": "pakchunk50-MapsWC-WindowsClient.utoc",
+          "toc_sha256": "c8c117a7e10270ef454bbbf2ce2f6a42679019d66b51a1181f52377d9142f578",
+          "directory_verified": true,
+          "payload_read": false,
+          "entry": "../../../SilverPalace/Content/Maps/WC/QuestMain/dun_crematorium01_PV1_0.umap"
+        }
+      ]
+    },
+    {
+      "level_path": "/Game/Maps/WC/Dungeon/Dun_Cemetery_P.Dun_Cemetery_P",
+      "story_map_ids": [
+        215001001001,
+        305001001001
+      ],
+      "sources": [
+        {
+          "archive": "pakchunk50-MapsWC-WindowsClient.utoc",
+          "toc_sha256": "c8c117a7e10270ef454bbbf2ce2f6a42679019d66b51a1181f52377d9142f578",
+          "directory_verified": true,
+          "payload_read": false,
+          "entry": "../../../SilverPalace/Content/Maps/WC/Dungeon/Dun_Cemetery_P.umap"
+        }
+      ]
+    },
+    {
+      "level_path": "/Game/Maps/WC/Dungeon/Dun_NobleManoir_P.Dun_NobleManoir_P",
+      "story_map_ids": [
+        272001001001
+      ],
+      "sources": [
+        {
+          "archive": "pakchunk50-MapsWC-WindowsClient.utoc",
+          "toc_sha256": "c8c117a7e10270ef454bbbf2ce2f6a42679019d66b51a1181f52377d9142f578",
+          "directory_verified": true,
+          "payload_read": false,
+          "entry": "../../../SilverPalace/Content/Maps/WC/Dungeon/Dun_NobleManoir_P.umap"
+        }
+      ]
+    },
+    {
+      "level_path": "/Game/Maps/WC/Dungeon/Dun_ResearchLab_P.Dun_ResearchLab_P",
+      "story_map_ids": [
+        228001001001
+      ],
+      "sources": [
+        {
+          "archive": "pakchunk50-MapsWC-WindowsClient.utoc",
+          "toc_sha256": "c8c117a7e10270ef454bbbf2ce2f6a42679019d66b51a1181f52377d9142f578",
+          "directory_verified": true,
+          "payload_read": false,
+          "entry": "../../../SilverPalace/Content/Maps/WC/Dungeon/Dun_ResearchLab_P.umap"
+        }
+      ]
+    },
+    {
+      "level_path": "/Game/Maps/WC/Dungeon/Dun_LightFactory_P.Dun_LightFactory_P",
+      "story_map_ids": [
+        217001001001
+      ],
+      "sources": [
+        {
+          "archive": "pakchunk50-MapsWC-WindowsClient.utoc",
+          "toc_sha256": "c8c117a7e10270ef454bbbf2ce2f6a42679019d66b51a1181f52377d9142f578",
+          "directory_verified": true,
+          "payload_read": false,
+          "entry": "../../../SilverPalace/Content/Maps/WC/Dungeon/Dun_LightFactory_P.umap"
+        }
+      ]
+    },
+    {
+      "level_path": "/Game/Maps/WC/Dungeon/Dun_DarkFactory_P.Dun_DarkFactory_P",
+      "story_map_ids": [
+        218001001001
+      ],
+      "sources": [
+        {
+          "archive": "pakchunk50-MapsWC-WindowsClient.utoc",
+          "toc_sha256": "c8c117a7e10270ef454bbbf2ce2f6a42679019d66b51a1181f52377d9142f578",
+          "directory_verified": true,
+          "payload_read": false,
+          "entry": "../../../SilverPalace/Content/Maps/WC/Dungeon/Dun_DarkFactory_P.umap"
+        }
+      ]
+    },
+    {
+      "level_path": "/Game/Maps/WC/Dungeon/Dun_Train_Main_P.Dun_Train_Main_P",
+      "story_map_ids": [
+        222001001001
+      ],
+      "sources": [
+        {
+          "archive": "pakchunk50-MapsWC-WindowsClient.utoc",
+          "toc_sha256": "c8c117a7e10270ef454bbbf2ce2f6a42679019d66b51a1181f52377d9142f578",
+          "directory_verified": true,
+          "payload_read": false,
+          "entry": "../../../SilverPalace/Content/Maps/WC/Dungeon/Dun_Train_Main_P.umap"
+        }
+      ]
+    },
+    {
+      "level_path": "/Game/Maps/WC/Dungeon/Dun_STATS_P.Dun_STATS_P",
+      "story_map_ids": [
+        207001001001
+      ],
+      "sources": [
+        {
+          "archive": "pakchunk50-MapsWC-WindowsClient.utoc",
+          "toc_sha256": "c8c117a7e10270ef454bbbf2ce2f6a42679019d66b51a1181f52377d9142f578",
+          "directory_verified": true,
+          "payload_read": false,
+          "entry": "../../../SilverPalace/Content/Maps/WC/Dungeon/Dun_STATS_P.umap"
+        }
+      ]
+    },
+    {
+      "level_path": "/Game/Maps/WC/MindPalace/MindPalaceFinal_P.MindPalaceFinal_P",
+      "story_map_ids": [
+        212001001001,
+        214001001001,
+        259001001001,
+        261001001001
+      ],
+      "sources": [
+        {
+          "archive": "pakchunk50-MapsWC-WindowsClient.utoc",
+          "toc_sha256": "c8c117a7e10270ef454bbbf2ce2f6a42679019d66b51a1181f52377d9142f578",
+          "directory_verified": true,
+          "payload_read": false,
+          "entry": "../../../SilverPalace/Content/Maps/WC/MindPalace/MindPalaceFinal_P.umap"
+        }
+      ]
+    }
+  ],
+  "tables": {
+    "p_vehicletable": [
+      {
+        "ID": 1001,
+        "PawnID": 110001
+      }
+    ],
+    "p_vehicleskintable": [
+      {
+        "ID": 201001001,
+        "VehicleType": 1001,
+        "CharaterSkinPawnID": 999,
+        "GoodsId": 22300001
+      },
+      {
+        "ID": 201001002,
+        "VehicleType": 1001,
+        "CharaterSkinPawnID": 110001002,
+        "GoodsId": 22300002
+      },
+      {
+        "ID": 201001003,
+        "VehicleType": 1001,
+        "CharaterSkinPawnID": 110001003,
+        "GoodsId": 22300003
+      }
+    ]
+  }
+}

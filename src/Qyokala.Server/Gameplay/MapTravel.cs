@@ -21,7 +21,7 @@ public sealed partial class GameApplication
         if (parts.Length != 2 || !long.TryParse(parts[0], NumberStyles.None, CultureInfo.InvariantCulture, out var source) ||
             !long.TryParse(parts[1], NumberStyles.None, CultureInfo.InvariantCulture, out var target) || source != committedMap || source == target ||
             !content.Travel.LoadableMaps.Contains(target) ||
-            !(Quests.AuthorizesMapTravel(source, target) || MapUnlocked(target) || MapWorld(source) == MapWorld(target) && ValidStoredPoint(target))) throw new ProtocolException("Stored map-travel intent no longer matches an authorized destination");
+            !(Quests.AuthorizesMapTravel(source, target) || IsParallelReturn(source, target) || MapUnlocked(target) || MapWorld(source) == MapWorld(target) && ValidStoredPoint(target))) throw new ProtocolException("Stored map-travel intent no longer matches an authorized destination");
         departedMap = source;
         Diagnose("MAP_TRAVEL_RESUMED", Of(("source_map_id", source), ("destination_map_id", target)));
         return target;
@@ -38,6 +38,8 @@ public sealed partial class GameApplication
         if (request.I("role_id") != Role) return [R(response, ("result", Invalid))];
         if (name == "CS_ENTER_MAP")
         {
+            var mode = request.I("map_type"); var returnMode = request.I("next_return_pos");
+            if (!content.Maps.TryGetValue(target, out var targetMap) || mode != 0 && mode != targetMap.I("WorldType") || !ValidReturnMode(returnMode)) return RejectMapTravel(response, target, "Map or return-position type is incompatible with the destination");
             var roleEntry = phase == "role";
             if (phase is not ("role" or "entered" or "map_ready")) return RejectMapTravel(response, target, "Map entry is outside its session phase");
             var teleport = request.I("teleport_id"); var savepoint = request.I("savepoint_id");
@@ -49,11 +51,12 @@ public sealed partial class GameApplication
             if (phase == "entered" && battles.Count != 0) return RejectMapTravel(response, target, "Map entry is unavailable during a registered battle");
             if (target != map)
             {
-                if (phase != "entered" || !explicitPoint && !Quests.AuthorizesMapTravel(map, target) && !MapUnlocked(target))
+                if (phase != "entered" || !explicitPoint && !Quests.AuthorizesMapTravel(map, target) && !IsParallelReturn(map, target) && !MapUnlocked(target))
                     return RejectMapTravel(response, target, "Destination needs an authored story transition, unlocked native point, or local admin map unlock");
                 if (explicitPoint && MapWorld(target) != MapWorld(map) && !MapUnlocked(target) && !Quests.AuthorizesMapTravel(map, target))
                     return RejectMapTravel(response, target, "A cross-world point still requires story access or a local admin map unlock");
                 departedMap = map;
+                RememberParallelEntry(map, target, request);
                 if (!explicitPoint) PreserveStoryPosition(map, target);
                 db.SetSetting(PendingTravelKey, Encoding.ASCII.GetBytes(map.ToString(CultureInfo.InvariantCulture) + ":" + target.ToString(CultureInfo.InvariantCulture)));
                 map = target;
@@ -62,7 +65,7 @@ public sealed partial class GameApplication
             if (phase == "entered" || explicitPoint) SelectEntryPoint(map, teleport, savepoint);
             phase = "map_ready";
             var ready = R("SC_MAP_READY_NTF", ("map_id", map), ("born_pos_type", E("EnmBornPosType", "ENM_BORN_DEFAULT_POS")));
-            var accepted = R(response, ("result", 0), ("role_id", Role), ("map_id", map), ("map_info", new Message()));
+            var accepted = R(response, ("result", 0), ("role_id", Role), ("map_id", map), ("map_info", worldClock.MapInfo()));
             return departedMap != null && !roleEntry ? [accepted, ready] : [ready, accepted];
         }
         var duplicate = phase == "entered" && completedEntryMap == target;
@@ -95,11 +98,12 @@ public sealed partial class GameApplication
             completedEntryMap = map; settleMapArrival = !changedMap;
         }
         phase = "entered";
+        CompleteParallelReturn(map, false);
         arrivedQuests.AddRange(Quests.SettleRewards());
         var player = db.Query("SELECT name,second_name FROM qy_player WHERE id=$p0", Role)[0];
         var reply = R(response, ("result", 0), ("role_id", Role), ("map_id", map), ("born_pos_type", E("EnmBornPosType", "ENM_BORN_DEFAULT_POS")),
             ("role_info", Of(("base_info", Of(("role_id", Role), ("role_name", player.Bytes("name")), ("second_role_name", player.Bytes("second_name")),
-                ("gender", E("EnmGender", "ENM_GENDER_MALE")), ("role_name_inited", true), ("level_data", economy.LevelData()), ("money", economy.Wallet()), ("player_attr", economy.PlayerAttributes()))), ("map_info", new Message()), ("global_conf", economy.EnergyConfig()))),
+                ("gender", E("EnmGender", "ENM_GENDER_MALE")), ("role_name_inited", true), ("level_data", economy.LevelData()), ("money", economy.Wallet()), ("player_attr", economy.PlayerAttributes()))), ("map_info", worldClock.MapInfo()), ("global_conf", economy.EnergyConfig()))),
             ("task_data", Quests.TaskData()));
         return [reply, .. changedTeam, .. arrivedQuests];
     }

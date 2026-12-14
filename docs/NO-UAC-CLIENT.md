@@ -28,13 +28,20 @@ installed cache. The game subsequently terminated with exit code 999 before
 login.
 
 The connection DLL now redirects a bounded set of per-user paths in that
-process: SDK Data, Config, LocalCache, Logs, crash/temporary folders, numeric
+process: the full `HeSDKGlobal` user-data root, Config, LocalCache, Logs, crash/temporary folders, numeric
 `webcache_*` folders, the exact `Binaries/Win64/debug.log` file, and the observed
 `SilverPalace_PCD3D_SM6.upipelinecache`/`.upipelinecache.jnl` cache files. The targets
 are inside the chosen private directory. Resource paths under Content/Paks,
 Saved/Paks and PersistentDownloadDir/Paks retain their installed locations.
 The routing uses Win32 file-operation hooks; it does not change ACLs, system
 security settings, hosts, the official executable, or resource payloads.
+
+The SDK also writes `HeSDKGlobal/DcData.json.tmp` outside its `Data` child.
+Routing only `Data` left this atomic-save operation at the protected install
+path. The adapter now routes the entire bounded SDK root, including temporary
+files and rename/delete destinations. Tests exercise a real temporary-file
+write, atomic rename and deletion while checking that the original paths
+remain untouched. It does not copy an official account database.
 
 A fresh local launcher handoff contains local placeholder identity data and
 the installed SDK location. Official account tickets are not read or copied.

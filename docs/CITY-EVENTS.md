@@ -38,14 +38,15 @@ conversion rate. A failed grant rolls back every asset and receipt from
 that claim. `SIGNIN_REWARD_COMPLETED` and `SIGNIN_REWARD_REJECTED` identify
 the activity, result and failure reason without recording account secrets.
 
-**Remaining limitation:** activity 1001 day 7 grants vehicle skin item
-22300002 (`AddVehicleSkin`), whose use behavior is not implemented. That
-claim receives an explicit unavailable result. Accumulated claims including
-that day also roll back; the server does not substitute a different reward
-or falsely record it as delivered. Activity 1019 has ticket-only rewards.
+Activity 1001 day 7 grants vehicle skin item 22300002 (`AddVehicleSkin`).
+The vehicle handler now creates the owned vehicle instance and unlocks its
+authored skin. Accumulated claims including this day pass reward, rollback
+and retry checks; riding and selection still need live validation.
+Activity 1019 has ticket-only rewards. See [vehicles](WORLD-MECHANICS.md).
 
 Attendance is stored in bounded per-role `local_feature_setting` records;
-claimed days use `qy_unlock` kinds `signin_<activity>`. Schema 6 is retained.
+claimed days use `qy_unlock` kinds `signin_<activity>`. Schema 7 adds vehicle
+instances; older objective and sign-in state is preserved.
 
 ## Agenda and Abyss
 

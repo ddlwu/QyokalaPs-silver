@@ -38,6 +38,7 @@ public sealed partial class Economy
                 else if (use == Effect("AddMotive")) amount = motives.Add(parameter) ? 1 : 0;
                 else if (content.Collectibles.CosmeticEffects.TryGetValue(use, out var cosmetic)) amount = HasUnlock(cosmetic, parameter) ? 0 : 1;
                 else if (use == Effect("AddCharacterSkin")) amount = HasUnlock("character_skin", parameter) ? 0 : 1;
+                else if (use == Effect("AddVehicleSkin")) amount = HasUnlock("vehicle_skin", parameter) ? 0 : 1;
                 else if (use == Effect("OpenBookUI") && content.Collectibles.BookItems.Contains(id)) amount = Stack(id) == 0 ? 1 : 0;
                 else if (use == Effect("ConvertFurniture")) amount = FurnitureCount(parameter) == 0 ? 1 : 0;
                 else if (use == Effect("AddSilverCreature")) amount = OwnedQuantity(id) == 0 ? 1 : 0;
@@ -85,7 +86,7 @@ public sealed partial class Economy
                 BulkGrantCategory.Characters => use == Effect("AddCharacter") && definition.Flag("AutoUse"),
                 BulkGrantCategory.Weapons => use == Effect("AddEquipment") || use == Effect("AddMotive"),
                 BulkGrantCategory.Currency => Definitions.CurrencyItems.ContainsKey(id),
-                BulkGrantCategory.Costumes => use == Effect("AddCharacterSkin"),
+                BulkGrantCategory.Costumes => use == Effect("AddCharacterSkin") || use == Effect("AddVehicleSkin"),
                 _ => false
             };
         }

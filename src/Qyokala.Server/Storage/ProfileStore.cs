@@ -5,7 +5,7 @@ namespace Qyokala.Server.Storage;
 
 public sealed class ProfileStore : IDisposable
 {
-    public const int SchemaVersion = 6;
+    public const int SchemaVersion = 7;
     private readonly SqliteConnection connection;
     private int savepoint;
     public object Sync { get; } = new();
@@ -18,6 +18,8 @@ public sealed class ProfileStore : IDisposable
         try
         {
             if (Query("PRAGMA user_version")[0].I("user_version") > SchemaVersion) throw new ProtocolException("Database schema is newer than this server");
+            if (!string.Equals(Query("PRAGMA journal_mode=WAL")[0].Text("journal_mode"), "wal", StringComparison.OrdinalIgnoreCase)) throw new ProtocolException("SQLite WAL mode is unavailable for this save location");
+            Execute("PRAGMA synchronous=FULL");
             Atomic(() => { Execute(File.ReadAllText(schemaPath)); Execute("PRAGMA user_version=" + SchemaVersion); });
         }
         catch { connection.Dispose(); throw; }

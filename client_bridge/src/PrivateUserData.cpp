@@ -21,11 +21,12 @@ PrivateUserData::PrivateUserData(const std::filesystem::path& install, const std
     const auto game_root = std::filesystem::canonical(install);
     const auto user_root = std::filesystem::canonical(user_directory);
     if (Within(Normalize(user_root.wstring()), Normalize(game_root.wstring()))) throw std::runtime_error("Private SDK data directory must be outside the official installation");
-    const auto target = user_root / L"Saved" / L"HeSDKGlobal" / L"Data";
-    std::filesystem::create_directories(target);
+    const auto target = user_root / L"Saved" / L"HeSDKGlobal";
+    std::filesystem::create_directories(target / L"Data");
     const auto resolved = std::filesystem::canonical(target);
     if (!Within(Normalize(resolved.wstring()), Normalize(user_root.wstring()))) throw std::runtime_error("Private SDK data target resolves outside its user-data directory");
-    source_ = Normalize((game_root / L"SilverPalace" / L"Saved" / L"HeSDKGlobal" / L"Data").wstring());
+    if (!Within(Normalize(std::filesystem::canonical(target / L"Data").wstring()), Normalize(user_root.wstring()))) throw std::runtime_error("Private SDK Data directory resolves outside its user-data directory");
+    source_ = Normalize((game_root / L"SilverPalace" / L"Saved" / L"HeSDKGlobal").wstring());
     destination_ = Normalize(resolved.wstring());
     saved_source_ = Normalize((game_root / L"SilverPalace/Saved").wstring());
     saved_destination_ = Normalize((user_root / L"Saved").wstring());
@@ -59,6 +60,6 @@ void ConfigurePrivateUserData() {
     if (length >= directory.size()) throw std::runtime_error("Private user-data environment path exceeds bound");
     const auto install = ModulePath(nullptr).parent_path().parent_path().parent_path().parent_path();
     routing = PrivateUserData(install, directory.data());
-    Log("PRIVATE_SDK_DATA_READY", "SDK Data access routes to a separate user-owned directory; existing account data not copied");
+    Log("PRIVATE_SDK_DATA_READY", "SDK root, Data and atomic-save temporary files route to a separate user-owned directory; existing account data not copied");
 }
 }

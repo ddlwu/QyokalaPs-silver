@@ -18,6 +18,7 @@ public sealed partial class GameApplication
     private readonly Gacha gacha;
     private readonly CityActivities cityActivities;
     private readonly AbyssAgenda abyssAgenda;
+    private readonly WorldClock worldClock;
     private readonly Startup startup;
     private readonly Social social;
     private readonly Economy economy;
@@ -41,6 +42,7 @@ public sealed partial class GameApplication
         state = new(db); economy = new(catalog, db, content, Role); Quests = new(catalog, db, content, Role, economy); Position = new(db, content, Role); startup = new(catalog, db, content, Role); social = new(catalog, state, Quests, economy, Role);
         gacha = new(catalog, db, content, economy, Role, diagnostic: Diagnose);
         cityActivities = new(catalog, db, content, economy, Role, diagnostic: Diagnose); abyssAgenda = new(catalog, content);
+        worldClock = new(catalog, db, content, Role, () => phase == "entered" ? map : null, diagnostic: Diagnose);
         Quests.Diagnostic = Diagnose;
         rookieGuides = new(catalog, db, content, Role);
         map = content.Profile.I("initial_map_id");
@@ -79,7 +81,7 @@ public sealed partial class GameApplication
             {
                 settleMapArrival = false;
                 Quests.CurrentMap = phase == "entered" ? map : null;
-                replies = Quests.Handle(name, request) ?? rookieGuides.Handle(name, request) ?? economy.Handle(name, request) ?? cityActivities.Handle(name, request) ?? abyssAgenda.Handle(name, request) ?? social.Handle(name, request) ?? gacha.Handle(name, request) ?? Battle(name, request) ?? TeamTransition(name, request) ?? RegularTeams(name, request) ?? Savepoints(name, request) ?? FastTravel(name, request) ?? PatrolMonsters(name, request) ?? Features(name, request) ?? World(name, request);
+                replies = Quests.Handle(name, request) ?? rookieGuides.Handle(name, request) ?? economy.Handle(name, request) ?? worldClock.Handle(name, request) ?? cityActivities.Handle(name, request) ?? abyssAgenda.Handle(name, request) ?? social.Handle(name, request) ?? gacha.Handle(name, request) ?? Battle(name, request) ?? TeamTransition(name, request) ?? RegularTeams(name, request) ?? Savepoints(name, request) ?? FastTravel(name, request) ?? PatrolMonsters(name, request) ?? Features(name, request) ?? World(name, request);
                 if (name == "CS_LOCATION_SYNC") { if (phase == "entered") RecordLocation(request); replies = []; }
                 if (replies == null) return;
                 if (phase == "entered") replies.AddRange(Quests.Pump(map));
@@ -102,17 +104,20 @@ public sealed partial class GameApplication
             }); return replies;
         }
     }
-    public void UdpLocation(Envelope envelope)
+    public bool UdpLocation(Envelope envelope)
     {
         if (!envelope.Header.TryGetValue(1, out var version) || version != 1 || envelope.Command != catalog.Ids["CS_LOCATION_SYNC"]) throw new ProtocolException("Unsupported UDP application envelope");
         lock (db.Sync)
         {
             if (phase != "entered") throw new ProtocolException("World entry required for location");
-            db.Atomic(() => RecordLocation(catalog.Decode(envelope)));
+            var persisted = false;
+            db.Atomic(() => persisted = RecordLocation(catalog.Decode(envelope)));
+            return persisted;
         }
     }
     private long SelectedMap()
     {
+        _ = ParallelContext();
         var raw = db.Setting("quest_initial_map_" + Role); var saved = db.Query("SELECT map FROM qy_player WHERE id=$p0", Role).FirstOrDefault() ?? throw new ProtocolException("Stored world profile unavailable");
         var pending = PendingTravelDestination(saved.I("map"));
         if (pending != null) return pending.Value;
@@ -190,12 +195,12 @@ public sealed partial class GameApplication
         var name = catalog.Commands[reply.Command].Name;
         if (name is not ("SC_ROLE_LOGIN" or "SC_MAP_READY_NTF" or "SC_ENTER_MAP" or "SC_FIN_ENTER_MAP")) return reply;
         var m = catalog.Decode(reply); if (m.I("result") != 0) return reply; var type = catalog.Type(reply.Command); var target = map; m["map_id"] = target;
-        foreach (var field in new[] { "world_map_id", "current_savepoint", "savepoint_id", "teleport_id" }) if (catalog.Has(type, field)) m[field] = field switch { "world_map_id" => target, "current_savepoint" => entrySavepoint > 0 ? entrySavepoint : CurrentSavepoint(), "savepoint_id" => entrySavepoint, "teleport_id" => entryTeleport, _ => 0L };
+        foreach (var field in new[] { "world_map_id", "current_savepoint", "savepoint_id", "teleport_id" }) if (catalog.Has(type, field)) m[field] = field switch { "world_map_id" => MainWorldMap(target), "current_savepoint" => entrySavepoint > 0 ? entrySavepoint : CurrentSavepoint(), "savepoint_id" => entrySavepoint, "teleport_id" => entryTeleport, _ => 0L };
         if (catalog.Has(type, "unlocked_savepoints")) m["unlocked_savepoints"] = UnlockedSavepoints().Cast<object>().ToArray();
         if (catalog.Has(type, "unlocked_teleport_id_list")) m["unlocked_teleport_id_list"] = UnlockedTeleports().Cast<object>().ToArray();
         if (catalog.Has(type, "born_pos_type"))
         {
-            m["born_pos_type"] = E("EnmBornPosType", "ENM_BORN_DEFAULT_POS"); var position = Position.Position(target);
+            m["born_pos_type"] = E("EnmBornPosType", "ENM_BORN_DEFAULT_POS"); var position = SuppressReturnPosition(target) ? null : Position.Position(target);
             if (entryTeleport > 0) m["born_pos_type"] = E("EnmBornPosType", "ENM_BORN_TELEPORT");
             else if (entrySavepoint > 0) m["born_pos_type"] = E("EnmBornPosType", "ENM_BORN_SAVE_POINT");
             else if (position != null)

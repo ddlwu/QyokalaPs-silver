@@ -68,6 +68,7 @@ internal static class FastTravelChecks
         var stale = location.Copy(); stale["x"] = stale.I("x") + 100_000;
         var beforeStale = Positions(); app.UdpLocation(Request("CS_LOCATION_SYNC", Of(("map_id", city), ("location", stale))));
         check(Positions() == beforeStale && events.Any(e => e.Kind == "MAP_STALE_POSITION_IGNORED"), "A delayed pre-teleport UDP location cannot replace the pending arrival");
+        check(!app.UdpLocation(Request("CS_LOCATION_SYNC", Of(("map_id", 100001001002L), ("location", stale)))) && Positions() == beforeStale, "The arrival guard also ignores delayed packets reported under an accepted subregion alias");
         Call("CS_LOCATION_SYNC", Of(("map_id", city), ("location", location)));
         check(db.Setting("map_entry_point_1337").Length == 0 && app.Position.Position(city)!.Child("position").I("x") == location.I("x"), "A nearby arrival confirms the spawn and clears its persistent point intent");
         var savepoint = content.Systems.Savepoints.Values.First(p => p.I("MapID") == city); var saveId = savepoint.I("ID");

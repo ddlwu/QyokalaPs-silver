@@ -47,20 +47,22 @@ public sealed partial class GameApplication
         entryTeleport = 0; entrySavepoint = 0;
         db.Execute("DELETE FROM local_feature_setting WHERE name=$p0", EntryPointKey);
     }
-    private void RecordLocation(Message request)
+    private bool RecordLocation(Message request)
     {
         if (entryTeleport > 0 || entrySavepoint > 0)
         {
             var point = entryTeleport > 0 ? content.Travel.Teleports[entryTeleport] : content.Systems.Savepoints[entrySavepoint];
             var target = SystemsContent.Vector(point); var loc = request.Child("location");
-            if (request.I("map_id") == map && new[] { "x", "y", "z" }.Select((axis, i) => Math.Pow(loc.I(axis) - target[i], 2)).Sum() > (double)PointArrivalRadiusCm * PointArrivalRadiusCm)
+            if (Position.AcceptsMap(request.I("map_id")) && new[] { "x", "y", "z" }.Select((axis, i) => Math.Pow(loc.I(axis) - target[i], 2)).Sum() > (double)PointArrivalRadiusCm * PointArrivalRadiusCm)
             {
                 if (!loggedStaleSpawnPosition) Diagnose("MAP_STALE_POSITION_IGNORED", Of(("teleport_id", entryTeleport), ("savepoint_id", entrySavepoint), ("location", loc.Copy())));
-                loggedStaleSpawnPosition = true; return;
+                loggedStaleSpawnPosition = true; return false;
             }
         }
         Position.Sync(request);
+        CompleteParallelReturn(map, true);
         if (entryTeleport > 0 || entrySavepoint > 0) ClearEntryPoint();
+        return true;
     }
     private void PreserveStoryPosition(long source, long target)
     {

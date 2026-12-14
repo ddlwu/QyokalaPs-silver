@@ -38,7 +38,7 @@ internal static class ResponseFlowChecks
         Call("CS_FIN_ENTER_MAP", Of(("role_id", GameApplication.Role), ("map_id", map)));
         var before = JsonSerializer.Serialize(db.Query("SELECT * FROM offline_quest ORDER BY type,task"));
         var wallet = JsonSerializer.Serialize(new Economy(catalog, db, content, GameApplication.Role).Wallet());
-        foreach (var name in new[] { "CS_REQ_ABYSS_ENTER", "CS_REQ_ABYSS_ENTER_ALREADY", "CS_REQ_ABYSS_FINISH", "CS_REQ_ABYSS_PROGRESS_UPDATE", "CS_REQ_ABYSS_STAR_AWARD", "CS_HOUSE_INFO_REQ", "CS_HOUSE_SHOP_INFO_REQ", "CS_HOUSE_BUTLER_INFO_REQ", "CS_HOUSE_INTERIOR_DATA_REQ", "CS_BATTLE_PASS_DATA", "CS_NEWSPAPER_PUBLISH_REQ", "CS_VEHICLE_CHANGE_REQ", "CS_WANTED_ADVENTURE_REQ" })
+        foreach (var name in new[] { "CS_REQ_ABYSS_ENTER", "CS_REQ_ABYSS_ENTER_ALREADY", "CS_REQ_ABYSS_FINISH", "CS_REQ_ABYSS_PROGRESS_UPDATE", "CS_REQ_ABYSS_STAR_AWARD", "CS_HOUSE_INFO_REQ", "CS_HOUSE_SHOP_INFO_REQ", "CS_HOUSE_BUTLER_INFO_REQ", "CS_HOUSE_INTERIOR_DATA_REQ", "CS_BATTLE_PASS_DATA", "CS_NEWSPAPER_PUBLISH_REQ", "CS_WANTED_ADVENTURE_REQ" })
         {
             var result = Call(name, new())!; var pair = catalog.Responses.Pairs[name];
             var legacyRead = content.Contracts.Child("reads").ContainsKey(name) || content.Contracts.Child("pairs").ContainsKey(name);

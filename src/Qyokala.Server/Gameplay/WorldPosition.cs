@@ -8,11 +8,23 @@ public sealed class WorldPosition(ProfileStore db, Content content, long role)
 {
     public const long Limit = 10_000_000; // Server resource bound, UE centimeters, Z up.
     public long? CurrentMap { get; set; }
+    public bool AcceptsMap(long reported)
+    {
+        if (CurrentMap == null || !content.Maps.TryGetValue(CurrentMap.Value, out var current) || !content.Maps.TryGetValue(reported, out var incoming)) return false;
+        if (reported == CurrentMap) return true;
+        return content.Travel.LoadableMaps.Contains(reported) && current.I("WorldID") > 0 && current.I("WorldID") == incoming.I("WorldID") &&
+            current.Text("LevelPath").Length != 0 && current.Text("LevelPath") == incoming.Text("LevelPath") &&
+            !incoming.Flag("bClientOnly") && incoming.Flag("bManipulateRole");
+    }
     public void Sync(Message request)
     {
         var map = request.I("map_id");
-        if (CurrentMap == null || map != CurrentMap || !content.Maps.ContainsKey(map) || !request.ContainsKey("location")) throw new ProtocolException("Position sync differs from authenticated map");
-        Store(map, request.Child("location"));
+        if (!AcceptsMap(map) || !request.ContainsKey("location")) throw new ProtocolException($"Position sync map {map} differs from authenticated map {CurrentMap}, world or level, or lacks its location");
+        db.Atomic(() =>
+        {
+            Store(CurrentMap!.Value, request.Child("location"));
+            if (map != CurrentMap.Value) Store(map, request.Child("location"));
+        });
     }
     public void Store(long map, Message location)
     {

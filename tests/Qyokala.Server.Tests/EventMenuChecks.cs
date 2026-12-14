@@ -55,10 +55,16 @@ internal static class EventMenuChecks
             var state = catalog.Decode(events.Handle("CS_SIGNIN_ACTIVITY_DATA", Of(("activity_id", 1001)))![0]).Child("activity_data");
             check(state.Rows("signin_datas").Count(d => d.Flag("has_claimed")) == 2 && state.Rows("signin_datas").Count(d => d.Flag("is_signed_in")) == 3, "Sign-in attendance and separate reward receipts survive database reopen");
             now = now.AddDays(10);
-            for (var day = 4; day <= 7; day++) { events.Handle("CS_SIGNIN_ACTIVITY_DATA", Of(("activity_id", 1001))); now = now.AddDays(1); }
+            for (var day = 4; day <= 7; day++) { events.Handle("CS_SIGNIN_ACTIVITY_DATA", Of(("activity_id", 1001))); if (day < 7) now = now.AddDays(1); }
+            var tickets = economy.Stack(21100001);
+            db.Execute("INSERT INTO offline_inventory VALUES($p0,21100001,$p1) ON CONFLICT(role,item) DO UPDATE SET count=excluded.count", role, content.Items[21100001].I("HoldLimit"));
             var before = JsonSerializer.Serialize(economy.Bag()); var claims = db.Query("SELECT * FROM qy_unlock WHERE kind='signin_1001'").Length;
             var failed = catalog.Decode(events.Handle("CS_SIGNIN_ACTIVITY_REWARD", Of(("activity_id", 1001)))![0]);
-            check(failed.I("result") != 0 && before == JsonSerializer.Serialize(economy.Bag()) && db.Query("SELECT * FROM qy_unlock WHERE kind='signin_1001'").Length == claims, "Unsupported authored vehicle-skin reward rolls back an accumulated sign-in claim without partial assets or receipts");
+            check(failed.I("result") != 0 && before == JsonSerializer.Serialize(economy.Bag()) && db.Query("SELECT * FROM qy_unlock WHERE kind='signin_1001'").Length == claims && db.Query("SELECT * FROM qy_vehicle").Length == 0, "A later ticket-cap failure rolls back accumulated sign-in assets, vehicle ownership and receipts");
+            db.Execute("UPDATE offline_inventory SET count=$p0 WHERE role=$p1 AND item=21100001", tickets, role);
+            var claimed = catalog.Decode(events.Handle("CS_SIGNIN_ACTIVITY_REWARD", Of(("activity_id", 1001)))![0]);
+            check(claimed.I("result") == 0 && claimed.I("day") == 7 && economy.OwnedQuantity(22300002) == 1 && db.Query("SELECT * FROM qy_vehicle").Length == 1, "Accumulated sign-in now grants the authored day-seven vehicle skin and records all seven receipts");
+            check(catalog.Decode(events.Handle("CS_SIGNIN_ACTIVITY_REWARD", Of(("activity_id", 1001)))![0]).Rows("reward_items").Length == 0 && db.Query("SELECT * FROM qy_vehicle").Length == 1, "Retried day-seven sign-in cannot duplicate the mount instance");
         }
         var rulesPath = Path.Combine(data, "gacha-private-defaults.json"); var local = new Content(data, rulesPath);
         check(local.Gacha.Pools.Count == 7 && local.Gacha.Pools.Values.All(p => p.Currencies.SequenceEqual(new long[] { 21100002 }) && p.SingleCost == 1 && p.TenCost == 10 && p.SsrPity == 80 && p.SrPity == 10), "User-authorized local Revelation profile validates all seven client-declared banners with explicit costs and guarantees");

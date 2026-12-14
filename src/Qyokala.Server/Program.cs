@@ -44,5 +44,5 @@ try
         await stop.CancelAsync(); await http.StopAsync(); foreach (var gate in gates) await gate.DisposeAsync(); log.Write("SERVER_STOPPED");
     }
 }
-catch (Exception e) when (e is IOException or ArgumentException or ProtocolException or InvalidOperationException or System.Net.Sockets.SocketException or Microsoft.Data.Sqlite.SqliteException)
+catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException or ProtocolException or InvalidOperationException or System.Net.Sockets.SocketException or Microsoft.Data.Sqlite.SqliteException)
 { Console.Error.WriteLine(e.Message); Environment.ExitCode = 1; }

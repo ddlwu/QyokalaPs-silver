@@ -19,6 +19,13 @@ public sealed partial class GameApplication
     {
         if (name is not ("CS_SAVEPOINT_UNLOCK" or "CS_SAVEPOINT_SYNC")) return null;
         var id = request.I("savepoint_id");
+        // The observed client finishes its source-world savepoint sync after requesting parallel travel.
+        if (name == "CS_SAVEPOINT_SYNC" && phase == "map_ready" && departedMap != null &&
+            content.Systems.Savepoints.TryGetValue(id, out var sourcePoint) && MapWorld(sourcePoint.I("MapID")) == MapWorld(departedMap.Value) && SavepointUnlocked(sourcePoint))
+        {
+            Diagnose("SAVEPOINT_SOURCE_SYNC_IGNORED", Of(("savepoint_id", id), ("source_map_id", departedMap.Value), ("destination_map_id", map)));
+            return [R("SC_SAVEPOINT_SYNC", ("result", 0), ("savepoint_id", id))];
+        }
         var valid = phase == "entered" && content.Systems.Savepoints.TryGetValue(id, out var point) && MapWorld(point.I("MapID")) > 0 && MapWorld(point.I("MapID")) == MapWorld(map);
         if (valid)
         {

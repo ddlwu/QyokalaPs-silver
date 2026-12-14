@@ -21,8 +21,8 @@ void Child() {
     Check(bridge::UserDataRouting().Enabled(), "Private routing did not initialize");
     const auto source = Source();
     const auto renamed = source.wstring() + L".renamed";
-    Check(bridge::UserDataRouting().Resolve(source.wstring() + L"/../../Other").empty(), "Traversal escaped SDK Data boundary");
-    Check(bridge::UserDataRouting().Resolve(InstallRoot().wstring() + L"/SilverPalace/Saved/HeSDKGlobal/DataOther/HeSDK").empty(), "Sibling prefix was incorrectly routed");
+    Check(bridge::UserDataRouting().Resolve(source.wstring() + L"/../../../Other").empty(), "Traversal escaped SDK root boundary");
+    Check(bridge::UserDataRouting().Resolve(InstallRoot().wstring() + L"/SilverPalace/Saved/HeSDKGlobalOther/Data/HeSDK").empty(), "Sibling prefix was incorrectly routed");
     Check(bridge::UserDataRouting().Resolve((InstallRoot() / L"SilverPalace/Content/Paks/example.pak").wstring()).empty(), "Game resource path was incorrectly routed");
     Check(bridge::UserDataRouting().Resolve((InstallRoot() / L"SilverPalace/Saved/PersistentDownloadDir/Paks/example.pak").wstring()).empty(), "Downloaded resource path was incorrectly routed");
     Check(bridge::UserDataRouting().Resolve((InstallRoot() / L"SilverPalace/Saved/Paks/example.pak").wstring()).empty(), "Saved resource path was incorrectly routed");
@@ -48,6 +48,14 @@ void Child() {
     const auto temporary_file = CreateFileW(temporary.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_NEW, FILE_ATTRIBUTE_NORMAL, nullptr);
     Check(temporary_file != INVALID_HANDLE_VALUE, "Private temporary file create failed"); CloseHandle(temporary_file);
     Check(DeleteFileW(temporary.c_str()) != FALSE, "Private delete failed");
+    const auto root_temporary = InstallRoot() / L"SilverPalace/Saved/HeSDKGlobal/DcData.json.tmp";
+    const auto root_final = InstallRoot() / L"SilverPalace/Saved/HeSDKGlobal/DcData.json";
+    const auto root_file = CreateFileW(root_temporary.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_NEW, FILE_ATTRIBUTE_NORMAL, nullptr);
+    Check(root_file != INVALID_HANDLE_VALUE, "SDK root temporary create failed");
+    Check(WriteFile(root_file, "private-routing-ok", 18, &written, nullptr) && written == 18, "SDK root temporary write failed"); CloseHandle(root_file);
+    Check(MoveFileExW(root_temporary.c_str(), root_final.c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH) != FALSE, "SDK root atomic save failed");
+    Check(GetFileAttributesW(root_temporary.c_str()) == INVALID_FILE_ATTRIBUTES && GetFileAttributesW(root_final.c_str()) != INVALID_FILE_ATTRIBUTES, "SDK root atomic save state differs");
+    Check(DeleteFileW(root_final.c_str()) != FALSE, "SDK root file delete failed");
     ExitProcess(0);
 }
 }
@@ -69,6 +77,7 @@ int wmain(int argc, wchar_t** argv) {
         if (completed != WAIT_OBJECT_0) { TerminateProcess(child.get(), 1); WaitForSingleObject(child.get(), 5000); throw std::runtime_error("Private routing test child timed out"); }
         DWORD result = 1; Check(GetExitCodeProcess(child.get(), &result) && result == 0, "Private routing test child failed");
         Check(!std::filesystem::exists(source) && !std::filesystem::exists(source.wstring() + L".renamed") && !std::filesystem::exists(source.wstring() + L".directory"), "A redirected operation modified its original location");
+        Check(!std::filesystem::exists(InstallRoot() / L"SilverPalace/Saved/HeSDKGlobal/DcData.json") && !std::filesystem::exists(InstallRoot() / L"SilverPalace/Saved/HeSDKGlobal/DcData.json.tmp"), "SDK root save touched the original location");
         const auto destination = private_root / L"Saved/HeSDKGlobal/Data/QyokalaRoutingCheck.renamed";
         Check(Contents(destination) == "private-routing-ok", "Routed file contents differ");
         std::array<wchar_t, 32768> local{};

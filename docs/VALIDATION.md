@@ -1,5 +1,49 @@
 # Validation evidence
 
+## World mechanics and private SDK root — December 15, 2026
+
+The complete Release suite passed **1,764 assertions** with a private city-save
+backup, including the retained 117 historical exchanges, encrypted TCP/UDP and
+SQLite reopen checks. New checks cover the authored 15x world clock, weather,
+midnight rollover, tracked locks, rollback protection, vehicle ownership,
+skin selection, duplicate grants and reward-transaction rollback. Activity
+1001's day-7 reward now succeeds through the actual vehicle handler.
+
+Map checks cover logical-region positions, rejection of different worlds that
+share a level, verified Mind Palace admission, interrupted parallel entry,
+interrupted return, native USE/NO_USE return-position modes and rejection of
+corrupted persisted return context. See [world mechanics](WORLD-MECHANICS.md).
+
+The C++ adapter passed all five native CTest checks after expanding private
+SDK routing to its complete user-data root. A new atomic-save test creates,
+writes, renames and deletes a temporary SDK file while confirming the original
+locations are untouched. This required no Windows permission/ACL changes.
+
+With the rebuilt DLL, normal-token client PID 10576 authenticated against C#,
+loaded city map 100001001001 and followed the authored quest into Mind Palace
+212001001001. The protagonist and physical map were visible, and the server
+persisted UDP locations there. Tracking error 207 and later tutorial progress
+were recorded for follow-up; this is not a complete-quest or return-UI claim.
+The original save remains intact, and testing uses a verified SQLite copy.
+
+Follow-up normal-token PID 20032 resumed Mind Palace with the tracking fix.
+The captured request for task 91001 and world 212 received result zero, and
+the HUD displayed "Examine the case files". No complete tutorial or return UI
+success is claimed. SQLite WAL checks additionally retain an open read-only
+snapshot while gameplay commits and verify a backup containing those commits.
+`APPLICATION_SLOW` records bounded diagnostics for requests taking at least
+one second, without dumping authentication data.
+
+The exported staged public tree restored locked dependencies and passed
+**1,754 assertions** without private save fixtures. Its resource metadata
+hashes validated after Git checkout. A staged-file scan found no matching
+local resource-key values, private runtime artifacts or Python files.
+
+The current content audit reports 2,945 grantable definitions, 540 gated
+definitions and 28 pending server action types. These are measured backend
+definition counts, not a percentage of finished official gameplay. No official
+game payload was patched and no resource archive was copied for these tests.
+
 ## City Events, Agenda and local Revelation — December 15, 2026
 
 The complete Release suite passed **1,717 assertions** with the private

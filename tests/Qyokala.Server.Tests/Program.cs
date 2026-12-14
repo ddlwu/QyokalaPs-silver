@@ -58,6 +58,8 @@ try
     GraphicGuideChecks.Run(catalog, content, data, temp, Check);
     MenuChecks.Run(catalog, content, data, temp, Check);
     EventMenuChecks.Run(catalog, content, data, temp, Check);
+    WorldMechanicsChecks.Run(catalog, content, data, temp, Check);
+    StorageConcurrencyChecks.Run(data, temp, Check);
     FastTravelChecks.Run(catalog, content, data, temp, Check);
     LifecycleChecks.Run(catalog, content, data, temp, Check);
     ResponseFlowChecks.Run(catalog, content, data, temp, Check);
@@ -121,6 +123,12 @@ try
                 }
                 var expectedMessage = catalog.Decode(expected[i]);
                 var actualMessage = catalog.Decode(replies[i]);
+                if (catalog.Commands[replies[i].Command].Name is "SC_ENTER_MAP" or "SC_FIN_ENTER_MAP" && actualMessage.I("result") == 0)
+                {
+                    var mapInfo = catalog.Commands[replies[i].Command].Name == "SC_ENTER_MAP" ? actualMessage.Child("map_info") : actualMessage.Child("role_info").Child("map_info");
+                    Check(mapInfo.I("current_gametime") is >= 0 and < 1440 && content.WorldMechanics.WeatherTypes.Contains(mapInfo.I("current_weather")), "Historical empty RoleMapInfo now carries bounded native world time and a valid weather");
+                    mapInfo.Clear();
+                }
                 if (catalog.Commands[replies[i].Command].Name is "SC_MAP_READY_NTF" or "SC_FIN_ENTER_MAP" && actualMessage.I("result") == 0)
                 {
                     var world = content.Maps[expectedMessage.I("map_id")].I("WorldID");
@@ -142,6 +150,17 @@ try
                 {
                     var offered = actualMessage.Child("activity_list").Rows("activity_infos");
                     Check(expectedMessage.Child("activity_list").Rows("activity_infos").Length == 0 && actualMessage.I("result") == 0 && offered.Length == 15 && offered.All(a => content.Events.Activities.ContainsKey(a.I("activity_id"))) && offered.All(a => a.I("activity_id") != 1021), "Historical empty City Events list now supplies authored sign-in and permanent-task entries under an explicit local availability policy");
+                    continue;
+                }
+                if (exchange.Text("name") == "CS_VEHICLE_DATA_REQ")
+                {
+                    var vehicles = actualMessage.Child("vehicle_data");
+                    Check(actualMessage.I("result") == 0 && vehicles.Rows("owned").Concat(vehicles.Rows("unowned")).Select(v => v.I("id")).ToHashSet().SetEquals(content.WorldMechanics.Vehicles.Keys) && vehicles.Rows("owned").All(v => v.I("uid") > 0 && v.Numbers("skin_ids").All(s => content.WorldMechanics.VehicleSkins.ContainsKey(s))), "Historical empty vehicle snapshot now supplies the authored catalog and actual owned instances");
+                    continue;
+                }
+                if (exchange.Text("name") == "CS_GAMETIME_ALIGN_REQ")
+                {
+                    Check(actualMessage.I("cur_time") is >= 0 and < 1440 && content.WorldMechanics.WeatherTypes.Contains(actualMessage.I("cur_weather")), "Historical fixed-time query now returns a bounded persistent native world clock");
                     continue;
                 }
                 if (exchange.Text("name") == "CS_WORLD_SKILL_TREE_DATA_REQ")

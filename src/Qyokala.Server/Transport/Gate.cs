@@ -50,6 +50,7 @@ public sealed class Gate : IAsyncDisposable
         public GameApplication App => lease.Slot.App;
         public bool Current => lease.IsCurrent;
         public bool UdpReported, PositionReported, Closed;
+        public long RejectedApplicationPackets;
     }
     public Gate(int port, Catalog catalog, Content content, ProfileStore db, EventLog log, SemaphoreSlim capacity, bool acknowledgeUdp, CancellationToken stop, TransportSessions? resumptions = null)
     {
@@ -107,7 +108,7 @@ public sealed class Gate : IAsyncDisposable
             await Write(stream, session.CompleteFinished(lease.Token));
             CryptographicOperations.ZeroMemory(lease.Token);
             log.Write(lease.Resumed ? "TRANSPORT_RESUMED" : "TRANSPORT_ESTABLISHED", Of(("conn_id", id), ("previous_conn_id", lease.PreviousConnection)));
-            var timeReported = false;
+            var timeReported = false; var slowRequests = 0;
             while (!stopping.IsCancellationRequested)
             {
                 (kind, body) = await Read(stream); var plain = session.Application(kind, body);
@@ -120,7 +121,11 @@ public sealed class Gate : IAsyncDisposable
                 var gameplay = GameplayDiagnostics.Request(catalog, envelope);
                 if (gameplay != null) { gameplay["conn_id"] = id; log.Write("APPLICATION_GAMEPLAY_REQUEST", gameplay); }
                 List<Envelope>? replies;
+                var started = System.Diagnostics.Stopwatch.GetTimestamp();
                 lock (context.Sync) { if (!context.Current) break; replies = context.App.Process(envelope); }
+                var duration = System.Diagnostics.Stopwatch.GetElapsedTime(started).TotalMilliseconds;
+                if (duration >= 1000 && (++slowRequests <= 5 || slowRequests % 32 == 0))
+                    log.Write("APPLICATION_SLOW", Of(("conn_id", id), ("command_name", catalog.Commands[envelope.Command].Name), ("duration_ms", (long)duration), ("slow_request_count", slowRequests)));
                 if (replies == null) { log.Write("APPLICATION_INCOMPLETE", summary); continue; }
                 var previousReply = 0;
                 foreach (var reply in replies)
@@ -163,8 +168,8 @@ public sealed class Gate : IAsyncDisposable
                         result = c.Session.Udp.Process(packet.Buffer, acknowledgeUdp);
                         if (!result.Duplicate && result.Envelope != null && !result.OutOfOrder && result.Envelope.Command == catalog.Ids["CS_LOCATION_SYNC"])
                         {
-                            c.App.UdpLocation(result.Envelope);
-                            if (!c.PositionReported) { c.PositionReported = true; log.Write("UDP_LOCATION_PERSISTED", Of(("conn_id", c.Session.Id), ("map_id", c.App.Position.CurrentMap!.Value), ("sequence", result.Sequence))); }
+                            var persisted = c.App.UdpLocation(result.Envelope);
+                            if (persisted && !c.PositionReported) { c.PositionReported = true; log.Write("UDP_LOCATION_PERSISTED", Of(("conn_id", c.Session.Id), ("map_id", c.App.Position.CurrentMap!.Value), ("sequence", result.Sequence))); }
                         }
                         if (!c.UdpReported && result.PayloadType == 2)
                         { c.UdpReported = true; log.Write("UDP_LAYOUT_VERIFIED", Of(("conn_id", c.Session.Id), ("sequence", result.Sequence))); }
@@ -172,7 +177,15 @@ public sealed class Gate : IAsyncDisposable
                     if (result.Response != null) await udp.SendAsync(result.Response, packet.RemoteEndPoint, stopping.Token);
                 }
                 catch (Exception e) when (e is ProtocolException or ArgumentException or OverflowException)
-                { /* Invalid authenticated application fields must not stop the UDP receive loop. */ }
+                {
+                    lock (c.Sync)
+                    {
+                        c.RejectedApplicationPackets++;
+                        if (c.RejectedApplicationPackets <= 3 || c.RejectedApplicationPackets % 128 == 0)
+                            log.Write("UDP_APPLICATION_REJECTED", Of(("conn_id", c.Session.Id), ("map_id", c.App.Position.CurrentMap ?? 0),
+                                ("rejected_count", c.RejectedApplicationPackets), ("error_type", e.GetType().Name), ("reason", e.Message)));
+                    }
+                }
                 catch (Exception e)
                 {
                     log.Write("APPLICATION_INTERNAL_ERROR", Of(("conn_id", c.Session.Id), ("transport", "udp"), ("error_type", e.GetType().Name), ("stack", e.ToString())));

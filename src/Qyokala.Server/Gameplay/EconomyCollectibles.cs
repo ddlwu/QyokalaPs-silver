@@ -22,6 +22,7 @@ public sealed partial class Economy
     }
     private bool GrantCollectible(long item, long count, Message definition, string source, int reason, List<Envelope> changes, HashSet<long> chain, int depth)
     {
+        if (GrantVehicleSkin(item, definition, count, source, reason, changes)) return true;
         var use = definition.I("UseType"); string? kind = content.Collectibles.CosmeticEffects.GetValueOrDefault(use);
         if (use == Effect("AddSilverCreature"))
         {
