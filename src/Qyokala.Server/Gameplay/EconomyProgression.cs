@@ -25,6 +25,7 @@ public sealed partial class Economy
         if (Matches("GES_PlayerLv")) return LevelData().I("team_level");
         if (Matches("GES_WorldLv")) return LevelData().I("world_level_max");
         if (Matches("GES_PlayerLogin")) return 1;
+        if (Matches("GES_WorldSkillNodeLevel") && args.Length == 1 && long.TryParse(args[0], NumberStyles.None, CultureInfo.InvariantCulture, out var node) && content.WorldSkills.Nodes.ContainsKey(node)) return WorldSkillLevel(node);
         if ((Matches("GES_RoleLvUp") || Matches("GES_MotiveLvUp")) && args.Length == 1 && long.TryParse(args[0], NumberStyles.None, CultureInfo.InvariantCulture, out var minimumLevel) && minimumLevel > 0)
             return (Matches("GES_RoleLvUp") ? Characters() : Motives()).Count(c => c.I("level") >= minimumLevel);
         if (Matches("GES_TeleportPoint") && args.Length == 1 && long.TryParse(args[0], NumberStyles.None, CultureInfo.InvariantCulture, out var savepoint))

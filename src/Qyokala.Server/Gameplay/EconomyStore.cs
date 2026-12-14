@@ -50,10 +50,6 @@ public sealed partial class Economy
     private List<Envelope>? StoreMenus(string name, Message request)
     {
         if (name == "CS_MONEY_CHARGE_GOODS_LIST_REQ") return [R("SC_MONEY_CHARGE_GOODS_LIST_RSP", ("result", 0))]; // No real-money products are offered by this local server.
-        if (name == "CS_WORLD_SKILL_TREE_DATA_REQ") return [R("SC_WORLD_SKILL_TREE_DATA_RSP", ("result", 0),
-            ("trees", content.Menus.WorldSkillNodes.Values.GroupBy(n => n.I("TreeType")).OrderBy(g => g.Key).Select(g => Of(("tree_type", g.Key), ("skill_points", 0),
-                ("nodes", g.OrderBy(n => n.I("ID")).Select(n => Of(("node_id", n.I("ID")), ("level", 0))).ToArray()))).ToArray()))];
-        if (name == "CS_WORLD_SKILL_TREE_UPGRADE_NODE_REQ") return [R("SC_WORLD_SKILL_TREE_UPGRADE_NODE_RSP", ("result", Unsupported))];
         if (name is not ("CS_STORE_GOODS_LIST_REQ" or "CS_STORE_GOODS_BUY_REQ")) return null;
         var type = request.I("charge_type");
         if (name == "CS_STORE_GOODS_LIST_REQ") return content.Menus.ChargeTypes.Contains(type) ? [catalog.Reply("SC_STORE_GOODS_LIST_RSP", StoreList(type))] : [R("SC_STORE_GOODS_LIST_RSP", ("result", Invalid), ("charge_type", type))];

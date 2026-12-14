@@ -310,6 +310,7 @@ public sealed partial class Economy(Catalog catalog, ProfileStore db, Content co
         var newbie = NewbieMenus(name, request); if (newbie != null) return newbie;
         var achievements = AchievementMenus(name, request); if (achievements != null) return achievements;
         var store = StoreMenus(name, request); if (store != null) return store;
+        var worldSkills = WorldSkillTrees(name, request); if (worldSkills != null) return worldSkills;
         var guides = GraphicGuides(name, request); if (guides != null) return guides;
         var traits = Traits(name, request); if (traits != null) return traits;
         var skins = WeaponSkins(name, request); if (skins != null) return skins;

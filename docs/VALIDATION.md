@@ -1,5 +1,28 @@
 # Validation evidence
 
+## World skill upgrades — December 15, 2026
+
+The full Release suite passed **1,922 assertions** with the private pre-test
+city-save backup. Every one of the 78 authored node levels was upgraded with
+exact remaining points and item/native-money cost checks. Tests include OR
+prerequisites with the alternate branch untrained, separate unlock conditions,
+native errors, level caps, bot point funding, corrupt identities and reopen.
+A deliberately failing node-write trigger after cost spending restores the
+point balance, items, wallet, level and asset audit. See [world skills](WORLD-SKILLS.md).
+
+A labelled private UI fixture paid the real costs for nodes 1 and 1001 at
+level 1. Normal-token game PID 31244 logged into the schema-9 backend and
+displayed the city. Its native request received both trees, those two levels
+and 19 remaining points in tree 1. This proves the current native query path;
+it does not establish gameplay effects or a successful UI upgrade click.
+No original profile was granted these test levels or points.
+The exact staged public export restored locked dependencies and passed
+**1,912 backend assertions without private fixtures**, plus **20 C# client
+preparation assertions**. Its staged-file scan found no matching local resource
+keys, private runtime artifacts or Python files. Menu navigation remained
+unreliable through Computer Use, including the temporary 60 FPS private-profile
+experiment; its previous settings were restored after the test game closed.
+
 ## Native cases and deduction — December 15, 2026
 
 The complete Release suite passed **1,829 assertions** with the private

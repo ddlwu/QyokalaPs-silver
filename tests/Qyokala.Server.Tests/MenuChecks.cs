@@ -86,7 +86,7 @@ internal static class MenuChecks
             SetHeld(held);
             var skills = First("CS_WORLD_SKILL_TREE_DATA_REQ", new());
             check(skills.I("result") == 0 && skills.Rows("trees").SelectMany(t => t.Rows("nodes")).Count() == 45 && skills.Rows("trees").All(t => t.I("skill_points") == 0 && t.Rows("nodes").All(n => n.I("level") == 0)), "Detective skill query returns all authored nodes with the explicit local untrained state");
-            check(First("CS_WORLD_SKILL_TREE_UPGRADE_NODE_REQ", Of(("node_id", 1), ("tree_type", 1))).I("result") != 0 && state == JsonSerializer.Serialize(economy.Wallet()) + JsonSerializer.Serialize(economy.Bag()), "Skill upgrades with unrecovered effect application cannot spend the user's assets");
+            check(First("CS_WORLD_SKILL_TREE_UPGRADE_NODE_REQ", Of(("node_id", 1), ("tree_type", 1))).I("result") == catalog.Code("ENM_TEXT_WORLD_SKILL_TREE_NO_SKILL_POINTS") && state == JsonSerializer.Serialize(economy.Wallet()) + JsonSerializer.Serialize(economy.Bag()), "Unfunded skill upgrades return the native no-points error without spending the user's assets");
             check(First("CS_MONEY_CHARGE_GOODS_LIST_REQ", new()).I("result") == 0, "Offline top-up catalog responds without starting a payment path");
             foreach (var name in new[] { "CS_ACTIVITY_LIST_REQ", "CS_DUNGEONS_FULL_DATA", "CS_REQ_CHARACTER_LIST", "CS_CHARACTER_TEAMS", "CS_INTEL_CENTER_INFO_REQ", "CS_ITEM_BAG_GET_LIST", "CS_REQ_TASK_LIST", "CS_Get_Pool_Info_Req", "CS_MAP_GET_ALL_TARGETS", "CS_REQ_AFFINITY_INFO", "CS_HOUSE_INFO_REQ", "CS_CASE_DATA", "CS_LETTER_ALL_REQ", "CS_MAIL_GET_LIST", "CS_REQ_SETTING" })
             {

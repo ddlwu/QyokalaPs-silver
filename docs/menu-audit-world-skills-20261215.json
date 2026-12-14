@@ -1,0 +1,288 @@
+{
+  "client_sha256": "a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45",
+  "counts": {
+    "screenshot_main_menus": 17,
+    "utility_entries": 6,
+    "store_products": 42,
+    "phase_plan_targets": 52,
+    "phase_plan_stages": 8,
+    "achievement_definitions": 265,
+    "world_skill_nodes": 45,
+    "teleport_points": 92,
+    "savepoints": 240,
+    "subregions": 20,
+    "map_ids_with_verified_level": 76
+  },
+  "scope": "Backend audit only. No claim that every menu was clicked or visually validated. Exact native jump mappings are verified against the installed build\u0027s metadata.",
+  "main_menus": [
+    {
+      "label": "City Events",
+      "jump_id": 11701,
+      "native_group": "ActivityMainEntry",
+      "native_arguments": [],
+      "status": "local availability and supported rewards; UI verification pending",
+      "backend_commands": [
+        "CS_ACTIVITY_LIST_REQ",
+        "CS_SIGNIN_ACTIVITY_DATA",
+        "CS_SIGNIN_ACTIVITY_REWARD",
+        "CS_TASK_ACTIVITY_DATA_REQ"
+      ],
+      "remaining": "Fifteen authored sign-in/permanent-task entries use explicit local availability. Sign-in attendance/claims and the authored day-7 vehicle skin persist. Timed resets and unknown objective predicates remain gated.",
+      "ui_tested_this_audit": false
+    },
+    {
+      "label": "Agenda",
+      "jump_id": 10107,
+      "native_group": "DetectiveGuide",
+      "native_arguments": [],
+      "status": "partial; native Abyss preview implemented",
+      "backend_commands": [
+        "CS_DUNGEONS_FULL_DATA",
+        "CS_DAILY_MISSION_QUERY",
+        "CS_TASK_ACTIVITY_DATA_REQ",
+        "CS_REQ_ABYSS_INFO"
+      ],
+      "remaining": "Abyss query returns three authored definitions and 24 unplayed layers instead of error 100. Authored dates use the configured local timezone. Challenge combat, daily missions and full dungeon progression remain incomplete.",
+      "ui_tested_this_audit": false
+    },
+    {
+      "label": "Characters",
+      "jump_id": 11201,
+      "native_group": "MainHUD_CharacterShow",
+      "native_arguments": [],
+      "status": "implemented backend; gameplay verification pending",
+      "backend_commands": [
+        "CS_REQ_CHARACTER_LIST",
+        "CS_TALENT_QUERY",
+        "CS_CONSTELLATION_QUERY_REQ"
+      ],
+      "remaining": "Owned instances, growth, costumes, equipment, talents, constellations and recovered attributes are implemented; individual effects still require gameplay checks.",
+      "ui_tested_this_audit": false
+    },
+    {
+      "label": "Partners",
+      "jump_id": 11501,
+      "native_group": "MainMenu_TeamShow",
+      "native_arguments": [],
+      "status": "implemented backend; gameplay verification pending",
+      "backend_commands": [
+        "CS_CHARACTER_TEAMS",
+        "CS_CHARACTER_CUR_TEAM_REQ"
+      ],
+      "remaining": "The native jump targets MainMenu_TeamShow. Saved teams, names and playable member changes are implemented; this menu is not the weapon catalog.",
+      "ui_tested_this_audit": false
+    },
+    {
+      "label": "City Affairs",
+      "jump_id": 13401,
+      "native_group": "IntelCenterUI",
+      "native_arguments": [],
+      "status": "initialization only",
+      "backend_commands": [
+        "CS_INTEL_CENTER_INFO_REQ",
+        "CS_INTEL_RISK_VALUE_REQ"
+      ],
+      "remaining": "Intel center progression, periodic income and unlock effects are not implemented.",
+      "ui_tested_this_audit": false
+    },
+    {
+      "label": "Inventory",
+      "jump_id": 11101,
+      "native_group": "MainHUD_BagShow",
+      "native_arguments": [],
+      "status": "partial",
+      "backend_commands": [
+        "CS_ITEM_BAG_GET_LIST",
+        "CS_EQUIPMENT_DATA",
+        "CS_MOTIVE_QUERY"
+      ],
+      "remaining": "Native stacks, currencies, instance gear, gems and supported consumables are implemented. Buffs, expiration and unknown automatic effects remain gated.",
+      "ui_tested_this_audit": false
+    },
+    {
+      "label": "Commissions",
+      "jump_id": 10801,
+      "native_group": "TaskPanel",
+      "native_arguments": [],
+      "status": "partial",
+      "backend_commands": [
+        "CS_REQ_TASK_LIST",
+        "CS_TASK_TRACK_DATA_REQ"
+      ],
+      "remaining": "Authored quest state/tracking and implemented actions are available. Unknown server actions and missing encounter/NPC state remain incomplete.",
+      "ui_tested_this_audit": false
+    },
+    {
+      "label": "Phase Plan",
+      "jump_id": 10109,
+      "native_group": "BeginnerGameStage",
+      "native_arguments": [
+        166
+      ],
+      "status": "new backend implementation; gameplay verification pending",
+      "backend_commands": [
+        "CS_NEWBIE_GET_DATA_REQUEST",
+        "CS_NEWBIE_CLAIM_NEWBIE_REWARD_REQUEST",
+        "CS_NEWBIE_CLAIM_STAGE_REWARD_REQUEST"
+      ],
+      "remaining": "All 52 targets and 8 stages are represented; only supported state predicates progress. Sequential stage unlock is an explicit local policy because official unlock rules are absent.",
+      "ui_tested_this_audit": false
+    },
+    {
+      "label": "Store",
+      "jump_id": 26001,
+      "native_group": "StoreUI",
+      "native_arguments": [],
+      "status": "new backend implementation; gameplay verification pending",
+      "backend_commands": [
+        "CS_STORE_GOODS_LIST_REQ",
+        "CS_STORE_GOODS_BUY_REQ",
+        "CS_MONEY_CHARGE_GOODS_LIST_REQ"
+      ],
+      "remaining": "All 42 authored products are listed. Static game-currency exchanges work. Real-money orders, reset schedules, unknown requirements and unavailable rewards remain disabled.",
+      "ui_tested_this_audit": false
+    },
+    {
+      "label": "Revelation",
+      "jump_id": 11001,
+      "native_group": "GachaUI",
+      "native_arguments": [],
+      "status": "configurable local profile; UI verification pending",
+      "backend_commands": [
+        "CS_Get_Pool_Info_Req",
+        "CS_Do_Gacha_Req"
+      ],
+      "remaining": "Seven banners use explicitly non-official, operator-editable weights/costs/guarantees/conversions. Native awards, costs and retry receipts are implemented. Official odds and game animation parity are not claimed.",
+      "ui_tested_this_audit": false
+    },
+    {
+      "label": "Map",
+      "jump_id": 10607,
+      "native_group": "BigMapPanel",
+      "native_arguments": [],
+      "status": "partial; native fast travel implemented in backend",
+      "backend_commands": [
+        "CS_MAP_GET_ALL_TARGETS",
+        "CS_REQ_REGION_PROGRESS",
+        "CS_SAVEPOINT_SYNC",
+        "CS_REQ_UNLOCK_TELEPORT",
+        "CS_REQ_CHECK_TELEPORT",
+        "CS_ENTER_MAP",
+        "CS_FIN_ENTER_MAP"
+      ],
+      "remaining": "Native teleport/savepoint travel, same-map position recording, supported logical-map access, reconnect-safe spawn selectors and the observed werewolf story handoff are implemented. Dynamic exploration targets, rewards, unavailable physical levels and monster state remain incomplete.",
+      "ui_tested_this_audit": false
+    },
+    {
+      "label": "Acquaintances",
+      "jump_id": 13302,
+      "native_group": "AffinityMainUI",
+      "native_arguments": [],
+      "status": "initialization only",
+      "backend_commands": [
+        "CS_REQ_AFFINITY_INFO"
+      ],
+      "remaining": "Affinity gifts, levels, appointments, memoirs and relationship reward state are not implemented.",
+      "ui_tested_this_audit": false
+    },
+    {
+      "label": "Detective Talents",
+      "jump_id": 27000,
+      "native_group": "ExplorationAbilityUI",
+      "native_arguments": [],
+      "status": "native upgrades and persistence implemented; effects verification pending",
+      "backend_commands": [
+        "CS_WORLD_SKILL_TREE_DATA_REQ",
+        "CS_WORLD_SKILL_TREE_UPGRADE_NODE_REQ"
+      ],
+      "remaining": "Both trees use 45 nodes and 78 authored levels with prerequisite/unlock gates and atomic point/item/coin costs. Explicit local admin funding is available. Official point earning, riding/lockpicking effects and full UI behavior remain unverified.",
+      "ui_tested_this_audit": false
+    },
+    {
+      "label": "Property",
+      "jump_id": 12001,
+      "native_group": "RealtySystem",
+      "native_arguments": [],
+      "status": "initialization only",
+      "backend_commands": [
+        "CS_HOUSE_INFO_REQ",
+        "CS_HOUSE_INTERIOR_DATA_REQ"
+      ],
+      "remaining": "Furniture inventory exists. Property acquisition, rent/income, resident dispatch and interior task progression are incomplete.",
+      "ui_tested_this_audit": false
+    },
+    {
+      "label": "Argent Port",
+      "jump_id": 12106,
+      "native_group": "CommonShopUI",
+      "native_arguments": [
+        302
+      ],
+      "status": "partial",
+      "backend_commands": [
+        "CS_SHOP_GOODS",
+        "CS_SHOP_BUY"
+      ],
+      "remaining": "Native jump selects CommonShopUI with shop ID 302. Static shop transactions exist; timed stock, schedules and unknown preconditions are gated.",
+      "ui_tested_this_audit": false
+    },
+    {
+      "label": "Evidence Board",
+      "jump_id": 12601,
+      "native_group": "CaseBoard",
+      "native_arguments": [],
+      "status": "native state and deduction implemented; UI verification pending",
+      "backend_commands": [
+        "CS_CASE_DATA",
+        "CS_CASE_CLUE_PUT",
+        "CS_CASE_CLUE_UNPUT_REQ",
+        "CS_CASE_CLUE_DEDUCE_REQ",
+        "CS_CASE_EVIDENCE_DECRYPTED",
+        "CS_CASE_PUBLISH_REQ",
+        "CS_CASE_BACK_REQ",
+        "CS_CASE_CLAIM_REWARD_REQ",
+        "CS_CASE_MARK_VIDEO_PLAYED_REQ"
+      ],
+      "remaining": "Twenty-eight cases, 221 clues, task stages, publication, checkpoint rollback/traceback, performance flags and transactional rewards are implemented from build-matched metadata. Advance type 4 in five stages and one unmatched client stage remain gated. No full story completion is claimed.",
+      "ui_tested_this_audit": false
+    },
+    {
+      "label": "Sparrow Mail",
+      "jump_id": 20901,
+      "native_group": "LetterUI",
+      "native_arguments": [],
+      "status": "initialization only",
+      "backend_commands": [
+        "CS_LETTER_ALL_REQ"
+      ],
+      "remaining": "Letter list initialization exists. Story letter generation, replies, attachments and quest prerequisites remain incomplete.",
+      "ui_tested_this_audit": false
+    }
+  ],
+  "utility_entries": [
+    {
+      "label": "Camera",
+      "status": "client-side capture UI; not exercised while the user is playing"
+    },
+    {
+      "label": "Mail",
+      "status": "empty local mailbox initialization exists; reward-bearing mail is not generated"
+    },
+    {
+      "label": "Notices",
+      "status": "local announcement HTML route is implemented and HTTP-tested"
+    },
+    {
+      "label": "Settings",
+      "status": "native settings reads, bounded writes, and SQLite persistence are implemented"
+    },
+    {
+      "label": "Exit",
+      "status": "client-side flow; not invoked during the user\u0027s gameplay"
+    },
+    {
+      "label": "Unstuck",
+      "status": "not invoked; teleporting the current player was not authorized during this audit"
+    }
+  ]
+}

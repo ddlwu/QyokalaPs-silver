@@ -1,0 +1,27 @@
+{
+  "client_sha256": "a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45",
+  "table_patch_suffixes_checked": [
+    0,
+    7,
+    8,
+    10,
+    11,
+    13
+  ],
+  "tables": [
+    {
+      "table": "p_worldskilltreenodeleveltable",
+      "archive": "pakchunk1-BaseTable-WindowsClient_7_P.pak",
+      "payload_sha256": "4986038cc3349d6d04074c082e10b5934bd5cc70493b4410ad90b285e2302c14",
+      "source_json_sha256": "a6a3fd9b8b09dce1b3d03c4a548d1f6079295add8583346b0433770ae539cb72"
+    },
+    {
+      "table": "p_worldskilltreenodetable",
+      "archive": "pakchunk1-BaseTable-WindowsClient_7_P.pak",
+      "payload_sha256": "3bfbb3035c050fcedf1817228f3b06f11525619c7a42513c42545a39ba547d0c",
+      "source_json_sha256": "64d0de8b920613ff071872fe81d9dda8de08a70cfce137d0ba411083d1aa8b50"
+    }
+  ],
+  "native_reader_luac_sha256": "831c9704ad7b350918fb73c8359bd5f8a2213f408d05c054d744d71951818fa4",
+  "scope": "Existing menus.json numeric node and level metadata matches the current patch layers. Native reader and protocol contracts were verified; no debug random levels or starter points are used. Official point earning and gameplay effects remain unverified."
+}

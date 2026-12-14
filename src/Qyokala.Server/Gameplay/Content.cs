@@ -28,6 +28,7 @@ public sealed class Content
     public EventContent Events { get; }
     public WorldMechanicsContent WorldMechanics { get; }
     public CaseContent Cases { get; }
+    public WorldSkillContent WorldSkills { get; }
     public Dictionary<(long Type, long Id), Message> Tasks { get; } = [];
     public Dictionary<(long Type, long Id), Message> Steps { get; } = [];
     public Dictionary<(long Type, long Id), Message> Actions { get; } = [];
@@ -46,6 +47,7 @@ public sealed class Content
         Systems = new(directory);
         GraphicGuides = new(directory, Systems);
         Menus = new(directory);
+        WorldSkills = new(this);
         WorldMechanics = new(directory, this);
         Cases = new(directory);
         Events = new(directory, this);

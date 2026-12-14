@@ -8,7 +8,7 @@ namespace Qyokala.Server.Gameplay;
 public sealed class Social(Catalog catalog, State state, Quests quests, Economy economy, long role)
 {
     public Message Profile { get; set; } = new();
-    private const string Help = "/give all | /give all characters|weapons|currency|costumes | /give <item_id> <quantity> | /level max | /reputation max | /character max | /talent max | /constellation max | /stamina max | /unlock all | /gacha rules | /wallet | /inventory | /quest list | /battle | /battle stop";
+    private const string Help = "/give all | /give all characters|weapons|currency|costumes | /give <item_id> <quantity> | /level max | /reputation max | /character max | /talent max | /constellation max | /stamina max | /unlock all | /gacha rules | /worldskill points <tree_type> <balance> | /wallet | /inventory | /quest list | /battle | /battle stop";
     private const string BulkHelp = "Use /give all, /give all characters, /give all weapons, /give all currency [target], or /give all costumes.";
     private static readonly HashSet<string> Commands = ["CS_PROFILE_QUERY_REQ", "CS_FRIEND_LIST_REQ", "CS_FRIEND_RELATION_QUERY_REQ", "CS_CHAT_GET_CONV_LIST", "CS_CHAT_CREATE_CONV", "CS_CHAT_DEL_CONV", "CS_CHAT_GET_MSG_LIST", "CS_CHAT_SEND_MSG", "CS_CHAT_CLEAR_UNREAD"];
     private Envelope R(string name, params (string, object)[] fields) => catalog.Reply(name, Of(fields));
@@ -56,6 +56,11 @@ public sealed class Social(Catalog catalog, State state, Quests quests, Economy 
         var parts = text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
         if (parts.Length == 0 || parts[0] == "/help") return (Help, []);
         if (parts.SequenceEqual(["/gacha", "rules"])) return (economy.GachaRulesDescription(), []);
+        if (parts.Length == 4 && parts[0] == "/worldskill" && parts[1] == "points")
+        {
+            if (parts.Skip(2).Any(p => p.Length is < 1 or > 7 || !p.All(char.IsAsciiDigit)) || !long.TryParse(parts[2], NumberStyles.None, CultureInfo.InvariantCulture, out var tree) || !long.TryParse(parts[3], NumberStyles.None, CultureInfo.InvariantCulture, out var target)) throw new ArgumentException("Use /worldskill points <tree_type> <remaining_balance>.");
+            return economy.SetWorldSkillPoints(tree, target);
+        }
         var reason = catalog.Enum("EnmItemReason", "ENM_ITEM_CHANGE_GM");
         if (parts.SequenceEqual(["/unlock", "all"])) return economy.UnlockAllMenus();
         if (parts.SequenceEqual(["/stamina", "max"])) return economy.MaximumStamina();

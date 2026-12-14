@@ -26,7 +26,7 @@ in [validation evidence](VALIDATION.md); unknown systems are not marked complete
 | Revelation | Seven banners with configurable, explicitly non-official local weights/costs/pity/conversions; atomic draws, receipts and history. | Manual animation/UI verification and official probability parity. See [Revelation](GACHA.md). |
 | Map | Position persistence, native teleport/savepoint travel, validated activation, region ownership snapshots and admin map unlocks; see [fast travel](FAST-TRAVEL.md). | Dynamic exploration targets/rewards, unavailable physical levels and monster state. |
 | Acquaintances | Empty affinity initialization. | Gifts, appointments, levels, memoirs and rewards. |
-| Detective Talents | **New:** 45 authored nodes across two trees, explicit local untrained state. | Point earning, upgrade effects and persistence; unsupported upgrades spend nothing. |
+| Detective Talents | Both native trees, 45 nodes / 78 levels, authored prerequisites, unlocks, point/item/coin costs and atomic persistence. See [world skills](WORLD-SKILLS.md). | Official point earning, gameplay effects and complete UI verification. Explicit local admin funding is separate. |
 | Property | Empty house initialization; furniture inventory already exists. | Acquisition, income, residents, placement effects and property tasks. |
 | Argent Port | Shop 302 routing and supported static shop exchanges. | Timed stock and unknown purchase prerequisites. |
 | Evidence Board | 28 cases, 221 clues, native placement/deduction, task stages, publication, backtracking, performance flags and atomic rewards. See [cases](CASES.md). | Unknown stage advance type 4, one unmatched client stage, clue-condition mode 2 and full story/UI verification. |
@@ -83,7 +83,7 @@ dotnet src/Qyokala.Server/bin/Release/net10.0/Qyokala.Server.dll content audit-m
 dotnet run --project tests/Qyokala.Server.Tests -c Release
 ```
 
-The output path must not exist. The [latest generated audit](menu-audit-20261215-local-events.json)
+The output path must not exist. The [latest generated audit](menu-audit-world-skills-20261215.json)
 lists all native jump mappings, command names, remaining work and untested UI
 status. `server/content/menus_manifest.json` records payload/schema/source
 hashes; the server verifies the content bundle before opening listeners.

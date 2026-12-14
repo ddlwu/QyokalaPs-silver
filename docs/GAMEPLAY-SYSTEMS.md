@@ -2,8 +2,9 @@
 
 This continuation implements backend behavior in C# for client build 1.0.1.1.
 It does not establish official campaign parity. New behavior is checked with
-temporary databases and protocol messages; the user performs the game tests.
-The installed game files and the running user-controlled game are not edited.
+temporary databases and protocol messages. Isolated native-client observations
+and user gameplay confirmations are reported separately. Installed game files
+are not edited.
 
 ## Implemented behavior
 
@@ -13,6 +14,7 @@ The installed game files and the running user-controlled game are not edited.
 | Bulk grants | Character/equipment/motive/currency/costume categories, native notifications, unique IDs, repeated-grant protection | Only authored unlockable characters and supported effects are granted |
 | Character growth | Existing exact level-up and breakthrough costs; admin maximum within recovered attribute profiles | Normal world breakthrough quests are not completed by an admin command |
 | Talent | Native query, node prerequisites, character level/break requirements, exact item/coin costs, persisted levels and attribute contributions | Skill animations and combat effects need game tests |
+| Detective / riding talents | Both native trees, 45 nodes / 78 levels, exact prerequisites, item/coin/point costs and atomic persistence | Gameplay effects and official point earning remain unverified; [world skill guide](WORLD-SKILLS.md) |
 | Constellation | Six authored sequential points per supported character, one awakening item per activation, persisted point flags and attribute contributions | Client affix/skill behavior needs game tests |
 | Character costume | Unlock, owner validation, selection and persistence | Client rendering remains for manual testing |
 | Motive skin | Native skin query/unlock/change messages, weapon identity validation, break-skin requirements, persistence | Admin costume grants unlock eligible authored skin IDs; a break skin still requires its configured breakthrough |

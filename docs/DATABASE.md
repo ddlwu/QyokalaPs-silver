@@ -13,7 +13,7 @@ read lock. WAL mode must be supported by the chosen local save location.
 Use the `db backup` command or SQLite's backup API for a live save; copying
 only the `.sqlite3` file can omit committed pages still in its `-wal` file.
 
-The idempotent schema is in `server/schema.sql`. Saves with `PRAGMA user_version=0` through `7` are accepted and upgraded transactionally to schema version `8`. Versions above `8` are rejected. Older backend builds reject the newer version, preventing silent reuse of incompatible state semantics. Keep a backup before upgrading or downgrading.
+The idempotent schema is in `server/schema.sql`. Saves with `PRAGMA user_version=0` through `8` are accepted and upgraded transactionally to schema version `9`. Versions above `9` are rejected. Older backend builds reject the newer version, preventing silent reuse of incompatible state semantics. Keep a backup before upgrading or downgrading.
 
 Transactions use nested savepoints through `ProfileStore.Atomic`. Application requests are wrapped in transactions. Settings are validated after merging; failures roll back both values and versions.
 
@@ -36,6 +36,7 @@ Persistent handlers use the same `ProfileStore` instance, include the role in th
 | `qy_character` | Character instances, role, content ID, and level. |
 | `qy_vehicle` | Owned vehicle instances, unique per role/template. |
 | `qy_case` | Per-role case ownership and bounded native `ProcessingCase` state, including clues, phases, evidence, performance flags and reward state. |
+| `qy_world_skill_tree`, `qy_world_skill_node` | Remaining points per native tree and actual trained node levels. |
 | `qy_team` | `msg.TeamData` protobuf BLOB and active slot. |
 | `qy_setting_version`, `qy_setting_module` | Settings versions per role/module. |
 | `qy_setting_entry`, `qy_custom_setting` | BLOB values and custom-setting versions. |
@@ -56,6 +57,10 @@ Persistent handlers use the same `ProfileStore` instance, include the role in th
 | `local_role` | Compatibility table for the older account application. |
 
 Role `1337`, teams, and slots follow a single-local-profile policy. Content IDs come from the build catalog. A login name is not a multiplayer account. New profiles create the level-1 male protagonist and opening quest; existing profiles are not reset. Team BLOBs are decoded with the build descriptors, not treated as JSON.
+
+Schema 9 adds persistent [world skill trees](WORLD-SKILLS.md). Native upgrade
+costs and levels commit atomically. Initial zero-point balances and explicit
+admin funding are local policy; official earning triggers remain unavailable.
 
 Schema 8 adds `qy_case` without resetting earlier profiles. Hidden case markers
 and first-completion stage receipts use `qy_unlock`; case rewards reuse the
