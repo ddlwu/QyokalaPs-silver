@@ -8,6 +8,19 @@ namespace Qyokala.Server.Gameplay;
 public sealed partial class Quests(Catalog catalog, ProfileStore db, Content content, long role, Economy? economyService = null)
 {
     private readonly Economy economy = economyService ?? new(catalog, db, content, role);
+    private Cases? caseService;
+    public Cases Cases
+    {
+        get
+        {
+            if (caseService != null) return caseService;
+            caseService = new(catalog, db, content, role, economy)
+            {
+                BeginQuest = id => Data(1, id) == null ? [Notification(Begin(1, id), "ETASK_ACTION_UPDATE_TYPE_NEW")] : []
+            };
+            return caseService;
+        }
+    }
     private readonly Dictionary<(long Kind, long Task, long Var), long> sessionVariables = [];
     private Envelope R(string name, params (string, object)[] fields) => catalog.Reply(name, Of(fields));
     public (Message Data, bool Finished)? Data(long kind, long task)

@@ -1,13 +1,82 @@
 {
   "client_sha256": "a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45",
-  "automatic_client_action_types": [0, 2],
-  "provenance": "Derived from this build's authored item grant/cost pairs, level thresholds, and nested main-quest call/wait graphs. Operation names below are local implementation names, not recovered official enum symbols. In-game verification remains pending.",
+  "automatic_client_action_types": [
+    0,
+    2
+  ],
+  "provenance": "Derived from this build's authored item grant/cost pairs, level thresholds, and nested main-quest call/wait graphs. Operation names below are local implementation names, not recovered official enum symbols. In-game verification remains pending. Case and clue operations are additionally derived from current authored case-ID references and native case contracts; these server action mappings still require gameplay verification.",
   "rules": [
-    {"type": 1, "operation": "grant_items", "evidence": "Authored item#quantity pairs are introduced before matching type-2 removal actions; client interaction/position targets gate execution.", "runtime_verified": false},
-    {"type": 2, "operation": "spend_items", "evidence": "Authored removal pairs refer to the same quest items introduced by type-1 actions.", "runtime_verified": false},
-    {"type": 3, "operation": "wait_owned_item", "evidence": "Item ID and required quantity parameters reference owned quest items and character unlock items.", "runtime_verified": false},
-    {"type": 6, "operation": "wait_team_level", "evidence": "Server-only actions carry level thresholds matching team progression gates.", "runtime_verified": false},
-    {"type": 15, "operation": "begin_main_subquest", "evidence": "The city parent at 1100106 references main subquest 11000; other authored call/wait sequences reference existing main subquests.", "runtime_verified": false},
-    {"type": 20, "operation": "wait_finished_subquest", "evidence": "Parameters identify a referenced task and its actual task namespace, including type-2 task 9034; parent sequences wait on called subquests.", "runtime_verified": false}
+    {
+      "type": 1,
+      "operation": "grant_items",
+      "evidence": "Authored item#quantity pairs are introduced before matching type-2 removal actions; client interaction/position targets gate execution.",
+      "runtime_verified": false
+    },
+    {
+      "type": 2,
+      "operation": "spend_items",
+      "evidence": "Authored removal pairs refer to the same quest items introduced by type-1 actions.",
+      "runtime_verified": false
+    },
+    {
+      "type": 3,
+      "operation": "wait_owned_item",
+      "evidence": "Item ID and required quantity parameters reference owned quest items and character unlock items.",
+      "runtime_verified": false
+    },
+    {
+      "type": 6,
+      "operation": "wait_team_level",
+      "evidence": "Server-only actions carry level thresholds matching team progression gates.",
+      "runtime_verified": false
+    },
+    {
+      "type": 15,
+      "operation": "begin_main_subquest",
+      "evidence": "The city parent at 1100106 references main subquest 11000; other authored call/wait sequences reference existing main subquests.",
+      "runtime_verified": false
+    },
+    {
+      "type": 20,
+      "operation": "wait_finished_subquest",
+      "evidence": "Parameters identify a referenced task and its actual task namespace, including type-2 task 9034; parent sequences wait on called subquests.",
+      "runtime_verified": false
+    },
+    {
+      "type": 7,
+      "operation": "unlock_case",
+      "evidence": "25 of 26 authored case-unlock parameters identify current P_CaseTable cases; legacy case 1000 is unavailable and remains gated. Effects require the real current quest interaction.",
+      "runtime_verified": false
+    },
+    {
+      "type": 8,
+      "operation": "grant_case_clue",
+      "evidence": "Authored parameters match current P_CaseClueTable identities, including hash-separated batches. All grants commit atomically; missing legacy clues remain pending. Native notifications carry ClueStatus and gain_time.",
+      "runtime_verified": false
+    },
+    {
+      "type": 17,
+      "operation": "wait_owned_case_clue",
+      "evidence": "Default-form authored conditions identify the corresponding clues in acquisition/wait sequences and require all listed clues to be owned. Explicit mode 2 has unrecovered semantics and remains gated.",
+      "runtime_verified": false
+    },
+    {
+      "type": 34,
+      "operation": "advance_case_task_stage",
+      "evidence": "All 60 authored parameter pairs identify the referenced case and a P_CaseStageTable row with StageAdvanceType=Task (2). Only the next eligible stage may advance.",
+      "runtime_verified": false
+    },
+    {
+      "type": 36,
+      "operation": "wait_finished_case_stage",
+      "evidence": "Authored case/stage parameter pairs in server-only waits reference the matching case graph, including separate deduction endings. Saved stage or ending-path completion is required.",
+      "runtime_verified": false
+    },
+    {
+      "type": 35,
+      "operation": "hide_case",
+      "evidence": "The authored action 1101000400 removes introductory case 1001 when the later main-case sequence begins. Current native SC_CASE_HIDE_NTF removes that case from the client case table without completing its graph.",
+      "runtime_verified": false
+    }
   ]
 }

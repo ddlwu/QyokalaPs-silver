@@ -10,7 +10,7 @@ public static class MenuAudit
     {
         var entries = new (string Label, long Jump, string Status, string Queries, string Remaining)[]
         {
-            ("City Events",11701,"local availability and supported rewards; UI verification pending","CS_ACTIVITY_LIST_REQ,CS_SIGNIN_ACTIVITY_DATA,CS_SIGNIN_ACTIVITY_REWARD,CS_TASK_ACTIVITY_DATA_REQ","Fifteen authored sign-in/permanent-task entries use explicit local availability. Sign-in attendance/claims persist. Activity 1001 day 7 vehicle-skin reward remains unsupported; timed resets and unknown objective predicates remain gated."),
+            ("City Events",11701,"local availability and supported rewards; UI verification pending","CS_ACTIVITY_LIST_REQ,CS_SIGNIN_ACTIVITY_DATA,CS_SIGNIN_ACTIVITY_REWARD,CS_TASK_ACTIVITY_DATA_REQ","Fifteen authored sign-in/permanent-task entries use explicit local availability. Sign-in attendance/claims and the authored day-7 vehicle skin persist. Timed resets and unknown objective predicates remain gated."),
             ("Agenda",10107,"partial; native Abyss preview implemented","CS_DUNGEONS_FULL_DATA,CS_DAILY_MISSION_QUERY,CS_TASK_ACTIVITY_DATA_REQ,CS_REQ_ABYSS_INFO","Abyss query returns three authored definitions and 24 unplayed layers instead of error 100. Authored dates use the configured local timezone. Challenge combat, daily missions and full dungeon progression remain incomplete."),
             ("Characters",11201,"implemented backend; gameplay verification pending","CS_REQ_CHARACTER_LIST,CS_TALENT_QUERY,CS_CONSTELLATION_QUERY_REQ","Owned instances, growth, costumes, equipment, talents, constellations and recovered attributes are implemented; individual effects still require gameplay checks."),
             ("Partners",11501,"implemented backend; gameplay verification pending","CS_CHARACTER_TEAMS,CS_CHARACTER_CUR_TEAM_REQ","The native jump targets MainMenu_TeamShow. Saved teams, names and playable member changes are implemented; this menu is not the weapon catalog."),
@@ -25,7 +25,7 @@ public static class MenuAudit
             ("Detective Talents",27000,"snapshot only","CS_WORLD_SKILL_TREE_DATA_REQ,CS_WORLD_SKILL_TREE_UPGRADE_NODE_REQ","All 45 authored world-skill nodes are represented with the local untrained state. Point earning and unverified skill effects are gated; no upgrade costs are consumed."),
             ("Property",12001,"initialization only","CS_HOUSE_INFO_REQ,CS_HOUSE_INTERIOR_DATA_REQ","Furniture inventory exists. Property acquisition, rent/income, resident dispatch and interior task progression are incomplete."),
             ("Argent Port",12106,"partial","CS_SHOP_GOODS,CS_SHOP_BUY","Native jump selects CommonShopUI with shop ID 302. Static shop transactions exist; timed stock, schedules and unknown preconditions are gated."),
-            ("Evidence Board",12601,"initialization only","CS_CASE_DATA","Case state is empty until case ownership, clue acquisition, deduction and authored quest effects are recovered and implemented."),
+            ("Evidence Board",12601,"native state and deduction implemented; UI verification pending","CS_CASE_DATA,CS_CASE_CLUE_PUT,CS_CASE_CLUE_UNPUT_REQ,CS_CASE_CLUE_DEDUCE_REQ,CS_CASE_EVIDENCE_DECRYPTED,CS_CASE_PUBLISH_REQ,CS_CASE_BACK_REQ,CS_CASE_CLAIM_REWARD_REQ,CS_CASE_MARK_VIDEO_PLAYED_REQ","Twenty-eight cases, 221 clues, task stages, publication, checkpoint rollback/traceback, performance flags and transactional rewards are implemented from build-matched metadata. Advance type 4 in five stages and one unmatched client stage remain gated. No full story completion is claimed."),
             ("Sparrow Mail",20901,"initialization only","CS_LETTER_ALL_REQ","Letter list initialization exists. Story letter generation, replies, attachments and quest prerequisites remain incomplete.")
         };
         var jumps = content.Menus.Tables.Rows("c_systemjumptable").ToDictionary(r => r.I("ID"));
@@ -49,7 +49,7 @@ public static class MenuAudit
         return Of(("client_sha256", Catalog.ClientSha256), ("counts", Of(("screenshot_main_menus", rows.Length), ("utility_entries", extras.Length), ("store_products",content.Menus.StoreGoods.Count),
             ("phase_plan_targets",content.Menus.NewbieTargets.Count),("phase_plan_stages",content.Menus.NewbieStages.Count),("achievement_definitions",content.Menus.Achievements.Count),("world_skill_nodes",content.Menus.WorldSkillNodes.Count),
             ("teleport_points",content.Travel.Teleports.Count),("savepoints",content.Systems.Savepoints.Count),("subregions",content.Travel.Subregions.Count),("map_ids_with_verified_level",content.Travel.LoadableMaps.Count))),
-            ("scope","Backend audit only: user is playing. No claim that every menu was clicked or visually validated. Exact native jump mappings are verified against the installed build's metadata."),
+            ("scope","Backend audit only. No claim that every menu was clicked or visually validated. Exact native jump mappings are verified against the installed build's metadata."),
             ("main_menus",rows),("utility_entries",extras));
     }
 }

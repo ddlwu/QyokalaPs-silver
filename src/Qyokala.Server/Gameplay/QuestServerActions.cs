@@ -29,6 +29,15 @@ public sealed partial class Quests
             return (Item: item, Count: count);
         }).ToArray();
     }
+    private static long[] ClueIds(string value)
+    {
+        if (value.Length is < 1 or > 4096) throw new ArgumentException("Authored clue list exceeds its bound.");
+        var fields = value.Split('#');
+        if (fields.Length > 128) throw new ArgumentException("Authored clue list exceeds its count bound.");
+        var ids = fields.Select(Positive).ToArray();
+        if (ids.Any(id => id > uint.MaxValue) || ids.Distinct().Count() != ids.Length) throw new ArgumentException("Authored clue list has invalid or duplicate identities.");
+        return ids;
+    }
     private void Pending(long kind, long task, Message action, string reason)
     {
         if (reason.Length > 1024) reason = reason[..1024];
@@ -66,11 +75,36 @@ public sealed partial class Quests
                         var level = Positive(action.Text("server_param1")); complete = economy.LevelData().I("team_level") >= level;
                         if (!complete) Pending(kind, task, action, $"Waiting for team level {level}.");
                         break;
+                    case "unlock_case":
+                        if (!effectApplied) output.AddRange(Cases.Unlock(Positive(action.Text("server_param1"))));
+                        complete = true; break;
+                    case "hide_case":
+                        if (!effectApplied) output.AddRange(Cases.Hide(Positive(action.Text("server_param1"))));
+                        complete = true; break;
+                    case "grant_case_clue":
+                        if (!effectApplied)
+                            foreach (var clueId in ClueIds(action.Text("server_param1"))) output.AddRange(Cases.GrantClue(clueId));
+                        complete = true; break;
+                    case "wait_owned_case_clue":
+                        var clues = ClueIds(action.Text("server_param1"));
+                        if (clues.Any(clue => !content.Cases.Clues.ContainsKey(clue))) throw new ArgumentException("Authored case-clue condition references unavailable clues.");
+                        if (action.Text("server_param2").Length != 0) throw new ArgumentException("Case-clue condition mode " + action.Text("server_param2") + " has no recovered behavior.");
+                        complete = clues.All(Cases.HasClue);
+                        if (!complete) Pending(kind, task, action, "Waiting for owned case clues " + string.Join(',', clues) + ".");
+                        break;
                     case "begin_main_subquest":
                         var child = Positive(action.Text("server_param1"));
                         if (child == task && kind == 1 || !content.Tasks.ContainsKey((1, child))) throw new ArgumentException("Authored subquest reference is invalid.");
                         if (!effectApplied && Data(1, child) == null) output.Add(Notification(Begin(1, child), "ETASK_ACTION_UPDATE_TYPE_NEW"));
                         complete = true; break;
+                    case "advance_case_task_stage":
+                        if (!effectApplied) output.AddRange(Cases.AdvanceTaskStage(Positive(action.Text("server_param1")), Positive(action.Text("server_param2"))));
+                        complete = true; break;
+                    case "wait_finished_case_stage":
+                        var caseId = Positive(action.Text("server_param1")); var stageId = Positive(action.Text("server_param2"));
+                        complete = Cases.HasFinishedStage(caseId, stageId);
+                        if (!complete) Pending(kind, task, action, $"Waiting for completed case {caseId}, stage {stageId}.");
+                        break;
                     case "wait_finished_subquest":
                         var prerequisite = Positive(action.Text("server_param1")); var namespaceId = Positive(action.Text("server_param2"));
                         if (!content.Tasks.ContainsKey((namespaceId, prerequisite))) throw new ArgumentException("Authored prerequisite quest was not found.");
@@ -80,7 +114,7 @@ public sealed partial class Quests
                     default: throw new ProtocolException("Unrecognized configured quest operation");
                 }
                 if (!complete) return;
-                if (operation is "grant_items" or "spend_items" or "begin_main_subquest") db.Execute("INSERT OR IGNORE INTO qy_quest_effect VALUES($p0,$p1,$p2,$p3)", role, kind, task, id);
+                if (operation is "grant_items" or "spend_items" or "begin_main_subquest" or "unlock_case" or "grant_case_clue" or "advance_case_task_stage" or "hide_case") db.Execute("INSERT OR IGNORE INTO qy_quest_effect VALUES($p0,$p1,$p2,$p3)", role, kind, task, id);
                 SetAction(kind, task, id, 1);
                 db.Execute("DELETE FROM qy_quest_signal WHERE role=$p0 AND type=$p1 AND task=$p2 AND action=$p3", role, kind, task, id);
                 db.Execute("DELETE FROM qy_quest_pending WHERE role=$p0 AND type=$p1 AND task=$p2 AND action=$p3", role, kind, task, id);

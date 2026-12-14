@@ -62,6 +62,8 @@ character's current level, breakthrough and node prerequisites.
 the player. Savepoint icons refresh on the next normal map entry/login. It
 does not force unknown quests, events, monsters or banners to succeed. See
 [fast travel and story-position recovery](FAST-TRAVEL.md).
+It also unlocks all 28 authored cases, 221 clues and the evidence entry without
+completing their deduction graphs, stories or rewards. See [cases](CASES.md).
 
 Stamina constants recovered from `P_ServerGlobalConfig` are 240 natural
 capacity, 9,999 total capacity, and 360 seconds per recovered point.
@@ -118,9 +120,10 @@ dotnet publish src/Qyokala.Server -c Release -r win-x64 --self-contained true -o
   explicit unavailable result instead of fabricating world coordinates.
 - Random drop-group payloads and two missing quest rewards. The verified
   `S_DropGroupTable` payload is empty.
-- Behavior for the 28 pending server action types, plus later quest,
+- Behavior for the 22 pending server action types and unrecovered case
+  parameter modes, plus later quest,
   NPC/puzzle/interaction and combat systems. See [QUEST-ACTIONS.md](QUEST-ACTIONS.md).
-- Rules for remaining item effects, timed batches, buffs, vehicle skins,
+- Rules for remaining item effects, timed batches, buffs,
   housing and other progression systems. Definition ownership does not
   establish usable effects or a complete game.
 

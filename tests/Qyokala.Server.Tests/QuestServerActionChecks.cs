@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Qyokala.Server.Gameplay;
 using Qyokala.Server.Protocol;
 using Qyokala.Server.Storage;
@@ -103,9 +104,55 @@ internal static class QuestServerActionChecks
         });
         Scenario("unknown", (db, economy, quests) =>
         {
-            Stage(db, quests, 7010000600); List<Message> diagnostics = []; quests.Diagnostic = (_, message) => diagnostics.Add(message); quests.Pump(city);
-            check(db.Query("SELECT 1 FROM offline_quest_action WHERE action=7010000600 AND progress=1").Length == 0 && diagnostics.Any(m => m.I("server_target_type") == 7), "Unknown server actions stay incomplete and publish an exact diagnostic");
+            var action = content.Actions.First(p => p.Key.Type == 1 && !content.QuestActions.Handles(p.Value.I("server_target_type")) && p.Value.I("MapID") == 100).Value;
+            Stage(db, quests, action.I("ID")); List<Message> diagnostics = []; quests.Diagnostic = (_, message) => diagnostics.Add(message); quests.Pump(city);
+            check(db.Query("SELECT 1 FROM offline_quest_action WHERE action=$p0 AND progress=1", action.I("ID")).Length == 0 && diagnostics.Any(m => m.I("server_target_type") == action.I("server_target_type")), "Unknown server actions stay incomplete and publish an exact diagnostic");
             var count = diagnostics.Count; quests.Pump(city); check(diagnostics.Count == count, "Unchanged pending action reasons do not flood the log");
+        });
+        Scenario("case-unlock", (db, economy, quests) =>
+        {
+            Stage(db, quests, 7010000600);
+            check(!quests.Cases.IsUnlocked(3001) && Report(quests, 7010000600).I("progress") == 1 && quests.Cases.IsUnlocked(3001), "Authored type-seven interaction unlocks its actual case rather than remaining silently unavailable");
+            check(Report(quests, 7010000600).I("progress") == 1 && db.Query("SELECT * FROM qy_case WHERE id=3001").Length == 1, "Repeated case-unlock action cannot create another owned case");
+        });
+        Scenario("case-clue", (db, economy, quests) =>
+        {
+            var grant = content.Actions.First(p => p.Key.Type == 1 && p.Value.I("server_target_type") == 8 && p.Value.I("MapID") == 100 && long.TryParse(p.Value.Text("server_param1"), out var id) && content.Cases.Clues.ContainsKey(id)).Value;
+            var clue = long.Parse(grant.Text("server_param1"), System.Globalization.CultureInfo.InvariantCulture); Stage(db, quests, grant.I("ID"));
+            check(Report(quests, grant.I("ID")).I("progress") == 1 && quests.Cases.HasClue(clue), "Authored type-eight action grants the exact current-build clue identity");
+            var before = JsonSerializer.Serialize(db.Query("SELECT * FROM qy_case ORDER BY id"));
+            check(Report(quests, grant.I("ID")).I("progress") == 1 && before == JsonSerializer.Serialize(db.Query("SELECT * FROM qy_case ORDER BY id")), "Clue action receipt preserves acquisition state across packet retry");
+        });
+        Scenario("case-clue-condition", (db, economy, quests) =>
+        {
+            var condition = content.Actions.First(p => p.Key.Type == 1 && p.Value.I("server_target_type") == 17 && p.Value.I("MapID") == 100 && long.TryParse(p.Value.Text("server_param1"), out var id) && content.Cases.Clues.ContainsKey(id)).Value;
+            var clue = long.Parse(condition.Text("server_param1"), System.Globalization.CultureInfo.InvariantCulture); Stage(db, quests, condition.I("ID"));
+            check(Report(quests, condition.I("ID")).I("progress") == 0 && !quests.Cases.HasClue(clue), "A clue ownership condition cannot be completed by a client progress claim");
+            quests.Cases.GrantClue(clue);
+            check(Report(quests, condition.I("ID")).I("progress") == 1, "Type-seventeen condition advances only after actual persisted clue acquisition");
+        });
+        Scenario("case-clue-batch", (db, economy, quests) =>
+        {
+            Stage(db, quests, 1103102400);
+            check(Report(quests, 1103102400).I("progress") == 1 && quests.Cases.HasClue(1002205) && quests.Cases.HasClue(1002207), "Authored hash-separated clue grant applies every listed clue in one action");
+            var before = JsonSerializer.Serialize(db.Query("SELECT * FROM qy_case ORDER BY id"));
+            check(Report(quests, 1103102400).I("progress") == 1 && before == JsonSerializer.Serialize(db.Query("SELECT * FROM qy_case ORDER BY id")), "Retrying a multi-clue action preserves both gain timestamps and its single effect receipt");
+            var definition = content.Action(1, 1103102400)!; var original = definition["server_param1"];
+            try
+            {
+                definition["server_param1"] = "1002201#4294967295";
+                db.Execute("DELETE FROM qy_quest_effect WHERE action=1103102400"); db.Execute("DELETE FROM offline_quest_action WHERE action=1103102400"); Stage(db, quests, 1103102400);
+                check(Report(quests, 1103102400).I("progress") == 0 && !quests.Cases.HasClue(1002201) && before == JsonSerializer.Serialize(db.Query("SELECT * FROM qy_case ORDER BY id")), "A later invalid clue rolls back an earlier valid grant and leaves the entire action pending");
+            }
+            finally { definition["server_param1"] = original; }
+        });
+        Scenario("case-clue-mode", (db, economy, quests) =>
+        {
+            var condition = content.Actions.First(p => p.Key.Type == 1 && p.Value.I("server_target_type") == 17 && p.Value.Text("server_param2") == "2" && p.Value.Text("server_param1").Split('#').All(id => content.Cases.Clues.ContainsKey(long.Parse(id, System.Globalization.CultureInfo.InvariantCulture)))).Value;
+            Stage(db, quests, condition.I("ID"));
+            foreach (var id in condition.Text("server_param1").Split('#')) quests.Cases.GrantClue(long.Parse(id, System.Globalization.CultureInfo.InvariantCulture));
+            quests.CurrentMap = content.Maps.First(p => p.Value.I("WorldID") == condition.I("MapID")).Key;
+            check(Report(quests, condition.I("ID")).I("progress") == 0 && db.Query("SELECT reason FROM qy_quest_pending WHERE action=$p0", condition.I("ID")).Any(r => r.Text("reason").Contains("mode 2", StringComparison.Ordinal)), "Unrecovered clue-condition mode two is not silently treated as ordinary ownership, even with all clues owned");
         });
     }
 }

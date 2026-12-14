@@ -6,22 +6,21 @@ the metadata for client build **1.0.1.1**. Partners opens the saved team menu
 (`MainMenu_TeamShow`); Argent Port opens shop `302`. Neither mapping is inferred
 from the English label alone.
 
-**This is a backend audit, not a completed game UI test.** The user retained
-game control. The active server, game process, official files and active save
-were left untouched. The staged build must be installed during a later restart
-before the user can test its new handlers.
+**This is a backend audit, not a completed game UI test.** Later runtime checks
+use labelled save copies. Individual menu UI results are recorded separately
+in [validation evidence](VALIDATION.md); unknown systems are not marked complete.
 
 ## Coverage of every screenshot tile
 
 | Menu | Backend behavior | Remaining work |
 | --- | --- | --- |
-| City Events | Fifteen authored entries under local availability; persistent sign-in attendance and supported milestone rewards. | Official calendars, timed resets, unknown objective predicates and activity 1001 day 7 vehicle-skin reward. See [City Events](CITY-EVENTS.md). |
+| City Events | Fifteen authored entries under local availability; persistent sign-in attendance and supported milestone rewards, including the day-7 vehicle skin. | Official calendars, timed resets and unknown objective predicates. See [City Events](CITY-EVENTS.md). |
 | Agenda | Native Abyss preview with three definitions and 24 unplayed layers, plus existing dungeon snapshots. | Challenge combat, star settlement, daily mission generation and full dungeon progression. |
 | Characters | Owned characters, growth, equipment, costumes, talents and constellations. | Verify individual gameplay effects and UI flows. |
 | Partners | Saved teams, names and member changes. | User verification of this menu in the staged build. |
 | City Affairs | Empty intel-center initialization. | Intel acquisition, risk, income and progression. |
 | Inventory | Native stacks, currencies, gear instances, gems and supported item use. | Buffs, expiration and unrecovered automatic effects. |
-| Commissions | Authored quest snapshots, tracking and implemented actions. | 28 unknown server action types, later NPC/encounter state and campaign verification. |
+| Commissions | Authored quest snapshots, tracking and implemented actions. | 22 unknown server action types, unrecovered parameter modes, later NPC/encounter state and campaign verification. |
 | Phase Plan | **New:** all 52 targets and 8 stages, supported objective evaluation, durable completion and one-time rewards. | Unknown event predicates and official stage-unlock rules. |
 | Store | **New:** 42 authored item/gift products, five tab responses, exact static game-currency purchases. | Timed stock, resets, unknown requirements, discounts and real-money orders. |
 | Revelation | Seven banners with configurable, explicitly non-official local weights/costs/pity/conversions; atomic draws, receipts and history. | Manual animation/UI verification and official probability parity. See [Revelation](GACHA.md). |
@@ -30,7 +29,7 @@ before the user can test its new handlers.
 | Detective Talents | **New:** 45 authored nodes across two trees, explicit local untrained state. | Point earning, upgrade effects and persistence; unsupported upgrades spend nothing. |
 | Property | Empty house initialization; furniture inventory already exists. | Acquisition, income, residents, placement effects and property tasks. |
 | Argent Port | Shop 302 routing and supported static shop exchanges. | Timed stock and unknown purchase prerequisites. |
-| Evidence Board | Empty case initialization. | Clue ownership, case progression, deduction and quest effects. |
+| Evidence Board | 28 cases, 221 clues, native placement/deduction, task stages, publication, backtracking, performance flags and atomic rewards. See [cases](CASES.md). | Unknown stage advance type 4, one unmatched client stage, clue-condition mode 2 and full story/UI verification. |
 | Sparrow Mail | Empty story-letter initialization. | Authored delivery triggers, replies, attachments and quest dependencies. |
 
 Utility actions: Mail has local empty-mailbox initialization; Notices serves

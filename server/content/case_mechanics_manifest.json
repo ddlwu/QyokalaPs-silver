@@ -1,0 +1,108 @@
+{
+  "client_sha256": "a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45",
+  "case_mechanics_sha256": "dde434b59eeb17493e1014dbb9d73df570705eb1ba8b36c29757bff26efb2c4d",
+  "sources": [
+    {
+      "source_json_sha256": "3bbfedc90022f0c72fa55acbf7b190641eaf6bf33a15e1b510ecee10c9bbd4d1",
+      "table": "p_casetable",
+      "rows": 28
+    },
+    {
+      "source_json_sha256": "e52df61be451cb8aaec94c66ffff48154a9aaa27889feda17f270784de6fd3ef",
+      "table": "p_casestagetable",
+      "rows": 238
+    },
+    {
+      "source_json_sha256": "d46952bd98f9c42d49d5419af22058d00f2112dfb789c3b7d2c2f9a185cd815c",
+      "table": "p_casecluetable",
+      "rows": 221
+    },
+    {
+      "source_json_sha256": "4a0bafd1197484edbf75a6578630af1202828c9475cad754e8a8dcb4762f0d32",
+      "table": "p_caseevidencetable",
+      "rows": 1
+    },
+    {
+      "source_json_sha256": "24d13bff53b7d252d22db22ce0b030022f2815a44600f23bc0e7c070309da3a0",
+      "table": "c_casestagetable",
+      "rows": 261
+    },
+    {
+      "source_json_sha256": "ff3232d6a3e47827577cac79ba930c343ee25a2872d369b025a2ef508c71e814",
+      "table": "c_casestageclueplacement",
+      "rows": 8
+    },
+    {
+      "source_json_sha256": "b242767d1168dc584f7c20d7fdbef1033550e9123875e24b4aff64d56bdc4d83",
+      "table": "c_caseclueuitable",
+      "rows": 221
+    },
+    {
+      "source_json_sha256": "fd04f1b83e1fcb7c19d34c359cef7ef25903af1fc118226c51c50116702df655",
+      "table": "c_caseuitable",
+      "rows": 28
+    },
+    {
+      "source_json_sha256": "79594b71a035e39969ef22f9b4099dee0dc428cd26089af92a1ca1ea46c466d4",
+      "table": "c_caseperform",
+      "rows": 31
+    }
+  ],
+  "verified_layer_sources": [
+    {
+      "table": "c_caseclueuitable",
+      "archive": "pakchunk1-BaseTable-WindowsClient_7_P.pak",
+      "payload_sha256": "958dd693881af3cb697dd77ddf531fec5176736561de23ab3469182f3842dcd5"
+    },
+    {
+      "table": "c_caseperform",
+      "archive": "pakchunk1-BaseTable-WindowsClient_7_P.pak",
+      "payload_sha256": "6abea42667a0ccf95343940bfe462a6594bbff1c68ef661c097a568cd368b754"
+    },
+    {
+      "table": "c_casestageclueplacement",
+      "archive": "pakchunk1-BaseTable-WindowsClient_7_P.pak",
+      "payload_sha256": "1c93102ae3b3453bcbd017c21a1c3bd03449d2732eaabf2ffb4dcbf368d28141"
+    },
+    {
+      "table": "c_casestagetable",
+      "archive": "pakchunk1-BaseTable-WindowsClient_7_P.pak",
+      "payload_sha256": "ad1502a8e472753357077e14b06614a90b232c82d1215ff4a788e1b34f4bf64b"
+    },
+    {
+      "table": "c_caseuitable",
+      "archive": "pakchunk1-BaseTable-WindowsClient_7_P.pak",
+      "payload_sha256": "eff99f4d9220f6697567891fbda27b94b3e26964b78154006e945bf1cc3499b3"
+    },
+    {
+      "table": "p_casecluetable",
+      "archive": "pakchunk1-BaseTable-WindowsClient_7_P.pak",
+      "payload_sha256": "2ea77d3bb5830f094a3d5ac4a7277fd11f3839e166dfdf3d0b22fc923bbdc968"
+    },
+    {
+      "table": "p_caseevidencetable",
+      "archive": "pakchunk1-BaseTable-WindowsClient_7_P.pak",
+      "payload_sha256": "4fb3569ed7fc9455276606aac189c84e7d351e6b3d09051484a3cca0d0a87cb4"
+    },
+    {
+      "table": "p_casestagetable",
+      "archive": "pakchunk1-BaseTable-WindowsClient_7_P.pak",
+      "payload_sha256": "f121c4638ab2753d2b0ad82f6c5d40257e820bad1a45719280414d65dd1e3318"
+    },
+    {
+      "table": "p_casetable",
+      "archive": "pakchunk1-BaseTable-WindowsClient_7_P.pak",
+      "payload_sha256": "1d36e04b22e31cfeb648ac7bce45318d5a69b0d1c8fcb95d0ac9e789661e2596"
+    }
+  ],
+  "table_patch_suffixes_checked": [
+    0,
+    7,
+    8,
+    10,
+    11,
+    13
+  ],
+  "enum_source_sha256": "a35f154e20183c6241b94548863ef129ea00ac84ede383c1da917a2ada3567a7",
+  "scope": "Build-matched interoperability metadata; no game payload, translated story text, resource key or script source. Stage advance value 4 is present in five authored rows but has no recovered enum symbol or behavior; it remains gated."
+}

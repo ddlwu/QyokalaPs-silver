@@ -27,6 +27,7 @@ public sealed class Content
     public GachaContent Gacha { get; }
     public EventContent Events { get; }
     public WorldMechanicsContent WorldMechanics { get; }
+    public CaseContent Cases { get; }
     public Dictionary<(long Type, long Id), Message> Tasks { get; } = [];
     public Dictionary<(long Type, long Id), Message> Steps { get; } = [];
     public Dictionary<(long Type, long Id), Message> Actions { get; } = [];
@@ -46,6 +47,7 @@ public sealed class Content
         GraphicGuides = new(directory, Systems);
         Menus = new(directory);
         WorldMechanics = new(directory, this);
+        Cases = new(directory);
         Events = new(directory, this);
         Gacha = new(this, rulesPath: gachaRules);
         if (OwnedAttributes.Characters.Keys.Any(p => !Characters.ContainsKey(p.Character)) || !OwnedAttributes.Equipment.Keys.ToHashSet().SetEquals(Economy.MainEquipment.Keys.Concat(Economy.SubEquipment.Keys)) || !OwnedAttributes.Motives.Keys.ToHashSet().SetEquals(Economy.Motives.Keys)) throw new ProtocolException("Owned attribute references differ from the item catalog");

@@ -44,6 +44,7 @@ public sealed partial class GameApplication
         cityActivities = new(catalog, db, content, economy, Role, diagnostic: Diagnose); abyssAgenda = new(catalog, content);
         worldClock = new(catalog, db, content, Role, () => phase == "entered" ? map : null, diagnostic: Diagnose);
         Quests.Diagnostic = Diagnose;
+        Quests.Cases.Diagnostic = Diagnose;
         rookieGuides = new(catalog, db, content, Role);
         map = content.Profile.I("initial_map_id");
         lock (db.Sync) db.Atomic(() =>
@@ -81,7 +82,7 @@ public sealed partial class GameApplication
             {
                 settleMapArrival = false;
                 Quests.CurrentMap = phase == "entered" ? map : null;
-                replies = Quests.Handle(name, request) ?? rookieGuides.Handle(name, request) ?? economy.Handle(name, request) ?? worldClock.Handle(name, request) ?? cityActivities.Handle(name, request) ?? abyssAgenda.Handle(name, request) ?? social.Handle(name, request) ?? gacha.Handle(name, request) ?? Battle(name, request) ?? TeamTransition(name, request) ?? RegularTeams(name, request) ?? Savepoints(name, request) ?? FastTravel(name, request) ?? PatrolMonsters(name, request) ?? Features(name, request) ?? World(name, request);
+                replies = Quests.Cases.Handle(name, request) ?? Quests.Handle(name, request) ?? rookieGuides.Handle(name, request) ?? economy.Handle(name, request) ?? worldClock.Handle(name, request) ?? cityActivities.Handle(name, request) ?? abyssAgenda.Handle(name, request) ?? social.Handle(name, request) ?? gacha.Handle(name, request) ?? Battle(name, request) ?? TeamTransition(name, request) ?? RegularTeams(name, request) ?? Savepoints(name, request) ?? FastTravel(name, request) ?? PatrolMonsters(name, request) ?? Features(name, request) ?? World(name, request);
                 if (name == "CS_LOCATION_SYNC") { if (phase == "entered") RecordLocation(request); replies = []; }
                 if (replies == null) return;
                 if (phase == "entered") replies.AddRange(Quests.Pump(map));

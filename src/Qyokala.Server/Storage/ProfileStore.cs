@@ -5,7 +5,7 @@ namespace Qyokala.Server.Storage;
 
 public sealed class ProfileStore : IDisposable
 {
-    public const int SchemaVersion = 7;
+    public const int SchemaVersion = 8;
     private readonly SqliteConnection connection;
     private int savepoint;
     public object Sync { get; } = new();

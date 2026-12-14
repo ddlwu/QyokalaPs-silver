@@ -94,6 +94,7 @@ public sealed partial class Economy
     {
         var teleports = content.Travel.Teleports.Keys.Where(id => !HasUnlock("teleport", id)).Order().ToArray();
         var subregions = content.Travel.Subregions.Keys.Where(id => !HasUnlock("subregion", id)).Order().ToArray();
+        List<Envelope> caseChanges = [];
         db.Atomic(() =>
         {
             foreach (var feature in content.Systems.Tables.Rows("p_unlockfeaturetable")) db.Execute("INSERT OR IGNORE INTO qy_unlock VALUES($p0,'feature',$p1)", role, feature.I("ID"));
@@ -102,10 +103,12 @@ public sealed partial class Economy
             foreach (var id in content.Systems.Savepoints.Keys) db.Execute("INSERT OR IGNORE INTO qy_savepoint VALUES($p0,$p1)", role, id);
             foreach (var id in teleports) db.Execute("INSERT OR IGNORE INTO qy_unlock VALUES($p0,'teleport',$p1)", role, id);
             foreach (var id in subregions) db.Execute("INSERT OR IGNORE INTO qy_unlock VALUES($p0,'subregion',$p1)", role, id);
+            caseChanges.AddRange(new Cases(catalog, db, content, role).UnlockAll());
         });
         List<Envelope> output = [R("SC_UNLOCK_FEATURE_UPDATE_NTF", ("unlock_feature_list", FeatureData())), R("SC_UNLOCK_CONDITION_UPDATE_NTF", ("unlock_condition_list", Unlocks("condition")))];
         if (teleports.Length > 0) output.Add(R("SC_UNLOCK_TELEPORT_NTF", ("teleport_id_list", teleports)));
         output.AddRange(subregions.Where(id => content.Travel.Regions.ContainsKey(id / 1000)).Select(id => R("SC_UNLOCK_SUB_REGION_NTF", ("sub_region_id", id))));
-        return ($"Local admin: all authored feature/condition gates, {content.Travel.LoadableMaps.Count} maps using verified physical levels, {content.Travel.Teleports.Count} teleport points, {content.Systems.Savepoints.Count} savepoints and {content.Travel.Subregions.Count} subregions unlocked. Savepoint icons refresh on normal map entry/relogin. Quests, exploration rewards and unavailable systems are not forced complete.", output);
+        output.AddRange(caseChanges);
+        return ($"Local admin: all authored feature/condition gates, {content.Travel.LoadableMaps.Count} maps using verified physical levels, {content.Travel.Teleports.Count} teleport points, {content.Systems.Savepoints.Count} savepoints, {content.Travel.Subregions.Count} subregions, {content.Cases.Cases.Count} cases and {content.Cases.Clues.Count} clues unlocked. Savepoint icons refresh on normal map entry/relogin. Case deductions, quests, exploration rewards and unavailable systems are not forced complete.", output);
     }
 }

@@ -1,0 +1,7326 @@
+{
+  "client_sha256": "a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45",
+  "tables": {
+    "p_casetable": [
+      {
+        "ID": 1001,
+        "CaseType": 1
+      },
+      {
+        "ID": 1002,
+        "CaseType": 1,
+        "StartStage": 1002101
+      },
+      {
+        "ID": 1003,
+        "CaseType": 1,
+        "StartStage": 1003101
+      },
+      {
+        "ID": 1004,
+        "CaseType": 1,
+        "StartStage": 1004101
+      },
+      {
+        "ID": 1005,
+        "CaseType": 1,
+        "StartStage": 1005101
+      },
+      {
+        "ID": 1006,
+        "CaseType": 1,
+        "StartStage": 1006101
+      },
+      {
+        "ID": 2001,
+        "CaseType": 2,
+        "StartStage": 2001101
+      },
+      {
+        "ID": 2002,
+        "CaseType": 2,
+        "StartStage": 2002101,
+        "MultiEnding": 1,
+        "SaveStage": [
+          2002104
+        ]
+      },
+      {
+        "ID": 2003,
+        "CaseType": 2,
+        "StartStage": 2003101,
+        "MultiEnding": 1,
+        "SaveStage": [
+          20031010
+        ]
+      },
+      {
+        "ID": 2004,
+        "CaseType": 2,
+        "StartStage": 2004101,
+        "MultiEnding": 1,
+        "SaveStage": [
+          2004103
+        ]
+      },
+      {
+        "ID": 2005,
+        "CaseType": 2,
+        "StartStage": 2005101
+      },
+      {
+        "ID": 2006,
+        "CaseType": 2,
+        "StartStage": 2006101,
+        "MultiEnding": 1,
+        "SaveStage": [
+          2006103
+        ]
+      },
+      {
+        "ID": 2007,
+        "CaseType": 2,
+        "StartStage": 2007101,
+        "MultiEnding": 1,
+        "SaveStage": [
+          20071020
+        ]
+      },
+      {
+        "ID": 2008,
+        "CaseType": 2,
+        "StartStage": 2008101,
+        "MultiEnding": 1,
+        "SaveStage": [
+          2008104
+        ]
+      },
+      {
+        "ID": 2009,
+        "CaseType": 2,
+        "StartStage": 2009101,
+        "MultiEnding": 1,
+        "SaveStage": [
+          20091010
+        ]
+      },
+      {
+        "ID": 2010,
+        "CaseType": 2,
+        "StartStage": 2010101,
+        "MultiEnding": 1,
+        "SaveStage": [
+          2010102
+        ]
+      },
+      {
+        "ID": 2011,
+        "CaseType": 2,
+        "StartStage": 2011101,
+        "MultiEnding": 1,
+        "SaveStage": [
+          20111010
+        ]
+      },
+      {
+        "ID": 2012,
+        "CaseType": 2,
+        "StartStage": 2012101,
+        "MultiEnding": 1,
+        "SaveStage": [
+          20121010
+        ]
+      },
+      {
+        "ID": 2013,
+        "CaseType": 2,
+        "StartStage": 2013101,
+        "MultiEnding": 1,
+        "SaveStage": [
+          2013103
+        ]
+      },
+      {
+        "ID": 2014,
+        "CaseType": 2,
+        "StartStage": 2014101,
+        "MultiEnding": 1,
+        "SaveStage": [
+          20141010
+        ]
+      },
+      {
+        "ID": 2015,
+        "CaseType": 2,
+        "StartStage": 2015101,
+        "MultiEnding": 1,
+        "SaveStage": [
+          2015103
+        ]
+      },
+      {
+        "ID": 2016,
+        "CaseType": 2,
+        "StartStage": 2016101,
+        "MultiEnding": 1,
+        "SaveStage": [
+          2016102
+        ]
+      },
+      {
+        "ID": 2017,
+        "CaseType": 2,
+        "StartStage": 2017101,
+        "MultiEnding": 1,
+        "SaveStage": [
+          2017102
+        ]
+      },
+      {
+        "ID": 2018,
+        "CaseType": 2,
+        "StartStage": 2018101,
+        "MultiEnding": 1,
+        "SaveStage": [
+          2018102
+        ]
+      },
+      {
+        "ID": 3001,
+        "CaseType": 3,
+        "StartStage": 3001101,
+        "MultiEnding": 1,
+        "SaveStage": [
+          3001108
+        ]
+      },
+      {
+        "ID": 4001,
+        "CaseType": 4,
+        "StartStage": 4001101,
+        "Reward": 608001
+      },
+      {
+        "ID": 4002,
+        "CaseType": 4,
+        "StartStage": 4002101,
+        "Reward": 608002
+      },
+      {
+        "ID": 4003,
+        "CaseType": 4,
+        "StartStage": 4003101,
+        "Reward": 608003
+      }
+    ],
+    "p_casestagetable": [
+      {
+        "ID": 1002101,
+        "CaseID": 1002,
+        "NextStageList": [
+          1002102
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 1002102,
+        "CaseID": 1002,
+        "NextStageList": [
+          1002103
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 1002103,
+        "CaseID": 1002,
+        "ClueIDList": [
+          1002201,
+          1002202,
+          1002203
+        ],
+        "NextStageList": [
+          1002104
+        ],
+        "StageAdvanceType": 1,
+        "Reminder": 1
+      },
+      {
+        "ID": 1002104,
+        "CaseID": 1002,
+        "NextStageList": [
+          1002105
+        ],
+        "StageAdvanceType": 2
+      },
+      {
+        "ID": 1002105,
+        "CaseID": 1002,
+        "ClueIDList": [
+          1002204
+        ],
+        "NextStageList": [
+          1002106
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 1002106,
+        "CaseID": 1002,
+        "ClueIDList": [
+          1002205,
+          1002206,
+          1002207
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 1003101,
+        "CaseID": 1003,
+        "ClueIDList": [
+          1003201
+        ],
+        "NextStageList": [
+          1003102
+        ],
+        "StageAdvanceType": 1,
+        "Reminder": 1
+      },
+      {
+        "ID": 1003102,
+        "CaseID": 1003,
+        "ClueIDList": [
+          1003202,
+          1003203,
+          1003204,
+          1003205,
+          1003206
+        ],
+        "NextStageList": [
+          1003103
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 1003103,
+        "CaseID": 1003,
+        "ClueIDList": [
+          1003207
+        ],
+        "NextStageList": [
+          1003104
+        ],
+        "StageAdvanceType": 1,
+        "Reminder": 1
+      },
+      {
+        "ID": 1003104,
+        "CaseID": 1003,
+        "ClueIDList": [
+          1003208,
+          1003209,
+          1003210
+        ],
+        "NextStageList": [
+          1003105
+        ],
+        "StageAdvanceType": 1,
+        "Reminder": 1
+      },
+      {
+        "ID": 1003105,
+        "CaseID": 1003,
+        "StageAdvanceType": 2
+      },
+      {
+        "ID": 1004101,
+        "CaseID": 1004,
+        "NextStageList": [
+          1004102
+        ],
+        "StageAdvanceType": 2
+      },
+      {
+        "ID": 1004102,
+        "CaseID": 1004,
+        "ClueIDList": [
+          1004201,
+          1004202,
+          1004203,
+          1004204,
+          1004205
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 1005101,
+        "CaseID": 1005,
+        "NextStageList": [
+          1005102
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 1005102,
+        "CaseID": 1005,
+        "ClueIDList": [
+          1005201,
+          1005202,
+          1005203,
+          1005204,
+          1005205
+        ],
+        "NextStageList": [
+          1005103
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 1005103,
+        "CaseID": 1005,
+        "ClueIDList": [
+          1005206
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 1006101,
+        "CaseID": 1006,
+        "NextStageList": [
+          1006102
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 1006102,
+        "CaseID": 1006,
+        "NextStageList": [
+          1006103
+        ],
+        "StageAdvanceType": 2
+      },
+      {
+        "ID": 1006103,
+        "CaseID": 1006,
+        "ClueIDList": [
+          1006201,
+          1006202,
+          1006203
+        ],
+        "NextStageList": [
+          10061030
+        ],
+        "StageAdvanceType": 1,
+        "Reminder": 1
+      },
+      {
+        "ID": 10061030,
+        "CaseID": 1006,
+        "NextStageList": [
+          1006104
+        ],
+        "StageAdvanceType": 2
+      },
+      {
+        "ID": 1006104,
+        "CaseID": 1006,
+        "ClueIDList": [
+          1006204
+        ],
+        "NextStageList": [
+          1006105
+        ],
+        "StageAdvanceType": 4
+      },
+      {
+        "ID": 1006105,
+        "CaseID": 1006,
+        "ClueIDList": [
+          1006205
+        ],
+        "NextStageList": [
+          1006106
+        ],
+        "StageAdvanceType": 4
+      },
+      {
+        "ID": 1006106,
+        "CaseID": 1006,
+        "ClueIDList": [
+          1006206,
+          1006207
+        ],
+        "NextStageList": [
+          1006107
+        ],
+        "StageAdvanceType": 4
+      },
+      {
+        "ID": 1006107,
+        "CaseID": 1006,
+        "ClueIDList": [
+          1006208,
+          1006209,
+          1006210
+        ],
+        "NextStageList": [
+          1006108
+        ],
+        "StageAdvanceType": 4
+      },
+      {
+        "ID": 1006108,
+        "CaseID": 1006,
+        "ClueIDList": [
+          1006211,
+          1006212
+        ],
+        "StageAdvanceType": 4
+      },
+      {
+        "ID": 2001101,
+        "CaseID": 2001,
+        "ClueIDList": [
+          2001201,
+          2001202
+        ],
+        "NextStageList": [
+          2001102
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 2001102,
+        "CaseID": 2001,
+        "ClueIDList": [
+          2001203,
+          2001204,
+          2001205
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 2002101,
+        "CaseID": 2002,
+        "NextStageList": [
+          2002102
+        ],
+        "StageAdvanceType": 2
+      },
+      {
+        "ID": 2002102,
+        "CaseID": 2002,
+        "ClueIDList": [
+          2002201,
+          2002208
+        ],
+        "NextStageList": [
+          2002103
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 2002103,
+        "CaseID": 2002,
+        "ClueIDList": [
+          2002202
+        ],
+        "NextStageList": [
+          2002104
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 2002104,
+        "CaseID": 2002,
+        "NextStageList": [
+          20021051,
+          20021052
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20021051,
+        "CaseID": 2002,
+        "ClueIDList": [
+          2002207,
+          2002211
+        ],
+        "NextStageList": [
+          200210510
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 200210510,
+        "CaseID": 2002,
+        "NextStageList": [
+          20021061
+        ],
+        "StageAdvanceType": 3,
+        "Reminder": 1
+      },
+      {
+        "ID": 20021052,
+        "CaseID": 2002,
+        "ClueIDList": [
+          2002206,
+          2002209
+        ],
+        "NextStageList": [
+          20021062
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20021061,
+        "CaseID": 2002,
+        "StageAdvanceType": 2,
+        "EndingType": 2
+      },
+      {
+        "ID": 20021062,
+        "CaseID": 2002,
+        "ClueIDList": [
+          2002204,
+          2002203,
+          2002205
+        ],
+        "NextStageList": [
+          200210620
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 200210620,
+        "CaseID": 2002,
+        "NextStageList": [
+          2002107
+        ],
+        "StageAdvanceType": 3,
+        "Reminder": 1
+      },
+      {
+        "ID": 2002107,
+        "CaseID": 2002,
+        "StageAdvanceType": 2,
+        "EndingType": 1
+      },
+      {
+        "ID": 2003101,
+        "CaseID": 2003,
+        "NextStageList": [
+          20031010
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20031010,
+        "CaseID": 2003,
+        "NextStageList": [
+          20031021,
+          20031022
+        ],
+        "StageAdvanceType": 2
+      },
+      {
+        "ID": 20031021,
+        "CaseID": 2003,
+        "ClueIDList": [
+          2003201,
+          2003202
+        ],
+        "NextStageList": [
+          20031031
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20031022,
+        "CaseID": 2003,
+        "ClueIDList": [
+          2003201,
+          2003207
+        ],
+        "NextStageList": [
+          200310220
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 200310220,
+        "CaseID": 2003,
+        "NextStageList": [
+          20031032
+        ],
+        "StageAdvanceType": 3,
+        "Reminder": 1
+      },
+      {
+        "ID": 20031031,
+        "CaseID": 2003,
+        "ClueIDList": [
+          2003206
+        ],
+        "NextStageList": [
+          200310310
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 200310310,
+        "CaseID": 2003,
+        "NextStageList": [
+          2003104
+        ],
+        "StageAdvanceType": 3,
+        "Reminder": 1
+      },
+      {
+        "ID": 20031032,
+        "CaseID": 2003,
+        "StageAdvanceType": 2,
+        "EndingType": 2
+      },
+      {
+        "ID": 2003104,
+        "CaseID": 2003,
+        "StageAdvanceType": 2,
+        "EndingType": 1
+      },
+      {
+        "ID": 2004101,
+        "CaseID": 2004,
+        "NextStageList": [
+          20041010
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20041010,
+        "CaseID": 2004,
+        "NextStageList": [
+          2004102
+        ],
+        "StageAdvanceType": 2
+      },
+      {
+        "ID": 2004102,
+        "CaseID": 2004,
+        "ClueIDList": [
+          2004207,
+          2004205
+        ],
+        "NextStageList": [
+          2004103
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 2004103,
+        "CaseID": 2004,
+        "ClueIDList": [
+          2004201
+        ],
+        "NextStageList": [
+          20041041,
+          20041042
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20041041,
+        "CaseID": 2004,
+        "ClueIDList": [
+          2004206,
+          2004203
+        ],
+        "NextStageList": [
+          200410410
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 200410410,
+        "CaseID": 2004,
+        "NextStageList": [
+          20041051
+        ],
+        "StageAdvanceType": 3,
+        "Reminder": 1
+      },
+      {
+        "ID": 20041042,
+        "CaseID": 2004,
+        "ClueIDList": [
+          2004202,
+          2004203
+        ],
+        "NextStageList": [
+          200410420
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 200410420,
+        "CaseID": 2004,
+        "NextStageList": [
+          20041052
+        ],
+        "StageAdvanceType": 3,
+        "Reminder": 1
+      },
+      {
+        "ID": 20041051,
+        "CaseID": 2004,
+        "StageAdvanceType": 2,
+        "EndingType": 1
+      },
+      {
+        "ID": 20041052,
+        "CaseID": 2004,
+        "StageAdvanceType": 2,
+        "EndingType": 2
+      },
+      {
+        "ID": 2005101,
+        "CaseID": 2005,
+        "NextStageList": [
+          2005102
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 2005102,
+        "CaseID": 2005,
+        "ClueIDList": [
+          2005211,
+          2005201
+        ],
+        "NextStageList": [
+          2005103
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 2005103,
+        "CaseID": 2005,
+        "NextStageList": [
+          2005104
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 2005104,
+        "CaseID": 2005,
+        "ClueIDList": [
+          2005203,
+          2005204,
+          2005202,
+          2005205,
+          2005207
+        ],
+        "NextStageList": [
+          2005105
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 2005105,
+        "CaseID": 2005,
+        "NextStageList": [
+          2005106
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 2005106,
+        "CaseID": 2005,
+        "ClueIDList": [
+          2005206,
+          2005208
+        ],
+        "NextStageList": [
+          2005107
+        ],
+        "StageAdvanceType": 1,
+        "Reminder": 1
+      },
+      {
+        "ID": 2005107,
+        "CaseID": 2005,
+        "ClueIDList": [
+          2005210,
+          2005209
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 2006101,
+        "CaseID": 2006,
+        "NextStageList": [
+          20061010
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20061010,
+        "CaseID": 2006,
+        "NextStageList": [
+          2006102
+        ],
+        "StageAdvanceType": 2
+      },
+      {
+        "ID": 2006102,
+        "CaseID": 2006,
+        "ClueIDList": [
+          2006204
+        ],
+        "NextStageList": [
+          2006103
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 2006103,
+        "CaseID": 2006,
+        "NextStageList": [
+          20061041,
+          20061042
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20061041,
+        "CaseID": 2006,
+        "ClueIDList": [
+          2006203
+        ],
+        "NextStageList": [
+          200610410
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 200610410,
+        "CaseID": 2006,
+        "NextStageList": [
+          20061051
+        ],
+        "StageAdvanceType": 3,
+        "Reminder": 1
+      },
+      {
+        "ID": 20061042,
+        "CaseID": 2006,
+        "ClueIDList": [
+          2006201
+        ],
+        "NextStageList": [
+          200610420
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 200610420,
+        "CaseID": 2006,
+        "NextStageList": [
+          20061052
+        ],
+        "StageAdvanceType": 3,
+        "Reminder": 1
+      },
+      {
+        "ID": 20061051,
+        "CaseID": 2006,
+        "StageAdvanceType": 2,
+        "EndingType": 1
+      },
+      {
+        "ID": 20061052,
+        "CaseID": 2006,
+        "StageAdvanceType": 2,
+        "EndingType": 2
+      },
+      {
+        "ID": 2007101,
+        "CaseID": 2007,
+        "NextStageList": [
+          2007102
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 2007102,
+        "CaseID": 2007,
+        "ClueIDList": [
+          2007201
+        ],
+        "NextStageList": [
+          20071020
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20071020,
+        "CaseID": 2007,
+        "NextStageList": [
+          20071031,
+          20071032
+        ],
+        "StageAdvanceType": 2
+      },
+      {
+        "ID": 20071031,
+        "CaseID": 2007,
+        "ClueIDList": [
+          2007202,
+          2007204
+        ],
+        "NextStageList": [
+          20071041
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20071032,
+        "CaseID": 2007,
+        "ClueIDList": [
+          2007203,
+          2007205
+        ],
+        "NextStageList": [
+          200710320
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 200710320,
+        "CaseID": 2007,
+        "NextStageList": [
+          20071042
+        ],
+        "StageAdvanceType": 3,
+        "Reminder": 1
+      },
+      {
+        "ID": 20071041,
+        "CaseID": 2007,
+        "ClueIDList": [
+          2007206
+        ],
+        "NextStageList": [
+          200710410
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 200710410,
+        "CaseID": 2007,
+        "NextStageList": [
+          2007105
+        ],
+        "StageAdvanceType": 3,
+        "Reminder": 1
+      },
+      {
+        "ID": 20071042,
+        "CaseID": 2007,
+        "StageAdvanceType": 2,
+        "EndingType": 2
+      },
+      {
+        "ID": 2007105,
+        "CaseID": 2007,
+        "StageAdvanceType": 2,
+        "EndingType": 1
+      },
+      {
+        "ID": 2008101,
+        "CaseID": 2008,
+        "NextStageList": [
+          2008102
+        ],
+        "StageAdvanceType": 2
+      },
+      {
+        "ID": 2008102,
+        "CaseID": 2008,
+        "ClueIDList": [
+          2008201,
+          2008202
+        ],
+        "NextStageList": [
+          2008103
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 2008103,
+        "CaseID": 2008,
+        "ClueIDList": [
+          2008203,
+          2008204
+        ],
+        "NextStageList": [
+          2008104
+        ],
+        "StageAdvanceType": 1,
+        "Reminder": 1
+      },
+      {
+        "ID": 2008104,
+        "CaseID": 2008,
+        "NextStageList": [
+          20081051,
+          20081052
+        ],
+        "StageAdvanceType": 2
+      },
+      {
+        "ID": 20081051,
+        "CaseID": 2008,
+        "ClueIDList": [
+          2008205,
+          2008207
+        ],
+        "NextStageList": [
+          200810510
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 200810510,
+        "CaseID": 2008,
+        "NextStageList": [
+          20081061
+        ],
+        "StageAdvanceType": 3,
+        "Reminder": 1
+      },
+      {
+        "ID": 20081061,
+        "CaseID": 2008,
+        "StageAdvanceType": 2,
+        "EndingType": 2
+      },
+      {
+        "ID": 20081052,
+        "CaseID": 2008,
+        "ClueIDList": [
+          2008208,
+          2008206
+        ],
+        "NextStageList": [
+          20081062
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20081062,
+        "CaseID": 2008,
+        "ClueIDList": [
+          2008209,
+          2008207
+        ],
+        "NextStageList": [
+          200810620
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 200810620,
+        "CaseID": 2008,
+        "NextStageList": [
+          2008107
+        ],
+        "StageAdvanceType": 3,
+        "Reminder": 1
+      },
+      {
+        "ID": 2008107,
+        "CaseID": 2008,
+        "StageAdvanceType": 2,
+        "EndingType": 1
+      },
+      {
+        "ID": 2009101,
+        "CaseID": 2009,
+        "NextStageList": [
+          20091010
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20091010,
+        "CaseID": 2009,
+        "NextStageList": [
+          20091021,
+          20091022
+        ],
+        "StageAdvanceType": 2
+      },
+      {
+        "ID": 20091021,
+        "CaseID": 2009,
+        "ClueIDList": [
+          2009201,
+          2009202
+        ],
+        "NextStageList": [
+          200910210
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 200910210,
+        "CaseID": 2009,
+        "NextStageList": [
+          20091031
+        ],
+        "StageAdvanceType": 3,
+        "Reminder": 1
+      },
+      {
+        "ID": 20091022,
+        "CaseID": 2009,
+        "ClueIDList": [
+          2009203,
+          2009202
+        ],
+        "NextStageList": [
+          20091032
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20091031,
+        "CaseID": 2009,
+        "StageAdvanceType": 2,
+        "EndingType": 2
+      },
+      {
+        "ID": 20091032,
+        "CaseID": 2009,
+        "ClueIDList": [
+          2009204
+        ],
+        "NextStageList": [
+          2009104
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 2009104,
+        "CaseID": 2009,
+        "ClueIDList": [
+          2009205
+        ],
+        "NextStageList": [
+          20091040
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20091040,
+        "CaseID": 2009,
+        "NextStageList": [
+          2009105
+        ],
+        "StageAdvanceType": 3,
+        "Reminder": 1
+      },
+      {
+        "ID": 2009105,
+        "CaseID": 2009,
+        "StageAdvanceType": 2,
+        "EndingType": 1
+      },
+      {
+        "ID": 2010101,
+        "CaseID": 2010,
+        "NextStageList": [
+          20101010
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20101010,
+        "CaseID": 2010,
+        "NextStageList": [
+          2010102
+        ],
+        "StageAdvanceType": 2
+      },
+      {
+        "ID": 2010102,
+        "CaseID": 2010,
+        "ClueIDList": [
+          2010201
+        ],
+        "NextStageList": [
+          20101031,
+          20101032
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20101031,
+        "CaseID": 2010,
+        "ClueIDList": [
+          2010206,
+          2010205
+        ],
+        "NextStageList": [
+          20101041
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20101032,
+        "CaseID": 2010,
+        "ClueIDList": [
+          2010209,
+          2010205
+        ],
+        "NextStageList": [
+          201010320
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 201010320,
+        "CaseID": 2010,
+        "NextStageList": [
+          20101042
+        ],
+        "StageAdvanceType": 3,
+        "Reminder": 1
+      },
+      {
+        "ID": 20101041,
+        "CaseID": 2010,
+        "ClueIDList": [
+          2010202,
+          2010203
+        ],
+        "NextStageList": [
+          2010105
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20101042,
+        "CaseID": 2010,
+        "StageAdvanceType": 2,
+        "EndingType": 2
+      },
+      {
+        "ID": 2010105,
+        "CaseID": 2010,
+        "ClueIDList": [
+          2010204,
+          2010208,
+          2010207
+        ],
+        "NextStageList": [
+          20101050
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20101050,
+        "CaseID": 2010,
+        "NextStageList": [
+          2010106
+        ],
+        "StageAdvanceType": 3,
+        "Reminder": 1
+      },
+      {
+        "ID": 2010106,
+        "CaseID": 2010,
+        "StageAdvanceType": 2,
+        "EndingType": 1
+      },
+      {
+        "ID": 2011101,
+        "CaseID": 2011,
+        "NextStageList": [
+          20111010
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20111010,
+        "CaseID": 2011,
+        "NextStageList": [
+          20111021,
+          20111022
+        ],
+        "StageAdvanceType": 2
+      },
+      {
+        "ID": 20111021,
+        "CaseID": 2011,
+        "ClueIDList": [
+          2011203,
+          2011202
+        ],
+        "NextStageList": [
+          20111031
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20111022,
+        "CaseID": 2011,
+        "ClueIDList": [
+          2011207,
+          2011204
+        ],
+        "NextStageList": [
+          201110220
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 201110220,
+        "CaseID": 2011,
+        "NextStageList": [
+          20111032
+        ],
+        "StageAdvanceType": 3,
+        "Reminder": 1
+      },
+      {
+        "ID": 20111031,
+        "CaseID": 2011,
+        "ClueIDList": [
+          2011208,
+          2011209
+        ],
+        "NextStageList": [
+          2011104
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20111032,
+        "CaseID": 2011,
+        "StageAdvanceType": 2,
+        "EndingType": 2
+      },
+      {
+        "ID": 2011104,
+        "CaseID": 2011,
+        "ClueIDList": [
+          2011201,
+          2011205,
+          2011206
+        ],
+        "NextStageList": [
+          20111040
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20111040,
+        "CaseID": 2011,
+        "NextStageList": [
+          2011105
+        ],
+        "StageAdvanceType": 3,
+        "Reminder": 1
+      },
+      {
+        "ID": 2011105,
+        "CaseID": 2011,
+        "StageAdvanceType": 2,
+        "EndingType": 1
+      },
+      {
+        "ID": 2012101,
+        "CaseID": 2012,
+        "NextStageList": [
+          20121010
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20121010,
+        "CaseID": 2012,
+        "NextStageList": [
+          20121021,
+          20121022
+        ],
+        "StageAdvanceType": 2
+      },
+      {
+        "ID": 20121021,
+        "CaseID": 2012,
+        "ClueIDList": [
+          2012204,
+          2012205
+        ],
+        "NextStageList": [
+          20121031
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20121022,
+        "CaseID": 2012,
+        "ClueIDList": [
+          2012201,
+          2012202
+        ],
+        "NextStageList": [
+          201210220
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 201210220,
+        "CaseID": 2012,
+        "NextStageList": [
+          20121032
+        ],
+        "StageAdvanceType": 3,
+        "Reminder": 1
+      },
+      {
+        "ID": 20121031,
+        "CaseID": 2012,
+        "ClueIDList": [
+          2012206
+        ],
+        "NextStageList": [
+          2012104
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20121032,
+        "CaseID": 2012,
+        "StageAdvanceType": 2,
+        "EndingType": 2
+      },
+      {
+        "ID": 2012104,
+        "CaseID": 2012,
+        "ClueIDList": [
+          2012208,
+          2012207,
+          2012203
+        ],
+        "NextStageList": [
+          2012105
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 2012105,
+        "CaseID": 2012,
+        "ClueIDList": [
+          2012209
+        ],
+        "NextStageList": [
+          20121050
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20121050,
+        "CaseID": 2012,
+        "NextStageList": [
+          2012106
+        ],
+        "StageAdvanceType": 3,
+        "Reminder": 1
+      },
+      {
+        "ID": 2012106,
+        "CaseID": 2012,
+        "StageAdvanceType": 2,
+        "EndingType": 1
+      },
+      {
+        "ID": 2013101,
+        "CaseID": 2013,
+        "NextStageList": [
+          2013102
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 2013102,
+        "CaseID": 2013,
+        "ClueIDList": [
+          2013201,
+          2013202
+        ],
+        "NextStageList": [
+          2013103
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 2013103,
+        "CaseID": 2013,
+        "ClueIDList": [
+          2013204
+        ],
+        "NextStageList": [
+          20131041,
+          20131042
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20131041,
+        "CaseID": 2013,
+        "ClueIDList": [
+          2013205,
+          2013206
+        ],
+        "NextStageList": [
+          20131051
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20131042,
+        "CaseID": 2013,
+        "ClueIDList": [
+          2013205,
+          2013203
+        ],
+        "NextStageList": [
+          201310420
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 201310420,
+        "CaseID": 2013,
+        "NextStageList": [
+          20131052
+        ],
+        "StageAdvanceType": 3,
+        "Reminder": 1
+      },
+      {
+        "ID": 20131051,
+        "CaseID": 2013,
+        "ClueIDList": [
+          2013207
+        ],
+        "NextStageList": [
+          2013106
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20131052,
+        "CaseID": 2013,
+        "StageAdvanceType": 2,
+        "EndingType": 2
+      },
+      {
+        "ID": 2013106,
+        "CaseID": 2013,
+        "ClueIDList": [
+          2013203
+        ],
+        "NextStageList": [
+          20131060
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20131060,
+        "CaseID": 2013,
+        "NextStageList": [
+          2013107
+        ],
+        "StageAdvanceType": 3,
+        "Reminder": 1
+      },
+      {
+        "ID": 2013107,
+        "CaseID": 2013,
+        "StageAdvanceType": 2,
+        "EndingType": 1
+      },
+      {
+        "ID": 2014101,
+        "CaseID": 2014,
+        "NextStageList": [
+          20141010
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20141010,
+        "CaseID": 2014,
+        "NextStageList": [
+          20141021,
+          20141022
+        ],
+        "StageAdvanceType": 2
+      },
+      {
+        "ID": 20141021,
+        "CaseID": 2014,
+        "ClueIDList": [
+          2014201,
+          2014202
+        ],
+        "NextStageList": [
+          20141031
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20141022,
+        "CaseID": 2014,
+        "ClueIDList": [
+          2014209,
+          2014202
+        ],
+        "NextStageList": [
+          201410220
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 201410220,
+        "CaseID": 2014,
+        "NextStageList": [
+          20141032
+        ],
+        "StageAdvanceType": 3,
+        "Reminder": 1
+      },
+      {
+        "ID": 20141031,
+        "CaseID": 2014,
+        "ClueIDList": [
+          2014203
+        ],
+        "NextStageList": [
+          2014104
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20141032,
+        "CaseID": 2014,
+        "StageAdvanceType": 2,
+        "EndingType": 2
+      },
+      {
+        "ID": 2014104,
+        "CaseID": 2014,
+        "ClueIDList": [
+          2014204,
+          2014205
+        ],
+        "NextStageList": [
+          2014105
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 2014105,
+        "CaseID": 2014,
+        "ClueIDList": [
+          2014206,
+          2014207,
+          2014208
+        ],
+        "NextStageList": [
+          20141050
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20141050,
+        "CaseID": 2014,
+        "NextStageList": [
+          2014106
+        ],
+        "StageAdvanceType": 3,
+        "Reminder": 1
+      },
+      {
+        "ID": 2014106,
+        "CaseID": 2014,
+        "StageAdvanceType": 2,
+        "EndingType": 1
+      },
+      {
+        "ID": 2015101,
+        "CaseID": 2015,
+        "NextStageList": [
+          20151010
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20151010,
+        "CaseID": 2015,
+        "NextStageList": [
+          2015102
+        ],
+        "StageAdvanceType": 2
+      },
+      {
+        "ID": 2015102,
+        "CaseID": 2015,
+        "ClueIDList": [
+          2015201,
+          2015202
+        ],
+        "NextStageList": [
+          2015103
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 2015103,
+        "CaseID": 2015,
+        "ClueIDList": [
+          2015203,
+          2015204
+        ],
+        "NextStageList": [
+          20151041,
+          20151042
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20151041,
+        "CaseID": 2015,
+        "ClueIDList": [
+          2015205,
+          2015206
+        ],
+        "NextStageList": [
+          20151051
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20151042,
+        "CaseID": 2015,
+        "ClueIDList": [
+          2015205,
+          2015209
+        ],
+        "NextStageList": [
+          201510420
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 201510420,
+        "CaseID": 2015,
+        "NextStageList": [
+          20151052
+        ],
+        "StageAdvanceType": 3,
+        "Reminder": 1
+      },
+      {
+        "ID": 20151051,
+        "CaseID": 2015,
+        "ClueIDList": [
+          2015207,
+          2015208
+        ],
+        "NextStageList": [
+          201510510
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 201510510,
+        "CaseID": 2015,
+        "NextStageList": [
+          2015106
+        ],
+        "StageAdvanceType": 3,
+        "Reminder": 1
+      },
+      {
+        "ID": 20151052,
+        "CaseID": 2015,
+        "StageAdvanceType": 2,
+        "EndingType": 2
+      },
+      {
+        "ID": 2015106,
+        "CaseID": 2015,
+        "StageAdvanceType": 2,
+        "EndingType": 1
+      },
+      {
+        "ID": 2016101,
+        "CaseID": 2016,
+        "NextStageList": [
+          20161010
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20161010,
+        "CaseID": 2016,
+        "NextStageList": [
+          2016102
+        ],
+        "StageAdvanceType": 2
+      },
+      {
+        "ID": 2016102,
+        "CaseID": 2016,
+        "ClueIDList": [
+          2016201
+        ],
+        "NextStageList": [
+          20161031,
+          20161032
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20161031,
+        "CaseID": 2016,
+        "ClueIDList": [
+          2016204,
+          2016205
+        ],
+        "NextStageList": [
+          20161041
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20161032,
+        "CaseID": 2016,
+        "ClueIDList": [
+          2016202,
+          2016206
+        ],
+        "NextStageList": [
+          201610320
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 201610320,
+        "CaseID": 2016,
+        "NextStageList": [
+          20161042
+        ],
+        "StageAdvanceType": 3,
+        "Reminder": 1
+      },
+      {
+        "ID": 20161041,
+        "CaseID": 2016,
+        "ClueIDList": [
+          2016203
+        ],
+        "NextStageList": [
+          201610410
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 201610410,
+        "CaseID": 2016,
+        "NextStageList": [
+          2016105
+        ],
+        "StageAdvanceType": 3,
+        "Reminder": 1
+      },
+      {
+        "ID": 20161042,
+        "CaseID": 2016,
+        "StageAdvanceType": 2,
+        "EndingType": 2
+      },
+      {
+        "ID": 2016105,
+        "CaseID": 2016,
+        "StageAdvanceType": 2,
+        "EndingType": 1
+      },
+      {
+        "ID": 2017101,
+        "CaseID": 2017,
+        "NextStageList": [
+          20171010
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20171010,
+        "CaseID": 2017,
+        "NextStageList": [
+          2017102
+        ],
+        "StageAdvanceType": 2
+      },
+      {
+        "ID": 2017102,
+        "CaseID": 2017,
+        "ClueIDList": [
+          2017202,
+          2017201
+        ],
+        "NextStageList": [
+          20171031,
+          20171032
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20171031,
+        "CaseID": 2017,
+        "ClueIDList": [
+          2017205,
+          2017203
+        ],
+        "NextStageList": [
+          201710310
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 201710310,
+        "CaseID": 2017,
+        "NextStageList": [
+          20171041
+        ],
+        "StageAdvanceType": 3,
+        "Reminder": 1
+      },
+      {
+        "ID": 20171032,
+        "CaseID": 2017,
+        "ClueIDList": [
+          2017204,
+          2017203
+        ],
+        "NextStageList": [
+          20171042
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20171041,
+        "CaseID": 2017,
+        "StageAdvanceType": 2,
+        "EndingType": 2
+      },
+      {
+        "ID": 20171042,
+        "CaseID": 2017,
+        "ClueIDList": [
+          2017206
+        ],
+        "NextStageList": [
+          201710420
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 201710420,
+        "CaseID": 2017,
+        "NextStageList": [
+          2017105
+        ],
+        "StageAdvanceType": 3,
+        "Reminder": 1
+      },
+      {
+        "ID": 2017105,
+        "CaseID": 2017,
+        "StageAdvanceType": 2,
+        "EndingType": 1
+      },
+      {
+        "ID": 2018101,
+        "CaseID": 2018,
+        "NextStageList": [
+          20181010
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20181010,
+        "CaseID": 2018,
+        "NextStageList": [
+          2018102
+        ],
+        "StageAdvanceType": 2
+      },
+      {
+        "ID": 2018102,
+        "CaseID": 2018,
+        "ClueIDList": [
+          2018204
+        ],
+        "NextStageList": [
+          20181031,
+          20181032
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20181031,
+        "CaseID": 2018,
+        "ClueIDList": [
+          2018206,
+          2018201
+        ],
+        "NextStageList": [
+          20181041
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20181032,
+        "CaseID": 2018,
+        "ClueIDList": [
+          2018202,
+          2018201
+        ],
+        "NextStageList": [
+          201810320
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 201810320,
+        "CaseID": 2018,
+        "NextStageList": [
+          20181042
+        ],
+        "StageAdvanceType": 3,
+        "Reminder": 1
+      },
+      {
+        "ID": 20181041,
+        "CaseID": 2018,
+        "ClueIDList": [
+          2018205
+        ],
+        "NextStageList": [
+          2018105
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20181042,
+        "CaseID": 2018,
+        "StageAdvanceType": 2,
+        "EndingType": 2
+      },
+      {
+        "ID": 2018105,
+        "CaseID": 2018,
+        "ClueIDList": [
+          2018203
+        ],
+        "NextStageList": [
+          20181050
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 20181050,
+        "CaseID": 2018,
+        "NextStageList": [
+          2018106
+        ],
+        "StageAdvanceType": 3,
+        "Reminder": 1
+      },
+      {
+        "ID": 2018106,
+        "CaseID": 2018,
+        "StageAdvanceType": 2,
+        "EndingType": 1
+      },
+      {
+        "ID": 3001101,
+        "CaseID": 3001,
+        "NextStageList": [
+          3001102
+        ],
+        "StageAdvanceType": 2
+      },
+      {
+        "ID": 3001102,
+        "CaseID": 3001,
+        "ClueIDList": [
+          3001201,
+          3001202
+        ],
+        "NextStageList": [
+          3001103
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 3001103,
+        "CaseID": 3001,
+        "ClueIDList": [
+          3001203
+        ],
+        "NextStageList": [
+          3001104
+        ],
+        "StageAdvanceType": 1,
+        "Reminder": 1
+      },
+      {
+        "ID": 3001104,
+        "CaseID": 3001,
+        "NextStageList": [
+          3001105
+        ],
+        "StageAdvanceType": 2
+      },
+      {
+        "ID": 3001105,
+        "CaseID": 3001,
+        "ClueIDList": [
+          3001204,
+          3001205
+        ],
+        "NextStageList": [
+          3001106
+        ],
+        "StageAdvanceType": 1,
+        "Reminder": 1,
+        "GiveClueIDList": [
+          3001217
+        ]
+      },
+      {
+        "ID": 3001106,
+        "CaseID": 3001,
+        "NextStageList": [
+          3001107
+        ],
+        "StageAdvanceType": 2
+      },
+      {
+        "ID": 3001107,
+        "CaseID": 3001,
+        "ClueIDList": [
+          3001206,
+          3001207
+        ],
+        "NextStageList": [
+          3001108
+        ],
+        "StageAdvanceType": 1,
+        "Reminder": 1,
+        "GiveClueIDList": [
+          3001208
+        ]
+      },
+      {
+        "ID": 3001108,
+        "CaseID": 3001,
+        "NextStageList": [
+          30011091,
+          30011092
+        ],
+        "StageAdvanceType": 2
+      },
+      {
+        "ID": 30011091,
+        "CaseID": 3001,
+        "ClueIDList": [
+          3001208,
+          3001209
+        ],
+        "NextStageList": [
+          30011101
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 30011092,
+        "CaseID": 3001,
+        "ClueIDList": [
+          3001208,
+          3001210
+        ],
+        "NextStageList": [
+          30011102
+        ],
+        "StageAdvanceType": 1,
+        "GiveClueIDList": [
+          3001213
+        ]
+      },
+      {
+        "ID": 30011101,
+        "CaseID": 3001,
+        "NextStageList": [
+          30011111
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 30011102,
+        "CaseID": 3001,
+        "NextStageList": [
+          30011112
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 30011111,
+        "CaseID": 3001,
+        "ClueIDList": [
+          3001211,
+          3001212
+        ],
+        "NextStageList": [
+          300111110
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 300111110,
+        "CaseID": 3001,
+        "NextStageList": [
+          30011121
+        ],
+        "StageAdvanceType": 3,
+        "Reminder": 1
+      },
+      {
+        "ID": 30011112,
+        "CaseID": 3001,
+        "ClueIDList": [
+          3001213,
+          3001214
+        ],
+        "NextStageList": [
+          30011122,
+          30011123
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 30011121,
+        "CaseID": 3001,
+        "StageAdvanceType": 2,
+        "EndingType": 2
+      },
+      {
+        "ID": 30011122,
+        "CaseID": 3001,
+        "ClueIDList": [
+          3001215,
+          3001216,
+          3001217,
+          3001218
+        ],
+        "NextStageList": [
+          300111220
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 300111220,
+        "CaseID": 3001,
+        "NextStageList": [
+          30011131
+        ],
+        "StageAdvanceType": 3,
+        "Reminder": 1
+      },
+      {
+        "ID": 30011123,
+        "CaseID": 3001,
+        "ClueIDList": [
+          3001219,
+          3001215,
+          3001216,
+          3001217,
+          3001220
+        ],
+        "NextStageList": [
+          30011132
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 30011131,
+        "CaseID": 3001,
+        "StageAdvanceType": 2,
+        "EndingType": 2
+      },
+      {
+        "ID": 30011132,
+        "CaseID": 3001,
+        "ClueIDList": [
+          3001211
+        ],
+        "NextStageList": [
+          300111320
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 300111320,
+        "CaseID": 3001,
+        "NextStageList": [
+          3001114
+        ],
+        "StageAdvanceType": 3,
+        "Reminder": 1
+      },
+      {
+        "ID": 3001114,
+        "CaseID": 3001,
+        "StageAdvanceType": 2,
+        "EndingType": 1
+      },
+      {
+        "ID": 4001101,
+        "CaseID": 4001,
+        "NextStageList": [
+          4001102
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 4001102,
+        "CaseID": 4001,
+        "ClueIDList": [
+          4001201,
+          4001202,
+          4001203,
+          4001204,
+          4001205
+        ],
+        "NextStageList": [
+          4001103
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 4001103,
+        "CaseID": 4001,
+        "NextStageList": [
+          4001104
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 4001104,
+        "CaseID": 4001,
+        "ClueIDList": [
+          4001206,
+          4001207
+        ],
+        "NextStageList": [
+          4001105
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 4001105,
+        "CaseID": 4001,
+        "ClueIDList": [
+          4001208
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 4002101,
+        "CaseID": 4002,
+        "NextStageList": [
+          4002102
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 4002102,
+        "CaseID": 4002,
+        "ClueIDList": [
+          4002201,
+          4002202,
+          4002203,
+          4002204,
+          4002205
+        ],
+        "NextStageList": [
+          4002103
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 4002103,
+        "CaseID": 4002,
+        "ClueIDList": [
+          4002206,
+          4002207
+        ],
+        "NextStageList": [
+          4002104
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 4002104,
+        "CaseID": 4002,
+        "ClueIDList": [
+          4002208
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 4003101,
+        "CaseID": 4003,
+        "NextStageList": [
+          4003102
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 4003102,
+        "CaseID": 4003,
+        "ClueIDList": [
+          4003201,
+          4003202,
+          4003203,
+          4003204
+        ],
+        "NextStageList": [
+          4003103
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 4003103,
+        "CaseID": 4003,
+        "NextStageList": [
+          4003104
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 4003104,
+        "CaseID": 4003,
+        "ClueIDList": [
+          4003205,
+          4003206,
+          4003207
+        ],
+        "NextStageList": [
+          4003105
+        ],
+        "StageAdvanceType": 1
+      },
+      {
+        "ID": 4003105,
+        "CaseID": 4003,
+        "ClueIDList": [
+          4003208
+        ],
+        "StageAdvanceType": 1
+      }
+    ],
+    "p_casecluetable": [
+      {
+        "ID": 1002201,
+        "CaseID": 1002,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 1002202,
+        "CaseID": 1002,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 1002203,
+        "CaseID": 1002,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 1002204,
+        "CaseID": 1002,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 1002205,
+        "CaseID": 1002,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 1002206,
+        "CaseID": 1002,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 1002207,
+        "CaseID": 1002,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 1003201,
+        "CaseID": 1003,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 1003202,
+        "CaseID": 1003,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 1003203,
+        "CaseID": 1003,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 1003204,
+        "CaseID": 1003,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 1003205,
+        "CaseID": 1003,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 1003206,
+        "CaseID": 1003,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 1003207,
+        "CaseID": 1003,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 1003208,
+        "CaseID": 1003,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 1003209,
+        "CaseID": 1003,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 1003210,
+        "CaseID": 1003,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 1004201,
+        "CaseID": 1004,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 1004202,
+        "CaseID": 1004,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 1004203,
+        "CaseID": 1004,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 1004204,
+        "CaseID": 1004,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 1004205,
+        "CaseID": 1004,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 1005201,
+        "CaseID": 1005,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 1005202,
+        "CaseID": 1005,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 1005203,
+        "CaseID": 1005,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 1005204,
+        "CaseID": 1005,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 1005205,
+        "CaseID": 1005,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 1005206,
+        "CaseID": 1005,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 1006201,
+        "CaseID": 1006,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 1006202,
+        "CaseID": 1006,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 1006203,
+        "CaseID": 1006,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 1006204,
+        "CaseID": 1006,
+        "ClueSourceType": 1,
+        "CluePutType": 2
+      },
+      {
+        "ID": 1006205,
+        "CaseID": 1006,
+        "ClueSourceType": 1,
+        "CluePutType": 2
+      },
+      {
+        "ID": 1006206,
+        "CaseID": 1006,
+        "ClueSourceType": 1,
+        "CluePutType": 2
+      },
+      {
+        "ID": 1006207,
+        "CaseID": 1006,
+        "ClueSourceType": 1,
+        "CluePutType": 2
+      },
+      {
+        "ID": 1006208,
+        "CaseID": 1006,
+        "ClueSourceType": 1,
+        "CluePutType": 2
+      },
+      {
+        "ID": 1006209,
+        "CaseID": 1006,
+        "ClueSourceType": 1,
+        "CluePutType": 2
+      },
+      {
+        "ID": 1006210,
+        "CaseID": 1006,
+        "ClueSourceType": 1,
+        "CluePutType": 2
+      },
+      {
+        "ID": 1006211,
+        "CaseID": 1006,
+        "ClueSourceType": 1,
+        "CluePutType": 2
+      },
+      {
+        "ID": 1006212,
+        "CaseID": 1006,
+        "ClueSourceType": 1,
+        "CluePutType": 2
+      },
+      {
+        "ID": 2001201,
+        "CaseID": 2001,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2001202,
+        "CaseID": 2001,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2001203,
+        "CaseID": 2001,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2001204,
+        "CaseID": 2001,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2001205,
+        "CaseID": 2001,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2002201,
+        "CaseID": 2002,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2002202,
+        "CaseID": 2002,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2002203,
+        "CaseID": 2002,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2002204,
+        "CaseID": 2002,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2002205,
+        "CaseID": 2002,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2002206,
+        "CaseID": 2002,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2002207,
+        "CaseID": 2002,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2002208,
+        "CaseID": 2002,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2002209,
+        "CaseID": 2002,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2002210,
+        "CaseID": 2002,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2002211,
+        "CaseID": 2002,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2003201,
+        "CaseID": 2003,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2003202,
+        "CaseID": 2003,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2003203,
+        "CaseID": 2003,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2003204,
+        "CaseID": 2003,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2003205,
+        "CaseID": 2003,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2003206,
+        "CaseID": 2003,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2003207,
+        "CaseID": 2003,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2004201,
+        "CaseID": 2004,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2004202,
+        "CaseID": 2004,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2004203,
+        "CaseID": 2004,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2004204,
+        "CaseID": 2004,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2004205,
+        "CaseID": 2004,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2004206,
+        "CaseID": 2004,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2004207,
+        "CaseID": 2004,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2005201,
+        "CaseID": 2005,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2005202,
+        "CaseID": 2005,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2005203,
+        "CaseID": 2005,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2005204,
+        "CaseID": 2005,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2005205,
+        "CaseID": 2005,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2005206,
+        "CaseID": 2005,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2005207,
+        "CaseID": 2005,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2005208,
+        "CaseID": 2005,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2005209,
+        "CaseID": 2005,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2005210,
+        "CaseID": 2005,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2005211,
+        "CaseID": 2005,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2006201,
+        "CaseID": 2006,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2006202,
+        "CaseID": 2006,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2006203,
+        "CaseID": 2006,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2006204,
+        "CaseID": 2006,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2006205,
+        "CaseID": 2006,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2007201,
+        "CaseID": 2007,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2007202,
+        "CaseID": 2007,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2007203,
+        "CaseID": 2007,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2007204,
+        "CaseID": 2007,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2007205,
+        "CaseID": 2007,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2007206,
+        "CaseID": 2007,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2008201,
+        "CaseID": 2008,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2008202,
+        "CaseID": 2008,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2008203,
+        "CaseID": 2008,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2008204,
+        "CaseID": 2008,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2008205,
+        "CaseID": 2008,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2008206,
+        "CaseID": 2008,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2008207,
+        "CaseID": 2008,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2008208,
+        "CaseID": 2008,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2008209,
+        "CaseID": 2008,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2009201,
+        "CaseID": 2009,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2009202,
+        "CaseID": 2009,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2009203,
+        "CaseID": 2009,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2009204,
+        "CaseID": 2009,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2009205,
+        "CaseID": 2009,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2010201,
+        "CaseID": 2010,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2010202,
+        "CaseID": 2010,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2010203,
+        "CaseID": 2010,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2010204,
+        "CaseID": 2010,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2010205,
+        "CaseID": 2010,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2010206,
+        "CaseID": 2010,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2010207,
+        "CaseID": 2010,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2010208,
+        "CaseID": 2010,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2010209,
+        "CaseID": 2010,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2011201,
+        "CaseID": 2011,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2011202,
+        "CaseID": 2011,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2011203,
+        "CaseID": 2011,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2011204,
+        "CaseID": 2011,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2011205,
+        "CaseID": 2011,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2011206,
+        "CaseID": 2011,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2011207,
+        "CaseID": 2011,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2011208,
+        "CaseID": 2011,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2011209,
+        "CaseID": 2011,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2012201,
+        "CaseID": 2012,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2012202,
+        "CaseID": 2012,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2012203,
+        "CaseID": 2012,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2012204,
+        "CaseID": 2012,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2012205,
+        "CaseID": 2012,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2012206,
+        "CaseID": 2012,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2012207,
+        "CaseID": 2012,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2012208,
+        "CaseID": 2012,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2012209,
+        "CaseID": 2012,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2013201,
+        "CaseID": 2013,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2013202,
+        "CaseID": 2013,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2013203,
+        "CaseID": 2013,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2013204,
+        "CaseID": 2013,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2013205,
+        "CaseID": 2013,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2013206,
+        "CaseID": 2013,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2013207,
+        "CaseID": 2013,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2014201,
+        "CaseID": 2014,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2014202,
+        "CaseID": 2014,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2014203,
+        "CaseID": 2014,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2014204,
+        "CaseID": 2014,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2014205,
+        "CaseID": 2014,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2014206,
+        "CaseID": 2014,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2014207,
+        "CaseID": 2014,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2014208,
+        "CaseID": 2014,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2014209,
+        "CaseID": 2014,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2015201,
+        "CaseID": 2015,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2015202,
+        "CaseID": 2015,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2015203,
+        "CaseID": 2015,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2015204,
+        "CaseID": 2015,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2015205,
+        "CaseID": 2015,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2015206,
+        "CaseID": 2015,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2015207,
+        "CaseID": 2015,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2015208,
+        "CaseID": 2015,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2015209,
+        "CaseID": 2015,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2016201,
+        "CaseID": 2016,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2016202,
+        "CaseID": 2016,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2016203,
+        "CaseID": 2016,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2016204,
+        "CaseID": 2016,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2016205,
+        "CaseID": 2016,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2016206,
+        "CaseID": 2016,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2017201,
+        "CaseID": 2017,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2017202,
+        "CaseID": 2017,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2017203,
+        "CaseID": 2017,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2017204,
+        "CaseID": 2017,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2017205,
+        "CaseID": 2017,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2017206,
+        "CaseID": 2017,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2018201,
+        "CaseID": 2018,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2018202,
+        "CaseID": 2018,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2018203,
+        "CaseID": 2018,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2018204,
+        "CaseID": 2018,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2018205,
+        "CaseID": 2018,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 2018206,
+        "CaseID": 2018,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 3001201,
+        "CaseID": 3001,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 3001202,
+        "CaseID": 3001,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 3001203,
+        "CaseID": 3001,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 3001204,
+        "CaseID": 3001,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 3001205,
+        "CaseID": 3001,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 3001206,
+        "CaseID": 3001,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 3001207,
+        "CaseID": 3001,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 3001208,
+        "CaseID": 3001,
+        "ClueSourceType": 2,
+        "CluePutType": 1
+      },
+      {
+        "ID": 3001209,
+        "CaseID": 3001,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 3001210,
+        "CaseID": 3001,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 3001211,
+        "CaseID": 3001,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 3001212,
+        "CaseID": 3001,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 3001213,
+        "CaseID": 3001,
+        "ClueSourceType": 2,
+        "CluePutType": 1
+      },
+      {
+        "ID": 3001214,
+        "CaseID": 3001,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 3001215,
+        "CaseID": 3001,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 3001216,
+        "CaseID": 3001,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 3001217,
+        "CaseID": 3001,
+        "ClueSourceType": 2,
+        "CluePutType": 1
+      },
+      {
+        "ID": 3001218,
+        "CaseID": 3001,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 3001219,
+        "CaseID": 3001,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 3001220,
+        "CaseID": 3001,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 3001221,
+        "CaseID": 3001,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 4001201,
+        "CaseID": 4001,
+        "ClueSourceType": 1,
+        "CluePutType": 1,
+        "AutoUnlockCase": 1
+      },
+      {
+        "ID": 4001202,
+        "CaseID": 4001,
+        "ClueSourceType": 1,
+        "CluePutType": 1,
+        "AutoUnlockCase": 1
+      },
+      {
+        "ID": 4001203,
+        "CaseID": 4001,
+        "ClueSourceType": 1,
+        "CluePutType": 1,
+        "AutoUnlockCase": 1
+      },
+      {
+        "ID": 4001204,
+        "CaseID": 4001,
+        "ClueSourceType": 1,
+        "CluePutType": 1,
+        "AutoUnlockCase": 1
+      },
+      {
+        "ID": 4001205,
+        "CaseID": 4001,
+        "ClueSourceType": 1,
+        "CluePutType": 1,
+        "AutoUnlockCase": 1
+      },
+      {
+        "ID": 4001206,
+        "CaseID": 4001,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 4001207,
+        "CaseID": 4001,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 4001208,
+        "CaseID": 4001,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 4002201,
+        "CaseID": 4002,
+        "ClueSourceType": 1,
+        "CluePutType": 1,
+        "AutoUnlockCase": 1
+      },
+      {
+        "ID": 4002202,
+        "CaseID": 4002,
+        "ClueSourceType": 1,
+        "CluePutType": 1,
+        "AutoUnlockCase": 1
+      },
+      {
+        "ID": 4002203,
+        "CaseID": 4002,
+        "ClueSourceType": 1,
+        "CluePutType": 1,
+        "AutoUnlockCase": 1
+      },
+      {
+        "ID": 4002204,
+        "CaseID": 4002,
+        "ClueSourceType": 1,
+        "CluePutType": 1,
+        "AutoUnlockCase": 1
+      },
+      {
+        "ID": 4002205,
+        "CaseID": 4002,
+        "ClueSourceType": 1,
+        "CluePutType": 1,
+        "AutoUnlockCase": 1
+      },
+      {
+        "ID": 4002206,
+        "CaseID": 4002,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 4002207,
+        "CaseID": 4002,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 4002208,
+        "CaseID": 4002,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 4003201,
+        "CaseID": 4003,
+        "ClueSourceType": 1,
+        "CluePutType": 1,
+        "AutoUnlockCase": 1
+      },
+      {
+        "ID": 4003202,
+        "CaseID": 4003,
+        "ClueSourceType": 1,
+        "CluePutType": 1,
+        "AutoUnlockCase": 1
+      },
+      {
+        "ID": 4003203,
+        "CaseID": 4003,
+        "ClueSourceType": 1,
+        "CluePutType": 1,
+        "AutoUnlockCase": 1
+      },
+      {
+        "ID": 4003204,
+        "CaseID": 4003,
+        "ClueSourceType": 1,
+        "CluePutType": 1,
+        "AutoUnlockCase": 1
+      },
+      {
+        "ID": 4003205,
+        "CaseID": 4003,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 4003206,
+        "CaseID": 4003,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 4003207,
+        "CaseID": 4003,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      },
+      {
+        "ID": 4003208,
+        "CaseID": 4003,
+        "ClueSourceType": 1,
+        "CluePutType": 1
+      }
+    ],
+    "p_caseevidencetable": [
+      {
+        "ID": 1003,
+        "CaseID": 1003
+      }
+    ],
+    "c_casestagetable": [
+      {
+        "ID": 1002101,
+        "ServerStageID": 1002101
+      },
+      {
+        "ID": 10021021,
+        "ServerStageID": 1002102
+      },
+      {
+        "ID": 10021022,
+        "ServerStageID": 1002102
+      },
+      {
+        "ID": 10021023,
+        "ServerStageID": 1002102
+      },
+      {
+        "ID": 10021031,
+        "ServerStageID": 1002103,
+        "ClueIDList": [
+          1002201
+        ]
+      },
+      {
+        "ID": 10021032,
+        "ServerStageID": 1002103,
+        "ClueIDList": [
+          1002202
+        ]
+      },
+      {
+        "ID": 10021033,
+        "ServerStageID": 1002103,
+        "ClueIDList": [
+          1002203
+        ]
+      },
+      {
+        "ID": 1002104,
+        "ServerStageID": 1002104
+      },
+      {
+        "ID": 1002105,
+        "ServerStageID": 1002105,
+        "ClueIDList": [
+          1002204
+        ]
+      },
+      {
+        "ID": 1002106,
+        "ServerStageID": 1002106,
+        "ClueIDList": [
+          1002205,
+          1002206,
+          1002207
+        ],
+        "StagePerformID": 1002106
+      },
+      {
+        "ID": 1003101,
+        "ServerStageID": 1003101,
+        "ClueIDList": [
+          1003201
+        ],
+        "StagePerformID": 1003101
+      },
+      {
+        "ID": 1003102,
+        "ServerStageID": 1003102,
+        "ClueIDList": [
+          1003202,
+          1003203,
+          1003204,
+          1003205,
+          1003206
+        ]
+      },
+      {
+        "ID": 1003103,
+        "ServerStageID": 1003103,
+        "ClueIDList": [
+          1003207
+        ]
+      },
+      {
+        "ID": 1003104,
+        "ServerStageID": 1003104,
+        "ClueIDList": [
+          1003208,
+          1003209,
+          1003210
+        ],
+        "StagePerformID": 1003104
+      },
+      {
+        "ID": 1003105,
+        "ServerStageID": 1003105
+      },
+      {
+        "ID": 1004101,
+        "ServerStageID": 1004101
+      },
+      {
+        "ID": 10041021,
+        "ServerStageID": 1004102,
+        "ClueIDList": [
+          1004201,
+          1004202,
+          1004203
+        ]
+      },
+      {
+        "ID": 10041022,
+        "ServerStageID": 1004102,
+        "ClueIDList": [
+          1004204,
+          1004205
+        ]
+      },
+      {
+        "ID": 1004102,
+        "ServerStageID": 1004102,
+        "StagePerformID": 1004103
+      },
+      {
+        "ID": 1005101,
+        "ServerStageID": 1005101
+      },
+      {
+        "ID": 10051021,
+        "ServerStageID": 1005102,
+        "ClueIDList": [
+          1005201,
+          1005202,
+          1005203
+        ]
+      },
+      {
+        "ID": 10051022,
+        "ServerStageID": 1005102,
+        "ClueIDList": [
+          1005204,
+          1005205
+        ]
+      },
+      {
+        "ID": 1005102,
+        "ServerStageID": 1005102
+      },
+      {
+        "ID": 1005103,
+        "ServerStageID": 1005103,
+        "ClueIDList": [
+          1005206
+        ],
+        "StagePerformID": 1005104
+      },
+      {
+        "ID": 1006101,
+        "ServerStageID": 1006101
+      },
+      {
+        "ID": 1006102,
+        "ServerStageID": 1006102
+      },
+      {
+        "ID": 1006103,
+        "ServerStageID": 1006103,
+        "ClueIDList": [
+          1006201,
+          1006202,
+          1006203
+        ]
+      },
+      {
+        "ID": 10061030,
+        "ServerStageID": 10061030
+      },
+      {
+        "ID": 1006104,
+        "ServerStageID": 1006104,
+        "ClueIDList": [
+          1006204
+        ]
+      },
+      {
+        "ID": 1006105,
+        "ServerStageID": 1006105,
+        "ClueIDList": [
+          1006205
+        ]
+      },
+      {
+        "ID": 1006106,
+        "ServerStageID": 1006106,
+        "ClueIDList": [
+          1006206,
+          1006207
+        ]
+      },
+      {
+        "ID": 10061061,
+        "ServerStageID": 1006106
+      },
+      {
+        "ID": 1006107,
+        "ServerStageID": 1006107,
+        "ClueIDList": [
+          1006208,
+          1006209,
+          1006210
+        ]
+      },
+      {
+        "ID": 10061071,
+        "ServerStageID": 1006107
+      },
+      {
+        "ID": 1006108,
+        "ServerStageID": 1006108,
+        "ClueIDList": [
+          1006211,
+          1006212
+        ]
+      },
+      {
+        "ID": 10061081,
+        "ServerStageID": 1006108
+      },
+      {
+        "ID": 10061082,
+        "ServerStageID": 1006108,
+        "StagePerformID": 10061082
+      },
+      {
+        "ID": 2001101,
+        "ServerStageID": 2001101,
+        "ClueIDList": [
+          2001201,
+          2001202
+        ]
+      },
+      {
+        "ID": 2001102,
+        "ServerStageID": 2001102,
+        "ClueIDList": [
+          2001203,
+          2001204,
+          2001205
+        ],
+        "StagePerformID": 2001102
+      },
+      {
+        "ID": 2002101,
+        "ServerStageID": 2002101
+      },
+      {
+        "ID": 2002102,
+        "ServerStageID": 2002102,
+        "ClueIDList": [
+          2002201,
+          2002208
+        ]
+      },
+      {
+        "ID": 2002103,
+        "ServerStageID": 2002103,
+        "ClueIDList": [
+          2002202
+        ]
+      },
+      {
+        "ID": 2002104,
+        "ServerStageID": 2002104
+      },
+      {
+        "ID": 20021051,
+        "ServerStageID": 20021051,
+        "ClueIDList": [
+          2002207,
+          2002211
+        ]
+      },
+      {
+        "ID": 200210510,
+        "ServerStageID": 200210510
+      },
+      {
+        "ID": 20021052,
+        "ServerStageID": 20021052,
+        "ClueIDList": [
+          2002206,
+          2002209
+        ]
+      },
+      {
+        "ID": 20021061,
+        "ServerStageID": 20021061
+      },
+      {
+        "ID": 20021062,
+        "ServerStageID": 20021062,
+        "ClueIDList": [
+          2002204,
+          2002203,
+          2002205
+        ]
+      },
+      {
+        "ID": 20021060,
+        "ServerStageID": 20021060
+      },
+      {
+        "ID": 2002107,
+        "ServerStageID": 2002107,
+        "StagePerformID": 2002107
+      },
+      {
+        "ID": 2003101,
+        "ServerStageID": 2003101
+      },
+      {
+        "ID": 20031010,
+        "ServerStageID": 20031010
+      },
+      {
+        "ID": 20031021,
+        "ServerStageID": 20031021,
+        "ClueIDList": [
+          2003201,
+          2003202
+        ]
+      },
+      {
+        "ID": 20031022,
+        "ServerStageID": 20031022,
+        "ClueIDList": [
+          2003201,
+          2003207
+        ]
+      },
+      {
+        "ID": 200310220,
+        "ServerStageID": 200310220
+      },
+      {
+        "ID": 20031031,
+        "ServerStageID": 20031031,
+        "ClueIDList": [
+          2003206
+        ]
+      },
+      {
+        "ID": 200310310,
+        "ServerStageID": 200310310
+      },
+      {
+        "ID": 20031032,
+        "ServerStageID": 20031032
+      },
+      {
+        "ID": 2003104,
+        "ServerStageID": 2003104,
+        "StagePerformID": 2003104
+      },
+      {
+        "ID": 20041011,
+        "ServerStageID": 2004101
+      },
+      {
+        "ID": 20041012,
+        "ServerStageID": 2004101
+      },
+      {
+        "ID": 20041010,
+        "ServerStageID": 20041010
+      },
+      {
+        "ID": 2004102,
+        "ServerStageID": 2004102,
+        "ClueIDList": [
+          2004207,
+          2004205
+        ]
+      },
+      {
+        "ID": 2004103,
+        "ServerStageID": 2004103,
+        "ClueIDList": [
+          2004201
+        ]
+      },
+      {
+        "ID": 20041041,
+        "ServerStageID": 20041041,
+        "ClueIDList": [
+          2004206,
+          2004203
+        ]
+      },
+      {
+        "ID": 200410410,
+        "ServerStageID": 200410410
+      },
+      {
+        "ID": 20041042,
+        "ServerStageID": 20041042,
+        "ClueIDList": [
+          2004202,
+          2004203
+        ]
+      },
+      {
+        "ID": 200410420,
+        "ServerStageID": 200410420
+      },
+      {
+        "ID": 20041051,
+        "ServerStageID": 20041051,
+        "StagePerformID": 20041051
+      },
+      {
+        "ID": 20041052,
+        "ServerStageID": 20041052
+      },
+      {
+        "ID": 2005101,
+        "ServerStageID": 2005101
+      },
+      {
+        "ID": 2005102,
+        "ServerStageID": 2005102,
+        "ClueIDList": [
+          2005211,
+          2005201
+        ]
+      },
+      {
+        "ID": 20051031,
+        "ServerStageID": 2005103
+      },
+      {
+        "ID": 20051032,
+        "ServerStageID": 2005103
+      },
+      {
+        "ID": 20051041,
+        "ServerStageID": 2005104,
+        "ClueIDList": [
+          2005203,
+          2005204
+        ]
+      },
+      {
+        "ID": 20051042,
+        "ServerStageID": 2005104,
+        "ClueIDList": [
+          2005202,
+          2005205,
+          2005207
+        ]
+      },
+      {
+        "ID": 2005105,
+        "ServerStageID": 2005105
+      },
+      {
+        "ID": 2005106,
+        "ServerStageID": 2005106,
+        "ClueIDList": [
+          2005206,
+          2005208
+        ]
+      },
+      {
+        "ID": 2005107,
+        "ServerStageID": 2005107,
+        "ClueIDList": [
+          2005210,
+          2005209
+        ],
+        "StagePerformID": 2005107
+      },
+      {
+        "ID": 2006101,
+        "ServerStageID": 2006101
+      },
+      {
+        "ID": 20061010,
+        "ServerStageID": 20061010
+      },
+      {
+        "ID": 2006102,
+        "ServerStageID": 2006102,
+        "ClueIDList": [
+          2006204
+        ]
+      },
+      {
+        "ID": 2006103,
+        "ServerStageID": 2006103
+      },
+      {
+        "ID": 20061041,
+        "ServerStageID": 20061041,
+        "ClueIDList": [
+          2006203
+        ]
+      },
+      {
+        "ID": 200610410,
+        "ServerStageID": 200610410
+      },
+      {
+        "ID": 20061042,
+        "ServerStageID": 20061042,
+        "ClueIDList": [
+          2006201
+        ]
+      },
+      {
+        "ID": 200610420,
+        "ServerStageID": 200610420
+      },
+      {
+        "ID": 20061051,
+        "ServerStageID": 20061051,
+        "StagePerformID": 20061051
+      },
+      {
+        "ID": 20061052,
+        "ServerStageID": 20061052
+      },
+      {
+        "ID": 2007101,
+        "ServerStageID": 2007101
+      },
+      {
+        "ID": 2007102,
+        "ServerStageID": 2007102,
+        "ClueIDList": [
+          2007201
+        ]
+      },
+      {
+        "ID": 20071020,
+        "ServerStageID": 20071020
+      },
+      {
+        "ID": 20071031,
+        "ServerStageID": 20071031,
+        "ClueIDList": [
+          2007202,
+          2007204
+        ]
+      },
+      {
+        "ID": 20071032,
+        "ServerStageID": 20071032,
+        "ClueIDList": [
+          2007203,
+          2007205
+        ]
+      },
+      {
+        "ID": 200710320,
+        "ServerStageID": 200710320
+      },
+      {
+        "ID": 20071041,
+        "ServerStageID": 20071041,
+        "ClueIDList": [
+          2007206
+        ]
+      },
+      {
+        "ID": 200710410,
+        "ServerStageID": 200710410
+      },
+      {
+        "ID": 20071042,
+        "ServerStageID": 20071042
+      },
+      {
+        "ID": 2007105,
+        "ServerStageID": 2007105,
+        "StagePerformID": 2007105
+      },
+      {
+        "ID": 2008101,
+        "ServerStageID": 2008101
+      },
+      {
+        "ID": 2008102,
+        "ServerStageID": 2008102,
+        "ClueIDList": [
+          2008201,
+          2008202
+        ]
+      },
+      {
+        "ID": 2008103,
+        "ServerStageID": 2008103,
+        "ClueIDList": [
+          2008203,
+          2008204
+        ]
+      },
+      {
+        "ID": 2008104,
+        "ServerStageID": 2008104
+      },
+      {
+        "ID": 20081051,
+        "ServerStageID": 20081051,
+        "ClueIDList": [
+          2008205,
+          2008207
+        ]
+      },
+      {
+        "ID": 200810510,
+        "ServerStageID": 200810510
+      },
+      {
+        "ID": 20081052,
+        "ServerStageID": 20081052,
+        "ClueIDList": [
+          2008208,
+          2008206
+        ]
+      },
+      {
+        "ID": 20081061,
+        "ServerStageID": 20081061
+      },
+      {
+        "ID": 20081062,
+        "ServerStageID": 20081062,
+        "ClueIDList": [
+          2008209,
+          2008207
+        ]
+      },
+      {
+        "ID": 200810620,
+        "ServerStageID": 200810620
+      },
+      {
+        "ID": 2008107,
+        "ServerStageID": 2008107,
+        "StagePerformID": 2008107
+      },
+      {
+        "ID": 2009101,
+        "ServerStageID": 2009101
+      },
+      {
+        "ID": 20091010,
+        "ServerStageID": 20091010
+      },
+      {
+        "ID": 20091021,
+        "ServerStageID": 20091021,
+        "ClueIDList": [
+          2009201,
+          2009202
+        ]
+      },
+      {
+        "ID": 200910210,
+        "ServerStageID": 200910210
+      },
+      {
+        "ID": 20091022,
+        "ServerStageID": 20091022,
+        "ClueIDList": [
+          2009203,
+          2009202
+        ]
+      },
+      {
+        "ID": 20091031,
+        "ServerStageID": 20091031
+      },
+      {
+        "ID": 20091032,
+        "ServerStageID": 20091032,
+        "ClueIDList": [
+          2009204
+        ]
+      },
+      {
+        "ID": 2009104,
+        "ServerStageID": 2009104,
+        "ClueIDList": [
+          2009205
+        ]
+      },
+      {
+        "ID": 20091040,
+        "ServerStageID": 20091040
+      },
+      {
+        "ID": 2009105,
+        "ServerStageID": 2009105,
+        "StagePerformID": 2009105
+      },
+      {
+        "ID": 2010101,
+        "ServerStageID": 2010101
+      },
+      {
+        "ID": 20101010,
+        "ServerStageID": 20101010
+      },
+      {
+        "ID": 2010102,
+        "ServerStageID": 2010102,
+        "ClueIDList": [
+          2010201
+        ]
+      },
+      {
+        "ID": 20101031,
+        "ServerStageID": 20101031,
+        "ClueIDList": [
+          2010206,
+          2010205
+        ]
+      },
+      {
+        "ID": 20101032,
+        "ServerStageID": 20101032,
+        "ClueIDList": [
+          2010209,
+          2010205
+        ]
+      },
+      {
+        "ID": 201010320,
+        "ServerStageID": 201010320
+      },
+      {
+        "ID": 20101041,
+        "ServerStageID": 20101041,
+        "ClueIDList": [
+          2010202,
+          2010203
+        ]
+      },
+      {
+        "ID": 20101042,
+        "ServerStageID": 20101042
+      },
+      {
+        "ID": 2010105,
+        "ServerStageID": 2010105,
+        "ClueIDList": [
+          2010204,
+          2010208,
+          2010207
+        ]
+      },
+      {
+        "ID": 20101050,
+        "ServerStageID": 20101050
+      },
+      {
+        "ID": 2010106,
+        "ServerStageID": 2010106,
+        "StagePerformID": 2010106
+      },
+      {
+        "ID": 2011101,
+        "ServerStageID": 2011101
+      },
+      {
+        "ID": 20111010,
+        "ServerStageID": 20111010
+      },
+      {
+        "ID": 20111021,
+        "ServerStageID": 20111021,
+        "ClueIDList": [
+          2011203,
+          2011202
+        ]
+      },
+      {
+        "ID": 20111022,
+        "ServerStageID": 20111022,
+        "ClueIDList": [
+          2011207,
+          2011204
+        ]
+      },
+      {
+        "ID": 201110220,
+        "ServerStageID": 201110220
+      },
+      {
+        "ID": 20111031,
+        "ServerStageID": 20111031,
+        "ClueIDList": [
+          2011208,
+          2011209
+        ]
+      },
+      {
+        "ID": 20111032,
+        "ServerStageID": 20111032
+      },
+      {
+        "ID": 2011104,
+        "ServerStageID": 2011104,
+        "ClueIDList": [
+          2011201,
+          2011205,
+          2011206
+        ]
+      },
+      {
+        "ID": 20111040,
+        "ServerStageID": 20111040
+      },
+      {
+        "ID": 2011105,
+        "ServerStageID": 2011105,
+        "StagePerformID": 2011105
+      },
+      {
+        "ID": 2012101,
+        "ServerStageID": 2012101
+      },
+      {
+        "ID": 20121010,
+        "ServerStageID": 20121010
+      },
+      {
+        "ID": 20121021,
+        "ServerStageID": 20121021,
+        "ClueIDList": [
+          2012204,
+          2012205
+        ]
+      },
+      {
+        "ID": 20121022,
+        "ServerStageID": 20121022,
+        "ClueIDList": [
+          2012201,
+          2012202
+        ]
+      },
+      {
+        "ID": 201210220,
+        "ServerStageID": 201210220
+      },
+      {
+        "ID": 20121031,
+        "ServerStageID": 20121031,
+        "ClueIDList": [
+          2012206
+        ]
+      },
+      {
+        "ID": 20121032,
+        "ServerStageID": 20121032
+      },
+      {
+        "ID": 2012104,
+        "ServerStageID": 2012104,
+        "ClueIDList": [
+          2012208,
+          2012207,
+          2012203
+        ]
+      },
+      {
+        "ID": 2012105,
+        "ServerStageID": 2012105,
+        "ClueIDList": [
+          2012209
+        ]
+      },
+      {
+        "ID": 20121050,
+        "ServerStageID": 20121050
+      },
+      {
+        "ID": 2012106,
+        "ServerStageID": 2012106,
+        "StagePerformID": 2012106
+      },
+      {
+        "ID": 2013101,
+        "ServerStageID": 2013101
+      },
+      {
+        "ID": 2013102,
+        "ServerStageID": 2013102,
+        "ClueIDList": [
+          2013201,
+          2013202
+        ]
+      },
+      {
+        "ID": 2013103,
+        "ServerStageID": 2013103,
+        "ClueIDList": [
+          2013204
+        ]
+      },
+      {
+        "ID": 20131041,
+        "ServerStageID": 20131041,
+        "ClueIDList": [
+          2013205,
+          2013206
+        ]
+      },
+      {
+        "ID": 20131042,
+        "ServerStageID": 20131042,
+        "ClueIDList": [
+          2013205,
+          2013203
+        ]
+      },
+      {
+        "ID": 201310420,
+        "ServerStageID": 201310420
+      },
+      {
+        "ID": 20131051,
+        "ServerStageID": 20131051,
+        "ClueIDList": [
+          2013207
+        ]
+      },
+      {
+        "ID": 20131052,
+        "ServerStageID": 20131052
+      },
+      {
+        "ID": 2013106,
+        "ServerStageID": 2013106,
+        "ClueIDList": [
+          2013203
+        ]
+      },
+      {
+        "ID": 20131060,
+        "ServerStageID": 20131060
+      },
+      {
+        "ID": 2013107,
+        "ServerStageID": 2013107,
+        "StagePerformID": 2013107
+      },
+      {
+        "ID": 2014101,
+        "ServerStageID": 2014101
+      },
+      {
+        "ID": 20141010,
+        "ServerStageID": 20141010
+      },
+      {
+        "ID": 20141021,
+        "ServerStageID": 20141021,
+        "ClueIDList": [
+          2014201,
+          2014202
+        ]
+      },
+      {
+        "ID": 20141022,
+        "ServerStageID": 20141022,
+        "ClueIDList": [
+          2014209,
+          2014202
+        ]
+      },
+      {
+        "ID": 201410220,
+        "ServerStageID": 201410220
+      },
+      {
+        "ID": 20141031,
+        "ServerStageID": 20141031,
+        "ClueIDList": [
+          2014203
+        ]
+      },
+      {
+        "ID": 20141032,
+        "ServerStageID": 20141032
+      },
+      {
+        "ID": 2014104,
+        "ServerStageID": 2014104,
+        "ClueIDList": [
+          2014204,
+          2014205
+        ]
+      },
+      {
+        "ID": 2014105,
+        "ServerStageID": 2014105,
+        "ClueIDList": [
+          2014206,
+          2014207,
+          2014208
+        ]
+      },
+      {
+        "ID": 20141050,
+        "ServerStageID": 20141050
+      },
+      {
+        "ID": 2014106,
+        "ServerStageID": 2014106,
+        "StagePerformID": 2014106
+      },
+      {
+        "ID": 2015101,
+        "ServerStageID": 2015101
+      },
+      {
+        "ID": 20151010,
+        "ServerStageID": 20151010
+      },
+      {
+        "ID": 2015102,
+        "ServerStageID": 2015102,
+        "ClueIDList": [
+          2015201,
+          2015202
+        ]
+      },
+      {
+        "ID": 2015103,
+        "ServerStageID": 2015103,
+        "ClueIDList": [
+          2015203,
+          2015204
+        ]
+      },
+      {
+        "ID": 20151041,
+        "ServerStageID": 20151041,
+        "ClueIDList": [
+          2015205,
+          2015206
+        ]
+      },
+      {
+        "ID": 20151042,
+        "ServerStageID": 20151042,
+        "ClueIDList": [
+          2015205,
+          2015209
+        ]
+      },
+      {
+        "ID": 201510420,
+        "ServerStageID": 201510420
+      },
+      {
+        "ID": 20151051,
+        "ServerStageID": 20151051,
+        "ClueIDList": [
+          2015207,
+          2015208
+        ]
+      },
+      {
+        "ID": 201510510,
+        "ServerStageID": 201510510
+      },
+      {
+        "ID": 20151052,
+        "ServerStageID": 20151052
+      },
+      {
+        "ID": 2015106,
+        "ServerStageID": 2015106,
+        "StagePerformID": 2015106
+      },
+      {
+        "ID": 2016101,
+        "ServerStageID": 2016101
+      },
+      {
+        "ID": 20161010,
+        "ServerStageID": 20161010
+      },
+      {
+        "ID": 2016102,
+        "ServerStageID": 2016102,
+        "ClueIDList": [
+          2016201
+        ]
+      },
+      {
+        "ID": 20161031,
+        "ServerStageID": 20161031,
+        "ClueIDList": [
+          2016204,
+          2016205
+        ]
+      },
+      {
+        "ID": 20161032,
+        "ServerStageID": 20161032,
+        "ClueIDList": [
+          2016202,
+          2016206
+        ]
+      },
+      {
+        "ID": 201610320,
+        "ServerStageID": 201610320
+      },
+      {
+        "ID": 20161041,
+        "ServerStageID": 20161041,
+        "ClueIDList": [
+          2016203
+        ]
+      },
+      {
+        "ID": 201610410,
+        "ServerStageID": 201610410
+      },
+      {
+        "ID": 20161042,
+        "ServerStageID": 20161042
+      },
+      {
+        "ID": 2016105,
+        "ServerStageID": 2016105,
+        "StagePerformID": 2016105
+      },
+      {
+        "ID": 2017101,
+        "ServerStageID": 2017101
+      },
+      {
+        "ID": 20171010,
+        "ServerStageID": 20171010
+      },
+      {
+        "ID": 2017102,
+        "ServerStageID": 2017102,
+        "ClueIDList": [
+          2017202,
+          2017201
+        ]
+      },
+      {
+        "ID": 20171031,
+        "ServerStageID": 20171031,
+        "ClueIDList": [
+          2017205,
+          2017203
+        ]
+      },
+      {
+        "ID": 201710310,
+        "ServerStageID": 201710310
+      },
+      {
+        "ID": 20171032,
+        "ServerStageID": 20171032,
+        "ClueIDList": [
+          2017204,
+          2017203
+        ]
+      },
+      {
+        "ID": 20171041,
+        "ServerStageID": 20171041
+      },
+      {
+        "ID": 20171042,
+        "ServerStageID": 20171042,
+        "ClueIDList": [
+          2017206
+        ]
+      },
+      {
+        "ID": 201710420,
+        "ServerStageID": 201710420
+      },
+      {
+        "ID": 2017105,
+        "ServerStageID": 2017105,
+        "StagePerformID": 2017105
+      },
+      {
+        "ID": 2018101,
+        "ServerStageID": 2018101
+      },
+      {
+        "ID": 20181010,
+        "ServerStageID": 20181010
+      },
+      {
+        "ID": 2018102,
+        "ServerStageID": 2018102,
+        "ClueIDList": [
+          2018204
+        ]
+      },
+      {
+        "ID": 20181031,
+        "ServerStageID": 20181031,
+        "ClueIDList": [
+          2018206,
+          2018201
+        ]
+      },
+      {
+        "ID": 20181032,
+        "ServerStageID": 20181032,
+        "ClueIDList": [
+          2018202,
+          2018201
+        ]
+      },
+      {
+        "ID": 201810320,
+        "ServerStageID": 201810320
+      },
+      {
+        "ID": 20181041,
+        "ServerStageID": 20181041,
+        "ClueIDList": [
+          2018205
+        ]
+      },
+      {
+        "ID": 20181042,
+        "ServerStageID": 20181042
+      },
+      {
+        "ID": 2018105,
+        "ServerStageID": 2018105,
+        "ClueIDList": [
+          2018203
+        ]
+      },
+      {
+        "ID": 20181050,
+        "ServerStageID": 20181050
+      },
+      {
+        "ID": 2018106,
+        "ServerStageID": 2018106,
+        "StagePerformID": 2018106
+      },
+      {
+        "ID": 3001101,
+        "ServerStageID": 3001101
+      },
+      {
+        "ID": 3001102,
+        "ServerStageID": 3001102,
+        "ClueIDList": [
+          3001201,
+          3001202
+        ]
+      },
+      {
+        "ID": 3001103,
+        "ServerStageID": 3001103,
+        "ClueIDList": [
+          3001203
+        ]
+      },
+      {
+        "ID": 3001104,
+        "ServerStageID": 3001104
+      },
+      {
+        "ID": 3001105,
+        "ServerStageID": 3001105,
+        "ClueIDList": [
+          3001204,
+          3001205
+        ]
+      },
+      {
+        "ID": 3001106,
+        "ServerStageID": 3001106
+      },
+      {
+        "ID": 3001107,
+        "ServerStageID": 3001107,
+        "ClueIDList": [
+          3001206,
+          3001207
+        ]
+      },
+      {
+        "ID": 3001108,
+        "ServerStageID": 3001108
+      },
+      {
+        "ID": 30011091,
+        "ServerStageID": 30011091,
+        "ClueIDList": [
+          3001208,
+          3001209
+        ]
+      },
+      {
+        "ID": 30011092,
+        "ServerStageID": 30011092,
+        "ClueIDList": [
+          3001208,
+          3001210
+        ]
+      },
+      {
+        "ID": 30011101,
+        "ServerStageID": 30011101
+      },
+      {
+        "ID": 30011102,
+        "ServerStageID": 30011102
+      },
+      {
+        "ID": 30011111,
+        "ServerStageID": 30011111,
+        "ClueIDList": [
+          3001211,
+          3001212
+        ]
+      },
+      {
+        "ID": 300111110,
+        "ServerStageID": 300111110
+      },
+      {
+        "ID": 30011112,
+        "ServerStageID": 30011112,
+        "ClueIDList": [
+          3001213,
+          3001214
+        ]
+      },
+      {
+        "ID": 30011121,
+        "ServerStageID": 30011121
+      },
+      {
+        "ID": 300111221,
+        "ServerStageID": 30011122,
+        "ClueIDList": [
+          3001218
+        ]
+      },
+      {
+        "ID": 300111222,
+        "ServerStageID": 30011122,
+        "ClueIDList": [
+          3001215,
+          3001216,
+          3001217
+        ]
+      },
+      {
+        "ID": 30011122,
+        "ServerStageID": 30011122
+      },
+      {
+        "ID": 300111220,
+        "ServerStageID": 300111220
+      },
+      {
+        "ID": 300111231,
+        "ServerStageID": 30011123,
+        "ClueIDList": [
+          3001220
+        ]
+      },
+      {
+        "ID": 300111232,
+        "ServerStageID": 30011123,
+        "ClueIDList": [
+          3001219
+        ]
+      },
+      {
+        "ID": 30011123,
+        "ServerStageID": 30011123
+      },
+      {
+        "ID": 30011131,
+        "ServerStageID": 30011131
+      },
+      {
+        "ID": 30011132,
+        "ServerStageID": 30011132,
+        "ClueIDList": [
+          3001211
+        ]
+      },
+      {
+        "ID": 300111320,
+        "ServerStageID": 300111320
+      },
+      {
+        "ID": 3001114,
+        "ServerStageID": 3001114,
+        "StagePerformID": 3001114
+      },
+      {
+        "ID": 40011011,
+        "ServerStageID": 4001101
+      },
+      {
+        "ID": 4001101,
+        "ServerStageID": 4001101
+      },
+      {
+        "ID": 4001102,
+        "ServerStageID": 4001102,
+        "ClueIDList": [
+          4001201,
+          4001202,
+          4001203,
+          4001204,
+          4001205
+        ]
+      },
+      {
+        "ID": 4001103,
+        "ServerStageID": 4001103
+      },
+      {
+        "ID": 4001104,
+        "ServerStageID": 4001104,
+        "ClueIDList": [
+          4001206,
+          4001207
+        ]
+      },
+      {
+        "ID": 4001105,
+        "ServerStageID": 4001105,
+        "ClueIDList": [
+          4001208
+        ],
+        "StagePerformID": 4001105
+      },
+      {
+        "ID": 40021011,
+        "ServerStageID": 4002101
+      },
+      {
+        "ID": 4002101,
+        "ServerStageID": 4002101
+      },
+      {
+        "ID": 4002102,
+        "ServerStageID": 4002102,
+        "ClueIDList": [
+          4002201,
+          4002202,
+          4002203,
+          4002204,
+          4002205
+        ]
+      },
+      {
+        "ID": 4002103,
+        "ServerStageID": 4002103,
+        "ClueIDList": [
+          4002206,
+          4002207
+        ]
+      },
+      {
+        "ID": 4002104,
+        "ServerStageID": 4002104,
+        "ClueIDList": [
+          4002208
+        ],
+        "StagePerformID": 4002104
+      },
+      {
+        "ID": 4003101,
+        "ServerStageID": 4003101
+      },
+      {
+        "ID": 4003102,
+        "ServerStageID": 4003102,
+        "ClueIDList": [
+          4003201,
+          4003202,
+          4003203,
+          4003204
+        ]
+      },
+      {
+        "ID": 40031031,
+        "ServerStageID": 4003103
+      },
+      {
+        "ID": 40031032,
+        "ServerStageID": 4003103
+      },
+      {
+        "ID": 40031033,
+        "ServerStageID": 4003103
+      },
+      {
+        "ID": 4003104,
+        "ServerStageID": 4003104,
+        "ClueIDList": [
+          4003205,
+          4003206,
+          4003207
+        ]
+      },
+      {
+        "ID": 4003105,
+        "ServerStageID": 4003105,
+        "ClueIDList": [
+          4003208
+        ],
+        "StagePerformID": 4003105
+      }
+    ],
+    "c_casestageclueplacement": [
+      {
+        "ID": 1,
+        "CaseID": 2008,
+        "StageID": 20081051,
+        "ClueID": 2008207,
+        "NodeID": 2008206,
+        "Order": 1
+      },
+      {
+        "ID": 2,
+        "CaseID": 2008,
+        "StageID": 20081062,
+        "ClueID": 2008207,
+        "NodeID": 2008210,
+        "Order": 2
+      },
+      {
+        "ID": 3,
+        "CaseID": 3001,
+        "StageID": 30011111,
+        "ClueID": 3001211,
+        "NodeID": 3001211,
+        "Order": 1
+      },
+      {
+        "ID": 4,
+        "CaseID": 3001,
+        "StageID": 30011132,
+        "ClueID": 3001211,
+        "NodeID": 3001222,
+        "Order": 2
+      },
+      {
+        "ID": 5,
+        "CaseID": 2002,
+        "StageID": 20021052,
+        "ClueID": 2002206,
+        "NodeID": 2002206,
+        "Order": 1
+      },
+      {
+        "ID": 6,
+        "CaseID": 2002,
+        "StageID": 20021051,
+        "ClueID": 2002207,
+        "NodeID": 2002206,
+        "Order": 2
+      },
+      {
+        "ID": 7,
+        "CaseID": 2013,
+        "StageID": 20131042,
+        "ClueID": 2013203,
+        "NodeID": 2013203,
+        "Order": 1
+      },
+      {
+        "ID": 8,
+        "CaseID": 2013,
+        "StageID": 2013106,
+        "ClueID": 2013203,
+        "NodeID": 2013208,
+        "Order": 2
+      }
+    ],
+    "c_caseclueuitable": [
+      {
+        "ID": 1002201,
+        "NodeID": [
+          1002201
+        ]
+      },
+      {
+        "ID": 1002202,
+        "NodeID": [
+          1002202
+        ]
+      },
+      {
+        "ID": 1002203,
+        "NodeID": [
+          1002203
+        ]
+      },
+      {
+        "ID": 1002204,
+        "NodeID": [
+          1002204
+        ]
+      },
+      {
+        "ID": 1002205,
+        "NodeID": [
+          1002205
+        ]
+      },
+      {
+        "ID": 1002206,
+        "NodeID": [
+          1002206
+        ]
+      },
+      {
+        "ID": 1002207,
+        "NodeID": [
+          1002207
+        ]
+      },
+      {
+        "ID": 1003201,
+        "NodeID": [
+          1003201
+        ]
+      },
+      {
+        "ID": 1003202,
+        "NodeID": [
+          1003202
+        ]
+      },
+      {
+        "ID": 1003203,
+        "NodeID": [
+          1003203
+        ]
+      },
+      {
+        "ID": 1003204,
+        "NodeID": [
+          1003204
+        ]
+      },
+      {
+        "ID": 1003205,
+        "NodeID": [
+          1003205
+        ]
+      },
+      {
+        "ID": 1003206,
+        "NodeID": [
+          1003206
+        ]
+      },
+      {
+        "ID": 1003207,
+        "NodeID": [
+          1003207
+        ]
+      },
+      {
+        "ID": 1003208,
+        "NodeID": [
+          1003208
+        ]
+      },
+      {
+        "ID": 1003209,
+        "NodeID": [
+          1003209
+        ]
+      },
+      {
+        "ID": 1003210,
+        "NodeID": [
+          1003210
+        ]
+      },
+      {
+        "ID": 1004201,
+        "NodeID": [
+          1004201
+        ]
+      },
+      {
+        "ID": 1004202,
+        "NodeID": [
+          1004202
+        ]
+      },
+      {
+        "ID": 1004203,
+        "NodeID": [
+          1004203
+        ]
+      },
+      {
+        "ID": 1004204,
+        "NodeID": [
+          1004204
+        ]
+      },
+      {
+        "ID": 1004205,
+        "NodeID": [
+          1004205
+        ]
+      },
+      {
+        "ID": 1005201,
+        "NodeID": [
+          1005203
+        ]
+      },
+      {
+        "ID": 1005202,
+        "NodeID": [
+          1005202
+        ]
+      },
+      {
+        "ID": 1005203,
+        "NodeID": [
+          1005201
+        ]
+      },
+      {
+        "ID": 1005204,
+        "NodeID": [
+          1005204
+        ]
+      },
+      {
+        "ID": 1005205,
+        "NodeID": [
+          1005205
+        ]
+      },
+      {
+        "ID": 1005206,
+        "NodeID": [
+          1005206
+        ]
+      },
+      {
+        "ID": 1006201,
+        "NodeID": [
+          1006201
+        ]
+      },
+      {
+        "ID": 1006202,
+        "NodeID": [
+          1006202
+        ]
+      },
+      {
+        "ID": 1006203,
+        "NodeID": [
+          1006203
+        ]
+      },
+      {
+        "ID": 1006204,
+        "NodeID": [
+          1006204
+        ]
+      },
+      {
+        "ID": 1006205,
+        "NodeID": [
+          1006205
+        ]
+      },
+      {
+        "ID": 1006206,
+        "NodeID": [
+          1006206
+        ]
+      },
+      {
+        "ID": 1006207,
+        "NodeID": [
+          1006207
+        ]
+      },
+      {
+        "ID": 1006208,
+        "NodeID": [
+          1006208
+        ]
+      },
+      {
+        "ID": 1006209,
+        "NodeID": [
+          1006209
+        ]
+      },
+      {
+        "ID": 1006210,
+        "NodeID": [
+          1006210
+        ]
+      },
+      {
+        "ID": 1006211,
+        "NodeID": [
+          1006211
+        ]
+      },
+      {
+        "ID": 1006212,
+        "NodeID": [
+          1006212
+        ]
+      },
+      {
+        "ID": 2001201,
+        "NodeID": [
+          2001201
+        ]
+      },
+      {
+        "ID": 2001202,
+        "NodeID": [
+          2001202
+        ]
+      },
+      {
+        "ID": 2001203,
+        "NodeID": [
+          2001203
+        ]
+      },
+      {
+        "ID": 2001204,
+        "NodeID": [
+          2001204
+        ]
+      },
+      {
+        "ID": 2001205,
+        "NodeID": [
+          2001205
+        ]
+      },
+      {
+        "ID": 2002201,
+        "NodeID": [
+          2002201
+        ]
+      },
+      {
+        "ID": 2002202,
+        "NodeID": [
+          2002202
+        ]
+      },
+      {
+        "ID": 2002203,
+        "NodeID": [
+          2002203
+        ]
+      },
+      {
+        "ID": 2002204,
+        "NodeID": [
+          2002204
+        ]
+      },
+      {
+        "ID": 2002205,
+        "NodeID": [
+          2002205
+        ]
+      },
+      {
+        "ID": 2002206,
+        "NodeID": [
+          2002206
+        ]
+      },
+      {
+        "ID": 2002207,
+        "NodeID": [
+          2002206
+        ]
+      },
+      {
+        "ID": 2002208,
+        "NodeID": [
+          2002208
+        ]
+      },
+      {
+        "ID": 2002209,
+        "NodeID": [
+          2002209
+        ]
+      },
+      {
+        "ID": 2002210,
+        "NodeID": [
+          99920021
+        ]
+      },
+      {
+        "ID": 2002211,
+        "NodeID": [
+          2002209
+        ]
+      },
+      {
+        "ID": 2003201,
+        "NodeID": [
+          2003201
+        ]
+      },
+      {
+        "ID": 2003202,
+        "NodeID": [
+          2003202
+        ]
+      },
+      {
+        "ID": 2003203,
+        "NodeID": [
+          99920031
+        ]
+      },
+      {
+        "ID": 2003204,
+        "NodeID": [
+          99920032
+        ]
+      },
+      {
+        "ID": 2003205,
+        "NodeID": [
+          99920033
+        ]
+      },
+      {
+        "ID": 2003206,
+        "NodeID": [
+          2003206
+        ]
+      },
+      {
+        "ID": 2003207,
+        "NodeID": [
+          2003202
+        ]
+      },
+      {
+        "ID": 2004201,
+        "NodeID": [
+          2004201
+        ]
+      },
+      {
+        "ID": 2004202,
+        "NodeID": [
+          2004202
+        ]
+      },
+      {
+        "ID": 2004203,
+        "NodeID": [
+          2004203
+        ]
+      },
+      {
+        "ID": 2004204,
+        "NodeID": [
+          2004204
+        ]
+      },
+      {
+        "ID": 2004205,
+        "NodeID": [
+          2004205
+        ]
+      },
+      {
+        "ID": 2004206,
+        "NodeID": [
+          2004202
+        ]
+      },
+      {
+        "ID": 2004207,
+        "NodeID": [
+          2004207
+        ]
+      },
+      {
+        "ID": 2005201,
+        "NodeID": [
+          2005201
+        ]
+      },
+      {
+        "ID": 2005202,
+        "NodeID": [
+          2005202
+        ]
+      },
+      {
+        "ID": 2005203,
+        "NodeID": [
+          2005203
+        ]
+      },
+      {
+        "ID": 2005204,
+        "NodeID": [
+          2005204
+        ]
+      },
+      {
+        "ID": 2005205,
+        "NodeID": [
+          2005205
+        ]
+      },
+      {
+        "ID": 2005206,
+        "NodeID": [
+          2005206
+        ]
+      },
+      {
+        "ID": 2005207,
+        "NodeID": [
+          2005207
+        ]
+      },
+      {
+        "ID": 2005208,
+        "NodeID": [
+          2005208
+        ]
+      },
+      {
+        "ID": 2005209,
+        "NodeID": [
+          2005209
+        ]
+      },
+      {
+        "ID": 2005210,
+        "NodeID": [
+          2005210
+        ]
+      },
+      {
+        "ID": 2005211,
+        "NodeID": [
+          2005211
+        ]
+      },
+      {
+        "ID": 2006201,
+        "NodeID": [
+          2006201
+        ]
+      },
+      {
+        "ID": 2006202,
+        "NodeID": [
+          99920061
+        ]
+      },
+      {
+        "ID": 2006203,
+        "NodeID": [
+          2006201
+        ]
+      },
+      {
+        "ID": 2006204,
+        "NodeID": [
+          2006204
+        ]
+      },
+      {
+        "ID": 2006205,
+        "NodeID": [
+          99920062
+        ]
+      },
+      {
+        "ID": 2007201,
+        "NodeID": [
+          2007201
+        ]
+      },
+      {
+        "ID": 2007202,
+        "NodeID": [
+          2007202
+        ]
+      },
+      {
+        "ID": 2007203,
+        "NodeID": [
+          2007202
+        ]
+      },
+      {
+        "ID": 2007204,
+        "NodeID": [
+          2007204
+        ]
+      },
+      {
+        "ID": 2007205,
+        "NodeID": [
+          2007204
+        ]
+      },
+      {
+        "ID": 2007206,
+        "NodeID": [
+          2007206
+        ]
+      },
+      {
+        "ID": 2008201,
+        "NodeID": [
+          2008201
+        ]
+      },
+      {
+        "ID": 2008202,
+        "NodeID": [
+          2008202
+        ]
+      },
+      {
+        "ID": 2008203,
+        "NodeID": [
+          2008203
+        ]
+      },
+      {
+        "ID": 2008204,
+        "NodeID": [
+          2008204
+        ]
+      },
+      {
+        "ID": 2008205,
+        "NodeID": [
+          2008205
+        ]
+      },
+      {
+        "ID": 2008206,
+        "NodeID": [
+          2008206
+        ]
+      },
+      {
+        "ID": 2008207,
+        "NodeID": [
+          2008206,
+          2008210
+        ]
+      },
+      {
+        "ID": 2008208,
+        "NodeID": [
+          2008205
+        ]
+      },
+      {
+        "ID": 2008209,
+        "NodeID": [
+          2008209
+        ]
+      },
+      {
+        "ID": 2009201,
+        "NodeID": [
+          2009201
+        ]
+      },
+      {
+        "ID": 2009202,
+        "NodeID": [
+          2009202
+        ]
+      },
+      {
+        "ID": 2009203,
+        "NodeID": [
+          2009201
+        ]
+      },
+      {
+        "ID": 2009204,
+        "NodeID": [
+          2009204
+        ]
+      },
+      {
+        "ID": 2009205,
+        "NodeID": [
+          2009205
+        ]
+      },
+      {
+        "ID": 2010201,
+        "NodeID": [
+          2010201
+        ]
+      },
+      {
+        "ID": 2010202,
+        "NodeID": [
+          2010202
+        ]
+      },
+      {
+        "ID": 2010203,
+        "NodeID": [
+          2010203
+        ]
+      },
+      {
+        "ID": 2010204,
+        "NodeID": [
+          2010204
+        ]
+      },
+      {
+        "ID": 2010205,
+        "NodeID": [
+          2010205
+        ]
+      },
+      {
+        "ID": 2010206,
+        "NodeID": [
+          2010206
+        ]
+      },
+      {
+        "ID": 2010207,
+        "NodeID": [
+          2010207
+        ]
+      },
+      {
+        "ID": 2010208,
+        "NodeID": [
+          2010208
+        ]
+      },
+      {
+        "ID": 2010209,
+        "NodeID": [
+          2010206
+        ]
+      },
+      {
+        "ID": 2011201,
+        "NodeID": [
+          2011201
+        ]
+      },
+      {
+        "ID": 2011202,
+        "NodeID": [
+          2011202
+        ]
+      },
+      {
+        "ID": 2011203,
+        "NodeID": [
+          2011203
+        ]
+      },
+      {
+        "ID": 2011204,
+        "NodeID": [
+          2011202
+        ]
+      },
+      {
+        "ID": 2011205,
+        "NodeID": [
+          2011205
+        ]
+      },
+      {
+        "ID": 2011206,
+        "NodeID": [
+          2011206
+        ]
+      },
+      {
+        "ID": 2011207,
+        "NodeID": [
+          2011203
+        ]
+      },
+      {
+        "ID": 2011208,
+        "NodeID": [
+          2011208
+        ]
+      },
+      {
+        "ID": 2011209,
+        "NodeID": [
+          2011209
+        ]
+      },
+      {
+        "ID": 2012201,
+        "NodeID": [
+          2012201
+        ]
+      },
+      {
+        "ID": 2012202,
+        "NodeID": [
+          2012202
+        ]
+      },
+      {
+        "ID": 2012203,
+        "NodeID": [
+          2012203
+        ]
+      },
+      {
+        "ID": 2012204,
+        "NodeID": [
+          2012201
+        ]
+      },
+      {
+        "ID": 2012205,
+        "NodeID": [
+          2012202
+        ]
+      },
+      {
+        "ID": 2012206,
+        "NodeID": [
+          2012206
+        ]
+      },
+      {
+        "ID": 2012207,
+        "NodeID": [
+          2012207
+        ]
+      },
+      {
+        "ID": 2012208,
+        "NodeID": [
+          2012208
+        ]
+      },
+      {
+        "ID": 2012209,
+        "NodeID": [
+          2012209
+        ]
+      },
+      {
+        "ID": 2013201,
+        "NodeID": [
+          2013201
+        ]
+      },
+      {
+        "ID": 2013202,
+        "NodeID": [
+          2013202
+        ]
+      },
+      {
+        "ID": 2013203,
+        "NodeID": [
+          2013203,
+          2013208
+        ]
+      },
+      {
+        "ID": 2013204,
+        "NodeID": [
+          2013204
+        ]
+      },
+      {
+        "ID": 2013205,
+        "NodeID": [
+          2013205
+        ]
+      },
+      {
+        "ID": 2013206,
+        "NodeID": [
+          2013203
+        ]
+      },
+      {
+        "ID": 2013207,
+        "NodeID": [
+          2013207
+        ]
+      },
+      {
+        "ID": 2014201,
+        "NodeID": [
+          2014201
+        ]
+      },
+      {
+        "ID": 2014202,
+        "NodeID": [
+          2014202
+        ]
+      },
+      {
+        "ID": 2014203,
+        "NodeID": [
+          2014203
+        ]
+      },
+      {
+        "ID": 2014204,
+        "NodeID": [
+          2014204
+        ]
+      },
+      {
+        "ID": 2014205,
+        "NodeID": [
+          2014205
+        ]
+      },
+      {
+        "ID": 2014206,
+        "NodeID": [
+          2014206
+        ]
+      },
+      {
+        "ID": 2014207,
+        "NodeID": [
+          2014207
+        ]
+      },
+      {
+        "ID": 2014208,
+        "NodeID": [
+          2014208
+        ]
+      },
+      {
+        "ID": 2014209,
+        "NodeID": [
+          2014201
+        ]
+      },
+      {
+        "ID": 2015201,
+        "NodeID": [
+          2015201
+        ]
+      },
+      {
+        "ID": 2015202,
+        "NodeID": [
+          2015202
+        ]
+      },
+      {
+        "ID": 2015203,
+        "NodeID": [
+          2015203
+        ]
+      },
+      {
+        "ID": 2015204,
+        "NodeID": [
+          2015204
+        ]
+      },
+      {
+        "ID": 2015205,
+        "NodeID": [
+          2015205
+        ]
+      },
+      {
+        "ID": 2015206,
+        "NodeID": [
+          2015206
+        ]
+      },
+      {
+        "ID": 2015207,
+        "NodeID": [
+          2015207
+        ]
+      },
+      {
+        "ID": 2015208,
+        "NodeID": [
+          2015208
+        ]
+      },
+      {
+        "ID": 2015209,
+        "NodeID": [
+          2015206
+        ]
+      },
+      {
+        "ID": 2016201,
+        "NodeID": [
+          2016201
+        ]
+      },
+      {
+        "ID": 2016202,
+        "NodeID": [
+          2016202
+        ]
+      },
+      {
+        "ID": 2016203,
+        "NodeID": [
+          2016203
+        ]
+      },
+      {
+        "ID": 2016204,
+        "NodeID": [
+          2016202
+        ]
+      },
+      {
+        "ID": 2016205,
+        "NodeID": [
+          2016205
+        ]
+      },
+      {
+        "ID": 2016206,
+        "NodeID": [
+          2016205
+        ]
+      },
+      {
+        "ID": 2017201,
+        "NodeID": [
+          2017201
+        ]
+      },
+      {
+        "ID": 2017202,
+        "NodeID": [
+          2017202
+        ]
+      },
+      {
+        "ID": 2017203,
+        "NodeID": [
+          2017203
+        ]
+      },
+      {
+        "ID": 2017204,
+        "NodeID": [
+          2017204
+        ]
+      },
+      {
+        "ID": 2017205,
+        "NodeID": [
+          2017204
+        ]
+      },
+      {
+        "ID": 2017206,
+        "NodeID": [
+          2017206
+        ]
+      },
+      {
+        "ID": 2018201,
+        "NodeID": [
+          2018201
+        ]
+      },
+      {
+        "ID": 2018202,
+        "NodeID": [
+          2018202
+        ]
+      },
+      {
+        "ID": 2018203,
+        "NodeID": [
+          2018203
+        ]
+      },
+      {
+        "ID": 2018204,
+        "NodeID": [
+          2018204
+        ]
+      },
+      {
+        "ID": 2018205,
+        "NodeID": [
+          2018205
+        ]
+      },
+      {
+        "ID": 2018206,
+        "NodeID": [
+          2018202
+        ]
+      },
+      {
+        "ID": 3001201,
+        "NodeID": [
+          3001201
+        ]
+      },
+      {
+        "ID": 3001202,
+        "NodeID": [
+          3001202
+        ]
+      },
+      {
+        "ID": 3001203,
+        "NodeID": [
+          3001203
+        ]
+      },
+      {
+        "ID": 3001204,
+        "NodeID": [
+          3001204
+        ]
+      },
+      {
+        "ID": 3001205,
+        "NodeID": [
+          3001205
+        ]
+      },
+      {
+        "ID": 3001206,
+        "NodeID": [
+          3001206
+        ]
+      },
+      {
+        "ID": 3001207,
+        "NodeID": [
+          3001207
+        ]
+      },
+      {
+        "ID": 3001208,
+        "NodeID": [
+          3001208
+        ]
+      },
+      {
+        "ID": 3001209,
+        "NodeID": [
+          3001209
+        ]
+      },
+      {
+        "ID": 3001210,
+        "NodeID": [
+          3001209
+        ]
+      },
+      {
+        "ID": 3001211,
+        "NodeID": [
+          3001211,
+          3001222
+        ]
+      },
+      {
+        "ID": 3001212,
+        "NodeID": [
+          3001212
+        ]
+      },
+      {
+        "ID": 3001213,
+        "NodeID": [
+          3001211
+        ]
+      },
+      {
+        "ID": 3001214,
+        "NodeID": [
+          3001212
+        ]
+      },
+      {
+        "ID": 3001215,
+        "NodeID": [
+          3001215
+        ]
+      },
+      {
+        "ID": 3001216,
+        "NodeID": [
+          3001216
+        ]
+      },
+      {
+        "ID": 3001217,
+        "NodeID": [
+          3001217
+        ]
+      },
+      {
+        "ID": 3001218,
+        "NodeID": [
+          3001218
+        ]
+      },
+      {
+        "ID": 3001219,
+        "NodeID": [
+          3001219
+        ]
+      },
+      {
+        "ID": 3001220,
+        "NodeID": [
+          3001218
+        ]
+      },
+      {
+        "ID": 3001221,
+        "NodeID": [
+          3001203
+        ]
+      },
+      {
+        "ID": 4001201,
+        "NodeID": [
+          4001201
+        ]
+      },
+      {
+        "ID": 4001202,
+        "NodeID": [
+          4001202
+        ]
+      },
+      {
+        "ID": 4001203,
+        "NodeID": [
+          4001203
+        ]
+      },
+      {
+        "ID": 4001204,
+        "NodeID": [
+          4001204
+        ]
+      },
+      {
+        "ID": 4001205,
+        "NodeID": [
+          4001205
+        ]
+      },
+      {
+        "ID": 4001206,
+        "NodeID": [
+          4001206
+        ]
+      },
+      {
+        "ID": 4001207,
+        "NodeID": [
+          4001207
+        ]
+      },
+      {
+        "ID": 4001208,
+        "NodeID": [
+          4001208
+        ]
+      },
+      {
+        "ID": 4002201,
+        "NodeID": [
+          4002201
+        ]
+      },
+      {
+        "ID": 4002202,
+        "NodeID": [
+          4002202
+        ]
+      },
+      {
+        "ID": 4002203,
+        "NodeID": [
+          4002203
+        ]
+      },
+      {
+        "ID": 4002204,
+        "NodeID": [
+          4002204
+        ]
+      },
+      {
+        "ID": 4002205,
+        "NodeID": [
+          4002205
+        ]
+      },
+      {
+        "ID": 4002206,
+        "NodeID": [
+          4002206
+        ]
+      },
+      {
+        "ID": 4002207,
+        "NodeID": [
+          4002207
+        ]
+      },
+      {
+        "ID": 4002208,
+        "NodeID": [
+          4002208
+        ]
+      },
+      {
+        "ID": 4003201,
+        "NodeID": [
+          4003201
+        ]
+      },
+      {
+        "ID": 4003202,
+        "NodeID": [
+          4003202
+        ]
+      },
+      {
+        "ID": 4003203,
+        "NodeID": [
+          4003203
+        ]
+      },
+      {
+        "ID": 4003204,
+        "NodeID": [
+          4003204
+        ]
+      },
+      {
+        "ID": 4003205,
+        "NodeID": [
+          4003205
+        ]
+      },
+      {
+        "ID": 4003206,
+        "NodeID": [
+          4003206
+        ]
+      },
+      {
+        "ID": 4003207,
+        "NodeID": [
+          4003207
+        ]
+      },
+      {
+        "ID": 4003208,
+        "NodeID": [
+          4003208
+        ]
+      }
+    ],
+    "c_caseuitable": [
+      {
+        "ID": 1001,
+        "InitialPerformID": 1001100
+      },
+      {
+        "ID": 1002,
+        "StageIDList": [
+          1002101,
+          10021021,
+          10021022,
+          10021023,
+          10021031,
+          10021032,
+          10021033,
+          1002104,
+          1002105,
+          1002106
+        ]
+      },
+      {
+        "ID": 1003,
+        "StageIDList": [
+          1003101,
+          1003102,
+          1003103,
+          1003104,
+          1003105
+        ]
+      },
+      {
+        "ID": 1004,
+        "StageIDList": [
+          1004101,
+          10041021,
+          10041022,
+          1004102
+        ]
+      },
+      {
+        "ID": 1005,
+        "StageIDList": [
+          1005101,
+          10051021,
+          10051022,
+          1005102,
+          1005103
+        ]
+      },
+      {
+        "ID": 1006,
+        "StageIDList": [
+          1006101,
+          1006102,
+          1006103,
+          10061030,
+          1006104,
+          1006105,
+          1006106,
+          10061061,
+          1006107,
+          10061071,
+          1006108,
+          10061081,
+          10061082
+        ],
+        "InitialPerformID": 1006100,
+        "AcceptPerformID": 1001100
+      },
+      {
+        "ID": 2001,
+        "StageIDList": [
+          2001101,
+          2001102
+        ]
+      },
+      {
+        "ID": 2002,
+        "StageIDList": [
+          2002101,
+          2002102,
+          2002103,
+          2002104,
+          20021051,
+          200210510,
+          20021052,
+          20021062,
+          2002107
+        ]
+      },
+      {
+        "ID": 2003,
+        "StageIDList": [
+          2003101,
+          20031010,
+          20031021,
+          20031022,
+          200310220,
+          20031031,
+          200310310,
+          2003104
+        ]
+      },
+      {
+        "ID": 2004,
+        "StageIDList": [
+          20041011,
+          20041012,
+          20041010,
+          2004102,
+          2004103,
+          20041041,
+          200410410,
+          20041042,
+          200410420,
+          20041051
+        ]
+      },
+      {
+        "ID": 2005,
+        "StageIDList": [
+          2005101,
+          2005102,
+          20051031,
+          20051032,
+          20051041,
+          20051042,
+          2005105,
+          2005106,
+          2005107
+        ]
+      },
+      {
+        "ID": 2006,
+        "StageIDList": [
+          2006101,
+          20061010,
+          2006102,
+          2006103,
+          20061041,
+          200610410,
+          20061042,
+          200610420,
+          20061051
+        ]
+      },
+      {
+        "ID": 2007,
+        "StageIDList": [
+          2007101,
+          2007102,
+          20071020,
+          20071031,
+          20071032,
+          200710320,
+          20071041,
+          200710410,
+          2007105
+        ]
+      },
+      {
+        "ID": 2008,
+        "StageIDList": [
+          2008101,
+          2008102,
+          2008103,
+          2008104,
+          20081051,
+          200810510,
+          20081052,
+          20081062,
+          200810620,
+          2008107
+        ]
+      },
+      {
+        "ID": 2009,
+        "StageIDList": [
+          2009101,
+          20091010,
+          20091021,
+          200910210,
+          20091022,
+          20091031,
+          20091032,
+          2009104,
+          20091040,
+          2009105
+        ]
+      },
+      {
+        "ID": 2010,
+        "StageIDList": [
+          2010101,
+          20101010,
+          2010102,
+          20101031,
+          20101032,
+          201010320,
+          20101041,
+          20101042,
+          2010105,
+          20101050,
+          2010106
+        ]
+      },
+      {
+        "ID": 2011,
+        "StageIDList": [
+          2011101,
+          20111010,
+          20111021,
+          20111022,
+          201110220,
+          20111031,
+          20111032,
+          2011104,
+          20111040,
+          2011105
+        ]
+      },
+      {
+        "ID": 2012,
+        "StageIDList": [
+          2012101,
+          20121010,
+          20121021,
+          20121022,
+          201210220,
+          20121031,
+          20121032,
+          2012104,
+          2012105,
+          20121050,
+          2012106
+        ]
+      },
+      {
+        "ID": 2013,
+        "StageIDList": [
+          2013101,
+          2013102,
+          2013103,
+          20131041,
+          20131042,
+          201310420,
+          20131051,
+          20131052,
+          2013106,
+          20131060,
+          2013107
+        ]
+      },
+      {
+        "ID": 2014,
+        "StageIDList": [
+          2014101,
+          20141010,
+          20141021,
+          20141022,
+          201410220,
+          20141031,
+          20141032,
+          2014104,
+          2014105,
+          20141050,
+          2014106
+        ]
+      },
+      {
+        "ID": 2015,
+        "StageIDList": [
+          2015101,
+          20151010,
+          2015102,
+          2015103,
+          20151041,
+          20151042,
+          201510420,
+          20151051,
+          201510510,
+          20151052,
+          2015106
+        ]
+      },
+      {
+        "ID": 2016,
+        "StageIDList": [
+          2016101,
+          20161010,
+          2016102,
+          20161031,
+          20161032,
+          201610320,
+          20161041,
+          201610410,
+          20161042,
+          2016105
+        ]
+      },
+      {
+        "ID": 2017,
+        "StageIDList": [
+          2017101,
+          20171010,
+          2017102,
+          20171031,
+          201710310,
+          20171032,
+          20171041,
+          20171042,
+          201710420,
+          2017105
+        ]
+      },
+      {
+        "ID": 2018,
+        "StageIDList": [
+          2018101,
+          20181010,
+          2018102,
+          20181031,
+          20181032,
+          201810320,
+          20181041,
+          20181042,
+          2018105,
+          20181050,
+          2018106
+        ]
+      },
+      {
+        "ID": 3001,
+        "StageIDList": [
+          3001101,
+          3001102,
+          3001103,
+          3001104,
+          3001105,
+          3001106,
+          3001107,
+          3001108,
+          30011091,
+          30011092,
+          30011101,
+          30011102,
+          300111110,
+          30011111,
+          30011112,
+          300111221,
+          300111222,
+          30011122,
+          300111220,
+          300111231,
+          300111232,
+          30011123,
+          30011132,
+          300111320,
+          3001114
+        ]
+      },
+      {
+        "ID": 4001,
+        "StageIDList": [
+          40011011,
+          4001101,
+          4001102,
+          4001103,
+          4001104,
+          4001105
+        ]
+      },
+      {
+        "ID": 4002,
+        "StageIDList": [
+          40021011,
+          4002101,
+          4002102,
+          4002103,
+          4002104
+        ]
+      },
+      {
+        "ID": 4003,
+        "StageIDList": [
+          4003101,
+          4003102,
+          40031031,
+          40031032,
+          40031033,
+          4003104,
+          4003105
+        ]
+      }
+    ],
+    "c_caseperform": [
+      {
+        "ID": 1001100
+      },
+      {
+        "ID": 1002106
+      },
+      {
+        "ID": 1003101
+      },
+      {
+        "ID": 1003104
+      },
+      {
+        "ID": 1004103
+      },
+      {
+        "ID": 1005104
+      },
+      {
+        "ID": 1006100
+      },
+      {
+        "ID": 10061082
+      },
+      {
+        "ID": 2001102
+      },
+      {
+        "ID": 2002107
+      },
+      {
+        "ID": 2003104
+      },
+      {
+        "ID": 20041051
+      },
+      {
+        "ID": 2005107
+      },
+      {
+        "ID": 20061051
+      },
+      {
+        "ID": 2007105
+      },
+      {
+        "ID": 2008107
+      },
+      {
+        "ID": 2009105
+      },
+      {
+        "ID": 2010106
+      },
+      {
+        "ID": 2011105
+      },
+      {
+        "ID": 2012106
+      },
+      {
+        "ID": 2013107
+      },
+      {
+        "ID": 2014106
+      },
+      {
+        "ID": 2015106
+      },
+      {
+        "ID": 2016105
+      },
+      {
+        "ID": 2017105
+      },
+      {
+        "ID": 2018106
+      },
+      {
+        "ID": 3001114
+      },
+      {
+        "ID": 3001999
+      },
+      {
+        "ID": 4001105
+      },
+      {
+        "ID": 4002104
+      },
+      {
+        "ID": 4003105
+      }
+    ]
+  },
+  "scope": "Numeric authored case, clue, stage, placement and video identities; native runtime verification remains separate."
+}

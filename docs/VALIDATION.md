@@ -1,5 +1,38 @@
 # Validation evidence
 
+## Native cases and deduction — December 15, 2026
+
+The complete Release suite passed **1,829 assertions** with the private
+pre-test city-save backup. New checks cover current-build case serialization,
+28-case/221-clue admin ownership, hidden-case restoration, pre-unlock clues,
+evidence decryption, performance flags, exact multi-clue quest actions,
+transaction rollback, publication, both native backtracking modes, ending
+history, follow-up tasks, corruption rejection and atomic reward claims.
+Region rewards use a labelled completed-state fixture, not a claim that the
+unrecovered region-stage rule has been implemented. See [cases](CASES.md).
+
+A schema-8 package ran against a verified save copy without Windows elevation.
+Normal-token game PID 28300 authenticated and resumed map 212001001001;
+the player and "Examine the case files" objective were visible. Its case list
+was legitimately empty at this earlier story step. UI navigation did not
+respond consistently, and the persistent malformed maximum-length toast
+remained visible. This does not establish tutorial or Evidence Board success.
+
+The new content audit reports 15 handled server action types and 22 pending
+types; 12 derived mappings still await gameplay verification. Missing legacy
+IDs, explicit clue-condition mode 2 and case-stage advance type 4 remain gated.
+No official payload or resource archive was changed or copied.
+
+The exact staged public export restored locked dependencies and passed
+**1,819 backend assertions without private fixtures**, plus **20 C# client
+preparation assertions using synthetic fixtures**. A separate labelled admin
+UI save retained inactive quest progress and unlocked actual case/clue ownership.
+Normal-token game PID 30104 displayed the city; its native `SC_CASE_DATA`
+response contained all 28 cases. Keyboard/menu input from Computer Use remained
+inconsistent, so case-board navigation and later cinematics are not claimed.
+The malformed toast seen in Mind Palace was absent in this city view; its root
+cause has not yet been established. Both test sessions were closed normally.
+
 ## World mechanics and private SDK root — December 15, 2026
 
 The complete Release suite passed **1,764 assertions** with a private city-save

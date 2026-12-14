@@ -2,12 +2,12 @@
 
 All runtime handlers are C#/.NET 10. They use the same local SQLite save,
 encrypted protocol, and connection DLL. No official game file is modified.
-The user controls and tests the game; backend tests do not establish gameplay.
+Backend tests do not establish gameplay. Runtime checks use isolated save copies.
 
 ## Implemented action rules
 
 `quest_action_rules.json` binds the following local implementation names to
-the matching client build. Its manifest records source hashes. These six
+the matching client build. Its manifest records source hashes. These twelve
 mappings are **derived from authored client tables**, rather than captured
 official server code or confirmed gameplay. `runtime_verified` remains false
 and the coverage audit reports them separately.
@@ -20,6 +20,12 @@ and the coverage audit reports them separately.
 | 6 | Wait for team level | Compares the authored threshold with persisted team progression. |
 | 15 | Start an authored main subquest | The city parent action `110010600` references subquest `11000`; its initial cutscene step `1100100` is preserved. |
 | 20 | Wait for a completed subquest | Uses the authored task ID and namespace, including main-quest parents waiting on a POI quest. |
+| 7 | Unlock the authored case | Current-build case IDs; missing legacy references remain pending. |
+| 8 | Grant all authored clue IDs | Hash-separated IDs are one atomic operation with an effect receipt. |
+| 17 | Wait for clue ownership | All referenced clues must exist; explicit mode 2 remains gated pending recovery. |
+| 34 | Advance the eligible task stage | All 60 parameter pairs refer to authored Task stages; no stage skipping. |
+| 35 | Hide the referenced case | Retains owned state and suppresses duplicate native hide notifications. |
+| 36 | Wait for actual stage completion | Includes retained ending paths after checkpoint traceback. |
 
 Existing type 4 map arrivals and type 46 authorized map travel retain their
 separate validated handlers. Type 0 remains the validated client-report path.
@@ -65,8 +71,8 @@ identity before serving requests.
 
 ## Remaining implementation gaps
 
-The [updated C# coverage report](content-coverage-quest-items-20261214.json)
-lists each unresolved item and action. There are **545 gated item definitions**,
+The [updated C# coverage report](content-coverage-cases-20261215.json)
+lists each unresolved item and action. There are **540 gated item definitions**,
 down from 990 at the previous checkpoint. Of these, 490 refer to drop graphs
 whose `P_SubDropTable_System` rows contain only IDs. The embedded schema names
 conditions, fixed drops, and server `S_DropGroupTable` references, but those
@@ -74,14 +80,15 @@ values are absent from the installed row payloads. A reward preview is not a
 drop distribution. No probabilities or replacement loot are invented.
 
 The remaining item categories require unavailable templates, expiration rules,
-buff application, vehicle skins, or the corresponding progression systems.
+buff application, or the corresponding progression systems. Vehicle skins
+are now supported; see [world mechanics](WORLD-MECHANICS.md).
 Two quest reward IDs, 92140001 and 92140002, are absent from the installed
 system/mono tables. The other **126 of 128** distinct quest reward references
 now have grant handlers for every defined component; real capacity and
 ownership checks can still leave a particular grant pending.
 
-Twenty-eight server action types remain unimplemented:
-`7, 8, 9, 10, 17, 18, 23, 26, 27, 28, 31, 33, 34, 35, 36, 37, 41, 42, 43, 44, 47, 48, 49, 50, 51, 52, 53, 54`.
+Twenty-two server action types remain unimplemented:
+`9, 10, 18, 23, 26, 27, 28, 31, 33, 37, 41, 42, 43, 44, 47, 48, 49, 50, 51, 52, 53, 54`.
 Their numeric parameters exist, but the original server enum/behavior does
 not. Implementing them as unconditional success would skip authored systems
 and is not official parity. The shortest next verification is the user's

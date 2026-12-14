@@ -60,6 +60,9 @@ try
     EventMenuChecks.Run(catalog, content, data, temp, Check);
     WorldMechanicsChecks.Run(catalog, content, data, temp, Check);
     StorageConcurrencyChecks.Run(data, temp, Check);
+    CaseChecks.Run(catalog, content, data, temp, Check);
+    CaseStageChecks.Run(catalog, content, data, temp, Check);
+    CaseRewardChecks.Run(catalog, content, data, temp, Check);
     FastTravelChecks.Run(catalog, content, data, temp, Check);
     LifecycleChecks.Run(catalog, content, data, temp, Check);
     ResponseFlowChecks.Run(catalog, content, data, temp, Check);
