@@ -29,7 +29,7 @@ flowchart LR
 | `Gameplay/Content.cs`, `Features.cs` | Build-specific content and additional feature handlers. |
 | `Storage/ProfileStore.cs`, `DatabaseCommands.cs` | SQLite, transaction savepoints, status, and backups. |
 
-`server/` contains data: descriptors, command IDs, the catalog, build profiles, declarative contracts, and the SQL schema. `reference/python` is an audit archive; C# neither imports nor executes it.
+`server/` contains data: descriptors, command IDs, the catalog, build profiles, declarative contracts, and the SQL schema. The legacy Python backend and one-time migration tools were removed after the C# migration. Committed [reference fixtures](../tests/Fixtures/README.md) remain self-contained; C# neither imports nor executes Python.
 
 Login states are `connected → account → role → map_ready → entered`. Map requests validate the role, map, and phase. Teams must reference owned character instances. UDP locations are accepted only after entering the world and must match the session map. Unreal Engine coordinates use centimeters with Z up; scene rotations use pitch/yaw/roll in degrees.
 

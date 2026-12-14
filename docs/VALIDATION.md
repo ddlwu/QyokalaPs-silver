@@ -72,9 +72,17 @@ Coverage:
 - UDP replay, nonce reuse, cached duplicate replies, server clocks, and key direction are checked.
 - Kestrel HTTP accepts the `/1.0/Release/` prefix, preserves contract field names, and logs method/path/status without query strings. Unimplemented optional routes still return 404.
 
-`reference/python` is retained for audit/comparison only. C# does not execute it,
-and the fixture is committed. One older bug was fixed while generating the
-fixture: the `FriendRelationData` descriptor has no `is_online` field.
+The pre-migration implementation and its one-time generators have been removed
+from the current source tree. The committed fixture remains unchanged and runs
+without Python; its historical source and SHA-256 are documented in
+[fixture provenance](../tests/Fixtures/README.md). One older bug was fixed when
+generating it: the `FriendRelationData` descriptor has no `is_online` field.
+
+After removing the legacy Python backend and one-time migration tools, a new
+isolated output directory passed locked-mode restore, a Release build with no
+warnings/errors, and all 500 C# assertions. The committed fixture hash remained
+unchanged. The retained optional archive-verification helper independently
+verified all 79 installed archives with zero resource bytes copied.
 
 ## Local client after migration
 

@@ -109,7 +109,9 @@ To return to a normal session, close the game and local watcher before starting 
 dotnet run --project tests/Qyokala.Server.Tests -c Release
 ```
 
-Tests use temporary databases and ephemeral ports. `reference/python` is an archive of the pre-migration implementation and an optional fixture generator. Python is not required for C# builds, C# tests, database administration, or the server runtime.
+Tests use temporary databases and ephemeral ports. The obsolete Python backend, duplicate database CLI, and one-time migration scripts have been removed from the current source tree. The 117 committed reference exchanges remain available without a Python runtime; see [fixture provenance](tests/Fixtures/README.md). Database administration uses the C# `db` commands documented in [DATABASE.md](docs/DATABASE.md).
+
+The only remaining Python source is the optional [archive verification helper](client_bridge/scripts/prepare_installed_content.py). It checks the installed build and 79 archive hashes independently before a game session. CMake already installs the manifest, and the DLL performs its own validation, so Python is not required for server/client builds, C# tests, database administration, or gameplay startup.
 
 - [Running the server](docs/RUNNING.md)
 - [Database integration and backups](docs/DATABASE.md)

@@ -57,9 +57,11 @@ a claim that Qyokala owns those components.
 
 ## Archives and binary distributions
 
-`reference/python/requirements.txt` identifies optional dependencies of the
-pre-migration reference implementation. Those dependencies are not vendored
-here and retain their own licenses. They are not part of the C# runtime.
+The pre-migration Python implementation, its dependency list, and one-time
+generators are available in Git history, rather than the current source tree.
+Their dependencies were not vendored and retain their own licenses; they are
+not part of the C# runtime. See [fixture provenance](tests/Fixtures/README.md)
+for the historical revision used to generate the committed exchanges.
 
 A self-contained .NET publish also carries runtime and native components.
 Anyone distributing such an output must retain the applicable upstream
