@@ -15,6 +15,8 @@ public static class GameplayDiagnostics
             "CS_GET_BATTLE_DATA_REQ" => ["battle_key"],
             "CS_SET_TMP_TEAM_REQ" or "CS_CHARACTER_TMP_TEAM_QUERY" => ["team_type"],
             "CS_SAVEPOINT_UNLOCK" or "CS_SAVEPOINT_SYNC" => ["savepoint_id"],
+            "CS_REQ_UNLOCK_TELEPORT" => ["teleport_id"],
+            "CS_REQ_CHECK_TELEPORT" => ["teleport_id", "location"],
             "CS_PROGRESS_EVENT_TRIGGER" => ["event"],
             "CS_TASK_ACTION_UPDATE" => ["task_type", "action_id", "progress"],
             "CS_ENTER_MAP" => ["role_id", "map_id", "map_type", "teleport_id", "savepoint_id", "next_return_pos"],
@@ -25,6 +27,18 @@ public static class GameplayDiagnostics
             "CS_EQUIPMENT_LOCK" => ["uid", "lock_state"],
             "CS_MOTIVE_EQUIP" or "CS_MOTIVE_UNEQUIP" => ["motive_uniq_id", "inst_id"],
             "CS_MOTIVE_LOCK" => ["motive_uniq_id", "lock_state"],
+            "CS_MOTIVE_CHANGE_SKIN_REQ" => ["motive_uniq_id", "skin_id"],
+            "CS_CHARACTER_SWITCH_TEAM" => ["team_id"],
+            "CS_CHARACTER_SWITCH_MEMBER" => ["member_slot"],
+            "CS_TALENT_LEVEL_UP" => ["inst_id", "node_id"],
+            "CS_CONSTELLATION_ACTIVE_REQ" => ["unique_id", "point"],
+            "CS_CHANGE_WORLD_LEVEL" => ["world_level"],
+            "CS_TASK_ACTIVITY_DATA_REQ" or "CS_TASK_ACTIVITY_CLAIM_ALL_REQ" => ["activity_id"],
+            "CS_TASK_ACTIVITY_REWARD_REQ" => ["activity_task_id"],
+            "CS_Do_Gacha_Req" => ["pool_id", "is_mult", "action_id"],
+            "CS_GACHA_REBATE_CLAIM_REQ" => ["pool_id", "count_trigger"],
+            "CS_GACHA_SELF_SELECT_CLAIM_REQ" => ["pool_id", "selected_item_id"],
+            "CS_SHOP_GOODS" or "CS_SHOP_BUY" => ["shop_id"],
             "CS_REQ_CHARACTER_LEVEL_UP" or "CS_CHARACTER_LEVEL_BREAK" => ["inst_id"],
             "CS_COMPOSE_EXECUTE" => ["recipe_id", "compose_times"],
             "CS_URBAN_MEMORY_READ_BOOK_REQUEST" => ["book_item_id"],
@@ -35,11 +49,19 @@ public static class GameplayDiagnostics
             "CS_PROFILE_CHANGE_DECORATION_REQ" => ["decoration_id"],
             "CS_ROOKIE_GUIDE_STEP_START_REQ" or "CS_ROOKIE_GUIDE_STEP_COMPLETE_REQ" => ["guide_id", "step_id"],
             "CS_ROOKIE_GUIDE_EVENT_MODIFY_REQ" => ["guide_id", "index_completed"],
+            "CS_REQ_READ_GUIDE" => ["guide_id"],
+            "CS_STORE_GOODS_LIST_REQ" => ["charge_type"],
+            "CS_STORE_GOODS_BUY_REQ" => ["charge_type", "id", "num"],
+            "CS_NEWBIE_CLAIM_NEWBIE_REWARD_REQUEST" => ["newbie_id"],
+            "CS_NEWBIE_CLAIM_STAGE_REWARD_REQUEST" => ["stage_id"],
+            "CS_ACHIEVEMENT_CLAIM_REWARD" => ["all_achievement_ids", "all_achievement_group_ids"],
             _ => null
         };
         if (fields == null) return null;
         var request = catalog.Decode(envelope); var result = Of(("command_name", command.Name));
         foreach (var field in fields) if (request.TryGetValue(field, out var value)) result[field] = value;
+        if (command.Name == "CS_ITEM_USE_COUNT") result["params"] = request.Numbers("params").Take(128).ToArray();
+        if (command.Name == "CS_SHOP_BUY") result["goods"] = request.Rows("goods").Take(64).Select(g => Of(("id", g.I("id")), ("num", g.I("num")))).Cast<object>().ToArray();
         if (command.Name == "CS_GET_BATTLE_DATA_REQ")
         {
             var play = request.Child("play_data");
@@ -80,6 +102,28 @@ public static class GameplayDiagnostics
             "SC_RES_CHARACTER_LEVEL_UP" or "SC_CHARACTER_LEVEL_BREAK" => ["result", "current_data"],
             "SC_URBAN_MEMORY_READ_BOOK_RESPONSE" => ["result", "book_item_id"],
             "SC_CHARACTER_CHANGE_SKIN_RSP" => ["result", "inst_id", "skin_id"],
+            "SC_MOTIVE_CHANGE_SKIN_RSP" => ["result", "motive_uniq_id", "skin_id"],
+            "SC_TALENT_LEVEL_UP" => ["result", "inst_id", "node_info"],
+            "SC_CONSTELLATION_ACTIVE_RSP" => ["result", "constellation_elem"],
+            "SC_CHARACTER_SWITCH_MEMBER" => ["result", "member_slot"],
+            "SC_CHARACTER_SWITCH_TEAM" => ["result", "team_id", "using_member_slot"],
+            "SC_SHOP_BUY" => ["result", "shop_id", "goods"],
+            "SC_Gacha_Result" => ["result", "cost", "pool_info"],
+            "SC_GACHA_REBATE_CLAIM_RSP" or "SC_GACHA_SELF_SELECT_CLAIM_RSP" => ["result"],
+            "SC_TASK_ACTIVITY_REWARD_RSP" => ["result", "activity_task_id", "reward_items"],
+            "SC_TASK_ACTIVITY_CLAIM_ALL_RSP" => ["result", "activity_id", "claimed_task_ids"],
+            "SC_SAVEPOINT_UNLOCK" or "SC_SAVEPOINT_SYNC" => ["result", "savepoint_id"],
+            "SC_RES_UNLOCK_TELEPORT" or "SC_RES_CHECK_TELEPORT" => ["result", "teleport_id"],
+            "SC_ENTER_MAP" => ["result", "map_id", "teleport_id", "savepoint_id"],
+            "SC_MAP_READY_NTF" => ["map_id", "born_pos_type", "teleport_id", "savepoint_id", "last_logout_location"],
+            "SC_FIN_ENTER_MAP" => ["result", "map_id", "born_pos_type", "current_savepoint", "last_logout_location"],
+            "SC_CHANGE_WORLD_LEVEL" => ["result", "world_level"],
+            "SC_PLAYER_ATTR_UPDATE_NTF" => ["update_attrs"],
+            "SC_RES_READ_GUIDE" => ["result", "guide_info"],
+            "SC_STORE_GOODS_BUY_RSP" => ["result", "charge_type", "id", "num"],
+            "SC_NEWBIE_CLAIM_NEWBIE_REWARD_RESPONSE" => ["result", "newbie_id"],
+            "SC_NEWBIE_CLAIM_STAGE_REWARD_RESPONSE" => ["result", "stage_id"],
+            "SC_ACHIEVEMENT_CLAIM_REWARD" => ["result", "all_achievement_ids", "all_achievement_group_ids"],
             _ => null
         };
         if (fields == null) return null;

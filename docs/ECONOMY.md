@@ -1,5 +1,19 @@
 # Economy, inventory, and quest rewards
 
+The [gameplay systems continuation](GAMEPLAY-SYSTEMS.md) adds saved teams,
+talents/constellations, savepoints, selection boxes, stamina, static shops,
+activity milestones, sign-in rewards, weapon skins and a configurable
+[gacha engine with labelled local defaults](GACHA.md).
+Its [latest audit](content-coverage-systems-20261214.json) records 2,941
+grantable definitions and 544 gated definitions. Grant coverage is not
+usable-effect coverage or proof of gameplay.
+
+The [main-menu audit](MENU-AUDIT.md) adds Phase Plan and achievement rewards,
+monotonic objective state, changed-progress notifications, static Store
+transactions and complete authored Detective Talents node snapshots. Unknown
+conditions and effects remain gated. Schema 6 adds objective state; no new
+runtime language or database service is required.
+
 The [quest-action and collectible continuation](QUEST-ACTIONS.md) supersedes
 the initial coverage figures below: 2,940 item definitions now have grant
 handlers, 545 remain gated, 126 of 128 reward references have handlers, and
@@ -59,17 +73,58 @@ Open the local bot conversation and send:
 /give 12031001 1
 /give 71201011 1
 /give all
+/give all characters
+/give all weapons
+/give all currency
+/give all currency 50000
+/give all costumes
 /quest list
 ```
 
 `1` is the verified Coins item; `770002` maps to BindDiamond. Names and IDs
 come from build metadata, not an assumed currency scheme. Grants respect
-the item's holding limit. `/give all` brings supported stacks and currencies
-up to 999 and creates at least one instance per supported equipment/motive
-template. It unlocks supported characters/recipes without replacing the
-selected protagonist or automatically changing the team. Repeating it does
-not multiply instances. Unsupported automatic effects and automatic reward
-expansion are counted as gated in its reply.
+the item's holding limit. `/give all` tops up supported material stacks to
+999 and each supported currency balance to 1,000,000. These are local
+administrator targets, not official reward amounts. A higher existing
+balance is preserved. The command creates one instance of each missing
+supported equipment/motive template, unlocks supported characters, costumes,
+and recipes, and reports actual owned/available counts by category.
+
+The optional category forms grant their category and its authored unlock bonuses:
+
+| Command | Scope in reference build 1.0.1.1 |
+| --- | --- |
+| `/give all characters` | All 21 characters with authored unlock items |
+| `/give all weapons` | 175 main equipment, 1,280 sub equipment, and 72 motives |
+| `/give all currency` | All 14 currency types, with a target balance of 1,000,000 each |
+| `/give all currency 50000` | Top up those currencies to 50,000 each |
+| `/give all costumes` | Both supported character costumes, authored unlock bonuses and eligible weapon skin IDs |
+
+`weapons` is an administrator convenience group covering both native
+equipment and motive inventories. It does not change their native types.
+Nine other character templates have no authored character-unlock item and
+are not fabricated into the playable roster. Default character appearances
+do not require an extra costume voucher.
+
+The optional currency target must contain only ASCII digits and be between
+1 and 1,000,000, and is capped by each currency's authored holding limit.
+Currency item aliases share one target balance. Repeating any category or
+the combined command does not multiply unique instances, repeat unlock
+bonuses, or lower existing quantities. Using costume unlocks does not equip
+them automatically; choose an owned costume through its character's normal
+UI. Selections survive reopening the database. A weapon's break skin still
+requires its authored breakthrough level even after an admin unlock.
+
+Bulk grants preserve the active team, protagonist, selected costume, map,
+and story progress. All item changes, their audit records, and notification
+encoding occur inside one database transaction. A failure rolls the whole
+grant back. Unsupported automatic effects and automatic reward expansion
+are counted as gated in the reply.
+
+Category and combined commands are checked through real protobuf chat
+requests against temporary databases. Visible inventory, character switching,
+equipment compatibility, and costume rendering still require gameplay
+verification; backend ownership does not prove that every asset renders.
 
 The commands do not grant every progression system or unlock every quest.
 `/quest next` remains an explicitly labelled debug skip and must not be used

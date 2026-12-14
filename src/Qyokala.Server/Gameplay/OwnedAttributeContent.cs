@@ -28,7 +28,7 @@ public sealed class OwnedAttributeContent
                     throw new ProtocolException("Owned attribute profile has an invalid field");
         }
     }
-    public Message[]? Build(long character, long level, long breakLevel, IEnumerable<long>? equipment = null, long motive = 0)
+    public Message[]? Build(long character, long level, long breakLevel, IEnumerable<long>? equipment = null, long motive = 0, Message[]? additional = null)
     {
         if (!Characters.TryGetValue((character, level, breakLevel), out var characterRows)) return null;
         var result = characterRows.ToDictionary(r => r.I("attrib_type"), r => r.Copy());
@@ -42,6 +42,7 @@ public sealed class OwnedAttributeContent
         }
         foreach (var id in equipment ?? []) { if (!Equipment.TryGetValue(id, out var rows)) return null; Add(rows); }
         if (motive != 0) { if (!Motives.TryGetValue(motive, out var rows)) return null; Add(rows); }
+        if (additional != null) Add(additional);
         long Current(long maximum)
         {
             var row = result[maximum]; var limits = bounds[maximum];

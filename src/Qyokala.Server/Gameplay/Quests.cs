@@ -157,6 +157,9 @@ public sealed partial class Quests(Catalog catalog, ProfileStore db, Content con
     }
     public List<Envelope>? Handle(string name, Message request)
     {
+        if (name is not ("CS_REQ_TASK_LIST" or "CS_TASK_GET_REQ" or "CS_TASK_ACCEPT_REQ" or "CS_TASK_ACTIVATE_REQ" or
+            "CS_TASK_ACTION_UPDATE" or "CS_TASK_LOCAL_VAR_UPDATE_REQ" or "CS_TASK_RESET_REQ" or
+            "CS_TASK_TRACK_DATA_REQ" or "CS_TASK_TRACK_REQ" or "CS_TASK_CANCEL_TRACK_REQ")) return null;
         var invalid = catalog.Code("ENM_TEXT_PARAM_NOT_VALID"); var kind = request.I("task_type"); var task = request.I("task_id");
         switch (name)
         {

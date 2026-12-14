@@ -1,5 +1,281 @@
 # Validation evidence
 
+## City Events, Agenda and local Revelation — December 15, 2026
+
+The complete Release suite passed **1,717 assertions** with the private
+pre-test city-save backup. The 117 historical exchanges remain unchanged;
+the runner explicitly reviews their former empty activity list against
+the newly offered, authored entries and documented local policy.
+
+New checks cover 15 City Events entries, 21 sign-in day definitions,
+attendance at the configured UTC+7 boundary, clock rollback, absent dates,
+exact authored rewards, local character-duplicate conversion, retry
+protection, persistence and rollback when a vehicle-skin reward is unsupported.
+Abyss preview tests validate all three definitions and 24 unplayed layers,
+without fabricated wins, room times, stars or rewards.
+
+The explicitly authorized private-server Revelation profile validates all
+seven banners and exact integer base weights of 1% SSR, 9% SR and 90% R.
+Every banner completes a ten-pull and retries its persisted action receipt
+without spending or granting twice. Insufficient-ticket failure, startup
+profile selection and `--no-gacha` are checked. Existing synthetic checks
+continue to cover guarantee boundaries, expiry, caps, rollback and claims.
+
+Real encrypted TCP checks query City Events, native Abyss info and all seven
+local Revelation banners after authenticated cross-gate reconnect, then
+verify that normal gameplay queries and UDP location sync still work.
+The full suite retains 400 native response contracts and 106 valid empty
+initialization chains. These are backend checks, not in-game UI validation.
+
+The active user's server/game session was left running while this package
+was built. No official game files were changed and no UAC was requested.
+Manual menu, sign-in refresh and gacha animation verification is pending
+after a controlled backend restart. Abyss combat and activity 1001 day 7's
+vehicle-skin reward remain explicitly unsupported. See [City Events](CITY-EVENTS.md)
+and [local Revelation rules](GACHA.md).
+
+The self-contained `win-x64` package also started with a new temporary
+SQLite database on isolated gateway/HTTP ports 32914/32980. It logged one
+`SERVER_READY` with seven configured local pools and the rules-file SHA-256,
+then one `SERVER_STOPPED` at its configured five-second limit. The original
+game, connector and backend PIDs remained running throughout this check.
+
+Before publication, an exported staged Git tree was restored with
+`dotnet restore --locked-mode` and passed **1,707 assertions** without any
+private save fixture. Git attributes preserve raw JSON bytes under
+`server/content`: automatic line-ending normalization would otherwise
+invalidate the recorded content hashes in a fresh checkout. The exported
+source passes the same native transport and SQLite regression suite.
+
+## Werewolf handoff, native fast travel and full map admin unlock — December 15, 2026
+
+The complete Release suite passed **1,667 assertions** with the latest private
+save backup. Coverage includes 117 historical exchanges, encrypted TCP/UDP,
+400 native status contracts, 106 valid parameterless query chains, and the
+new [fast-travel checks](FAST-TRAVEL.md). The Release server build reported
+zero warnings and zero errors.
+
+New checks validate authored teleport activation radii, all 92 teleport/240
+savepoint records, 63 eligible map IDs, 20 subregion ownership records, declared
+parent-region snapshots, unchanged quest/assets during `/unlock all`, repeated
+unlock notifications, native point birth modes and selectors, same-map checks,
+cross-subregion travel, loading retries, interrupted point travel, malformed
+stored selectors and delayed pre-teleport UDP positions. Cross-world defaults
+cannot bypass story access without the explicit admin unlock.
+
+A separate simulation upgraded a disposable copy of the actual affected save.
+At native map-ready, position changed from `(15853,71669,36771)` to its retained
+street position `(154767,39095,32214)` with `ENM_BORN_POSITION`. The log recorded
+one `MAP_LEGACY_STORY_POSITION_REPAIRED` event. The original backup remained
+hash-identical. Tests also verify that handled handoffs cannot repeatedly
+relocate a player and that later/away-from-default saves are not moved.
+
+Historical fixtures are retained unchanged. Their old empty teleport snapshots
+have explicit expectations for the native default points recovered from this
+build. This correction is checked independently against the world-filtered
+metadata, alongside the existing economy/battle corrections.
+
+No live game input, restart, official-file edit or active-save migration was
+performed. The user's running server remains the earlier package; the new
+source and package await deployment and manual game verification. Other gated
+systems may still return native nonzero results; successful protocol checks
+are not proof of full official gameplay parity.
+
+The self-contained package `fast-travel-20261215-001829` started with schema 6
+on isolated gate/HTTP ports **32614/32680**, served bootstrap and the notice
+route with HTTP 200, passed the packaged menu audit with matching source/data
+hashes, reported `quick_check=ok`, and shut down normally. Its managed server
+assembly SHA-256 is
+`e597af5a794ae1990cd4be69be04da7559865c1d917653baecefc689d778400b`.
+The active server assembly and game process remained unchanged.
+
+## Main-menu backend audit and schema 6 — December 14, 2026
+
+The complete Release suite passed **1,630 assertions**, including the private
+city-save compatibility check, 117 historical exchanges, encrypted TCP/UDP,
+400 native status contracts and 106 valid empty-query chains. The source save
+backup remained hash-identical. Its interrupted battle step legitimately
+recovers to its authored failure checkpoint; the compatibility check verifies
+that exact destination rather than requiring a stale in-battle step to remain.
+
+The [menu audit](MENU-AUDIT.md) checks all 17 screenshot tiles against actual
+native jumps and lists six utility entries separately. New tests cover the
+52 Phase Plan goals, 8 stages, 265 achievements, 21 groups, 42 Store products,
+45 world-skill nodes and native query chains. Unknown predicates, timed stock,
+real-money purchases and missing world-skill effects remain gated.
+
+Store tests verify exact costs and rewards, insufficient-funds rejection,
+cross-category/bounds rejection, and item-cap rollback after a debit, including
+the purchase ledger and asset audit. Claims are tested for duplicate protection,
+durable timestamps, reopening, and acknowledgement of already-claimed IDs.
+Native objective notifications follow actual character growth after a snapshot
+and remain silent when a repeated action does not change the objectives.
+
+The current game session and schema-5 live save were left running unchanged.
+Only disposable databases were upgraded to schema 6. No game input, restart,
+official-file edits or active-save edits were performed for this audit. New
+menu rendering and gameplay behavior still require the user's testing after
+the staged server is deployed.
+
+The self-contained Windows publish `menu-backend-20261214-235208` reached
+`SERVER_READY` with schema 6 on isolated gate/HTTP ports **32514/32580**.
+Bootstrap returned HTTP 200 with `ReqResult=OK`; the version-prefixed notice
+route returned HTTP 200, UTF-8 HTML and `Cache-Control: no-store`. The packaged
+menu audit resolved all 17 main-menu jumps. The isolated database reported
+`quick_check=ok`, and the bounded server run shut down normally. This package
+was not deployed to the user's active game.
+
+## Activity-menu waits and response-chain audit — December 14, 2026
+
+The Release run passed **1,585 assertions**, including 117 historical
+exchanges, all 400 resolvable native status-response contracts, and 106 valid
+parameterless request chains through entered-world application sessions.
+The exact stalled Abyss request received `SC_RES_ABYSS_INFO` with an explicit
+unavailable result over encrypted TCP; the following party query and UDP
+position update succeeded. Chained probes preserved quests and currency.
+The private city-save source remained unchanged. No game input was sent.
+
+The published package reached readiness on isolated ports 32414/32480 and
+served its advertised announcement page with HTTP 200, UTF-8 HTML, and
+no-store caching. [Response-flow details](RESPONSE-FLOWS.md) and the
+[generated native contract audit](response-contract-audit-20261214.json)
+document routing evidence and unresolved special contracts. In-game menu
+cancellation and gameplay still require the user's verification.
+
+## Tutorial, authenticated reconnect, and pending story action — December 14, 2026
+
+The Release validation run passed **1,041 assertions** with the captured
+city-save backup, including the complete bundled suite and 117 historical
+exchanges. New checks cover repeated graphic-guide IDs through the full
+dispatcher, authored rewards and duplicate claims, persisted guide state,
+token expiry/capacity, encrypted cross-gate TCP resumption without repeated
+login, replacement of an active socket, fresh UDP keys/sequence zero, and
+rejection of unknown tokens. The actual save copy recovered action
+`1100100100` during native map entry and advanced to step `11001002` while
+preserving the roster, team, and positions. Its source backup was unchanged.
+
+The published package reached HTTP readiness on isolated ports 32314/32380.
+After deployment, the real client returned to city `211001001001`. At
+22:57:39 WIB the backend completed action `1100100100`; read-only status
+showed step `11001002` with no pending actions. At 22:57:54 and 22:57:55,
+native requests for graphic guides `200195` and `200190` received result 0
+and read state 1, without a backend exception. Gameplay input was left to
+the user. The client still received result 100 for unsupported monster
+patrol/exposure queries; those are separate from the repaired tutorial
+dispatch. In-game resumption and the following story scene remain for the
+user to verify.
+See [implementation and test scope](SESSION-REPAIR.md). The earlier passive
+observation section below describes the original failing package.
+
+## Passive gameplay observation and tutorial dispatch — December 14, 2026
+
+The city session reached map `211001001001`, accepted savepoint `1010001`,
+and visibly allowed the user to run through the plaza. Passive observation
+then caught `CS_REQ_READ_GUIDE` disconnecting the session at 22:27:02 WIB
+and again at 22:28:36 WIB. `RookieGuides.Handle` inspected the unrelated
+packet's repeated `guide_id` as a scalar before checking its command name.
+The handler now checks its command allowlist first. The Release test run
+passed **998 assertions**, including two regressions for unrelated request
+field shapes. This source correction has not been deployed to the running
+session or verified in the game.
+
+Graphic-guide read persistence/rewards remain unimplemented. After each
+disconnect, authenticated session-resumption attempts were rejected with
+`Unsupported ClientFinished`; the handshake was not weakened or changed.
+The active save also retains quest action `1100100100` pending because its
+character is already owned and no duplicate-conversion policy is recovered.
+Monster patrol/exposure queries returned nonzero results because authored
+position/refresh data is missing. Process liveness and successful map entry
+do not establish that these features work. No game input, session restart,
+official-file edits, or live-save edits were performed during observation.
+
+## Gameplay systems, schema 5, and gated gacha — December 14, 2026
+
+The .NET Release solution built with zero warnings/errors and the complete
+bundled suite passed **996 assertions**. A focused economy/system run with
+a city-save backup passed **451 assertions**, including native map entry,
+all bulk grants on a disposable upgraded copy, and unchanged team, quest
+steps and positions. The source backup remained hash-identical. A fresh
+online backup of the active save passed the same 451 checks. No game input
+was sent and the active backend was not replaced.
+
+Coverage now includes ordinary saved teams and member switches, UTF-8 team
+names, exact talent/constellation costs, combined trait attributes, costume
+and weapon-skin selection, savepoint world/proximity validation and login
+snapshots, selected-reward boxes, stamina caps/recovery/partial intervals,
+static shop cart rollback, and permanent activity milestone claims.
+
+The gacha tests use explicitly synthetic weights, guarantees, conversion
+amounts, schedules and limits. They exercise weighted boundaries, SR/SSR/
+featured guarantees, single/ten-pull costs, shared currency aliases,
+duplicate character conversion, idempotent action receipts, rebate and
+self-selection claims, history, daily reset and database reopen. A synthetic
+database trigger fails the second roll of a ten-pull: all prior costs,
+characters, conversions, counters, audits and receipts roll back. A retry
+with the same action succeeds. Version-prefixed history HTTP routes and HTML
+encoding also pass. These checks do not establish official rates or live
+animations. All seven distributed pool IDs remain unavailable without a
+complete operator-provided rule file.
+
+The new [content audit](content-coverage-systems-20261214.json) identifies
+2,941 grantable and 544 gated item definitions, 240 authored savepoints,
+126 constellation definitions, and 313 patrol cluster IDs with zero supplied
+position/rotation pairs. Twenty-eight quest action types remain unimplemented.
+The backend explicitly reports unavailable patrol rules instead of returning
+an empty success that could be mistaken for functioning spawning.
+
+Historical request fixtures now have explicit corrections for previously
+empty talent/constellation/feature/energy responses and invalid shop/patrol
+successes. Separate feature tests check the new behavior; the old fixture
+bytes are not rewritten to manufacture equivalence.
+
+A separate self-contained Windows package was published. User-facing scope,
+the manual test sequence and exact missing inputs are in
+[GAMEPLAY-SYSTEMS.md](GAMEPLAY-SYSTEMS.md) and [GACHA.md](GACHA.md).
+
+That package reached `SERVER_READY` on isolated TCP/UDP port 32214 and HTTP
+port 32280. The readiness check and both history routes returned success;
+the JSON endpoint returned `Cache-Control: no-store` and an empty record
+list for the new temporary database. Prepared package content hashes match
+the current source metadata. This is startup/HTTP evidence, not gameplay.
+
+## Category bulk grants and costume persistence — December 14, 2026
+
+The C# Release build succeeded with zero warnings/errors. The focused economy
+run passed **327 assertions**; the complete bundled server run passed **879**,
+including the 117 historical exchanges. A self-contained `win-x64` package
+was published into a separate directory.
+
+The published executable reached `SERVER_READY` on separate TCP/UDP port
+32114 and HTTP port 32180, answered the readiness endpoint, stopped normally
+with exit code zero, and returned SQLite `quick_check=ok` on its temporary
+database. A new online backup of the active city save was tested separately:
+**337 focused assertions** passed, including full bulk grants on another copy
+of that backup, retry idempotency, and preservation of its team, quests, and
+positions. The input backup remained hash-identical; the active save was
+only read for backup and was not granted items by these checks.
+
+Actual protobuf chat requests exercise `/give all` and the `characters`,
+`weapons`, `currency`, and `costumes` categories. Checks establish ownership
+of all 21 authored character unlocks, 1,455 equipment templates, 72 motive
+templates, 14 currencies with shared aliases, and both supported costume
+unlock items. They also cover existing higher balances, malformed numeric
+arguments, bounded notifications, preserved instance IDs, repeated command
+idempotency, costume selection after reopening SQLite, and unchanged team,
+map, and quest progress. A synthetic SQLite trigger fails a bulk operation
+after earlier currency updates; the transaction rolls back all changes and
+audit records, and a retry succeeds after the trigger is removed.
+
+The one-million currency target and 999-material target are local admin
+policies, not official rewards. Category `weapons` is a convenience group
+for native equipment and motives. Nine other character templates lack
+authored unlock items and are not presented as playable unlocks.
+
+These checks do not establish visible UI, costume rendering, or combat.
+The active game and its older backend were not restarted or controlled for
+this validation; the new commands need the updated backend on the next
+session. Historical evidence below describes earlier checkpoints.
+
 ## C# preparation tools and publication checks — December 14, 2026
 
 The complete solution restored in locked mode and built in Release. The

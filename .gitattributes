@@ -14,4 +14,6 @@ LICENSE text eol=lf
 *.pb binary
 server/protocol/commands.json -text whitespace=cr-at-eol
 server/content/catalog.json -text
+# Content manifests verify raw bytes; preserve line endings across checkouts.
+server/content/*.json -text whitespace=cr-at-eol
 client_bridge/third_party/** linguist-vendored=true

@@ -1,0 +1,9 @@
+{
+  "client_sha256": "a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45",
+  "scope": "private-server-local-policy",
+  "reset_offset_minutes": 420,
+  "permanent_task_activities": true,
+  "sign_in": "One attendance day per observed local calendar date, without catch-up for absent dates.",
+  "duplicate_character": "One authored awakening item per duplicate character reward.",
+  "abyss_schedule": "Authored date strings interpreted at the configured local UTC offset. Read-only challenge preview; combat and rewards remain unavailable."
+}

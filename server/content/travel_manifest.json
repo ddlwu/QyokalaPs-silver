@@ -1,0 +1,28 @@
+{
+  "client_sha256": "a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45",
+  "travel_sha256": "2837cb50201140547f997f27e187951f64cd24974938b9d3c7b9c7bb1e3a6e43",
+  "catalog_sha256": "6ea318d250b52e5acb3732ad852d85797c725ed6fd892bda577f558add44e704",
+  "teleport_client_script_sha256": "258474ee9490e39addbe1945d05209613ac8a665753b5bc9a7ee06101749f356",
+  "sources": [
+    {
+      "table": "p_functionalnpctable_main",
+      "rows": 92,
+      "source_json_sha256": "c0c37db1bec6ded069288d133711429edf3dc70914f6341cff17a18ae2ecd5e3"
+    },
+    {
+      "table": "p_teleportpointtemplatetable",
+      "rows": 2,
+      "source_json_sha256": "045c3f1281c995e0bd68a9bccbe3f5f0220c2184adaab7aa58a2f605e686e7b9"
+    },
+    {
+      "table": "c_subregiondata",
+      "rows": 20,
+      "source_json_sha256": "a9d9e7adb4b474ee5924cf891c7746025e329a90bae155a7b51a7ea7425c06fd"
+    },
+    {
+      "table": "c_regiondata",
+      "rows": 7,
+      "source_json_sha256": "2e46b5ef4bdd4a3105525d51cb48e0e783d8ea5ca4cce0930ed811ef7b0719c3"
+    }
+  ]
+}

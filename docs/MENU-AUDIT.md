@@ -1,0 +1,99 @@
+# Main-menu backend audit
+
+This audit covers the 17 tiles in the supplied main-menu screenshot and six
+utility actions. Native jump IDs and destination groups are checked against
+the metadata for client build **1.0.1.1**. Partners opens the saved team menu
+(`MainMenu_TeamShow`); Argent Port opens shop `302`. Neither mapping is inferred
+from the English label alone.
+
+**This is a backend audit, not a completed game UI test.** The user retained
+game control. The active server, game process, official files and active save
+were left untouched. The staged build must be installed during a later restart
+before the user can test its new handlers.
+
+## Coverage of every screenshot tile
+
+| Menu | Backend behavior | Remaining work |
+| --- | --- | --- |
+| City Events | Fifteen authored entries under local availability; persistent sign-in attendance and supported milestone rewards. | Official calendars, timed resets, unknown objective predicates and activity 1001 day 7 vehicle-skin reward. See [City Events](CITY-EVENTS.md). |
+| Agenda | Native Abyss preview with three definitions and 24 unplayed layers, plus existing dungeon snapshots. | Challenge combat, star settlement, daily mission generation and full dungeon progression. |
+| Characters | Owned characters, growth, equipment, costumes, talents and constellations. | Verify individual gameplay effects and UI flows. |
+| Partners | Saved teams, names and member changes. | User verification of this menu in the staged build. |
+| City Affairs | Empty intel-center initialization. | Intel acquisition, risk, income and progression. |
+| Inventory | Native stacks, currencies, gear instances, gems and supported item use. | Buffs, expiration and unrecovered automatic effects. |
+| Commissions | Authored quest snapshots, tracking and implemented actions. | 28 unknown server action types, later NPC/encounter state and campaign verification. |
+| Phase Plan | **New:** all 52 targets and 8 stages, supported objective evaluation, durable completion and one-time rewards. | Unknown event predicates and official stage-unlock rules. |
+| Store | **New:** 42 authored item/gift products, five tab responses, exact static game-currency purchases. | Timed stock, resets, unknown requirements, discounts and real-money orders. |
+| Revelation | Seven banners with configurable, explicitly non-official local weights/costs/pity/conversions; atomic draws, receipts and history. | Manual animation/UI verification and official probability parity. See [Revelation](GACHA.md). |
+| Map | Position persistence, native teleport/savepoint travel, validated activation, region ownership snapshots and admin map unlocks; see [fast travel](FAST-TRAVEL.md). | Dynamic exploration targets/rewards, unavailable physical levels and monster state. |
+| Acquaintances | Empty affinity initialization. | Gifts, appointments, levels, memoirs and rewards. |
+| Detective Talents | **New:** 45 authored nodes across two trees, explicit local untrained state. | Point earning, upgrade effects and persistence; unsupported upgrades spend nothing. |
+| Property | Empty house initialization; furniture inventory already exists. | Acquisition, income, residents, placement effects and property tasks. |
+| Argent Port | Shop 302 routing and supported static shop exchanges. | Timed stock and unknown purchase prerequisites. |
+| Evidence Board | Empty case initialization. | Clue ownership, case progression, deduction and quest effects. |
+| Sparrow Mail | Empty story-letter initialization. | Authored delivery triggers, replies, attachments and quest dependencies. |
+
+Utility actions: Mail has local empty-mailbox initialization; Notices serves
+the local announcement page; Settings has validated SQLite-backed reads and
+writes. Camera, Exit and Unstuck were not invoked during the user's gameplay.
+An empty initialization response establishes protocol compatibility only.
+
+## New transaction and progression behavior
+
+Phase Plan and achievements evaluate supported conditions from actual saved
+state: character/motive level thresholds, player/world level, owned characters,
+known savepoints, supported story steps/tasks and rookie-guide state. Unknown
+predicates remain unfinished. The backend does not infer kills, dungeon clears,
+property ownership or historical purchases from unrelated item balances.
+
+Completion is monotonic in `qy_objective_progress`. A finish timestamp records
+when this backend first observes completion; it does not claim to recover an
+official historical timestamp. Schema **6** adds this table transactionally.
+Claims use exact authored rewards and persistent claim markers; retries do not
+duplicate assets. Achievement retry responses acknowledge already-claimed IDs
+so a client can repair its reward flags after a lost response.
+
+Phase Plan stage unlocking uses an explicit **local policy**: the first stage
+is open; a later stage requires every goal in the preceding stage. Official
+unlock rules are absent from the recovered payload. Some unknown conditions
+therefore still prevent later stages from opening; they are not auto-completed.
+
+After the client requests a Phase Plan or achievement snapshot, state-changing
+application requests emit native progress notifications for changed entries.
+Unchanged actions do not resend progress. This runs after quest/map settlement;
+it does not poll objectives on every position update or on unchanged queries.
+Claim notifications and subsequent query snapshots use the same persisted data.
+
+Store prices, currencies, product quantities, limits and requirements come from
+the build's tables. Purchases validate the native tab/product relationship,
+balance, supported effects and item capacity in one transaction. A failure
+rolls back costs, rewards, audit rows and purchase counters. The local per-request
+bound is 1,000 when no smaller limit is authored. Each successful purchase
+request is a new purchase: the native request has no action receipt identifier.
+
+Timed/reset stock, unsupported requirements, nonzero discount policies and
+real-money products are listed with `system_disable=true`. No external order is
+created. The local recharge catalog returns an empty list. Listing a product
+does not establish that its purchase path is implemented.
+
+## Reproduce the audit
+
+```powershell
+dotnet build src/Qyokala.Server -c Release
+dotnet src/Qyokala.Server/bin/Release/net10.0/Qyokala.Server.dll content audit-menus --output logs/menu-audit.json
+dotnet run --project tests/Qyokala.Server.Tests -c Release
+```
+
+The output path must not exist. The [latest generated audit](menu-audit-20261215-local-events.json)
+lists all native jump mappings, command names, remaining work and untested UI
+status. `server/content/menus_manifest.json` records payload/schema/source
+hashes; the server verifies the content bundle before opening listeners.
+No keys, decrypted client scripts, private saves or original archives are
+required by the public backend.
+
+The new checks exercise native request encoding/decoding, exact Store costs,
+insufficient funds, item-cap rollback, claim retries, objective notifications,
+reopening, database integrity and initialization chains for the screenshot's
+menus. These checks do not prove that every visual panel renders correctly.
+See [validation evidence](VALIDATION.md) for the exact Release run and staged
+package checks.

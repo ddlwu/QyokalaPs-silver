@@ -6,7 +6,7 @@ The C# backend uses one **SQLite** file, defaulting to `server/state/offline.sql
 
 `Storage/ProfileStore.cs` opens a connection with `ForeignKeys=true`, a five-second timeout, and pooling disabled. The gate serializes access through `ProfileStore.Sync`. Queries return snapshots and close readers; SQL uses parameters such as `$p0` and `$p1`.
 
-The idempotent schema is in `server/schema.sql`. Saves with `PRAGMA user_version=0`, `1`, `2`, or `3` are accepted and upgraded transactionally to schema version `4`. Versions above `4` are rejected. Older backend builds reject the newer version, preventing silent reuse of incompatible inventory semantics. Keep a backup before upgrading or downgrading.
+The idempotent schema is in `server/schema.sql`. Saves with `PRAGMA user_version=0` through `5` are accepted and upgraded transactionally to schema version `6`. Versions above `6` are rejected. Older backend builds reject the newer version, preventing silent reuse of incompatible inventory semantics. Keep a backup before upgrading or downgrading.
 
 Transactions use nested savepoints through `ProfileStore.Atomic`. Application requests are wrapped in transactions. Settings are validated after merging; failures roll back both values and versions.
 
@@ -30,6 +30,13 @@ Persistent handlers use the same `ProfileStore` instance, include the role in th
 | `qy_team` | `msg.TeamData` protobuf BLOB and active slot. |
 | `qy_setting_version`, `qy_setting_module` | Settings versions per role/module. |
 | `qy_setting_entry`, `qy_custom_setting` | BLOB values and custom-setting versions. |
+| `qy_saved_team` | Persisted team definitions; `qy_team` retains the active team and member. |
+| `qy_savepoint`, `qy_savepoint_current` | Unlocked savepoints and selected point per world. |
+| `qy_talent`, `qy_constellation` | Owned character node levels and active points. |
+| `qy_shop_purchase`, `qy_activity_claim` | Purchase audit counts and one-time milestone reward claims. |
+| `qy_gacha_state`, `qy_gacha_draw`, `qy_gacha_receipt` | Configured pool counters, history and atomic action receipts. |
+| `qy_energy` | Stamina, recovery anchor and reserved satiety state. |
+| `qy_objective_progress` | Monotonic Phase Plan/achievement progress and first-observed completion timestamps. |
 | `offline_inventory` | Item counts per role/ID, subject to `HoldLimit`. |
 | `offline_chat_conversation`, `offline_chat_message` | Local conversations, read sequences, and messages. |
 | `offline_quest` | Tasks, steps, activation, and completion state. |
@@ -40,6 +47,20 @@ Persistent handlers use the same `ProfileStore` instance, include the role in th
 | `local_role` | Compatibility table for the older account application. |
 
 Role `1337`, teams, and slots follow a single-local-profile policy. Content IDs come from the build catalog. A login name is not a multiplayer account. New profiles create the level-1 male protagonist and opening quest; existing profiles are not reset. Team BLOBs are decoded with the build descriptors, not treated as JSON.
+
+Schema 6 adds objective state without resetting existing profiles. Reward
+claims use `qy_unlock` kinds `newbie_claim`, `newbie_stage_claim`,
+`achievement_claim` and `achievement_group_claim`. Store counters use the
+separate `store:permanent` period in `qy_shop_purchase`. Static purchases and
+claims share the application's nested transaction boundary. See the
+[menu audit](MENU-AUDIT.md) for supported conditions and local stage policy.
+
+Fast-travel ownership uses existing `qy_unlock` kinds `teleport`, `map` and
+`subregion`, plus `qy_savepoint`. `story_spawn_repair` marks a handled story
+position handoff or legacy correction. The bounded JSON value
+`local_feature_setting.map_entry_point_<role>` retains a selected native point
+until arrival confirmation; it is separate from the source/target travel intent.
+These changes require no schema beyond version 6. See [fast travel](FAST-TRAVEL.md).
 
 Accepted story travel uses `local_feature_setting.pending_map_travel_<role>`
 to retain a bounded ASCII source/target pair until arrival. This records intent;
@@ -93,3 +114,11 @@ Migrate without changing the original save:
 ```
 
 Restore only after stopping the server. Preserve a backup of the current save, select an integrity-checked backup, then run against that file or a fresh copy. Do not replace a database underneath an active connection. There is no automatic importer for unrelated backends. Saves, chats, logs, and backups are ignored by Git.
+
+City Events retains schema 6. Bounded `local_feature_setting` entries named
+`signin_attendance_<role>_<activity>` hold accrued attendance days and the
+last observed local date; `qy_unlock` kinds `signin_<activity>` hold committed
+reward-day receipts. Attendance alone does not grant items. Each sign-in
+claim commits its assets and receipts in one SQLite transaction. The local
+Revelation profile uses the existing gacha state, draw and action-receipt
+tables; changing its rules does not reset saved counters automatically.

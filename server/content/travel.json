@@ -1,0 +1,2297 @@
+{
+  "client_sha256": "a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45",
+  "default_teleport_template": 241406002,
+  "continuous_story_transitions": [
+    {
+      "task_type": 1,
+      "task_id": 11001,
+      "action_id": 110012101,
+      "source_map": 211001001001,
+      "target_map": 100001001001,
+      "recovery_task": 11002,
+      "recovery_steps": [
+        11002001,
+        11002002,
+        11002003
+      ],
+      "legacy_default_radius_cm": 10000
+    }
+  ],
+  "tables": {
+    "p_functionalnpctable_main": [
+      {
+        "ID": 8005,
+        "MapID": 100001001002,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "127377.50",
+            "38686.75",
+            "32213.35"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "-154.20",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 10021,
+        "MapID": 100001001001,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "133896.97",
+            "34756.05",
+            "32128.03"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "95.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 10022,
+        "MapID": 232001001001,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "10450.77",
+            "2060.00",
+            "4841.10"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "-90.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 10023,
+        "MapID": 232001001001,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "3959.09",
+            "863.83",
+            "4844.07"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 10024,
+        "MapID": 232001001001,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "4064.04",
+            "945.73",
+            "2589.69"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 10025,
+        "MapID": 232001001001,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "119.80",
+            "735.93",
+            "4839.40"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 10026,
+        "MapID": 232001001001,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "228.39",
+            "989.28",
+            "2639.40"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 10042,
+        "MapID": 100001001001,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "135721.84",
+            "30829.67",
+            "32151.47"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "180.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 18002,
+        "MapID": 100001001002,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "127531.25",
+            "38737.18",
+            "32222.66"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "-154.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 109003,
+        "MapID": 100001001001,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "133900.52",
+            "31953.71",
+            "33629.65"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 109004,
+        "MapID": 100001001001,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "139474.45",
+            "33187.35",
+            "32215.42"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 109005,
+        "MapID": 100001001001,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "150877.27",
+            "21789.06",
+            "30106.81"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "48.47",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 992007,
+        "MapID": 262001001001,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "67401.49",
+            "26084.40",
+            "36060.80"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        }
+      },
+      {
+        "ID": 1112461,
+        "MapID": 100001001001,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "142642.62",
+            "19044.02",
+            "31861.99"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "90.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 1112462,
+        "MapID": 100001001002,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "111830.61",
+            "41941.72",
+            "31788.00"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "-95.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 1112463,
+        "MapID": 100001001002,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "155766.42",
+            "53988.99",
+            "31972.24"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "180.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 1122461,
+        "MapID": 100001002001,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "110150.00",
+            "74400.00",
+            "36120.00"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "90.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 1132461,
+        "MapID": 100001001003,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "86097.94",
+            "23287.64",
+            "36059.76"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "15.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 1222461,
+        "MapID": 100001002002,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "114239.70",
+            "103288.15",
+            "32350.00"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "-175.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 1222462,
+        "MapID": 100001002002,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "126563.12",
+            "102417.56",
+            "32440.73"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "95.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 1232461,
+        "MapID": 100001002003,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "57310.02",
+            "126027.84",
+            "35652.25"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "35.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 1242461,
+        "MapID": 100001002004,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "40462.43",
+            "104829.86",
+            "32967.85"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "65.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 1252461,
+        "MapID": 100001002005,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "66009.85",
+            "64814.12",
+            "43151.52"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "-125.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 1412461,
+        "MapID": 100001004001,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "194849.80",
+            "25895.82",
+            "32700.00"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "-135.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 1412462,
+        "MapID": 100001004001,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "179518.03",
+            "17778.35",
+            "30776.14"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "-90.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 1422461,
+        "MapID": 100001004002,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "138920.08",
+            "94203.50",
+            "32317.97"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "-85.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 1422463,
+        "MapID": 100001004002,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "153465.19",
+            "101399.17",
+            "33940.77"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "70.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 2991001,
+        "MapID": 100001001004,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "66883.54",
+            "24457.60",
+            "36180.28"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "-110.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 2991002,
+        "MapID": 100001004002,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "154196.84",
+            "89797.31",
+            "34863.39"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "-130.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 2991003,
+        "MapID": 100001002002,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "108119.79",
+            "108084.41",
+            "32540.25"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "-40.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 2991004,
+        "MapID": 100001001001,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "158548.00",
+            "21309.71",
+            "32391.77"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "-130.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 2991005,
+        "MapID": 100001002003,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "80921.71",
+            "130385.20",
+            "33527.81"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "180.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 2991006,
+        "MapID": 100001001001,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "158504.70",
+            "21511.05",
+            "32418.70"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "-140.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 2991007,
+        "MapID": 100001002005,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "73360.16",
+            "69104.61",
+            "33825.99"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "144.81",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 2991008,
+        "MapID": 100001002002,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "117286.00",
+            "103544.00",
+            "32562.00"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 2991009,
+        "MapID": 100001001004,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "67692.24",
+            "24224.38",
+            "36141.52"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "-120.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 11112401,
+        "MapID": 100001001001,
+        "Type": 106,
+        "TemplateID": 241406001,
+        "Position": {
+          "items": [
+            "FVector",
+            "135508.34",
+            "33993.26",
+            "32149.38"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=-239.256,Y=-120.19,Z=74.5);Rot=(P=0,Y=-155.638,R=0);AudioID=500059"
+      },
+      {
+        "ID": 11112402,
+        "MapID": 100001001001,
+        "Type": 106,
+        "TemplateID": 241406001,
+        "Position": {
+          "items": [
+            "FVector",
+            "126246.79",
+            "13102.08",
+            "31428.59"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=279.063,Y=-117.378,Z=76);Rot=(P=0,Y=123.75,R=0)"
+      },
+      {
+        "ID": 11112799,
+        "MapID": 100001001001,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "128560.59",
+            "31788.32",
+            "36686.36"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "-79.28",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 11122401,
+        "MapID": 100001001002,
+        "Type": 106,
+        "TemplateID": 241406001,
+        "Position": {
+          "items": [
+            "FVector",
+            "141496.48",
+            "71618.27",
+            "32122.87"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "-50.63",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=325.603,Y=-14.295,Z=-10.0406);Rot=(P=0,Y=-178.523,R=0)"
+      },
+      {
+        "ID": 11122402,
+        "MapID": 100001001002,
+        "Type": 106,
+        "TemplateID": 241406001,
+        "Position": {
+          "items": [
+            "FVector",
+            "122741.26",
+            "47468.74",
+            "32454.23"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=-175,Z=-15);Rot=(P=0,Y=157.5,R=0)"
+      },
+      {
+        "ID": 11132401,
+        "MapID": 100001001003,
+        "Type": 106,
+        "TemplateID": 241406001,
+        "Position": {
+          "items": [
+            "FVector",
+            "101602.97",
+            "32659.26",
+            "33465.97"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=711.031,Y=258.84,Z=90.4313);Rot=(P=0,Y=-129.733,R=0)"
+      },
+      {
+        "ID": 11132402,
+        "MapID": 100001001003,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "92890.54",
+            "54625.26",
+            "33355.90"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "-120.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 11132481,
+        "MapID": 100001001003,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "96365.82",
+            "31959.54",
+            "33568.26"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "-145.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 11132799,
+        "MapID": 100001001003,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "94310.44",
+            "45089.96",
+            "38103.20"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "-51.35",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 11142401,
+        "MapID": 100001001004,
+        "Type": 106,
+        "TemplateID": 241406001,
+        "Position": {
+          "items": [
+            "FVector",
+            "47061.05",
+            "26345.85",
+            "38145.10"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "25.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=-107.441,Y=-133.993,Z=98.1313);Rot=(P=0,Y=50.986,R=0)"
+      },
+      {
+        "ID": 11142402,
+        "MapID": 100001001004,
+        "Type": 106,
+        "TemplateID": 241406001,
+        "Position": {
+          "items": [
+            "FVector",
+            "64349.00",
+            "25878.00",
+            "36084.15"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "25.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=-164,Y=5,Z=96);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 11142403,
+        "MapID": 100001001004,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "66360.59",
+            "48610.17",
+            "35419.00"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "-175.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 11142404,
+        "MapID": 100001001004,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "51543.58",
+            "15163.67",
+            "38230.20"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "-15.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 11142799,
+        "MapID": 100001001004,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "43954.07",
+            "28734.70",
+            "43488.25"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "-9.19",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 11212401,
+        "MapID": 100001002001,
+        "Type": 106,
+        "TemplateID": 241406001,
+        "Position": {
+          "items": [
+            "FVector",
+            "123246.60",
+            "78320.17",
+            "32117.21"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=77.7748,Y=-518.445,Z=91.1903);Rot=(P=0,Y=125.568,R=0)"
+      },
+      {
+        "ID": 11212403,
+        "MapID": 103001001004,
+        "Type": 106,
+        "TemplateID": 241406001,
+        "Position": {
+          "items": [
+            "FVector",
+            "108632.91",
+            "84001.45",
+            "28240.92"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "180.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=-181.713,Y=-7.27916e-07,Z=94.8813);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 11212404,
+        "MapID": 103001001004,
+        "Type": 106,
+        "TemplateID": 241406001,
+        "Position": {
+          "items": [
+            "FVector",
+            "99908.72",
+            "91541.44",
+            "26274.30"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=131.737,Y=0,Z=96);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 11212405,
+        "MapID": 103001001004,
+        "Type": 106,
+        "TemplateID": 241406001,
+        "Position": {
+          "items": [
+            "FVector",
+            "91632.48",
+            "95272.76",
+            "26586.07"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=116.241,Y=0,Z=70.1493);Rot=(P=0,Y=0,R=0)"
+      },
+      {
+        "ID": 11212406,
+        "MapID": 103001001004,
+        "Type": 106,
+        "TemplateID": 241406001,
+        "Position": {
+          "items": [
+            "FVector",
+            "95526.71",
+            "104909.10",
+            "26271.25"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=-119.913,Z=93.7568);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 11222401,
+        "MapID": 100001002002,
+        "Type": 106,
+        "TemplateID": 241406001,
+        "Position": {
+          "items": [
+            "FVector",
+            "117053.71",
+            "114691.81",
+            "33537.39"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=333.26,Y=-70.0506,Z=91.4094);Rot=(P=0,Y=-152.583,R=0)"
+      },
+      {
+        "ID": 11222402,
+        "MapID": 100001002002,
+        "Type": 106,
+        "TemplateID": 241406001,
+        "Position": {
+          "items": [
+            "FVector",
+            "129013.36",
+            "94446.00",
+            "32430.10"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=96);Rot=(P=0,Y=90,R=0)"
+      },
+      {
+        "ID": 11222463,
+        "MapID": 100001002002,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "112440.06",
+            "114044.60",
+            "32186.54"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "180.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 11222799,
+        "MapID": 100001002006,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "102068.17",
+            "98576.10",
+            "38313.05"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 11232401,
+        "MapID": 100001002003,
+        "Type": 106,
+        "TemplateID": 241406001,
+        "Position": {
+          "items": [
+            "FVector",
+            "82200.85",
+            "128144.94",
+            "33447.31"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "3.95",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=-12.1453,Y=295.648,Z=94.4891);Rot=(P=0,Y=-91.1658,R=0)"
+      },
+      {
+        "ID": 11232402,
+        "MapID": 100001002003,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "47409.50",
+            "114642.70",
+            "33688.59"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "-30.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 11232403,
+        "MapID": 100001002003,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "44213.02",
+            "117105.25",
+            "31698.68"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "150.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 11232404,
+        "MapID": 100001002003,
+        "Type": 106,
+        "TemplateID": 241406001,
+        "Position": {
+          "items": [
+            "FVector",
+            "49998.22",
+            "120913.58",
+            "33588.63"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=-78.1844,Y=-368.667,Z=96);Rot=(P=0,Y=150,R=0)"
+      },
+      {
+        "ID": 11232405,
+        "MapID": 103001001004,
+        "Type": 106,
+        "TemplateID": 241406001,
+        "Position": {
+          "items": [
+            "FVector",
+            "82471.21",
+            "121885.14",
+            "30635.62"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "-89.93",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=267,Y=-0,Z=94.9574);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 11232799,
+        "MapID": 100001002003,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "84941.95",
+            "129968.97",
+            "38817.62"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "-88.75",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 11242401,
+        "MapID": 100001002004,
+        "Type": 106,
+        "TemplateID": 241406001,
+        "Position": {
+          "items": [
+            "FVector",
+            "51202.69",
+            "77149.68",
+            "34681.57"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=123.592,Y=390.585,Z=91.5414);Rot=(P=0,Y=-132.142,R=0)"
+      },
+      {
+        "ID": 11242410,
+        "MapID": 103001001004,
+        "Type": 106,
+        "TemplateID": 241406001,
+        "Position": {
+          "items": [
+            "FVector",
+            "61361.52",
+            "97601.75",
+            "30533.00"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=149.292,Y=105.331,Z=99.4647);Rot=(P=0,Y=-13.9368,R=0)"
+      },
+      {
+        "ID": 11242411,
+        "MapID": 103001001004,
+        "Type": 106,
+        "TemplateID": 241406001,
+        "Position": {
+          "items": [
+            "FVector",
+            "80587.93",
+            "100927.04",
+            "28665.66"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=42.6631,Y=250.52,Z=96.9034);Rot=(P=0,Y=-47.4505,R=0)"
+      },
+      {
+        "ID": 11242799,
+        "MapID": 100001002004,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "51924.11",
+            "94723.50",
+            "37440.75"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "177.27",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 11252401,
+        "MapID": 100001002005,
+        "Type": 106,
+        "TemplateID": 241406001,
+        "Position": {
+          "items": [
+            "FVector",
+            "75866.09",
+            "71935.63",
+            "36400.94"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=1.75972,Y=220.279,Z=97.3783);Rot=(P=0,Y=-149.555,R=0)"
+      },
+      {
+        "ID": 11252402,
+        "MapID": 100001002005,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "98614.83",
+            "74037.81",
+            "32369.76"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "100.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 11262401,
+        "MapID": 100001002006,
+        "Type": 106,
+        "TemplateID": 241406001,
+        "Position": {
+          "items": [
+            "FVector",
+            "92645.16",
+            "105474.48",
+            "35070.26"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=-53.022,Y=571.837,Z=99.6011);Rot=(P=0,Y=-133.811,R=0)"
+      },
+      {
+        "ID": 11262402,
+        "MapID": 100001002006,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "97285.16",
+            "87861.28",
+            "32211.69"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "160.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 11262403,
+        "MapID": 100001002006,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "75866.41",
+            "109072.24",
+            "32238.95"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "-60.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 11262404,
+        "MapID": 100001002006,
+        "Type": 106,
+        "TemplateID": 241406001,
+        "Position": {
+          "items": [
+            "FVector",
+            "80179.41",
+            "85050.57",
+            "33710.00"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=-432.244,Y=-74.9113,Z=85.945);Rot=(P=0,Y=70.0431,R=0)"
+      },
+      {
+        "ID": 11262410,
+        "MapID": 103001001004,
+        "Type": 106,
+        "TemplateID": 241406001,
+        "Position": {
+          "items": [
+            "FVector",
+            "83043.66",
+            "113011.20",
+            "30753.35"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "90.42",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=202.727,Y=45.018,Z=68.3953);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 11262415,
+        "MapID": 103001001004,
+        "Type": 106,
+        "TemplateID": 241406001,
+        "Position": {
+          "items": [
+            "FVector",
+            "71062.28",
+            "97799.73",
+            "28855.50"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "-7.04",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=200.553,Y=-6.03243e-07,Z=91.6324);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 11262416,
+        "MapID": 103001001004,
+        "Type": 106,
+        "TemplateID": 241406001,
+        "Position": {
+          "items": [
+            "FVector",
+            "73894.29",
+            "107031.03",
+            "29771.78"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=194.167,Y=1.62679e-06,Z=95.4265);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 11412401,
+        "MapID": 100001004001,
+        "Type": 106,
+        "TemplateID": 241406001,
+        "Position": {
+          "items": [
+            "FVector",
+            "170726.61",
+            "35759.96",
+            "32127.70"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "-3.59",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=-803.021,Y=637.941,Z=94.1737);Rot=(P=0,Y=3.83042,R=0)"
+      },
+      {
+        "ID": 11412402,
+        "MapID": 100001004001,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "176627.34",
+            "61002.51",
+            "33768.98"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "180.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 11412403,
+        "MapID": 100001004001,
+        "Type": 106,
+        "TemplateID": 241406001,
+        "Position": {
+          "items": [
+            "FVector",
+            "175536.56",
+            "57429.52",
+            "32085.46"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=-155.593,Y=150.693,Z=97.0957);Rot=(P=0,Y=-93.5129,R=0)"
+      },
+      {
+        "ID": 11412410,
+        "MapID": 105001001001,
+        "Type": 106,
+        "TemplateID": 241406001,
+        "Position": {
+          "items": [
+            "FVector",
+            "161991.25",
+            "32024.79",
+            "28555.82"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=135.16,Y=282.127,Z=99.5216);Rot=(P=0,Y=-90,R=0)"
+      },
+      {
+        "ID": 11412798,
+        "MapID": 100001004001,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "172846.45",
+            "22666.68",
+            "36693.28"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "99.85",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 11412799,
+        "MapID": 100001004001,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "172846.45",
+            "22666.68",
+            "36693.28"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "99.85",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 11422401,
+        "MapID": 100001004002,
+        "Type": 106,
+        "TemplateID": 241406001,
+        "Position": {
+          "items": [
+            "FVector",
+            "138028.70",
+            "83062.92",
+            "32104.65"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=-548.522,Y=168.187,Z=102.801);Rot=(P=0,Y=-48.7619,R=0)"
+      },
+      {
+        "ID": 11422402,
+        "MapID": 100001004002,
+        "Type": 106,
+        "TemplateID": 241406001,
+        "Position": {
+          "items": [
+            "FVector",
+            "154516.84",
+            "89480.78",
+            "34783.39"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=316.232,Y=-143.671,Z=96);Rot=(P=0,Y=122.908,R=0)"
+      },
+      {
+        "ID": 11422410,
+        "MapID": 104001001001,
+        "Type": 106,
+        "TemplateID": 241406001,
+        "Position": {
+          "items": [
+            "FVector",
+            "133098.08",
+            "94262.50",
+            "28779.32"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=-112.639,Y=-64.067,Z=98.2772);Rot=(P=0,Y=90,R=0)"
+      },
+      {
+        "ID": 11422798,
+        "MapID": 100001001002,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "141297.39",
+            "67961.64",
+            "37457.55"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "46.96",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 11422799,
+        "MapID": 100001004002,
+        "Type": 106,
+        "TemplateID": 241406002,
+        "Position": {
+          "items": [
+            "FVector",
+            "155327.09",
+            "99076.14",
+            "39316.89"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "-58.30",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=0,Y=0,Z=0);Rot=(P=0,Y=0,R=-0)"
+      },
+      {
+        "ID": 61132401,
+        "MapID": 106001001001,
+        "Type": 106,
+        "TemplateID": 241406001,
+        "Position": {
+          "items": [
+            "FVector",
+            "72836.29",
+            "20204.00",
+            "33249.90"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=150,Y=0,Z=100);Rot=(P=0,Y=90,R=0)"
+      },
+      {
+        "ID": 61132402,
+        "MapID": 106001001001,
+        "Type": 106,
+        "TemplateID": 241406001,
+        "Position": {
+          "items": [
+            "FVector",
+            "92364.16",
+            "27154.35",
+            "30972.57"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=173.829,Y=1.31302e-07,Z=77.9339);Rot=(P=0,Y=-25,R=0)"
+      },
+      {
+        "ID": 61132403,
+        "MapID": 106001001001,
+        "Type": 106,
+        "TemplateID": 241406001,
+        "Position": {
+          "items": [
+            "FVector",
+            "103402.68",
+            "31989.42",
+            "31200.50"
+          ]
+        },
+        "Rotation": {
+          "items": [
+            "FRotator",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        "ExtraInfo": "Pos=(X=150,Y=0,Z=96.00);Rot=(P=0,Y=0,R=-0)"
+      }
+    ],
+    "p_teleportpointtemplatetable": [
+      {
+        "ID": 241406001,
+        "InteractingEntityID": 241406001,
+        "ActivateRange": 350
+      },
+      {
+        "ID": 241406002,
+        "InteractingEntityID": 241406002,
+        "ActivateRange": 0
+      }
+    ],
+    "c_subregiondata": [
+      {
+        "ID": 100001001001,
+        "RedBarrageGroupID": 40,
+        "WhiteBarrageGroupID": 34,
+        "DistrictLevelCorrectionID": 1001
+      },
+      {
+        "ID": 100001001002,
+        "RedBarrageGroupID": 40,
+        "WhiteBarrageGroupID": 35,
+        "DistrictLevelCorrectionID": 1001
+      },
+      {
+        "ID": 100001001003,
+        "RedBarrageGroupID": 40,
+        "WhiteBarrageGroupID": 36,
+        "DistrictLevelCorrectionID": 1005
+      },
+      {
+        "ID": 100001001004,
+        "RedBarrageGroupID": 40,
+        "WhiteBarrageGroupID": 37,
+        "DistrictLevelCorrectionID": 1005
+      },
+      {
+        "ID": 100001002001,
+        "RedBarrageGroupID": 40,
+        "WhiteBarrageGroupID": 36,
+        "DistrictLevelCorrectionID": 1002
+      },
+      {
+        "ID": 100001002002,
+        "RedBarrageGroupID": 40,
+        "WhiteBarrageGroupID": 37,
+        "DistrictLevelCorrectionID": 1002
+      },
+      {
+        "ID": 100001002003,
+        "RedBarrageGroupID": 40,
+        "WhiteBarrageGroupID": 35,
+        "DistrictLevelCorrectionID": 1004
+      },
+      {
+        "ID": 100001002004,
+        "RedBarrageGroupID": 40,
+        "WhiteBarrageGroupID": 36,
+        "DistrictLevelCorrectionID": 1004
+      },
+      {
+        "ID": 100001002005,
+        "RedBarrageGroupID": 40,
+        "WhiteBarrageGroupID": 38,
+        "DistrictLevelCorrectionID": 1004
+      },
+      {
+        "ID": 100001002006,
+        "RedBarrageGroupID": 40,
+        "WhiteBarrageGroupID": 39,
+        "DistrictLevelCorrectionID": 1003
+      },
+      {
+        "ID": 100001004001,
+        "RedBarrageGroupID": 40,
+        "WhiteBarrageGroupID": 38,
+        "DistrictLevelCorrectionID": 1004
+      },
+      {
+        "ID": 100001004002,
+        "RedBarrageGroupID": 40,
+        "WhiteBarrageGroupID": 39,
+        "DistrictLevelCorrectionID": 1003
+      },
+      {
+        "ID": 103001001001,
+        "RedBarrageGroupID": 40,
+        "WhiteBarrageGroupID": 35,
+        "DistrictLevelCorrectionID": 1004
+      },
+      {
+        "ID": 103001001002,
+        "RedBarrageGroupID": 40,
+        "WhiteBarrageGroupID": 36,
+        "DistrictLevelCorrectionID": 1004
+      },
+      {
+        "ID": 103001001003,
+        "RedBarrageGroupID": 40,
+        "WhiteBarrageGroupID": 36,
+        "DistrictLevelCorrectionID": 1004
+      },
+      {
+        "ID": 103001001004,
+        "RedBarrageGroupID": 40,
+        "WhiteBarrageGroupID": 39,
+        "DistrictLevelCorrectionID": 1003
+      },
+      {
+        "ID": 104001001001,
+        "RedBarrageGroupID": 40,
+        "WhiteBarrageGroupID": 39,
+        "DistrictLevelCorrectionID": 1003
+      },
+      {
+        "ID": 105001001001,
+        "RedBarrageGroupID": 40,
+        "WhiteBarrageGroupID": 38,
+        "DistrictLevelCorrectionID": 1004
+      },
+      {
+        "ID": 106001001001,
+        "RedBarrageGroupID": 40,
+        "WhiteBarrageGroupID": 36,
+        "DistrictLevelCorrectionID": 1005
+      },
+      {
+        "ID": 211001001001,
+        "RedBarrageGroupID": 40,
+        "WhiteBarrageGroupID": 34,
+        "DistrictLevelCorrectionID": 1002
+      }
+    ],
+    "c_regiondata": [
+      {
+        "ID": 100001001
+      },
+      {
+        "ID": 100001002
+      },
+      {
+        "ID": 100001004
+      },
+      {
+        "ID": 103001001
+      },
+      {
+        "ID": 104001001
+      },
+      {
+        "ID": 105001001
+      },
+      {
+        "ID": 106001001
+      }
+    ]
+  },
+  "policy_note": "Position preservation and the 100 m legacy recovery window are explicit local repair policies for the observed same-level story handoff, not recovered official server rules."
+}

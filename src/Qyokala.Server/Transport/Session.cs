@@ -58,6 +58,14 @@ public sealed class CipherState(byte[] key) : IDisposable
     }
     public void Dispose() => aes.Dispose();
 }
+public static class SessionWireProfile
+{
+    // Build 1.0.1.1 (Catalog.ClientSha256). Client RVA 0x494C430 reads BE32 status + opaque 16-byte token;
+    // OnPktServerHello at RVA 0x494CA30 sends mode 1/2 followed by that token. No process offsets are used here.
+    public const int TokenBytes = 16, ClientFinishedBytes = 17, ServerFinishedBytes = 20, ServerTokenOffset = 4;
+    public const byte NewSession = 1, ResumeSession = 2;
+}
+public sealed record ClientFinished(bool Resuming, byte[] Token);
 public sealed class GateSession : IDisposable
 {
     public ulong Id { get; }
@@ -66,6 +74,7 @@ public sealed class GateSession : IDisposable
     public CipherState Send { get; }
     public UdpChannel Udp { get; }
     public bool Established { get; private set; }
+    private bool finishedRead;
     public GateSession(byte[] ch, ulong id, int port)
     {
         if (ch.Length != 34 || ch[0] != 0 || ch[1] != 1) throw new ProtocolException("ClientHello differs from build 1.0.1.1");
@@ -78,11 +87,20 @@ public sealed class GateSession : IDisposable
         }
         finally { CryptographicOperations.ZeroMemory(sk); CryptographicOperations.ZeroMemory(shared); }
     }
-    public byte[] Finish(byte[] body)
+    public ClientFinished ReadFinished(byte[] body)
     {
-        if (Established) throw new ProtocolException("Duplicate ClientFinished"); var expected = new byte[17]; expected[0] = 1;
-        if (!CryptographicOperations.FixedTimeEquals(Receive.Open(3, body), expected)) throw new ProtocolException("Unsupported ClientFinished");
-        var finished = new byte[20]; BinaryPrimitives.WriteUInt64BigEndian(finished.AsSpan(4), Id); var wire = Send.Seal(4, finished); Established = true; return wire;
+        if (Established || finishedRead) throw new ProtocolException("Duplicate ClientFinished");
+        var plain = Receive.Open(3, body);
+        if (plain.Length != SessionWireProfile.ClientFinishedBytes || plain[0] is not (SessionWireProfile.NewSession or SessionWireProfile.ResumeSession)) throw new ProtocolException("Unsupported ClientFinished");
+        var token = plain[1..]; var resuming = plain[0] == SessionWireProfile.ResumeSession;
+        if (!resuming && token.AsSpan().IndexOfAnyExcept((byte)0) >= 0) throw new ProtocolException("New session contains a resume token");
+        finishedRead = true; return new(resuming, token);
+    }
+    public byte[] CompleteFinished(byte[] token)
+    {
+        if (Established || !finishedRead || token.Length != SessionWireProfile.TokenBytes || token.AsSpan().IndexOfAnyExcept((byte)0) < 0) throw new ProtocolException("Invalid ServerFinished state or token");
+        var finished = new byte[SessionWireProfile.ServerFinishedBytes]; token.CopyTo(finished, SessionWireProfile.ServerTokenOffset);
+        var wire = Send.Seal(4, finished); Established = true; return wire;
     }
     public byte[] Application(byte type, byte[] body)
     {

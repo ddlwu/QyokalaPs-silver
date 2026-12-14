@@ -1,4 +1,5 @@
 using System.Net;
+using Qyokala.Server.Protocol;
 
 namespace Qyokala.Server;
 
@@ -15,7 +16,7 @@ public static class HttpBootstrap
         }
         return null;
     }
-    public static WebApplication Create(int port, int gate, Action<string, string, int>? onResponse = null)
+    public static WebApplication Create(int port, int gate, Action<string, string, int>? onResponse = null, Func<Message>? gachaHistory = null)
     {
         var builder = WebApplication.CreateSlimBuilder(new WebApplicationOptions { Args = [] }); builder.Logging.ClearProviders();
         builder.WebHost.ConfigureKestrel(k => { k.Listen(IPAddress.Loopback, port); k.Limits.MaxRequestBodySize = 16384; k.Limits.MaxRequestHeadersTotalSize = 16384; k.Limits.RequestHeadersTimeout = TimeSpan.FromSeconds(10); });
@@ -23,7 +24,31 @@ public static class HttpBootstrap
         app.Run(async context =>
         {
             if (context.Request.Method is not ("GET" or "POST") || context.Request.Headers.ContainsKey("Transfer-Encoding")) { context.Response.StatusCode = 400; return; }
-            var value = Response(context.Request.Path.Value ?? "", port, gate); context.Response.StatusCode = value == null ? 404 : 200;
+            var path = context.Request.Path.Value ?? "";
+            if (path.EndsWith("/announcement", StringComparison.Ordinal))
+            {
+                context.Response.StatusCode = 200; context.Response.ContentType = "text/html; charset=utf-8"; context.Response.Headers.CacheControl = "no-store";
+                await context.Response.WriteAsync("<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>QyokalaPs local notices</title><style>body{font:16px system-ui;max-width:720px;margin:40px auto;padding:20px;line-height:1.6}</style><h1>Local server notices</h1><p>QyokalaPs-silver is an experimental local server.</p><p>Unavailable activities return an explicit error. Features and story progression are still being verified.</p></html>", context.RequestAborted);
+                onResponse?.Invoke(context.Request.Method, path, 200); return;
+            }
+            if (gachaHistory != null && (path.EndsWith("/records", StringComparison.Ordinal) || path.EndsWith("/records.json", StringComparison.Ordinal)))
+            {
+                var history = gachaHistory(); context.Response.StatusCode = 200;
+                context.Response.Headers.CacheControl = "no-store";
+                if (path.EndsWith(".json", StringComparison.Ordinal))
+                {
+                    context.Response.ContentType = "application/json";
+                    await context.Response.WriteAsync(System.Text.Json.JsonSerializer.Serialize(history), context.RequestAborted);
+                }
+                else
+                {
+                    var rows = string.Concat(history.Rows("records").Select(r => $"<tr><td>{r.I("sequence")}</td><td>{r.I("pool")}</td><td>{r.I("item")}</td><td>{WebUtility.HtmlEncode(r.Text("tier"))}</td><td>{DateTimeOffset.FromUnixTimeSeconds(r.I("created")).UtcDateTime:u}</td></tr>"));
+                    context.Response.ContentType = "text/html; charset=utf-8";
+                    await context.Response.WriteAsync("<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><title>Qyokala Gacha History</title><style>body{font:16px system-ui;max-width:900px;margin:40px auto;padding:16px}table{width:100%;border-collapse:collapse}th,td{padding:12px;text-align:left;border-bottom:1px solid #ddd}</style><h1>Gacha history</h1><table><tr><th>Draw</th><th>Pool</th><th>Reward ID</th><th>Tier</th><th>Time (UTC)</th></tr>" + rows + "</table></html>", context.RequestAborted);
+                }
+                onResponse?.Invoke(context.Request.Method, path, 200); return;
+            }
+            var value = Response(path, port, gate); context.Response.StatusCode = value == null ? 404 : 200;
             context.Response.ContentType = "application/json";
             // Keep the client's exact PascalCase contracts; JsonOptions web defaults would change them.
             await context.Response.WriteAsync(System.Text.Json.JsonSerializer.Serialize(value ?? new { error = "route unavailable" }), context.RequestAborted);

@@ -14,6 +14,8 @@ public sealed class RookieGuides(Catalog catalog, ProfileStore db, Content conte
     }
     public List<Envelope>? Handle(string name, Message request)
     {
+        if (name is not ("CS_ROOKIE_GUIDE_INFOS_REQ" or "CS_ROOKIE_GUIDE_STEP_START_REQ" or
+            "CS_ROOKIE_GUIDE_STEP_COMPLETE_REQ" or "CS_ROOKIE_GUIDE_EVENT_MODIFY_REQ")) return null;
         var invalid = catalog.Code("ENM_TEXT_PARAM_NOT_VALID"); var guide = request.I("guide_id"); var step = request.I("step_id");
         switch (name)
         {

@@ -1,0 +1,3303 @@
+{
+  "client_sha256": "a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45",
+  "scope": "Response routing only. A resolved pair is not a gameplay implementation or in-game validation.",
+  "counts": {
+    "schema_client_commands": 418,
+    "resolved_status_responses": 400,
+    "unresolved_status_responses": 18
+  },
+  "pairs": [
+    {
+      "request": "CS_ACCOUNT_INFO_QUERY_REQ",
+      "response": "SC_ACCOUNT_INFO_QUERY_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_ACCOUNT_LOGIN",
+      "response": "SC_ACCOUNT_LOGIN",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_ACCOUNT_LOGIN_SDK",
+      "response": "SC_ACCOUNT_LOGIN_SDK",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_ACHIEVEMENT_CLAIM_REWARD",
+      "response": "SC_ACHIEVEMENT_CLAIM_REWARD",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_ACHIEVEMENT_QUERY",
+      "response": "SC_ACHIEVEMENT_QUERY",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_ACTIVITY_LIST_REQ",
+      "response": "SC_ACTIVITY_LIST_RES",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_ACTIVITY_UNLOCK_REQ",
+      "response": "SC_ACTIVITY_UNLOCK_RES",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_ALL_BATTLE_DATA_REQ",
+      "response": "SC_ALL_BATTLE_DATA_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_BALATRO_BLIND_END_REQ",
+      "response": "SC_BALATRO_BLIND_END_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_BALATRO_BLIND_START_REQ",
+      "response": "SC_BALATRO_BLIND_START_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_BALATRO_END_REQ",
+      "response": "SC_BALATRO_END_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_BALATRO_HELL_CONTINUE_REQ",
+      "response": "SC_BALATRO_HELL_CONTINUE_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_BALATRO_QUERY_REQ",
+      "response": "SC_BALATRO_QUERY_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_BALATRO_QUIT_REQ",
+      "response": "SC_BALATRO_QUIT_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_BALATRO_SELL_ITEM_REQ",
+      "response": "SC_BALATRO_SELL_ITEM_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_BALATRO_SHOP_BUY_REQ",
+      "response": "SC_BALATRO_SHOP_BUY_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_BALATRO_SHOP_REFRESH_REQ",
+      "response": "SC_BALATRO_SHOP_REFRESH_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_BALATRO_SHOP_SYNC_INVENTORY_REQ",
+      "response": "SC_BALATRO_SHOP_SYNC_INVENTORY_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_BALATRO_START_REQ",
+      "response": "SC_BALATRO_START_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_BALATRO_SYNC_SNAPSHOT_REQ",
+      "response": "SC_BALATRO_SYNC_SNAPSHOT_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_BALATRO_USE_ITEM_REQ",
+      "response": "SC_BALATRO_USE_ITEM_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_BATCH_CLAIM_DISPATCH_REWARD_REQ",
+      "response": "SC_BATCH_CLAIM_DISPATCH_REWARD_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_BATCH_DISPATCH_CHARACTER_REQ",
+      "response": "SC_BATCH_DISPATCH_CHARACTER_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_BATTLE_LOG_REPORT",
+      "response": "SC_BATTLE_LOG_REPORT",
+      "status_fields": [
+        "ret"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_BATTLE_PASS_AWARD",
+      "response": "SC_BATTLE_PASS_AWARD",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_BATTLE_PASS_DATA",
+      "response": "SC_BATTLE_PASS_DATA",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_BIG_MONTH_CARD_BUY_LEVEL_REQ",
+      "response": "SC_BIG_MONTH_CARD_BUY_LEVEL_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_BIG_MONTH_CARD_CLAIM_AWARD_REQ",
+      "response": "SC_BIG_MONTH_CARD_CLAIM_AWARD_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_BIG_MONTH_CARD_CLAIM_EVENT_EXP_REQ",
+      "response": "SC_BIG_MONTH_CARD_CLAIM_EVENT_EXP_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_BIG_MONTH_CARD_DATA_REQ",
+      "response": "SC_BIG_MONTH_CARD_DATA_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_BIG_MONTH_CARD_PERIOD_REQ",
+      "response": "SC_BIG_MONTH_CARD_PERIOD_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_BLACKBOARD_QUERY_REQ",
+      "response": "SC_BLACKBOARD_QUERY_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_BLACKBOARD_UPDATE_REQ",
+      "response": "SC_BLACKBOARD_UPDATE_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_BLINDBOX_ACTIVITY_DATA_REQ",
+      "response": "SC_BLINDBOX_ACTIVITY_DATA_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_BLINDBOX_DRAW_REQ",
+      "response": "SC_BLINDBOX_DRAW_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_BUFF_SYNC",
+      "response": "SC_BUFF_SYNC",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_BUY_HOUSE_REQ",
+      "response": "SC_BUY_HOUSE_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_BUY_HOUSE_SHOP_GOODS_REQ",
+      "response": "SC_BUY_HOUSE_SHOP_GOODS_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_CASE_BACK_REQ",
+      "response": "SC_CASE_BACK_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_CASE_CLAIM_REWARD_REQ",
+      "response": "SC_CASE_CLAIM_REWARD_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_CASE_CLUE_DEDUCE_REQ",
+      "response": "SC_CASE_CLUE_DEDUCE_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_CASE_CLUE_PUT",
+      "response": "SC_CASE_CLUE_PUT",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_CASE_CLUE_UNPUT_REQ",
+      "response": "SC_CASE_CLUE_UNPUT_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_CASE_EVIDENCE_DECRYPTED",
+      "response": "SC_CASE_EVIDENCE_DECRYPTED",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_CASE_MARK_VIDEO_PLAYED_REQ",
+      "response": "SC_CASE_MARK_VIDEO_PLAYED_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_CASE_PUBLISH_REQ",
+      "response": "SC_CASE_PUBLISH_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_CHALLENGE_STAGE_DATA_REQ",
+      "response": "SC_CHALLENGE_STAGE_DATA_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_CHALLENGE_STAGE_FINISH_LEVEL_REQ",
+      "response": "SC_CHALLENGE_STAGE_FINISH_LEVEL_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_CHALLENGE_STAGE_REWARD_REQ",
+      "response": "SC_CHALLENGE_STAGE_REWARD_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_CHALLENGE_STAGE_START_LEVEL_REQ",
+      "response": "SC_CHALLENGE_STAGE_START_LEVEL_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_CHANGE_GUIDING_CHARACTER_REQ",
+      "response": "SC_CHANGE_GUIDING_CHARACTER_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_CHANGE_MATERIAL_SWITCH_REQ",
+      "response": "SC_CHANGE_MATERIAL_SWITCH_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_CHANGE_WORLD_LEVEL",
+      "response": "SC_CHANGE_WORLD_LEVEL",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_CHARACTER_BREAK_REWARD_CLAIM",
+      "response": "SC_CHARACTER_BREAK_REWARD_CLAIM",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_CHARACTER_CHANGE_SKIN_REQ",
+      "response": "SC_CHARACTER_CHANGE_SKIN_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_CHARACTER_CUR_TEAM_REQ",
+      "response": "SC_CHARACTER_CUR_TEAM_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_CHARACTER_GUIDE_BOOK_REQ",
+      "response": "SC_CHARACTER_GUIDE_BOOK_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_CHARACTER_HEAL_REQ",
+      "response": "SC_CHARACTER_HEAL_RES",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_CHARACTER_LEVEL_BREAK",
+      "response": "SC_CHARACTER_LEVEL_BREAK",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_CHARACTER_OVERRIDE_LIST_REQ",
+      "response": "SC_CHARACTER_OVERRIDE_LIST_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_CHARACTER_SWITCH_MEMBER",
+      "response": "SC_CHARACTER_SWITCH_MEMBER",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_CHARACTER_SWITCH_TEAM",
+      "response": "SC_CHARACTER_SWITCH_TEAM",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_CHARACTER_TEAMS",
+      "response": "SC_CHARACTER_TEAMS",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_CHARACTER_TMP_TEAM_QUERY",
+      "response": "SC_CHARACTER_TMP_TEAM_QUERY",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_CHARACTER_UPDATE_TEAM",
+      "response": "SC_CHARACTER_UPDATE_TEAM",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_CHARACTER_UPDATE_TMP_TEAM",
+      "response": "SC_CHARACTER_UPDATE_TMP_TEAM",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_CHARGE_DEBT_STATE_REQ",
+      "response": "SC_CHARGE_DEBT_STATE_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_CHARGE_GOODS_LIST",
+      "response": "SC_CHARGE_GOODS_LIST",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_CHARGE_GOODS_ORDER",
+      "response": "SC_CHARGE_GOODS_ORDER",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_CHAT_CLEAR_UNREAD",
+      "response": "SC_CHAT_CLEAR_UNREAD",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_CHAT_CREATE_CONV",
+      "response": "SC_CHAT_CREATE_CONV",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_CHAT_DEL_CONV",
+      "response": "SC_CHAT_DEL_CONV",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_CHAT_GET_MSG_LIST",
+      "response": "SC_CHAT_GET_MSG_LIST",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_CHAT_SEND_MSG",
+      "response": "SC_CHAT_SEND_MSG",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_CHECK_TEXT",
+      "response": "SC_CHECK_TEXT",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_CLAIM_DISPATCH_REWARD_REQ",
+      "response": "SC_CLAIM_DISPATCH_REWARD_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_CLAIM_HOUSE_INCOME_REQ",
+      "response": "SC_CLAIM_HOUSE_INCOME_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_CLAIM_HOUSE_TARGET_GROUP_REWARD_REQ",
+      "response": "SC_CLAIM_HOUSE_TARGET_GROUP_REWARD_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_CLAIM_INTEL_INCOME_REQ",
+      "response": "SC_CLAIM_INTEL_INCOME_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_CLEAR_BATTLE_DATA_REQ",
+      "response": "SC_CLEAR_BATTLE_DATA_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_COLLECTION_GET_LIST",
+      "response": "SC_COLLECTION_GET_LIST",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_COLLECTION_OPERATE",
+      "response": "SC_COLLECTION_OPERATE",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_COMPENDIUM_AWARD_CLAIM",
+      "response": "SC_COMPENDIUM_AWARD_CLAIM",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_COMPENDIUM_AWARD_CLAIM_ALL",
+      "response": "SC_COMPENDIUM_AWARD_CLAIM_ALL",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_COMPENDIUM_GET_DATA",
+      "response": "SC_COMPENDIUM_GET_DATA",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_COMPOSE_EXECUTE",
+      "response": "SC_COMPOSE_EXECUTE",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_COMPOSE_GET_RECIPES",
+      "response": "SC_COMPOSE_GET_RECIPES",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_CONSTELLATION_ACTIVE_REQ",
+      "response": "SC_CONSTELLATION_ACTIVE_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_CONSTELLATION_QUERY_REQ",
+      "response": "SC_CONSTELLATION_QUERY_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_CREATE_ROLE",
+      "response": "SC_CREATE_ROLE",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_DAILY_MISSION_ACTIVEPOINT_CLAIM",
+      "response": "SC_DAILY_MISSION_ACTIVEPOINT_CLAIM",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_DAILY_MISSION_QUERY",
+      "response": "SC_DAILY_MISSION_QUERY",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_DAILY_MISSION_REWARD_CLAIM",
+      "response": "SC_DAILY_MISSION_REWARD_CLAIM",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_DECOMPOSE_ITEM",
+      "response": "SC_DECOMPOSE_ITEM",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_DECOMPOSE_MOTIVE",
+      "response": "SC_DECOMPOSE_MOTIVE",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_DISABLE_FUNCTION_LIST",
+      "response": "SC_DISABLE_FUNCTION_LIST",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_DISPATCH_CHARACTER_TO_HOUSE_REQ",
+      "response": "SC_DISPATCH_CHARACTER_TO_HOUSE_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_DUNGEONS_CURRENT_DATA",
+      "response": "SC_DUNGEONS_CURRENT_DATA",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_DUNGEONS_ENTER",
+      "response": "SC_DUNGEONS_ENTER",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_DUNGEONS_ENTER_ALREADY",
+      "response": "SC_DUNGEONS_ENTER_ALREADY",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_DUNGEONS_FINISH",
+      "response": "SC_DUNGEONS_FINISH",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_DUNGEONS_FULL_DATA",
+      "response": "SC_DUNGEONS_FULL_DATA",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_DUNGEONS_GROUP_UNLOCK_REQ",
+      "response": "SC_DUNGEONS_GROUP_UNLOCK_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_DUNGEONS_REPLAY",
+      "response": "SC_DUNGEONS_REPLAY",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_DUNGEONS_SELECT_REWARD_REQ",
+      "response": "SC_DUNGEONS_SELECT_REWARD_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_DUNGEONS_SWEEP_REQ",
+      "response": "SC_DUNGEONS_SWEEP_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_ENTER_BATTLE",
+      "response": "SC_ENTER_BATTLE",
+      "status_fields": [
+        "ret"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_ENTER_MAP",
+      "response": "SC_ENTER_MAP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_ENTER_WANTED",
+      "response": "SC_ENTER_WANTED",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_EQUIPMENT_DATA",
+      "response": "SC_EQUIPMENT_DATA",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_EQUIPMENT_DECOMPOSE_REQ",
+      "response": "SC_EQUIPMENT_DECOMPOSE_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_EQUIPMENT_ENCHANT_CONFIRM_REQ",
+      "response": "SC_EQUIPMENT_ENCHANT_CONFIRM_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_EQUIPMENT_ENCHANT_REQ",
+      "response": "SC_EQUIPMENT_ENCHANT_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_EQUIPMENT_LOCK",
+      "response": "SC_EQUIPMENT_LOCK",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_EQUIPMENT_REFINE_REQ",
+      "response": "SC_EQUIPMENT_REFINE_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_EQUIPMENT_UNWEAR",
+      "response": "SC_EQUIPMENT_UNWEAR",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_EQUIPMENT_WEAR",
+      "response": "SC_EQUIPMENT_WEAR",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_EXIT_CHARACTER_FROM_HOUSE_REQ",
+      "response": "SC_EXIT_CHARACTER_FROM_HOUSE_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_EXPOSE_GET_LINE_DATA",
+      "response": "SC_EXPOSE_GET_LINE_DATA",
+      "status_fields": [
+        "ret"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_EXPOSE_GET_MONSTER_LIST",
+      "response": "SC_EXPOSE_GET_MONSTER_LIST",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_EXPOSE_GET_REGION_COUNT",
+      "response": "SC_EXPOSE_GET_REGION_COUNT",
+      "status_fields": [
+        "ret"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_FAVORITE_GAMEPLAY_CHANGE_REQ",
+      "response": "SC_FAVORITE_GAMEPLAY_CHANGE_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_FAVORITE_GAMEPLAY_FULL_REQ",
+      "response": "SC_FAVORITE_GAMEPLAY_FULL_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_FIN_ENTER_MAP",
+      "response": "SC_FIN_ENTER_MAP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_FOLLOW_REPORT_REQ",
+      "response": "SC_FOLLOW_REPORT_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_FOLLOW_REWARD_CLAIM_REQ",
+      "response": "SC_FOLLOW_REWARD_CLAIM_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_FOLLOW_REWARD_REQ",
+      "response": "SC_FOLLOW_REWARD_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_FRIEND_ADD_TO_BLACKLIST_REQ",
+      "response": "SC_FRIEND_ADD_TO_BLACKLIST_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_FRIEND_APPLY_REQ",
+      "response": "SC_FRIEND_APPLY_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_FRIEND_BLACKLIST_REQ",
+      "response": "SC_FRIEND_BLACKLIST_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_FRIEND_HANDLE_APPLY_REQ",
+      "response": "SC_FRIEND_HANDLE_APPLY_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_FRIEND_LIST_REQ",
+      "response": "SC_FRIEND_LIST_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_FRIEND_RECEIVED_APPLY_LIST_REQ",
+      "response": "SC_FRIEND_RECEIVED_APPLY_LIST_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_FRIEND_RECOMMEND_LIST_REQ",
+      "response": "SC_FRIEND_RECOMMEND_LIST_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_FRIEND_RELATION_QUERY_REQ",
+      "response": "SC_FRIEND_RELATION_QUERY_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_FRIEND_REMOVE_FROM_BLACKLIST_REQ",
+      "response": "SC_FRIEND_REMOVE_FROM_BLACKLIST_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_FRIEND_REMOVE_REQ",
+      "response": "SC_FRIEND_REMOVE_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_FRIEND_REPORT_SOCIAL_RESTRICT_REQ",
+      "response": "SC_FRIEND_REPORT_SOCIAL_RESTRICT_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_FRIEND_SEARCH_REQ",
+      "response": "SC_FRIEND_SEARCH_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_FRIEND_SENT_APPLY_LIST_REQ",
+      "response": "SC_FRIEND_SENT_APPLY_LIST_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_FRIEND_SETTING_GET_REQ",
+      "response": "SC_FRIEND_SETTING_GET_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_FRIEND_SETTING_LIST_REQ",
+      "response": "SC_FRIEND_SETTING_LIST_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_FRIEND_UPDATE_REMARK_NAME_REQ",
+      "response": "SC_FRIEND_UPDATE_REMARK_NAME_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_FRIEND_UPDATE_SETTING_REQ",
+      "response": "SC_FRIEND_UPDATE_SETTING_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_FURNITURE_GET_INVENTORY_REQ",
+      "response": "SC_FURNITURE_GET_INVENTORY_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_FURNITURE_SAVE_HOUSE_PLACEMENT_REQ",
+      "response": "SC_FURNITURE_SAVE_HOUSE_PLACEMENT_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_GACHA_REBATE_CLAIM_REQ",
+      "response": "SC_GACHA_REBATE_CLAIM_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_GACHA_SELF_SELECT_CLAIM_REQ",
+      "response": "SC_GACHA_SELF_SELECT_CLAIM_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_GAMETIME_SETUP_REQ",
+      "response": "SC_GAMETIME_SETUP_RES",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_GET_BATTLE_DATA_REQ",
+      "response": "SC_GET_BATTLE_DATA_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_GET_REWARD",
+      "response": "SC_GET_REWARD",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_Get_Pool_Info_Req",
+      "response": "SC_Get_Pool_Info_Ack",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_HORSE_RACE_CLAIM_REPLAY_REWARD_REQ",
+      "response": "SC_HORSE_RACE_CLAIM_REPLAY_REWARD_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_HOUSE_BUTLER_CLAIM_ALL_PERIODIC_REQ",
+      "response": "SC_HOUSE_BUTLER_CLAIM_ALL_PERIODIC_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_HOUSE_BUTLER_CLAIM_PERIODIC_REQ",
+      "response": "SC_HOUSE_BUTLER_CLAIM_PERIODIC_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_HOUSE_BUTLER_INFO_REQ",
+      "response": "SC_HOUSE_BUTLER_INFO_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_HOUSE_BUTLER_UPGRADE_SKILL_REQ",
+      "response": "SC_HOUSE_BUTLER_UPGRADE_SKILL_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_HOUSE_INFO_REQ",
+      "response": "SC_HOUSE_INFO_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_HOUSE_INTERIOR_CHAPTER_CLAIM_REQ",
+      "response": "SC_HOUSE_INTERIOR_CHAPTER_CLAIM_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_HOUSE_INTERIOR_CHAR_INTERACT_REQ",
+      "response": "SC_HOUSE_INTERIOR_CHAR_INTERACT_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_HOUSE_INTERIOR_DATA_REQ",
+      "response": "SC_HOUSE_INTERIOR_DATA_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_HOUSE_INTERIOR_TASK_CLAIM_REQ",
+      "response": "SC_HOUSE_INTERIOR_TASK_CLAIM_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_HOUSE_INTERIOR_TASK_INFO_REQ",
+      "response": "SC_HOUSE_INTERIOR_TASK_INFO_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_HOUSE_SHOP_INFO_REQ",
+      "response": "SC_HOUSE_SHOP_INFO_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_HUNT_ACCEPT_REQ",
+      "response": "SC_HUNT_ACCEPT_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_HUNT_ACTIVATE_REQ",
+      "response": "SC_HUNT_ACTIVATE_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_HUNT_BOARD_COLUMN_SPEEDUP_REQ",
+      "response": "SC_HUNT_BOARD_COLUMN_SPEEDUP_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_HUNT_BOARD_QUERY_REQ",
+      "response": "SC_HUNT_BOARD_QUERY_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_HUNT_BOOK_QUERY_REQ",
+      "response": "SC_HUNT_BOOK_QUERY_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_HUNT_GIVEUP_REQ",
+      "response": "SC_HUNT_GIVEUP_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_HUNT_UNLOCK_STAGE_REQ",
+      "response": "SC_HUNT_UNLOCK_STAGE_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_IDLE_STATE_REPORT_REQ",
+      "response": "SC_IDLE_STATE_REPORT_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_INTEL_CENTER_INFO_REQ",
+      "response": "SC_INTEL_CENTER_INFO_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_INTEL_RISK_VALUE_REQ",
+      "response": "SC_INTEL_RISK_VALUE_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_INTEL_UPGRADE_REQ",
+      "response": "SC_INTEL_UPGRADE_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_INTERACTSTATE_DEL_REQ",
+      "response": "SC_INTERACTSTATE_DEL_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_INTERACTSTATE_UPDATE_REQ",
+      "response": "SC_INTERACTSTATE_UPDATE_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_ITEM_BAG_GET_LIST",
+      "response": "SC_ITEM_BAG_GET_LIST",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_ITEM_USE_COUNT",
+      "response": "SC_ITEM_USE_COUNT",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_LEAVE_BATTLE",
+      "response": "SC_LEAVE_BATTLE",
+      "status_fields": [
+        "ret"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_LETTER_ALL_REQ",
+      "response": "SC_LETTER_ALL_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_LETTER_GET_REWARD_REQ",
+      "response": "SC_LETTER_GET_REWARD_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_LETTER_MARK_PAGE_OPENED_REQ",
+      "response": "SC_LETTER_MARK_PAGE_OPENED_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_LETTER_READ_REQ",
+      "response": "SC_LETTER_READ_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_LETTER_REPLY_REQ",
+      "response": "SC_LETTER_REPLY_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_LIMIT_GROUP_REQ",
+      "response": "SC_LIMIT_GROUP_RES",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_LOCK_PICKING_ACTION_REQ",
+      "response": "SC_LOCK_PICKING_ACTION_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_LOCK_PICKING_DATA_REQ",
+      "response": "SC_LOCK_PICKING_DATA_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_MAIL_DEL",
+      "response": "SC_MAIL_DEL",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_MAIL_DEL_ALL_READED",
+      "response": "SC_MAIL_DEL_ALL_READED",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_MAIL_READ",
+      "response": "SC_MAIL_READ",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_MAIL_RECV_ALL_ATTACHMENTS",
+      "response": "SC_MAIL_RECV_ALL_ATTACHMENTS",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_MAIL_RECV_ATTACHMENTS",
+      "response": "SC_MAIL_RECV_ATTACHMENTS",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_MAP_CANCEL_TRACK_TARGET",
+      "response": "SC_MAP_CANCEL_TRACK_TARGET",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_MAP_GET_ALL_TARGETS",
+      "response": "SC_MAP_GET_ALL_TARGETS",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_MAP_TRACK_TARGET",
+      "response": "SC_MAP_TRACK_TARGET",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_MINI_DIAMOND_POWER_EXCHANGE_REQ",
+      "response": "SC_MINI_DIAMOND_POWER_EXCHANGE_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_MINI_ITEM_EXCHANGE_REQ",
+      "response": "SC_MINI_ITEM_EXCHANGE_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_MINI_MULTI_ITEM_EXCHANGE_REQ",
+      "response": "SC_MINI_MULTI_ITEM_EXCHANGE_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_MONEY_CHARGE_GOODS_LIST_REQ",
+      "response": "SC_MONEY_CHARGE_GOODS_LIST_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_MONTHLY_CARD_REWARD_CLAIM_REQ",
+      "response": "SC_MONTHLY_CARD_REWARD_CLAIM_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_MONTHLY_CARD_REWARD_STATUS_REQ",
+      "response": "SC_MONTHLY_CARD_REWARD_STATUS_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_MONTH_CARD_QUERY",
+      "response": "SC_MONTH_CARD_QUERY",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_MOTIVE_BREAK",
+      "response": "SC_MOTIVE_BREAK",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_MOTIVE_CHANGE_SKIN_REQ",
+      "response": "SC_MOTIVE_CHANGE_SKIN_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_MOTIVE_DECOMPOSE",
+      "response": "SC_MOTIVE_DECOMPOSE",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_MOTIVE_EQUIP",
+      "response": "SC_MOTIVE_EQUIP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_MOTIVE_LEVEUP",
+      "response": "SC_MOTIVE_LEVEUP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_MOTIVE_LOCK",
+      "response": "SC_MOTIVE_LOCK",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_MOTIVE_QUERY",
+      "response": "SC_MOTIVE_QUERY",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_MOTIVE_REFINEUP",
+      "response": "SC_MOTIVE_REFINEUP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_MOTIVE_UNEQUIP",
+      "response": "SC_MOTIVE_UNEQUIP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_MULTI_REWARD_ACTIVITY_DATA_REQ",
+      "response": "SC_MULTI_REWARD_ACTIVITY_DATA_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_MULTI_SHOP_GOODS",
+      "response": "SC_MULTI_SHOP_GOODS",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_NEWBIE_CLAIM_NEWBIE_REWARD_REQUEST",
+      "response": "SC_NEWBIE_CLAIM_NEWBIE_REWARD_RESPONSE",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_NEWBIE_CLAIM_STAGE_REWARD_REQUEST",
+      "response": "SC_NEWBIE_CLAIM_STAGE_REWARD_RESPONSE",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_NEWBIE_GET_DATA_REQUEST",
+      "response": "SC_NEWBIE_GET_DATA_RESPONSE",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_NEWSPAPER_ALL_REQ",
+      "response": "SC_NEWSPAPER_ALL_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_NEWSPAPER_PUBLISH_REQ",
+      "response": "SC_NEWSPAPER_PUBLISH_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_NPC_INTERACT_RECORD_GET_DATA",
+      "response": "SC_NPC_INTERACT_RECORD_GET_DATA",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_NPC_INTERACT_RECORD_TRIGGER",
+      "response": "SC_NPC_INTERACT_RECORD_TRIGGER",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_NPC_POS_BY_ID_REQ",
+      "response": "SC_NPC_POS_BY_ID_RES",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_NPC_POS_REQ",
+      "response": "SC_NPC_POS_RES",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_OUTSIDE_ATTRIB_DETAILS_QUERY_REQ",
+      "response": "SC_OUTSIDE_ATTRIB_DETAILS_QUERY_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_OUTSIDE_ATTRIB_QUERY",
+      "response": "SC_OUTSIDE_ATTRIB_QUERY",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_PATROL_MONSTER_POS_REQ",
+      "response": "SC_PATROL_MONSTER_POS_RES",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_PATROL_MONSTER_REQ",
+      "response": "SC_PATROL_MONSTER_RES",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_PAUSE_BATTLE",
+      "response": "SC_PAUSE_BATTLE",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_PLAYER_LEVEL_REWARD_CLAIM_REQ",
+      "response": "SC_PLAYER_LEVEL_REWARD_CLAIM_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_PLAYER_LEVEL_REWARD_DATA_REQ",
+      "response": "SC_PLAYER_LEVEL_REWARD_DATA_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_PROFILE_CHANGE_DECORATION_REQ",
+      "response": "SC_PROFILE_CHANGE_DECORATION_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_PROFILE_CHANGE_DISPLAY_CHARACTERS_REQ",
+      "response": "SC_PROFILE_CHANGE_DISPLAY_CHARACTERS_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_PROFILE_CHANGE_HEAD_FRAME_REQ",
+      "response": "SC_PROFILE_CHANGE_HEAD_FRAME_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_PROFILE_CHANGE_HEAD_ICON_REQ",
+      "response": "SC_PROFILE_CHANGE_HEAD_ICON_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_PROFILE_CHANGE_TITLE_REQ",
+      "response": "SC_PROFILE_CHANGE_TITLE_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_PROFILE_FULL_DATA_REQ",
+      "response": "SC_PROFILE_FULL_DATA_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_PROFILE_INTRODUCTION_REQ",
+      "response": "SC_PROFILE_INTRODUCTION_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_PROFILE_QUERY_DISPLAY_CHARACTERS_REQ",
+      "response": "SC_PROFILE_QUERY_DISPLAY_CHARACTERS_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_PROFILE_QUERY_REQ",
+      "response": "SC_PROFILE_QUERY_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_PROGRESS_EVENT_TRIGGER",
+      "response": "SC_PROGRESS_EVENT_TRIGGER",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_PS_FRIEND_BLACKLIST_REQ",
+      "response": "SC_PS_FRIEND_BLACKLIST_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_PS_FRIEND_LIST_REQ",
+      "response": "SC_PS_FRIEND_LIST_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_QUERY_TIME",
+      "response": "SC_QUERY_TIME",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_REDEEM_REQ",
+      "response": "SC_REDEEM_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REFRESH_HOUSE_SHOP_GOODS_REQ",
+      "response": "SC_REFRESH_HOUSE_SHOP_GOODS_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_RENAME_ROLE",
+      "response": "SC_RENAME_ROLE",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_RENAME_SECOND_ROLE",
+      "response": "SC_RENAME_SECOND_ROLE",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_REPORT_TIME",
+      "response": "SC_REPORT_TIME",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_REQ_ABYSS_ENTER",
+      "response": "SC_RES_ABYSS_ENTER",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_ABYSS_ENTER_ALREADY",
+      "response": "SC_RES_ABYSS_ENTER_ALREADY",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_ABYSS_FINISH",
+      "response": "SC_RES_ABYSS_FINISH",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_ABYSS_INFO",
+      "response": "SC_RES_ABYSS_INFO",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching cs_abyss.proto and native s_CSM_AS_AbyssMain request/response handlers"
+    },
+    {
+      "request": "CS_REQ_ABYSS_PROGRESS_UPDATE",
+      "response": "SC_RES_ABYSS_PROGRESS_UPDATE",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_ABYSS_STAR_AWARD",
+      "response": "SC_RES_ABYSS_STAR_AWARD",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_AFFINITY_ACCEPT_DATE_TASK",
+      "response": "SC_RES_AFFINITY_ACCEPT_DATE_TASK",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_AFFINITY_ASSISTANT",
+      "response": "SC_RES_AFFINITY_ASSISTANT",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_AFFINITY_COUPLE_ACTION",
+      "response": "SC_RES_AFFINITY_COUPLE_ACTION",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_AFFINITY_EVENT",
+      "response": "SC_RES_AFFINITY_EVENT",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_AFFINITY_GIFT",
+      "response": "SC_RES_AFFINITY_GIFT",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_AFFINITY_INFO",
+      "response": "SC_RES_AFFINITY_INFO",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_AFFINITY_INVITE_START",
+      "response": "SC_RES_AFFINITY_INVITE_START",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_AFFINITY_MEMOIR_EVENT_LIST",
+      "response": "SC_RES_AFFINITY_MEMOIR_EVENT_LIST",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_AFFINITY_MEMOIR_FAVORITE",
+      "response": "SC_RES_AFFINITY_MEMOIR_FAVORITE",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_AFFINITY_READ_INTEL",
+      "response": "SC_RES_AFFINITY_READ_INTEL",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_AFFINITY_READ_MEMOIR_EVENT",
+      "response": "SC_RES_AFFINITY_READ_MEMOIR_EVENT",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_AFFINITY_READ_MEMOIR_PHOTO",
+      "response": "SC_RES_AFFINITY_READ_MEMOIR_PHOTO",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_AFFINITY_READ_STAGE",
+      "response": "SC_RES_AFFINITY_READ_STAGE",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_AFFINITY_READ_VOICE",
+      "response": "SC_RES_AFFINITY_READ_VOICE",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_AFFINITY_REWARD",
+      "response": "SC_RES_AFFINITY_REWARD",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_AFFINITY_ROLLBACK_TASK",
+      "response": "SC_RES_AFFINITY_ROLLBACK_TASK",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_AFFINITY_SET_COVER_PHOTO",
+      "response": "SC_RES_AFFINITY_SET_COVER_PHOTO",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_CHARACTER_LEVEL_UP",
+      "response": "SC_RES_CHARACTER_LEVEL_UP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_CHARACTER_LIST",
+      "response": "SC_RES_CHARACTER_LIST",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_CHECK_TELEPORT",
+      "response": "SC_RES_CHECK_TELEPORT",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_CLAIM_REWARD",
+      "response": "SC_RES_CLAIM_REWARD",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_COFFEE_CLAIM_REWARD",
+      "response": "SC_RES_COFFEE_CLAIM_REWARD",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_COFFEE_FINISH_STAGE",
+      "response": "SC_RES_COFFEE_FINISH_STAGE",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_COFFEE_GET_ACTIVE_STAGE",
+      "response": "SC_RES_COFFEE_GET_ACTIVE_STAGE",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_COFFEE_STAGE_INFO",
+      "response": "SC_RES_COFFEE_STAGE_INFO",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_COFFEE_START_STAGE",
+      "response": "SC_RES_COFFEE_START_STAGE",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_GUIDE_INFO",
+      "response": "SC_RES_GUIDE_INFO",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_HORSE_TRACK_INFO",
+      "response": "SC_RES_HORSE_TRACK_INFO",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_HORSE_TRACK_LOADING_INFO",
+      "response": "SC_RES_HORSE_TRACK_LOADING_INFO",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_JOIN_HORSE_TRACK",
+      "response": "SC_RES_JOIN_HORSE_TRACK",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_NOTICE_LIST",
+      "response": "SC_RES_NOTICE_LIST",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_PAUSE_HORSE_RACE",
+      "response": "SC_RES_PAUSE_HORSE_RACE",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_READ_GUIDE",
+      "response": "SC_RES_READ_GUIDE",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_REDPOINT_LIST",
+      "response": "SC_RES_REDPOINT_LIST",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_REDPOINT_MARKREAD",
+      "response": "SC_RES_REDPOINT_MARKREAD",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_REGION_PROGRESS",
+      "response": "SC_RES_REGION_PROGRESS",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_REPORT_NPC_FINISH",
+      "response": "SC_RES_REPORT_NPC_FINISH",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_ROLE_LOGOUT",
+      "response": "SC_ROLE_LOGOUT",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_SETTING",
+      "response": "SC_RES_SETTING",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_SET_SETTING",
+      "response": "SC_RES_SET_SETTING",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_START_HORSE_RACE",
+      "response": "SC_RES_START_HORSE_RACE",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_SUBMIT_HORSE_RACE_RESULT",
+      "response": "SC_RES_SUBMIT_HORSE_RACE_RESULT",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_TASK_LIST",
+      "response": "SC_RES_TASK_LIST",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_UNLOCKED_WIND_ROADS",
+      "response": "SC_RES_UNLOCKED_WIND_ROADS",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_UNLOCK_HORSE_TRACK",
+      "response": "SC_RES_UNLOCK_HORSE_TRACK",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_UNLOCK_TELEPORT",
+      "response": "SC_RES_UNLOCK_TELEPORT",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_UNLOCK_WIND_ROAD_BY_COST",
+      "response": "SC_RES_UNLOCK_WIND_ROAD_BY_COST",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_UNPAUSE_HORSE_RACE",
+      "response": "SC_RES_UNPAUSE_HORSE_RACE",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_REQ_WJ_COMPLETION_QUERY",
+      "response": "SC_RES_WJ_COMPLETION_QUERY",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_ROLE_LOGIN",
+      "response": "SC_ROLE_LOGIN",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_ROLE_SNAPSHOT_SAVE_REQ",
+      "response": "SC_ROLE_SNAPSHOT_SAVE_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_ROOKIE_GUIDE_EVENT_MODIFY_REQ",
+      "response": "SC_ROOKIE_GUIDE_EVENT_MODIFY_RES",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_ROOKIE_GUIDE_INFOS_REQ",
+      "response": "SC_ROOKIE_GUIDE_INFOS_RES",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_ROOKIE_GUIDE_STEP_COMPLETE_REQ",
+      "response": "SC_ROOKIE_GUIDE_STEP_COMPLETE_RES",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_ROOKIE_GUIDE_STEP_START_REQ",
+      "response": "SC_ROOKIE_GUIDE_STEP_START_RES",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_SAVEPOINT_SYNC",
+      "response": "SC_SAVEPOINT_SYNC",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_SAVEPOINT_UNLOCK",
+      "response": "SC_SAVEPOINT_UNLOCK",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_SCHEMA_INFO_SYNC",
+      "response": "SC_SCHEMA_INFO_SYNC",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_SET_LANGUAGE_REQ",
+      "response": "SC_SET_LANGUAGE_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_SET_TMP_TEAM_REQ",
+      "response": "SC_SET_TMP_TEAM_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_SHOP_BUY",
+      "response": "SC_SHOP_BUY",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_SHOP_GOODS",
+      "response": "SC_SHOP_GOODS",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_SIGNIN_ACTIVITY_DATA",
+      "response": "SC_SIGNIN_ACTIVITY_DATA",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_SIGNIN_ACTIVITY_REWARD",
+      "response": "SC_SIGNIN_ACTIVITY_REWARD",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_SIGN_GIFT_CLAIM_REQ",
+      "response": "SC_SIGN_GIFT_CLAIM_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_SIGN_GIFT_LIST_REQ",
+      "response": "SC_SIGN_GIFT_LIST_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_SILVER_CREATURE_REQ",
+      "response": "SC_SILVER_CREATURE_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_START_BATTLE",
+      "response": "SC_START_BATTLE",
+      "status_fields": [
+        "ret"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_STATION_INTERIOR_RESIDENT_REQ",
+      "response": "SC_STATION_INTERIOR_RESIDENT_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_STORE_GOODS_BUY_REQ",
+      "response": "SC_STORE_GOODS_BUY_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_STORE_GOODS_LIST_REQ",
+      "response": "SC_STORE_GOODS_LIST_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_SWITCH_MAIN_CHARACTER",
+      "response": "SC_SWITCH_MAIN_CHARACTER",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_TALENT_LEVEL_UP",
+      "response": "SC_TALENT_LEVEL_UP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_TALENT_QUERY",
+      "response": "SC_TALENT_QUERY",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_TASK_ACCEPT_COND_UPDATE_REQ",
+      "response": "SC_TASK_ACCEPT_COND_UPDATE_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_TASK_ACCEPT_INFO_REQ",
+      "response": "SC_TASK_ACCEPT_INFO_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_TASK_ACCEPT_REQ",
+      "response": "SC_TASK_ACCEPT_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_TASK_ACTION_UPDATE",
+      "response": "SC_TASK_ACTION_UPDATE",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_TASK_ACTIVATE_REQ",
+      "response": "SC_TASK_ACTIVATE_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_TASK_ACTIVITY_CLAIM_ALL_REQ",
+      "response": "SC_TASK_ACTIVITY_CLAIM_ALL_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_TASK_ACTIVITY_DATA_REQ",
+      "response": "SC_TASK_ACTIVITY_DATA_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_TASK_ACTIVITY_REWARD_REQ",
+      "response": "SC_TASK_ACTIVITY_REWARD_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_TASK_CANCEL_TRACK_REQ",
+      "response": "SC_TASK_CANCEL_TRACK_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_TASK_DEBUG_ROLLBACK_REQ",
+      "response": "SC_TASK_DEBUG_ROLLBACK_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_TASK_GET_REQ",
+      "response": "SC_TASK_GET_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_TASK_LOCAL_VAR_UPDATE_REQ",
+      "response": "SC_TASK_LOCAL_VAR_UPDATE_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_TASK_RESET_REQ",
+      "response": "SC_TASK_RESET_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_TASK_TRACK_REQ",
+      "response": "SC_TASK_TRACK_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_TEXT_MASK_ADD_REQ",
+      "response": "SC_TEXT_MASK_ADD_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_TEXT_MASK_QUERY_REQ",
+      "response": "SC_TEXT_MASK_QUERY_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_TMP_CHARACTER_LIST_REQ",
+      "response": "SC_TMP_CHARACTER_LIST_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_TMP_TEAM_UPDATE_GEM_REQ",
+      "response": "SC_TMP_TEAM_UPDATE_GEM_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_UNLOCK_DATA_GET",
+      "response": "SC_UNLOCK_DATA_GET",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_UNLOCK_FEATURE_PLAY_ANIMATION_REQ",
+      "response": "SC_UNLOCK_FEATURE_PLAY_ANIMATION_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_UNLOCK_HOUSE_REQ",
+      "response": "SC_UNLOCK_HOUSE_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_UPGRADE_HOUSE_REQ",
+      "response": "SC_UPGRADE_HOUSE_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_UPGRADE_HOUSE_SYS_REQ",
+      "response": "SC_UPGRADE_HOUSE_SYS_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_URBAN_MEMORY_CLAIM_LEVEL_REWARD_REQUEST",
+      "response": "SC_URBAN_MEMORY_CLAIM_LEVEL_REWARD_RESPONSE",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_URBAN_MEMORY_GET_DATA",
+      "response": "SC_URBAN_MEMORY_GET_DATA",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_URBAN_MEMORY_GET_TRACK_REQ",
+      "response": "SC_URBAN_MEMORY_GET_TRACK_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_URBAN_MEMORY_OBSERVE_REQUEST",
+      "response": "SC_URBAN_MEMORY_OBSERVE_RESPONSE",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_URBAN_MEMORY_READ_BOOK_REQUEST",
+      "response": "SC_URBAN_MEMORY_READ_BOOK_RESPONSE",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_URBAN_MEMORY_SET_TRACK_REQ",
+      "response": "SC_URBAN_MEMORY_SET_TRACK_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_URBAN_MEMORY_SUBMIT_REQUEST",
+      "response": "SC_URBAN_MEMORY_SUBMIT_RESPONSE",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_VEHICLE_CHANGE_REQ",
+      "response": "SC_VEHICLE_CHANGE_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_VEHICLE_DATA_REQ",
+      "response": "SC_VEHICLE_DATA_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_VEHICLE_HORSE_PARAM_REQ",
+      "response": "SC_VEHICLE_HORSE_PARAM_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_WANTED_ADVENTURE_CHANGE_REQ",
+      "response": "SC_WANTED_ADVENTURE_CHANGE_RES",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_WANTED_ADVENTURE_REQ",
+      "response": "SC_WANTED_ADVENTURE_RES",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_WANTED_AWARD_DATA_REQ",
+      "response": "SC_WANTED_AWARD_DATA_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_WANTED_AWARD_REFRESH_REQ",
+      "response": "SC_WANTED_AWARD_REFRESH_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_WANTED_BIONICS_ATTRIB_QUERY",
+      "response": "SC_WANTED_BIONICS_ATTRIB_QUERY",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_WANTED_BIONICS_REQ",
+      "response": "SC_WANTED_BIONICS_RES",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_WANTED_BIONIC_GIVEUP_REQ",
+      "response": "SC_WANTED_BIONIC_GIVEUP_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_WANTED_BLESS_BOND_REQ",
+      "response": "SC_WANTED_BLESS_BOND_RES",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_WANTED_CHOOSE_AWARD",
+      "response": "SC_WANTED_CHOOSE_AWARD",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_WANTED_CHOOSE_DROP_QUERY_REQ",
+      "response": "SC_WANTED_CHOOSE_DROP_QUERY_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_WANTED_CHOOSE_DROP_SET_REQ",
+      "response": "SC_WANTED_CHOOSE_DROP_SET_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_WANTED_CREDIT_CLAIM",
+      "response": "SC_WANTED_CREDIT_CLAIM",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_WANTED_CREDIT_CLAIM_ALL",
+      "response": "SC_WANTED_CREDIT_CLAIM_ALL",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_WANTED_CREDIT_DATA",
+      "response": "SC_WANTED_CREDIT_DATA",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_WANTED_EFFECT_REQ",
+      "response": "SC_WANTED_EFFECT_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_WANTED_GEMS_REQ",
+      "response": "SC_WANTED_GEMS_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_WANTED_GEM_AUTO_EQUIP_REQ",
+      "response": "SC_WANTED_GEM_AUTO_EQUIP_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_WANTED_GEM_CHAIN_REQ",
+      "response": "SC_WANTED_GEM_CHAIN_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_WANTED_GEM_EVOLVE_REQ",
+      "response": "SC_WANTED_GEM_EVOLVE_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_WANTED_GEM_MERGE_REQ",
+      "response": "SC_WANTED_GEM_MERGE_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_WANTED_INSIDE_DATA",
+      "response": "SC_WANTED_INSIDE_DATA",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_WANTED_LEAVE",
+      "response": "SC_WANTED_LEAVE",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_WANTED_NPC_INTERACT_REQ",
+      "response": "SC_WANTED_NPC_INTERACT_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_WANTED_OUTSIDE_DATA",
+      "response": "SC_WANTED_OUTSIDE_DATA",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_WANTED_OVER",
+      "response": "SC_WANTED_OVER",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_WANTED_RECOVER_REQ",
+      "response": "SC_WANTED_RECOVER_RES",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_WANTED_RELICS_REQ",
+      "response": "SC_WANTED_RELICS_RES",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_WANTED_RESET_POINT",
+      "response": "SC_WANTED_RESET_POINT",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_WANTED_REVIVE_REQ",
+      "response": "SC_WANTED_REVIVE_RES",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_WANTED_SHOP_BUY_REQ",
+      "response": "SC_WANTED_SHOP_BUY_RES",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_WANTED_SHOP_REQ",
+      "response": "SC_WANTED_SHOP_RES",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_WANTED_STAMINA_EXCHANGE",
+      "response": "SC_WANTED_STAMINA_EXCHANGE",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "matching native CS_/SC_ command names with a scalar status field"
+    },
+    {
+      "request": "CS_WANTED_TALENT_ACTIVE_REQ",
+      "response": "SC_WANTED_TALENT_ACTIVE_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_WANTED_TALENT_REQ",
+      "response": "SC_WANTED_TALENT_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_WANTED_TALENT_RESET_REQ",
+      "response": "SC_WANTED_TALENT_RESET_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_WANTED_WP_SWITCH_QUERY_REQ",
+      "response": "SC_WANTED_WP_SWITCH_QUERY_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_WANTED_WP_SWITCH_SET_REQ",
+      "response": "SC_WANTED_WP_SWITCH_SET_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_WORLD_SKILL_TREE_DATA_REQ",
+      "response": "SC_WORLD_SKILL_TREE_DATA_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    },
+    {
+      "request": "CS_WORLD_SKILL_TREE_UPGRADE_NODE_REQ",
+      "response": "SC_WORLD_SKILL_TREE_UPGRADE_NODE_RSP",
+      "status_fields": [
+        "result"
+      ],
+      "evidence": "unique native command-name contract with a scalar status field; gameplay is not implemented by this mapping"
+    }
+  ],
+  "unresolved": [
+    {
+      "request": "CS_BATTLE_VERIFY_SWITCH_QUERY_REQ",
+      "candidates": [],
+      "reason": "no unambiguous scalar-status reply; may be a notification or need an explicit native contract"
+    },
+    {
+      "request": "CS_CASE_DATA",
+      "candidates": [],
+      "reason": "no unambiguous scalar-status reply; may be a notification or need an explicit native contract"
+    },
+    {
+      "request": "CS_CHARACTER_UPDATE_TEAM_NAME",
+      "candidates": [],
+      "reason": "no unambiguous scalar-status reply; may be a notification or need an explicit native contract"
+    },
+    {
+      "request": "CS_CHAT_GET_CONV_LIST",
+      "candidates": [],
+      "reason": "no unambiguous scalar-status reply; may be a notification or need an explicit native contract"
+    },
+    {
+      "request": "CS_Do_Gacha_Req",
+      "candidates": [],
+      "reason": "no unambiguous scalar-status reply; may be a notification or need an explicit native contract"
+    },
+    {
+      "request": "CS_ENTITY_OPERATION",
+      "candidates": [],
+      "reason": "no unambiguous scalar-status reply; may be a notification or need an explicit native contract"
+    },
+    {
+      "request": "CS_GAMETIME_ALIGN_REQ",
+      "candidates": [],
+      "reason": "no unambiguous scalar-status reply; may be a notification or need an explicit native contract"
+    },
+    {
+      "request": "CS_INIT_ROLE_GENDER_AND_NAME",
+      "candidates": [],
+      "reason": "no unambiguous scalar-status reply; may be a notification or need an explicit native contract"
+    },
+    {
+      "request": "CS_INTERACTSTATE_ALL_DATA_REQ",
+      "candidates": [],
+      "reason": "no unambiguous scalar-status reply; may be a notification or need an explicit native contract"
+    },
+    {
+      "request": "CS_LOCATION_SYNC",
+      "candidates": [],
+      "reason": "no unambiguous scalar-status reply; may be a notification or need an explicit native contract"
+    },
+    {
+      "request": "CS_MAIL_GET_LIST",
+      "candidates": [],
+      "reason": "no unambiguous scalar-status reply; may be a notification or need an explicit native contract"
+    },
+    {
+      "request": "CS_NOTIFY_GM_TEXT",
+      "candidates": [],
+      "reason": "no unambiguous scalar-status reply; may be a notification or need an explicit native contract"
+    },
+    {
+      "request": "CS_NPC_DIALOGUE",
+      "candidates": [],
+      "reason": "no unambiguous scalar-status reply; may be a notification or need an explicit native contract"
+    },
+    {
+      "request": "CS_PAK_KEY_QUERY",
+      "candidates": [],
+      "reason": "no unambiguous scalar-status reply; may be a notification or need an explicit native contract"
+    },
+    {
+      "request": "CS_REQ_GM",
+      "candidates": [],
+      "reason": "no unambiguous scalar-status reply; may be a notification or need an explicit native contract"
+    },
+    {
+      "request": "CS_REQ_SILVER_CREATURE_IN_BATTLE",
+      "candidates": [],
+      "reason": "no unambiguous scalar-status reply; may be a notification or need an explicit native contract"
+    },
+    {
+      "request": "CS_REQ_SILVER_CREATURE_LEAVE_BATTLE",
+      "candidates": [],
+      "reason": "no unambiguous scalar-status reply; may be a notification or need an explicit native contract"
+    },
+    {
+      "request": "CS_TASK_TRACK_DATA_REQ",
+      "candidates": [],
+      "reason": "no unambiguous scalar-status reply; may be a notification or need an explicit native contract"
+    }
+  ]
+}

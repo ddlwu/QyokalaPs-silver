@@ -11,6 +11,7 @@ publish/
 .vs/
 *.user
 *.local.cmd
+*.local.json
 *.lock.json.tmp
 server/state/
 logs/

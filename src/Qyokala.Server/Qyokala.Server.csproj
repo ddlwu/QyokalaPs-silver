@@ -17,5 +17,6 @@
     <Content Include="../../server/build_profile.json" Link="data/build_profile.json" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="../../server/contracts.json" Link="data/contracts.json" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="../../server/schema.sql" Link="data/schema.sql" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../server/gacha-private-defaults.json" Link="data/gacha-private-defaults.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

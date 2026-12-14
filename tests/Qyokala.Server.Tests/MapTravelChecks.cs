@@ -90,8 +90,17 @@ internal static class MapTravelChecks
         check(Reply(Send("CS_ENTER_MAP", Enter(city)), "SC_ENTER_MAP").I("result") != 0, "City free exploration is not unlocked by skipping its introduction quest");
         var cityAction = content.Actions.Values.Single(action => action.I("TaskType") == 1 && action.I("server_target_type") == 46 && action.I("MapID") == 211 && action.Text("server_param1") == "100001001001");
         db.Execute("UPDATE offline_quest SET step=$p0 WHERE role=1337 AND type=1 AND task=11001", cityAction.I("origin_step"));
-        check(Reply(Send("CS_ENTER_MAP", Enter(city)), "SC_ENTER_MAP").I("result") == 0, "Completing the city introduction authorizes its separate exploration map");
+        var streetPosition = Of(("x", 154767), ("y", 39095), ("z", 32214));
+        Send("CS_LOCATION_SYNC", Of(("map_id", storyCity), ("location", streetPosition)));
+        var cityEntry = Send("CS_ENTER_MAP", Enter(city));
+        check(Reply(cityEntry, "SC_ENTER_MAP").I("result") == 0, "Completing the city introduction authorizes its separate exploration map");
+        var cityReady = Reply(cityEntry, "SC_MAP_READY_NTF");
+        check(cityReady.I("born_pos_type") == catalog.Enum("EnmBornPosType", "ENM_BORN_POSITION") && new[] { "x", "y", "z" }.All(axis => cityReady.Child("last_logout_location").I(axis) == streetPosition.I(axis)), "The observed werewolf-to-exploration handoff preserves the street position instead of the distant map default");
         check(Reply(Send("CS_FIN_ENTER_MAP", Enter(city)), "SC_FIN_ENTER_MAP").I("result") == 0 && SavedMap() == city && app.Quests.Data(1, 11001)!.Value.Finished, "The authored city-exploration transition can complete its quest");
+        var exploring = Of(("x", 15853), ("y", 71669), ("z", 36771)); app.Position.Store(city, exploring);
+        var explorationLogin = new GameApplication(catalog, db, content, 26, 30014);
+        explorationLogin.Process(Request("CS_ACCOUNT_LOGIN", new())); explorationLogin.Process(Request("CS_ROLE_LOGIN", Of(("role_id", GameApplication.Role))));
+        check(explorationLogin.Position.Position(city)!.Child("position").I("x") == exploring.I("x"), "A new correctly preserved story handoff is marked handled and cannot trigger legacy relocation on later exploration logins");
         db.SetSetting("pending_map_travel_1337", "invalid:destination"u8.ToArray());
         var invalidIntent = new GameApplication(catalog, db, content, 24, 30014);
         invalidIntent.Process(Request("CS_ACCOUNT_LOGIN", new()));

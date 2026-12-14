@@ -12,7 +12,12 @@ public sealed class WorldPosition(ProfileStore db, Content content, long role)
     {
         var map = request.I("map_id");
         if (CurrentMap == null || map != CurrentMap || !content.Maps.ContainsKey(map) || !request.ContainsKey("location")) throw new ProtocolException("Position sync differs from authenticated map");
-        var loc = request.Child("location"); var x = loc.I("x"); var y = loc.I("y"); var z = loc.I("z");
+        Store(map, request.Child("location"));
+    }
+    public void Store(long map, Message location)
+    {
+        if (!content.Maps.ContainsKey(map)) throw new ProtocolException("Stored position map is unknown");
+        var x = location.I("x"); var y = location.I("y"); var z = location.I("z");
         if (new[] { x, y, z }.Any(n => n < -Limit || n > Limit)) throw new ProtocolException("Position exceeds local world bound");
         db.Execute("INSERT INTO offline_position VALUES($p0,$p1,$p2,$p3,$p4) ON CONFLICT(role,map) DO UPDATE SET x=excluded.x,y=excluded.y,z=excluded.z WHERE x!=excluded.x OR y!=excluded.y OR z!=excluded.z", role, map, x, y, z);
     }

@@ -29,3 +29,9 @@ pass. New protocol behavior needs independent evidence and an explicit fixture
 review. To reproduce the historical fixture, use a separate checkout of the
 linked revision with its documented Python dependencies; do not overwrite a
 working save or the active server's files.
+
+The current regression runner explicitly reviews the historical empty
+`CS_ACTIVITY_LIST_REQ` reply against the 15 offered, build-authored entries
+and the documented local availability policy. The historical fixture bytes
+remain unchanged. New event/sign-in/local-Revelation tests use disposable
+SQLite profiles and separately validate transactions and native messages.

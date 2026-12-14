@@ -1,0 +1,127 @@
+{
+  "client_sha256": "a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45",
+  "systems_sha256": "e171bdf151d61fed069a55d473447c2b401fb8b953ef197e670f54e084893484",
+  "enum_source_sha256": "a35f154e20183c6241b94548863ef129ea00ac84ede383c1da917a2ada3567a7",
+  "sources": [
+    {
+      "table": "p_savepointtemplatetable",
+      "rows": 29,
+      "source_json_sha256": "156fad3fb5c293c03763ff3264839a45edee107fd30ecfb2c7835b08ce2ca1cf"
+    },
+    {
+      "table": "p_functionalnpctable",
+      "rows": 273,
+      "source_json_sha256": "53450d5f874bdaf5226ce40c7633b4de17ec0cf4536aba86832c7482fbf63ff8"
+    },
+    {
+      "table": "p_functionalnpctable_main",
+      "rows": 338,
+      "source_json_sha256": "c0c37db1bec6ded069288d133711429edf3dc70914f6341cff17a18ae2ecd5e3"
+    },
+    {
+      "table": "p_motiveskintable",
+      "rows": 115,
+      "source_json_sha256": "b231267ad8dc6cb629dd9116d512ecb5de935f800352c8d73e89c97f635fc497"
+    },
+    {
+      "table": "p_talenttemplatetable",
+      "rows": 21,
+      "source_json_sha256": "eeede0d1ec57a144e0e970aa6ae3faf9bec76e2543aacc9d1314b5bd7ec10732"
+    },
+    {
+      "table": "p_talentnodetable",
+      "rows": 17,
+      "source_json_sha256": "0303a392d435f2b240ac27a1f64f8e6928415d079a781d0c8ba58f891d6a8e77"
+    },
+    {
+      "table": "p_talentskillcontenttable",
+      "rows": 777,
+      "source_json_sha256": "0ef8c12a02ca55219f2fe113d7e369986a92bb8702cf45e36953d4e87e86d615"
+    },
+    {
+      "table": "p_talentattributecontenttable",
+      "rows": 252,
+      "source_json_sha256": "0875dcc5cde2d67e8ec01c3e2e1b2c5c40db3b53d203e8ed0cff87f2ee709915"
+    },
+    {
+      "table": "p_constellationtable",
+      "rows": 126,
+      "source_json_sha256": "f7a5d61512cf21de951457b320381f63fb900e7f6e69f4609c31e2e18823d79c"
+    },
+    {
+      "table": "p_shopgoodstable",
+      "rows": 364,
+      "source_json_sha256": "2ebca58670e9467e655e3c89422c051312a1057f2b396574779d87717fd2b611"
+    },
+    {
+      "table": "c_shoptabtable",
+      "rows": 8,
+      "source_json_sha256": "7141a6b0f92f800801c4e3fa1a22e4b9befc1b7c92fd2dd5e8306bdc62517a01"
+    },
+    {
+      "table": "p_shoptable",
+      "rows": 48,
+      "source_json_sha256": "06b6630bf75869c8011df06bbfc97ffbcafb23e93b9876ae2f78181f85ddfefe"
+    },
+    {
+      "table": "p_shoprefreshtable",
+      "rows": 1,
+      "source_json_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "table": "p_shopgoodspreconditiontable",
+      "rows": 26,
+      "source_json_sha256": "0425361cf1745b42907f6102b7e0d4416685707dfdfe6e7892cfd62644cb2273"
+    },
+    {
+      "table": "c_gachatable",
+      "rows": 7,
+      "source_json_sha256": "6a22b1ebc84d5baa8d007fb4c4bec46ac3a1d0bda29d1485c7fe641dcdc57f50"
+    },
+    {
+      "table": "p_gachatable",
+      "rows": 1,
+      "source_json_sha256": "eaf203a523412e622eb27fb1b93f48dd867f66ad18b0e57a6009dc5f1052cb02"
+    },
+    {
+      "table": "c_gacharebatetable",
+      "rows": 20,
+      "source_json_sha256": "21a84df8bbc29fd960bb682443aae154025c2d2b3b0f01832743fd47bf29f89c"
+    },
+    {
+      "table": "p_activitytasktable",
+      "rows": 45,
+      "source_json_sha256": "63952875a0682bd774e4c2e0627d2f3506188b09559f0f7dc3e227029d534f10"
+    },
+    {
+      "table": "p_activitytaskgrouptable",
+      "rows": 14,
+      "source_json_sha256": "4488aedb24abd1fb2eb58ae85f7a7dbc493a80e8b46ffbcf2998525a3fd43196"
+    },
+    {
+      "table": "p_unlockfeaturetable",
+      "rows": 91,
+      "source_json_sha256": "904342ab1684c770f8988966db6fa62e7abeab042848ded5e5d83fc23f403cd4"
+    },
+    {
+      "table": "p_unlockconditiontable",
+      "rows": 420,
+      "source_json_sha256": "1f88894f6d4549a745d082116d5626f8b21527b6cc29665b79d1abcd4bb49814"
+    },
+    {
+      "table": "p_patrolmonsterclustertable",
+      "rows": 313,
+      "source_json_sha256": "e706b6697b320533de475a15792e34145429f86f14d8957318f6d9dcf0cba18a"
+    },
+    {
+      "table": "p_serverglobalconfig",
+      "rows": 5,
+      "source_json_sha256": "2e1c13939459e60fdf0e48841521d4e44846be9b4a4fce07f32901633c233190"
+    }
+  ],
+  "limitations": [
+    "P_GachaTable contains a placeholder row without drop IDs or rarity rate.",
+    "Server S_DropGroupTable payload is empty.",
+    "No gacha rates or reward probabilities have been guessed."
+  ]
+}

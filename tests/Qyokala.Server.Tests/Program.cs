@@ -48,9 +48,19 @@ try
         if (args[i] is not ("--battle-fixtures" or "--profile-fixture") || ++i >= args.Length) throw new ArgumentException("Tests accept --economy-only, --battle-fixtures <local-file>, and --profile-fixture <SQLite-backup>");
     }
     EconomyChecks.Run(catalog, content, data, temp, Check);
+    BulkGrantChecks.Run(catalog, content, data, temp, Check);
+    SystemsChecks.Run(catalog, content, data, temp, Check);
+    GachaChecks.Run(catalog, content, data, temp, Check);
+    EnergyChecks.Run(catalog, content, data, temp, Check);
     CollectibleChecks.Run(catalog, content, data, temp, Check);
     QuestServerActionChecks.Run(catalog, content, data, temp, Check);
     RookieGuideChecks.Run(catalog, content, data, temp, Check);
+    GraphicGuideChecks.Run(catalog, content, data, temp, Check);
+    MenuChecks.Run(catalog, content, data, temp, Check);
+    EventMenuChecks.Run(catalog, content, data, temp, Check);
+    FastTravelChecks.Run(catalog, content, data, temp, Check);
+    LifecycleChecks.Run(catalog, content, data, temp, Check);
+    ResponseFlowChecks.Run(catalog, content, data, temp, Check);
     var profileArgument = Array.IndexOf(args, "--profile-fixture");
     if (profileArgument >= 0)
     {
@@ -110,9 +120,71 @@ try
                     continue;
                 }
                 var expectedMessage = catalog.Decode(expected[i]);
+                var actualMessage = catalog.Decode(replies[i]);
+                if (catalog.Commands[replies[i].Command].Name is "SC_MAP_READY_NTF" or "SC_FIN_ENTER_MAP" && actualMessage.I("result") == 0)
+                {
+                    var world = content.Maps[expectedMessage.I("map_id")].I("WorldID");
+                    var defaults = content.Travel.Teleports.Values.Where(p => p.I("TemplateID") == content.Travel.DefaultTeleportTemplate && content.Maps[p.I("MapID")].I("WorldID") == world).Select(p => p.I("ID")).Order().ToArray();
+                    Check(expectedMessage.Numbers("unlocked_teleport_id_list").Length == 0 && actualMessage.Numbers("unlocked_teleport_id_list").SequenceEqual(defaults), "Historical map snapshot now includes the independently identified native default teleport points for its world");
+                    expectedMessage["unlocked_teleport_id_list"] = defaults.Cast<object>().ToArray();
+                }
+                if (exchange.Text("name") == "CS_REQ_GUIDE_INFO")
+                {
+                    Check(expectedMessage.Rows("guide_list").Length == 0 && actualMessage.I("result") == 0 && actualMessage.Rows("guide_list").Select(g => g.I("guide_id")).ToHashSet().SetEquals(content.GraphicGuides.Guides.Keys), "Historical empty guide query now returns all recovered graphic-guide identities");
+                    continue;
+                }
+                if (exchange.Text("name") == "CS_ACHIEVEMENT_QUERY")
+                {
+                    Check(expectedMessage.Child("data").Rows("achievement_list").Length == 0 && actualMessage.I("result") == 0 && actualMessage.Child("data").Rows("achievement_list").Length == content.Menus.Achievements.Count, "Historical empty achievement query now returns authored objectives and persisted progress");
+                    continue;
+                }
+                if (exchange.Text("name") == "CS_ACTIVITY_LIST_REQ")
+                {
+                    var offered = actualMessage.Child("activity_list").Rows("activity_infos");
+                    Check(expectedMessage.Child("activity_list").Rows("activity_infos").Length == 0 && actualMessage.I("result") == 0 && offered.Length == 15 && offered.All(a => content.Events.Activities.ContainsKey(a.I("activity_id"))) && offered.All(a => a.I("activity_id") != 1021), "Historical empty City Events list now supplies authored sign-in and permanent-task entries under an explicit local availability policy");
+                    continue;
+                }
+                if (exchange.Text("name") == "CS_WORLD_SKILL_TREE_DATA_REQ")
+                {
+                    Check(expectedMessage.Rows("trees").Length == 0 && actualMessage.I("result") == 0 && actualMessage.Rows("trees").SelectMany(t => t.Rows("nodes")).Count() == content.Menus.WorldSkillNodes.Count, "Historical empty world-skill query now returns the authored untrained tree snapshot");
+                    continue;
+                }
+                if (exchange.Text("name") == "CS_PATROL_MONSTER_REQ")
+                {
+                    Check(expectedMessage.I("result") == 0 && catalog.Decode(replies[i]).I("result") == catalog.Code("ENM_TEXT_CMD_FORBIDDEN_BY_SERVER"), "Former empty patrol success now reports the missing spawn/cooldown rules explicitly");
+                    continue;
+                }
+                if (exchange.Text("name") == "CS_SHOP_GOODS" && !content.Systems.Shops.ContainsKey(catalog.Decode(request).I("shop_id")))
+                {
+                    Check(actualMessage.I("result") == catalog.Code("ENM_TEXT_PARAM_NOT_VALID"), "Historical unknown-shop query now rejects its absent shop ID instead of acknowledging an empty shop");
+                    continue;
+                }
+                if (exchange.Text("name") == "CS_UNLOCK_DATA_GET")
+                {
+                    var declared = content.Systems.Tables.Rows("p_unlockfeaturetable").Select(f => f.I("ID")).ToHashSet();
+                    Check(expectedMessage.Rows("unlock_feature_list").Length == 0 && actualMessage.I("result") == 0 && actualMessage.Rows("unlock_feature_list").Any(f => f.I("feature_id") == 1001) && actualMessage.Rows("unlock_feature_list").All(f => declared.Contains(f.I("feature_id"))), "Historical empty feature query now returns build-authored gates including the level-one feature");
+                    continue;
+                }
+                if (exchange.Text("name") == "CS_TALENT_QUERY")
+                {
+                    Check(expectedMessage.Rows("infos").Length == 0 && actualMessage.I("result") == 0 && actualMessage.Rows("infos").Length == db.Query("SELECT instance FROM qy_character").Length && actualMessage.Rows("infos").All(c => c.Rows("nodes").Length == 0), "Historical talent query now returns each owned character's zero-upgrade state");
+                    continue;
+                }
+                if (exchange.Text("name") == "CS_CONSTELLATION_QUERY_REQ")
+                {
+                    Check(expectedMessage.Rows("constellation_elems").Length == 0 && actualMessage.I("result") == 0 && actualMessage.Rows("constellation_elems").Length == db.Query("SELECT instance FROM qy_character").Length && actualMessage.Rows("constellation_elems").All(c => c.Numbers("points").Length == 6 && c.Numbers("points").All(p => p == 0)), "Historical constellation query now returns six inactive authored point flags per owned character");
+                    continue;
+                }
                 if (exchange.Text("name") == "CS_FIN_ENTER_MAP")
                 {
                     var levels = expectedMessage.Child("role_info").Child("base_info").Child("level_data"); levels["world_level_max"] = 1; levels["world_level_cur"] = 1;
+                    if (actualMessage.I("result") == 0 && actualMessage.ContainsKey("role_info"))
+                    {
+                        var config = actualMessage.Child("role_info").Child("global_conf");
+                        var energy = actualMessage.Child("role_info").Child("base_info").Rows("player_attr");
+                        Check(config.I("max_stamina") == 9999 && config.I("stamina_regen_max") == 240 && config.I("stamina_regen_interval") == 360 && energy.Length == 3 && energy.Single(r => r.I("attr_type") == 3).I("value_int32") == 0, "Historical login now includes verified energy globals and explicit local initial state: " + JsonSerializer.Serialize(new { config, energy }));
+                        actualMessage.Child("role_info").Child("base_info").Remove("player_attr"); actualMessage.Child("role_info")["global_conf"] = new Message();
+                    }
                 }
                 if (exchange.Text("name") == "CS_EQUIPMENT_DATA") { expectedMessage["page_cur"] = 1; expectedMessage["page_max"] = 1; }
                 if (exchange.Text("name") == "CS_COMPOSE_GET_RECIPES") expectedMessage["recipe_ids"] = content.Economy.Recipes.Values.Where(r => r.Flag("IsDefaultUnlock")).Select(r => r.I("ID")).Order().Cast<object>().ToArray();
@@ -129,7 +201,7 @@ try
                 CorrectProfileWorld(expectedMessage);
                 if (bulkBotReply != null && exchange.Text("name") == "CS_CHAT_GET_MSG_LIST")
                     foreach (var message in expectedMessage.Rows("msgs").Where(m => m.Text("content").StartsWith("/give all:", StringComparison.Ordinal))) message["content"] = bulkBotReply;
-                var actual = Canonical(catalog.Type(replies[i].Command), catalog.Decode(replies[i])); var wanted = Canonical(catalog.Type(expected[i].Command), expectedMessage);
+                var actual = Canonical(catalog.Type(replies[i].Command), actualMessage); var wanted = Canonical(catalog.Type(expected[i].Command), expectedMessage);
                 if (actual != wanted) throw new Exception($"FAIL: {exchange.Text("name")} response {i}\nactual: {actual[..Math.Min(actual.Length, 2000)]}\nexpected: {wanted[..Math.Min(wanted.Length, 2000)]}"); passed++;
             }
         }
@@ -323,6 +395,7 @@ try
     }
 
     MapTravelChecks.Run(catalog, content, data, temp, Check);
+    await ReconnectChecks.Run(catalog, content, data, temp, Check);
 
     byte[] UdpPacket(ulong seq, byte[] plain)
     {
@@ -342,7 +415,8 @@ try
     var hb = SessionCrypto.Heartbeat(); Check(hb.Length == 12 && BinaryPrimitives.ReadInt64BigEndian(hb) > 1_000_000_000_000, "TCP clock uses Unix ms");
     var bootstrap = JsonSerializer.Serialize(HttpBootstrap.Response("/query_client_url", 31080, 30014)); Check(bootstrap.Contains("\"ReqResult\":\"OK\"", StringComparison.Ordinal), "HTTP preserves contract case");
     var httpEvents = new System.Collections.Concurrent.ConcurrentQueue<(string Method, string Path, int Status)>();
-    await using (var bootstrapServer = HttpBootstrap.Create(0, 30014, (method, path, status) => httpEvents.Enqueue((method, path, status))))
+    await using (var bootstrapServer = HttpBootstrap.Create(0, 30014, (method, path, status) => httpEvents.Enqueue((method, path, status)),
+        () => Of(("records", new[] { Of(("sequence", 1), ("pool", 1001), ("item", 11051505), ("tier", "<script>"), ("created", 1)) }))))
     {
         await bootstrapServer.StartAsync();
         using var httpClient = new HttpClient { BaseAddress = new Uri(bootstrapServer.Urls.Single()), Timeout = TimeSpan.FromSeconds(5) };
@@ -352,8 +426,16 @@ try
         Check(info.RootElement.GetProperty("server_info")[0].GetProperty("addr").GetProperty("port").GetInt32() == 30014, "Native version-prefixed server info gate");
         using var missing = await httpClient.GetAsync("/1.0/Release/query_quality_device");
         Check(missing.StatusCode == HttpStatusCode.NotFound, "Unknown native optional route remains explicit");
+        using var records = await httpClient.GetAsync("/1.0/Release/records.json");
+        using var recordJson = JsonDocument.Parse(await records.Content.ReadAsStringAsync());
+        Check(records.IsSuccessStatusCode && records.Headers.CacheControl?.NoStore == true && recordJson.RootElement.GetProperty("records")[0].GetProperty("item").GetInt64() == 11051505, "Gacha history JSON is served on the advertised version-prefixed path without caching");
+        var page = await httpClient.GetStringAsync("/records");
+        Check(page.Contains("&lt;script&gt;", StringComparison.Ordinal) && !page.Contains("<script>", StringComparison.Ordinal), "Gacha history HTML encodes stored strings before rendering");
+        using var announcement = await httpClient.GetAsync("/1.0/Release/announcement");
+        var notice = await announcement.Content.ReadAsStringAsync();
+        Check(announcement.IsSuccessStatusCode && announcement.Content.Headers.ContentType?.MediaType == "text/html" && announcement.Headers.CacheControl?.NoStore == true && notice.Contains("Local server notices", StringComparison.Ordinal), "The advertised announcement URL serves an explicit local page instead of a 404 loading error");
         await bootstrapServer.StopAsync();
-        Check(httpEvents.Count == 3 && httpEvents.First() == ("GET", "/1.0/Release/query_client_url", 200), "HTTP diagnostics omit query data and record response status");
+        Check(httpEvents.Count == 6 && httpEvents.First() == ("GET", "/1.0/Release/query_client_url", 200), "HTTP diagnostics omit query data and record response status");
     }
 
     using var networkDb = new ProfileStore(Path.Combine(temp, "network.sqlite3"), Path.Combine(data, "schema.sql")); using var eventLog = new EventLog(Path.Combine(temp, "gate.jsonl")); using var stop = new CancellationTokenSource(); using var capacity = new SemaphoreSlim(16);

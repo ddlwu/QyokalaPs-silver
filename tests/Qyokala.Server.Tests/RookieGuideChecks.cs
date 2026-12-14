@@ -17,6 +17,14 @@ internal static class RookieGuideChecks
                 var command = catalog.Ids[name]; return catalog.Decode(app.Process(new(new() { [1] = 1, [2] = (ulong)command }, catalog.Encode(catalog.Type(command), request)))![0]);
             }
             Call("CS_ACCOUNT_LOGIN", new());
+            var handler = new RookieGuides(catalog, db, content, role);
+            var graphicGuideRequest = Of(("guide_id", new long[] { 1, 2 }));
+            var graphicGuideCommand = catalog.Ids["CS_REQ_READ_GUIDE"];
+            var decodedGraphicGuide = catalog.Decode(catalog.Type(graphicGuideCommand), catalog.Encode(catalog.Type(graphicGuideCommand), graphicGuideRequest));
+            check(decodedGraphicGuide.Numbers("guide_id").SequenceEqual(new long[] { 1, 2 }) && handler.Handle("CS_REQ_READ_GUIDE", decodedGraphicGuide) == null,
+                "Unrelated graphic-guide packets keep their repeated guide IDs and bypass the scalar rookie-guide handler");
+            check(handler.Handle("UNRELATED_REQUEST", Of(("guide_id", new Message()))) == null,
+                "Rookie guides do not inspect fields before claiming their own command");
             var start = content.Collectibles.Guides[guide].I("GuideID_PC");
             check(Call("CS_ROOKIE_GUIDE_STEP_START_REQ", Of(("guide_id", guide), ("step_id", start))).Child("guide_info").I("step_id") == start, "Guide start acknowledges the exact actual PC step");
             var completed = Call("CS_ROOKIE_GUIDE_STEP_COMPLETE_REQ", Of(("guide_id", guide)));

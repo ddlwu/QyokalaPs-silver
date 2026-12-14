@@ -60,6 +60,28 @@ internal static class QuestServerActionChecks
             db.Execute("UPDATE qy_progression SET level=20"); quests.Pump(city);
             check(db.Query("SELECT 1 FROM offline_quest_action WHERE action=999890100 AND progress=1").Length == 1, "Actual persisted team level satisfies the authored gate");
         });
+        Scenario("preowned-story-character", (db, economy, quests) =>
+        {
+            const long actionId = 1100100100;
+            Stage(db, quests, actionId); quests.CurrentMap = storyCity;
+            var grant = EconomyContent.ParseItem(content.Action(1, actionId)!.Text("server_param1").Replace('#', '='));
+            var gm = catalog.Enum("EnmItemReason", "ENM_ITEM_CHANGE_GM");
+            economy.Grant(grant.Item, grant.Count, "fixture:preowned-story", gm);
+            var owned = db.Query("SELECT instance,character,level FROM qy_character ORDER BY instance");
+            var inventory = System.Text.Json.JsonSerializer.Serialize(economy.Bag());
+            var result = Report(quests, actionId);
+            check(result.I("result") == 0 && result.I("progress") == 1 && quests.Data(1, 11001)!.Value.Data.Child("current_step").I("step_id") == 11001002,
+                "Already-owned story character completes its ownership effect and advances only to the next authored cutscene step");
+            check(System.Text.Json.JsonSerializer.Serialize(owned) == System.Text.Json.JsonSerializer.Serialize(db.Query("SELECT instance,character,level FROM qy_character ORDER BY instance")) && inventory == System.Text.Json.JsonSerializer.Serialize(economy.Bag()),
+                "Story ownership recovery preserves character instances and does not duplicate first-unlock materials");
+            check(db.Query("SELECT 1 FROM qy_quest_effect WHERE action=$p0", actionId).Length == 1 && db.Query("SELECT 1 FROM qy_quest_pending WHERE action=$p0", actionId).Length == 0 &&
+                db.Query("SELECT delta FROM qy_asset_audit WHERE source=$p0", "quest-action:1:11001:" + actionId).Single().I("delta") == 0, "Recovered story unlock writes one effect receipt and a zero-delta ownership audit");
+            var auditCount = db.Query("SELECT COUNT(*) AS n FROM qy_asset_audit")[0].I("n");
+            check(Report(quests, actionId).I("progress") == 1 && db.Query("SELECT COUNT(*) AS n FROM qy_asset_audit")[0].I("n") == auditCount, "Repeated recovered story action cannot award extra assets");
+            var duplicateRejected = false;
+            try { economy.Grant(grant.Item, 1, "fixture:ordinary-duplicate", gm); } catch (ArgumentException) { duplicateRejected = true; }
+            check(duplicateRejected, "Quest ownership recovery does not invent a generic character-duplicate conversion policy");
+        });
         Scenario("city-subquest", (db, economy, quests) =>
         {
             Stage(db, quests, 110010600);

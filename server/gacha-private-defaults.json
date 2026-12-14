@@ -1,0 +1,2513 @@
+{
+  "client_sha256": "a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45",
+  "scope": "operator-configured",
+  "label": "Qyokala private-server local rules - NOT official probabilities",
+  "pools": [
+    {
+      "id": 1001,
+      "activity": 0,
+      "currencies": [
+        21100002
+      ],
+      "single_cost": 1,
+      "ten_cost": 10,
+      "ssr_pity": 80,
+      "sr_pity": 10,
+      "featured_pity": 0,
+      "start": 0,
+      "end": 0,
+      "daily_limit": 0,
+      "reset_offset_minutes": 420,
+      "maximum_draws": 0,
+      "rewards": [
+        {
+          "item": 11051505,
+          "weight": 36,
+          "tier": "ssr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801505,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051502,
+          "weight": 36,
+          "tier": "ssr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801502,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051503,
+          "weight": 36,
+          "tier": "ssr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801503,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051509,
+          "weight": 36,
+          "tier": "ssr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801509,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051507,
+          "weight": 36,
+          "tier": "ssr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801507,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11041003,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801003,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11041004,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801004,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11041006,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801006,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11041007,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801007,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051005,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801005,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051008,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801008,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051009,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801009,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051016,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801016,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051010,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801010,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051011,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801011,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051014,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801014,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051013,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801013,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 12034001,
+          "weight": 900,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12031001,
+          "weight": 900,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12035001,
+          "weight": 900,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12032001,
+          "weight": 900,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12036001,
+          "weight": 900,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12033001,
+          "weight": 900,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12033002,
+          "weight": 900,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12032002,
+          "weight": 900,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12034002,
+          "weight": 900,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12036002,
+          "weight": 900,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12035002,
+          "weight": 900,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12031002,
+          "weight": 900,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12031003,
+          "weight": 900,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12032003,
+          "weight": 900,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12033003,
+          "weight": 900,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12035003,
+          "weight": 900,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12036003,
+          "weight": 900,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12034003,
+          "weight": 900,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        }
+      ],
+      "rebates": [],
+      "self_select_draws": 0,
+      "self_select_items": [],
+      "evidence": "User-authorized Qyokala private-server local profile. Base weights: SSR 1%, SR 9%, R 90%; hard guarantees alter effective rates. Not official odds, scheduling, costs or duplicate amounts. Character duplicate: one build-authored awakening item."
+    },
+    {
+      "id": 1002,
+      "activity": 0,
+      "currencies": [
+        21100002
+      ],
+      "single_cost": 1,
+      "ten_cost": 10,
+      "ssr_pity": 80,
+      "sr_pity": 10,
+      "featured_pity": 0,
+      "start": 0,
+      "end": 0,
+      "daily_limit": 0,
+      "reset_offset_minutes": 420,
+      "maximum_draws": 0,
+      "rewards": [
+        {
+          "item": 12056001,
+          "weight": 72,
+          "tier": "ssr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12052001,
+          "weight": 72,
+          "tier": "ssr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12051002,
+          "weight": 72,
+          "tier": "ssr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12053003,
+          "weight": 72,
+          "tier": "ssr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12055002,
+          "weight": 72,
+          "tier": "ssr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12046001,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12041001,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12042001,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12042002,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12045001,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12046002,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12043001,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12045002,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12042005,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12043005,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12044002,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12046004,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12042003,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12041008,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12044001,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12045003,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12041009,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12044006,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12045006,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12043002,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12046003,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12042009,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12043007,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12046008,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12034001,
+          "weight": 1800,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12031001,
+          "weight": 1800,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12035001,
+          "weight": 1800,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12032001,
+          "weight": 1800,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12036001,
+          "weight": 1800,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12033001,
+          "weight": 1800,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12033002,
+          "weight": 1800,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12032002,
+          "weight": 1800,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12034002,
+          "weight": 1800,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12036002,
+          "weight": 1800,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12035002,
+          "weight": 1800,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12031002,
+          "weight": 1800,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12031003,
+          "weight": 1800,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12032003,
+          "weight": 1800,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12033003,
+          "weight": 1800,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12035003,
+          "weight": 1800,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12036003,
+          "weight": 1800,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12034003,
+          "weight": 1800,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        }
+      ],
+      "rebates": [],
+      "self_select_draws": 0,
+      "self_select_items": [],
+      "evidence": "User-authorized Qyokala private-server local profile. Base weights: SSR 1%, SR 9%, R 90%; hard guarantees alter effective rates. Not official odds, scheduling, costs or duplicate amounts. Character duplicate: one build-authored awakening item."
+    },
+    {
+      "id": 2001,
+      "activity": 0,
+      "currencies": [
+        21100002
+      ],
+      "single_cost": 1,
+      "ten_cost": 10,
+      "ssr_pity": 80,
+      "sr_pity": 10,
+      "featured_pity": 0,
+      "start": 0,
+      "end": 0,
+      "daily_limit": 0,
+      "reset_offset_minutes": 420,
+      "maximum_draws": 0,
+      "rewards": [
+        {
+          "item": 11051501,
+          "weight": 6,
+          "tier": "ssr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801501,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051505,
+          "weight": 6,
+          "tier": "ssr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801505,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051502,
+          "weight": 6,
+          "tier": "ssr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801502,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051503,
+          "weight": 6,
+          "tier": "ssr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801503,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051509,
+          "weight": 6,
+          "tier": "ssr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801509,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051507,
+          "weight": 6,
+          "tier": "ssr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801507,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11041003,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801003,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11041004,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801004,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11041006,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801006,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11041007,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801007,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051005,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801005,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051008,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801008,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051009,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801009,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051016,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801016,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051010,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801010,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051011,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801011,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051014,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801014,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051013,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801013,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 12034001,
+          "weight": 180,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12031001,
+          "weight": 180,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12035001,
+          "weight": 180,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12032001,
+          "weight": 180,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12036001,
+          "weight": 180,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12033001,
+          "weight": 180,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12033002,
+          "weight": 180,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12032002,
+          "weight": 180,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12034002,
+          "weight": 180,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12036002,
+          "weight": 180,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12035002,
+          "weight": 180,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12031002,
+          "weight": 180,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12031003,
+          "weight": 180,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12032003,
+          "weight": 180,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12033003,
+          "weight": 180,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12035003,
+          "weight": 180,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12036003,
+          "weight": 180,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12034003,
+          "weight": 180,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        }
+      ],
+      "rebates": [],
+      "self_select_draws": 0,
+      "self_select_items": [],
+      "evidence": "User-authorized Qyokala private-server local profile. Base weights: SSR 1%, SR 9%, R 90%; hard guarantees alter effective rates. Not official odds, scheduling, costs or duplicate amounts. Character duplicate: one build-authored awakening item."
+    },
+    {
+      "id": 3001,
+      "activity": 0,
+      "currencies": [
+        21100002
+      ],
+      "single_cost": 1,
+      "ten_cost": 10,
+      "ssr_pity": 80,
+      "sr_pity": 10,
+      "featured_pity": 0,
+      "start": 0,
+      "end": 0,
+      "daily_limit": 0,
+      "reset_offset_minutes": 420,
+      "maximum_draws": 0,
+      "rewards": [
+        {
+          "item": 12053001,
+          "weight": 12,
+          "tier": "ssr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12056001,
+          "weight": 12,
+          "tier": "ssr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12052001,
+          "weight": 12,
+          "tier": "ssr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12051002,
+          "weight": 12,
+          "tier": "ssr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12053003,
+          "weight": 12,
+          "tier": "ssr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12055002,
+          "weight": 12,
+          "tier": "ssr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12046001,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12041001,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12042001,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12042002,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12045001,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12046002,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12043001,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12045002,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12042005,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12043005,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12044002,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12046004,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12042003,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12041008,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12044001,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12045003,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12041009,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12044006,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12045006,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12043002,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12046003,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12042009,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12043007,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12046008,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12034001,
+          "weight": 360,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12031001,
+          "weight": 360,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12035001,
+          "weight": 360,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12032001,
+          "weight": 360,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12036001,
+          "weight": 360,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12033001,
+          "weight": 360,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12033002,
+          "weight": 360,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12032002,
+          "weight": 360,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12034002,
+          "weight": 360,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12036002,
+          "weight": 360,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12035002,
+          "weight": 360,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12031002,
+          "weight": 360,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12031003,
+          "weight": 360,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12032003,
+          "weight": 360,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12033003,
+          "weight": 360,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12035003,
+          "weight": 360,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12036003,
+          "weight": 360,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12034003,
+          "weight": 360,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        }
+      ],
+      "rebates": [],
+      "self_select_draws": 0,
+      "self_select_items": [],
+      "evidence": "User-authorized Qyokala private-server local profile. Base weights: SSR 1%, SR 9%, R 90%; hard guarantees alter effective rates. Not official odds, scheduling, costs or duplicate amounts. Character duplicate: one build-authored awakening item."
+    },
+    {
+      "id": 4001,
+      "activity": 0,
+      "currencies": [
+        21100002
+      ],
+      "single_cost": 1,
+      "ten_cost": 10,
+      "ssr_pity": 80,
+      "sr_pity": 10,
+      "featured_pity": 0,
+      "start": 0,
+      "end": 0,
+      "daily_limit": 0,
+      "reset_offset_minutes": 420,
+      "maximum_draws": 0,
+      "rewards": [
+        {
+          "item": 11051509,
+          "weight": 36,
+          "tier": "ssr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801509,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051505,
+          "weight": 36,
+          "tier": "ssr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801505,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051503,
+          "weight": 36,
+          "tier": "ssr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801503,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051507,
+          "weight": 36,
+          "tier": "ssr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801507,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051502,
+          "weight": 36,
+          "tier": "ssr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801502,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11041003,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801003,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11041004,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801004,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11041006,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801006,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11041007,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801007,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051005,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801005,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051008,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801008,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051009,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801009,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051016,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801016,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051010,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801010,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051011,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801011,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051014,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801014,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051013,
+          "weight": 135,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801013,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 12034001,
+          "weight": 900,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12031001,
+          "weight": 900,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12035001,
+          "weight": 900,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12032001,
+          "weight": 900,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12036001,
+          "weight": 900,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12033001,
+          "weight": 900,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12033002,
+          "weight": 900,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12032002,
+          "weight": 900,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12034002,
+          "weight": 900,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12036002,
+          "weight": 900,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12035002,
+          "weight": 900,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12031002,
+          "weight": 900,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12031003,
+          "weight": 900,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12032003,
+          "weight": 900,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12033003,
+          "weight": 900,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12035003,
+          "weight": 900,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12036003,
+          "weight": 900,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12034003,
+          "weight": 900,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        }
+      ],
+      "rebates": [],
+      "self_select_draws": 0,
+      "self_select_items": [],
+      "evidence": "User-authorized Qyokala private-server local profile. Base weights: SSR 1%, SR 9%, R 90%; hard guarantees alter effective rates. Not official odds, scheduling, costs or duplicate amounts. Character duplicate: one build-authored awakening item."
+    },
+    {
+      "id": 2002,
+      "activity": 0,
+      "currencies": [
+        21100002
+      ],
+      "single_cost": 1,
+      "ten_cost": 10,
+      "ssr_pity": 80,
+      "sr_pity": 10,
+      "featured_pity": 0,
+      "start": 0,
+      "end": 0,
+      "daily_limit": 0,
+      "reset_offset_minutes": 420,
+      "maximum_draws": 0,
+      "rewards": [
+        {
+          "item": 11051504,
+          "weight": 6,
+          "tier": "ssr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801504,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051505,
+          "weight": 6,
+          "tier": "ssr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801505,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051502,
+          "weight": 6,
+          "tier": "ssr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801502,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051503,
+          "weight": 6,
+          "tier": "ssr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801503,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051509,
+          "weight": 6,
+          "tier": "ssr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801509,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051507,
+          "weight": 6,
+          "tier": "ssr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801507,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11041003,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801003,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11041004,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801004,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11041006,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801006,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11041007,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801007,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051005,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801005,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051008,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801008,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051009,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801009,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051016,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801016,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051010,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801010,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051011,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801011,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051014,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801014,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 11051013,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": [
+            {
+              "item": 11801013,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "item": 12034001,
+          "weight": 180,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12031001,
+          "weight": 180,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12035001,
+          "weight": 180,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12032001,
+          "weight": 180,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12036001,
+          "weight": 180,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12033001,
+          "weight": 180,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12033002,
+          "weight": 180,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12032002,
+          "weight": 180,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12034002,
+          "weight": 180,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12036002,
+          "weight": 180,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12035002,
+          "weight": 180,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12031002,
+          "weight": 180,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12031003,
+          "weight": 180,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12032003,
+          "weight": 180,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12033003,
+          "weight": 180,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12035003,
+          "weight": 180,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12036003,
+          "weight": 180,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12034003,
+          "weight": 180,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        }
+      ],
+      "rebates": [],
+      "self_select_draws": 0,
+      "self_select_items": [],
+      "evidence": "User-authorized Qyokala private-server local profile. Base weights: SSR 1%, SR 9%, R 90%; hard guarantees alter effective rates. Not official odds, scheduling, costs or duplicate amounts. Character duplicate: one build-authored awakening item."
+    },
+    {
+      "id": 3002,
+      "activity": 0,
+      "currencies": [
+        21100002
+      ],
+      "single_cost": 1,
+      "ten_cost": 10,
+      "ssr_pity": 80,
+      "sr_pity": 10,
+      "featured_pity": 0,
+      "start": 0,
+      "end": 0,
+      "daily_limit": 0,
+      "reset_offset_minutes": 420,
+      "maximum_draws": 0,
+      "rewards": [
+        {
+          "item": 12055001,
+          "weight": 12,
+          "tier": "ssr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12056001,
+          "weight": 12,
+          "tier": "ssr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12052001,
+          "weight": 12,
+          "tier": "ssr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12051002,
+          "weight": 12,
+          "tier": "ssr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12053003,
+          "weight": 12,
+          "tier": "ssr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12055002,
+          "weight": 12,
+          "tier": "ssr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12046001,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12041001,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12042001,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12042002,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12045001,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12046002,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12043001,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12045002,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12042005,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12043005,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12044002,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12046004,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12042003,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12041008,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12044001,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12045003,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12041009,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12044006,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12045006,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12043002,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12046003,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12042009,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12043007,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12046008,
+          "weight": 27,
+          "tier": "sr",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12034001,
+          "weight": 360,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12031001,
+          "weight": 360,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12035001,
+          "weight": 360,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12032001,
+          "weight": 360,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12036001,
+          "weight": 360,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12033001,
+          "weight": 360,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12033002,
+          "weight": 360,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12032002,
+          "weight": 360,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12034002,
+          "weight": 360,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12036002,
+          "weight": 360,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12035002,
+          "weight": 360,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12031002,
+          "weight": 360,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12031003,
+          "weight": 360,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12032003,
+          "weight": 360,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12033003,
+          "weight": 360,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12035003,
+          "weight": 360,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12036003,
+          "weight": 360,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        },
+        {
+          "item": 12034003,
+          "weight": 360,
+          "tier": "r",
+          "featured": false,
+          "duplicate": []
+        }
+      ],
+      "rebates": [],
+      "self_select_draws": 0,
+      "self_select_items": [],
+      "evidence": "User-authorized Qyokala private-server local profile. Base weights: SSR 1%, SR 9%, R 90%; hard guarantees alter effective rates. Not official odds, scheduling, costs or duplicate amounts. Character duplicate: one build-authored awakening item."
+    }
+  ]
+}

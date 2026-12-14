@@ -35,22 +35,26 @@ public sealed class Gate : IAsyncDisposable
     private readonly EventLog log;
     private readonly SemaphoreSlim capacity;
     private readonly bool acknowledgeUdp;
+    private readonly TransportSessions resumptions;
+    private readonly bool ownsResumptions;
     private readonly ConcurrentDictionary<ulong, ClientContext> clients = new();
     private readonly ConcurrentDictionary<int, Task> tasks = new();
     private Task? acceptTask, udpTask;
     private int taskId;
     public int Port => ((IPEndPoint)listener.LocalEndpoint).Port;
-    private sealed class ClientContext(TcpClient socket, GateSession session)
+    private sealed class ClientContext(TcpClient socket, GateSession session, TransportSessions.Lease lease)
     {
         public readonly TcpClient Socket = socket;
         public readonly GateSession Session = session;
-        public readonly object Sync = new();
-        public GameApplication? App;
+        public object Sync => lease.Slot.Sync;
+        public GameApplication App => lease.Slot.App;
+        public bool Current => lease.IsCurrent;
         public bool UdpReported, PositionReported, Closed;
     }
-    public Gate(int port, Catalog catalog, Content content, ProfileStore db, EventLog log, SemaphoreSlim capacity, bool acknowledgeUdp, CancellationToken stop)
+    public Gate(int port, Catalog catalog, Content content, ProfileStore db, EventLog log, SemaphoreSlim capacity, bool acknowledgeUdp, CancellationToken stop, TransportSessions? resumptions = null)
     {
         this.catalog = catalog; this.content = content; this.db = db; this.log = log; this.capacity = capacity; this.acknowledgeUdp = acknowledgeUdp;
+        ownsResumptions = resumptions == null; this.resumptions = resumptions ?? new();
         stopping = CancellationTokenSource.CreateLinkedTokenSource(stop); listener = new(IPAddress.Loopback, port); udp = new(AddressFamily.InterNetwork);
     }
     public void Start()
@@ -88,17 +92,22 @@ public sealed class Gate : IAsyncDisposable
     }
     private async Task Client(TcpClient socket)
     {
-        GateSession? session = null; ClientContext? context = null; ulong id = 0;
+        GateSession? session = null; ClientContext? context = null; TransportSessions.Lease? lease = null; ulong id = 0;
         try
         {
             var stream = socket.GetStream(); var (kind, body) = await Read(stream); if (kind != 1) throw new ProtocolException("Expected ClientHello");
             do { id = BinaryPrimitives.ReadUInt64LittleEndian(RandomNumberGenerator.GetBytes(8)); } while (id == 0 || clients.ContainsKey(id));
-            session = new(body, id, Port); context = new(socket, session);
-            if (!clients.TryAdd(id, context)) throw new ProtocolException("Connection ID collision");
+            session = new(body, id, Port);
             await Write(stream, Wire.Frame(2, session.ServerHello)); (kind, body) = await Read(stream); if (kind != 3) throw new ProtocolException("Expected ClientFinished");
-            await Write(stream, session.Finish(body));
-            lock (context.Sync) context.App = new(catalog, db, content, id, Port, log.Write);
-            log.Write("TRANSPORT_ESTABLISHED", Of(("conn_id", id))); var timeReported = false;
+            var finished = session.ReadFinished(body);
+            try { lease = resumptions.Open(finished, socket, id, () => new(catalog, db, content, id, Port, log.Write)); }
+            finally { CryptographicOperations.ZeroMemory(finished.Token); }
+            context = new(socket, session, lease);
+            if (!clients.TryAdd(id, context)) throw new ProtocolException("Connection ID collision");
+            await Write(stream, session.CompleteFinished(lease.Token));
+            CryptographicOperations.ZeroMemory(lease.Token);
+            log.Write(lease.Resumed ? "TRANSPORT_RESUMED" : "TRANSPORT_ESTABLISHED", Of(("conn_id", id), ("previous_conn_id", lease.PreviousConnection)));
+            var timeReported = false;
             while (!stopping.IsCancellationRequested)
             {
                 (kind, body) = await Read(stream); var plain = session.Application(kind, body);
@@ -110,7 +119,8 @@ public sealed class Gate : IAsyncDisposable
                 var envelope = Envelope.Parse(plain); var summary = catalog.Summary(envelope); summary["conn_id"] = id; log.Write("APPLICATION_SCHEMA", summary);
                 var gameplay = GameplayDiagnostics.Request(catalog, envelope);
                 if (gameplay != null) { gameplay["conn_id"] = id; log.Write("APPLICATION_GAMEPLAY_REQUEST", gameplay); }
-                List<Envelope>? replies; lock (context.Sync) replies = context.App.Process(envelope);
+                List<Envelope>? replies;
+                lock (context.Sync) { if (!context.Current) break; replies = context.App.Process(envelope); }
                 if (replies == null) { log.Write("APPLICATION_INCOMPLETE", summary); continue; }
                 var previousReply = 0;
                 foreach (var reply in replies)
@@ -133,6 +143,7 @@ public sealed class Gate : IAsyncDisposable
         finally
         {
             clients.TryRemove(id, out _); if (context != null) lock (context.Sync) { context.Closed = true; session?.Dispose(); } else session?.Dispose(); socket.Dispose(); capacity.Release();
+            if (lease != null) { CryptographicOperations.ZeroMemory(lease.Token); resumptions.Detach(lease); }
         }
     }
     private async Task UdpLoop()
@@ -148,7 +159,7 @@ public sealed class Gate : IAsyncDisposable
                     UdpResult result;
                     lock (c.Sync)
                     {
-                        if (c.Closed || !c.Session.Established || c.App == null) continue;
+                        if (c.Closed || !c.Current || !c.Session.Established) continue;
                         result = c.Session.Udp.Process(packet.Buffer, acknowledgeUdp);
                         if (!result.Duplicate && result.Envelope != null && !result.OutOfOrder && result.Envelope.Command == catalog.Ids["CS_LOCATION_SYNC"])
                         {
@@ -178,5 +189,6 @@ public sealed class Gate : IAsyncDisposable
         await stopping.CancelAsync(); listener.Stop(); udp.Dispose();
         foreach (var c in clients.Values) c.Socket.Dispose();
         var loops = new[] { acceptTask, udpTask }.Where(t => t != null).Cast<Task>().ToArray(); await Task.WhenAll(loops); await Task.WhenAll(tasks.Values.ToArray()); stopping.Dispose();
+        if (ownsResumptions) resumptions.Dispose();
     }
 }

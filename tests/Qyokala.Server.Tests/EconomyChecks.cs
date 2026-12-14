@@ -116,6 +116,7 @@ internal static class EconomyChecks
                 check(catalog.Decode(notification) != null && notification.Body.Length <= Wire.MaxBytes, "Bulk notification round-trips through actual descriptor and transport bounds");
             var pages = catalog.Decode(Call("CS_EQUIPMENT_DATA", Of(("page", 1)))[0]);
             check(pages.I("page_max") > 1 && pages.Rows("data").Length == 128, "Large instance inventory is paginated");
+            db.Execute("UPDATE qy_wallet SET amount=1000 WHERE role=$p0 AND type=13", role);
             db.Execute("INSERT INTO offline_inventory VALUES($p0,770013,1400)", role);
             db.Execute("INSERT INTO offline_inventory VALUES($p0,21100007,1200)", role);
             economy.Initialize(); economy.Initialize();

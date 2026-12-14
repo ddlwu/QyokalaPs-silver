@@ -1,0 +1,15 @@
+{
+  "client_sha256": "a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45",
+  "graphic_guides_sha256": "e4157c22a68b6506f6023317a80bc2de0c6021a2bfa14ad63be78d307301a14f",
+  "enum_source_sha256": "a35f154e20183c6241b94548863ef129ea00ac84ede383c1da917a2ada3567a7",
+  "sources": [
+    {
+      "table": "p_graphicguidetable.data",
+      "archive": "pakchunk1-BaseTable-WindowsClient_7_P.pak",
+      "rows": 110,
+      "payload_sha256": "03811a9ceaf39616b8088b53f7e829d1cc7cbf8b92998a926941f2f5156183a9",
+      "schema_sha256": "2ce7ffa68f66e3e9e62a23c68bf7af19af47115b34910d2519fbb7762202eaf7"
+    }
+  ],
+  "unlock_events_source_sha256": "4fd69b77ef598ff61a781ee3770a69c8af6e893c68671f4b47928836c083ff67"
+}

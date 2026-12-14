@@ -1,0 +1,119 @@
+{
+  "client_sha256": "a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45",
+  "menus_sha256": "19c286bd4017ff7a1f0f80ebd5e4fdde45aa91bdf9fc3021fbe6c0b28f4d1846",
+  "enum_source_sha256": "a35f154e20183c6241b94548863ef129ea00ac84ede383c1da917a2ada3567a7",
+  "sources": [
+    {
+      "table": "p_newbiestagetable",
+      "rows": 8,
+      "source_json_sha256": "c794e71d2980660355ecd626b4362f451492235c5446387666cc87e302967cc6",
+      "payload_sha256": "d75cd0219fd861732eee4f519bc1861039e236c472c751b6953e4ae0ce42885e",
+      "schema_sha256": "52b5537fb6d973468c5fe1373f0d529995403d60c27f56930660d87e35deefb4",
+      "archive": "pakchunk1-BaseTable-WindowsClient_7_P.pak"
+    },
+    {
+      "table": "p_newbietable",
+      "rows": 52,
+      "source_json_sha256": "72f76290901a62f91060cf559d02ce8a2cd7b9140e6a18ed5d22e76e989aa8b2",
+      "payload_sha256": "937ab62a6344731363fb8aecf62860358d673a7ea3c42fd19480c3ca2da6be76",
+      "schema_sha256": "2e8c63c06c08a81c80ddff8f54af22aaa3c614fe2058bfe2d1bd2b70edacc697",
+      "archive": "pakchunk1-BaseTable-WindowsClient_7_P.pak"
+    },
+    {
+      "table": "p_achievementtable",
+      "rows": 265,
+      "source_json_sha256": "5b5b6b0516efdb1d3a4af8309022355aa2fc7769f7afc592d12f771aaae2c171",
+      "payload_sha256": "6463d8db60d652e5b63ec1b1de4d22d58ef4f6d3f7972b470fccab6222f615a4",
+      "schema_sha256": "20db33dc8d62f0a933f35aa83b99b8d59d9752a70e8f327c59ffb3dba37ab2d7",
+      "archive": "pakchunk1-BaseTable-WindowsClient_7_P.pak"
+    },
+    {
+      "table": "p_achievementgrouptable",
+      "rows": 21,
+      "source_json_sha256": "73d44aa6128c4aa848e4139734ae19b57f183fc98169d71454a84d6e24ad2ede",
+      "payload_sha256": "1b555871d9515075cac47094512754c3069dc4a756df1ef7e7e76c7aa55a4a19",
+      "schema_sha256": "59234bab30603dfcdc82858b2bf295d1feee3306eb12ee367766743fed5ff224",
+      "archive": "pakchunk1-BaseTable-WindowsClient_7_P.pak"
+    },
+    {
+      "table": "p_storetable_item",
+      "rows": 33,
+      "source_json_sha256": "3c94b1bf34b5c9a3834af6b6deade0d6bbc03f3701302dc4bedd5a4a09f86057",
+      "payload_sha256": "d081542d43386f245e7e8f8f7eb475985ff914227a7749edea98c97432d861ec",
+      "schema_sha256": "69b693c22bc271f7253278477985eec4035d5b00766a6939514f65daedce0504",
+      "archive": "pakchunk1-BaseTable-WindowsClient_7_P.pak"
+    },
+    {
+      "table": "p_storetable_gift",
+      "rows": 9,
+      "source_json_sha256": "b2d3ff849cf7f94a4cf7b56929bdae10e4016469a62817e063cd6b3ddaa18635",
+      "payload_sha256": "a27b1206a95a7019a341b8a449211893670aed45d3bad7bccc6f88c303a68e5a",
+      "schema_sha256": "22fb4d44e4b1f36d12febc91cab21c8b07fc71215c6218a595bf67eccac40607",
+      "archive": "pakchunk1-BaseTable-WindowsClient_7_P.pak"
+    },
+    {
+      "table": "c_newstoretable",
+      "rows": 5,
+      "source_json_sha256": "0d3139c73e5b2a17c57e2d052366bfea40052f84159e4e2b049fdb7e8c414c57",
+      "payload_sha256": "3bcdf38c192dabd83ec80aa569e9dc31aee7e02a5eedc5d9fe76a45ccc301837",
+      "schema_sha256": "933e5cb80e389097c7432c19aa50c15ba906cc692ed3cb71024ef9ccc1462798",
+      "archive": "pakchunk1-BaseTable-WindowsClient_7_P.pak"
+    },
+    {
+      "table": "p_worldskilltreenodetable",
+      "rows": 45,
+      "source_json_sha256": "64d0de8b920613ff071872fe81d9dda8de08a70cfce137d0ba411083d1aa8b50",
+      "payload_sha256": "3bfbb3035c050fcedf1817228f3b06f11525619c7a42513c42545a39ba547d0c",
+      "schema_sha256": "949249beea89fe799106c8c7eecb3740b25d2679b637bdc5a4201c831e383dc3",
+      "archive": "pakchunk1-BaseTable-WindowsClient_7_P.pak"
+    },
+    {
+      "table": "p_worldskilltreenodeleveltable",
+      "rows": 78,
+      "source_json_sha256": "a6a3fd9b8b09dce1b3d03c4a548d1f6079295add8583346b0433770ae539cb72",
+      "payload_sha256": "4986038cc3349d6d04074c082e10b5934bd5cc70493b4410ad90b285e2302c14",
+      "schema_sha256": "33642f995eb3c1ce060157e01aa325e4d67a733d461f8c31df5316d18eb4a2c2",
+      "archive": "pakchunk1-BaseTable-WindowsClient_7_P.pak"
+    },
+    {
+      "table": "c_mainmenulefttable",
+      "rows": 14,
+      "source_json_sha256": "8cbe184fa13464452d64fec44076e95dd4b91d0c05325361af5dc451144bda9d",
+      "payload_sha256": "d873df72f2ce0375c7ab2a3549f401dd977278c1e73d73d3028cff717062ee80",
+      "schema_sha256": "8115a9aa9449d95cd1fffddd40dbbbd5f6b9f47d2308514e714f7ca95edc4146",
+      "archive": "pakchunk1-BaseTable-WindowsClient_7_P.pak"
+    },
+    {
+      "table": "c_mainmenurighttable",
+      "rows": 14,
+      "source_json_sha256": "86b0fe2b5e507c348e59e8796cd8f67199c9d7165407a9a4e267997e5a83e7da",
+      "payload_sha256": "64c34d4c2443741cea52a08b80421e32b383cf8db8a8adc3f8a3e8c7a70e1539",
+      "schema_sha256": "60daff07d3263c3a353e6b1007d49d5c79f90af048ba99391028b9e50e090a6d",
+      "archive": "pakchunk1-BaseTable-WindowsClient_7_P.pak"
+    },
+    {
+      "table": "c_mainmenutoptable",
+      "rows": 4,
+      "source_json_sha256": "b606d45799487cbc430cab372f9041c99b524a991ded617b46a21de50e17aab4",
+      "payload_sha256": "79cb5ed438270852f2bceeae7ed9bde1f42185c3504bf8c9e6c88ecdd4f9b9b7",
+      "schema_sha256": "17c12a76b1ac8994e2665335363870d8f9750b065624efa1ac814dda8133377a",
+      "archive": "pakchunk1-BaseTable-WindowsClient_7_P.pak"
+    },
+    {
+      "table": "c_systemjumptable",
+      "rows": 261,
+      "source_json_sha256": "b1ed67e8581f18474390fe08b23b11734cfc68edbe1b9abc7b62d68b664784ca",
+      "payload_sha256": "a6bedb6cfa1fe077dfdf4e6bdb3dea5c77e946ef07089256ecc468b4b1de747c",
+      "schema_sha256": "1c568736590b23b89fefd5e81bed40a60b5d1d8822f57c6f3e39252fc8fe82f9",
+      "archive": "pakchunk1-BaseTable-WindowsClient_7_P.pak"
+    },
+    {
+      "table": "c_systemjumptype",
+      "rows": 73,
+      "source_json_sha256": "cb83516e09ee82d9bc14741db95097facdf96eb3b44ff1b12784ea53db6fbab0",
+      "payload_sha256": "cdd3100b62d03476c5b1d4fe774c53b58df1d798a9f57f461e8efbcd4f0d35e7",
+      "schema_sha256": "c7792703d3f5f55368cdd0a49c5b1fb37e1b1bed37d4c6ac136daeb210125f3f",
+      "archive": "pakchunk1-BaseTable-WindowsClient_7_P.pak"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "client_sha256": "a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45",
+  "events_sha256": "53ae0cbb66b6840570d259f10a53ed4912ef20e3c6ca2ec5c8f37167913e2e79",
+  "sources": [
+    {
+      "table": "p_newactivitytable",
+      "rows": 19,
+      "source_json_sha256": "64b9f64230cb00d155f2446c7570515628390184e9eb08c3f2d662cf8dd80488"
+    },
+    {
+      "table": "p_signinactivityrewardtable",
+      "rows": 21,
+      "source_json_sha256": "3dfcf8d3a86b7740886d00c980986ca01c93f138b663a95b935ec7421a55f119"
+    },
+    {
+      "table": "p_abysstable",
+      "rows": 3,
+      "source_json_sha256": "a632f4fc028a587af58d1dcb2398bf5e2ba80fa3bfc38ed365db3d3918baa54a"
+    },
+    {
+      "table": "p_abysslayertable",
+      "rows": 24,
+      "source_json_sha256": "e45e7a056ce690ad41354cfaa41f9a82391b0275d61a16bd9af8e6807947580e"
+    }
+  ],
+  "scope": "Build-matched numeric activity, sign-in and Abyss metadata. No server drop rates or schedules inferred."
+}

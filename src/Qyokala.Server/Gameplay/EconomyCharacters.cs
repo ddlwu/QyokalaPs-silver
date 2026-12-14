@@ -17,7 +17,7 @@ public sealed partial class Economy
         if (equipment.Any(e => e.Numbers("refine_level_array").Any(n => n != 0) || e.Child("enchant_data").Rows("slots").Any(s => s.I("id") != 0))) return null;
         var motive = Motives().FirstOrDefault(m => m.I("motive_uniq_id") == character.I("motive_uniq_id"));
         if (motive != null && (motive.I("level") != 1 || motive.I("refine") != 1 || motive.I("break_level") != 0)) return null;
-        return content.OwnedAttributes.Build(character.I("character_id"), character.I("level"), character.I("break_level"), equipment.Select(e => e.I("tid")), motive?.I("motive_id") ?? 0);
+        return content.OwnedAttributes.Build(character.I("character_id"), character.I("level"), character.I("break_level"), equipment.Select(e => e.I("tid")), motive?.I("motive_id") ?? 0, TraitAttributes(character));
     }
     private List<Envelope> CharacterChanges(params long[] instances)
     {

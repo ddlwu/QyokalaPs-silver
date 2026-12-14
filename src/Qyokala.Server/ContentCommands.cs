@@ -30,7 +30,11 @@ public static class ContentCommands
             ("counts", Of(("item_definitions", content.Items.Count), ("currency_types", economy.Money.Count), ("currency_item_aliases", economy.CurrencyItems.Count), ("main_equipment", economy.MainEquipment.Count), ("sub_equipment", economy.SubEquipment.Count),
                 ("motives", economy.Motives.Count), ("ordinary_gems", economy.Gems.Count), ("quest_definitions", content.Tasks.Count), ("quest_steps", content.Steps.Count), ("quest_actions", content.Actions.Count), ("quest_reward_references", rewards.Length),
                 ("server_action_types_implemented", serverTypes.Count(r => r.Flag("implemented"))), ("server_action_types_pending", serverTypes.Count(r => !r.Flag("implemented"))), ("derived_server_action_types_awaiting_gameplay", serverTypes.Count(r => r.Flag("implemented") && !r.Flag("runtime_verified"))),
-                ("missing_quest_reward_references", missingRewards.Length), ("quest_reward_handlers_available", rewardCoverage.Count(r => r.Flag("grant_handlers_available"))), ("grantable_item_definitions", content.Items.Count - unsupported.Length), ("gated_item_definitions", unsupported.Length), ("owned_character_attribute_profiles", content.OwnedAttributes.Characters.Count), ("crafting_recipes", economy.Recipes.Count))),
+                ("missing_quest_reward_references", missingRewards.Length), ("quest_reward_handlers_available", rewardCoverage.Count(r => r.Flag("grant_handlers_available"))), ("grantable_item_definitions", content.Items.Count - unsupported.Length), ("gated_item_definitions", unsupported.Length), ("owned_character_attribute_profiles", content.OwnedAttributes.Characters.Count), ("crafting_recipes", economy.Recipes.Count),
+                ("savepoint_definitions", content.Systems.Savepoints.Count), ("talent_skill_cost_rows", content.Systems.Tables.Rows("p_talentskillcontenttable").Length), ("constellation_definitions", content.Systems.Constellations.Count),
+                ("gacha_declared_pools", content.Systems.Tables.Rows("c_gachatable").Length), ("gacha_configured_pools", content.Gacha.Pools.Count), ("patrol_cluster_definitions", content.Systems.Tables.Rows("p_patrolmonsterclustertable").Length),
+                ("patrol_clusters_with_transform", content.Systems.Tables.Rows("p_patrolmonsterclustertable").Count(r => r.ContainsKey("Position") && r.ContainsKey("Rotation"))))),
+            ("systems_limitations", new[] { "Backend checks are not in-game verification.", "Normal startup loads a labelled local gacha profile unless disabled; content-only audits omit operator rules. Official probabilities remain unknown.", "Patrol cluster payloads lack position/rotation and refresh rules; arbitrary spawning remains unavailable.", "Static shop purchases are implemented; timed/limited shops remain gated.", "Buffs, expiration, missing random drop graphs and 28 quest action types still need behavior/data." }),
             ("missing_quest_reward_ids", missingRewards), ("reward_coverage", rewardCoverage), ("gated_items", unsupported), ("server_action_types", serverTypes),
             ("quests", content.Tasks.OrderBy(p => p.Key.Type).ThenBy(p => p.Key.Id).Select(pair =>
             {
@@ -43,14 +47,15 @@ public static class ContentCommands
     }
     public static void Run(string[] args)
     {
-        if (args.FirstOrDefault() != "audit") throw new ArgumentException("Usage: content audit [--data directory] [--output report.json]");
+        if (args.FirstOrDefault() is not ("audit" or "audit-responses" or "audit-menus")) throw new ArgumentException("Usage: content audit|audit-responses|audit-menus [--data directory] [--output report.json]");
         var directory = Path.Combine(AppContext.BaseDirectory, "data"); string? output = null;
         for (var i = 1; i < args.Length; i++)
         {
             if (i + 1 >= args.Length) throw new ArgumentException("Missing content audit option value.");
             switch (args[i]) { case "--data": directory = Path.GetFullPath(args[++i]); break; case "--output": output = Path.GetFullPath(args[++i]); break; default: throw new ArgumentException("Unknown content audit option: " + args[i]); }
         }
-        var report = Audit(new Content(directory));
+        var responseAudit = args[0] == "audit-responses";
+        var report = responseAudit ? new Catalog(Path.Combine(directory, "protocol")).Responses.Audit() : args[0] == "audit-menus" ? MenuAudit.Audit(new Content(directory)) : Audit(new Content(directory));
         if (output != null)
         {
             Directory.CreateDirectory(Path.GetDirectoryName(output)!);
@@ -59,7 +64,7 @@ public static class ContentCommands
             JsonSerializer.Serialize(stream, report, new JsonSerializerOptions { WriteIndented = true });
         }
         Console.WriteLine(JsonSerializer.Serialize(report.Child("counts"), new JsonSerializerOptions { WriteIndented = true }));
-        Console.WriteLine("Unknown server action types remain gated. Derived handlers are labelled separately from runtime-verified behavior. This report does not claim complete gameplay parity.");
+        Console.WriteLine(responseAudit ? "Response contracts do not implement features. Ambiguous or missing status replies are not guessed; native notification commands can legitimately have no response." : args[0] == "audit-menus" ? "Native menu mappings are verified. Backend coverage and missing gameplay are listed separately; no menu UI testing is claimed." : "Unknown server action types remain gated. Derived handlers are labelled separately from runtime-verified behavior. This report does not claim complete gameplay parity.");
         if (output != null) Console.WriteLine("Report: " + output);
     }
 }

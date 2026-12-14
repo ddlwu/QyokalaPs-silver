@@ -12,9 +12,12 @@ public sealed partial class GameApplication
     private readonly Catalog catalog;
     private readonly ProfileStore db;
     private readonly Content content;
-    private readonly ulong connection;
+    private ulong connection;
     private readonly int port;
     private readonly State state;
+    private readonly Gacha gacha;
+    private readonly CityActivities cityActivities;
+    private readonly AbyssAgenda abyssAgenda;
     private readonly Startup startup;
     private readonly Social social;
     private readonly Economy economy;
@@ -26,11 +29,18 @@ public sealed partial class GameApplication
     private long map;
     private Message? normalTeam;
     private bool settleMapArrival;
+    public void RebindTransport(ulong connectionId)
+    {
+        if (connectionId == 0) throw new ProtocolException("Transport connection ID is invalid");
+        connection = connectionId;
+    }
     public GameApplication(Catalog catalog, ProfileStore db, Content content, ulong connection, int port, Action<string, Message>? diagnostic = null)
     {
         this.catalog = catalog; this.db = db; this.content = content; this.connection = connection; this.port = port;
         this.diagnostic = diagnostic;
         state = new(db); economy = new(catalog, db, content, Role); Quests = new(catalog, db, content, Role, economy); Position = new(db, content, Role); startup = new(catalog, db, content, Role); social = new(catalog, state, Quests, economy, Role);
+        gacha = new(catalog, db, content, economy, Role, diagnostic: Diagnose);
+        cityActivities = new(catalog, db, content, economy, Role, diagnostic: Diagnose); abyssAgenda = new(catalog, content);
         Quests.Diagnostic = Diagnose;
         rookieGuides = new(catalog, db, content, Role);
         map = content.Profile.I("initial_map_id");
@@ -42,6 +52,8 @@ public sealed partial class GameApplication
             var member = db.Query("SELECT instance,character FROM qy_character WHERE role=$p0 ORDER BY instance LIMIT 1", Role)[0];
             var team = Of(("team_id", 1), ("name", Encoding.UTF8.GetBytes("Qyokala")), ("member_data", new[] { Of(("member_slot_id", 1), ("inst_id", member.I("instance")), ("character_id", member.I("character"))) }));
             db.Execute("INSERT OR IGNORE INTO qy_team VALUES($p0,$p1,1)", Role, catalog.Encode("msg.TeamData", team));
+            var existingTeam = catalog.Decode("msg.TeamData", db.Query("SELECT data FROM qy_team WHERE role=$p0", Role).Single().Bytes("data"));
+            db.Execute("INSERT OR IGNORE INTO qy_saved_team VALUES($p0,$p1,$p2)", Role, existingTeam.I("team_id"), catalog.Encode("msg.TeamData", existingTeam));
             if (created) { var q = content.Profile.Child("initial_quest"); Quests.Begin(q.I("task_type"), q.I("task_id")); }
         });
     }
@@ -62,12 +74,13 @@ public sealed partial class GameApplication
         {
             if (phase == "connected" && name != "CS_ACCOUNT_LOGIN") throw new ProtocolException("Account login required");
             List<Envelope>? replies = null;
+            var menuProgressRevision = economy.MenuProgressRevision();
             db.Atomic(() =>
             {
                 settleMapArrival = false;
                 Quests.CurrentMap = phase == "entered" ? map : null;
-                replies = Quests.Handle(name, request) ?? rookieGuides.Handle(name, request) ?? economy.Handle(name, request) ?? social.Handle(name, request) ?? Battle(name, request) ?? TeamTransition(name, request) ?? Features(name, request) ?? World(name, request);
-                if (name == "CS_LOCATION_SYNC") { if (phase == "entered") Position.Sync(request); replies = []; }
+                replies = Quests.Handle(name, request) ?? rookieGuides.Handle(name, request) ?? economy.Handle(name, request) ?? cityActivities.Handle(name, request) ?? abyssAgenda.Handle(name, request) ?? social.Handle(name, request) ?? gacha.Handle(name, request) ?? Battle(name, request) ?? TeamTransition(name, request) ?? RegularTeams(name, request) ?? Savepoints(name, request) ?? FastTravel(name, request) ?? PatrolMonsters(name, request) ?? Features(name, request) ?? World(name, request);
+                if (name == "CS_LOCATION_SYNC") { if (phase == "entered") RecordLocation(request); replies = []; }
                 if (replies == null) return;
                 if (phase == "entered") replies.AddRange(Quests.Pump(map));
                 List<Envelope> output = [];
@@ -84,6 +97,7 @@ public sealed partial class GameApplication
                         if (settleMapArrival) output.AddRange(Quests.SettleMap(message.I("map_id")));
                     }
                 }
+                output.AddRange(economy.MenuProgressUpdates(menuProgressRevision));
                 replies = output;
             }); return replies;
         }
@@ -94,7 +108,7 @@ public sealed partial class GameApplication
         lock (db.Sync)
         {
             if (phase != "entered") throw new ProtocolException("World entry required for location");
-            Position.Sync(catalog.Decode(envelope));
+            db.Atomic(() => RecordLocation(catalog.Decode(envelope)));
         }
     }
     private long SelectedMap()
@@ -104,7 +118,7 @@ public sealed partial class GameApplication
         if (pending != null) return pending.Value;
         var selected = saved.I("map");
         if (raw.Length != 0 && (raw.Length > 20 || !raw.All(b => b is >= (byte)'0' and <= (byte)'9') || !long.TryParse(Encoding.ASCII.GetString(raw), out selected))) throw new ProtocolException("Persisted quest map is invalid");
-        if (!content.AvailableMaps.Contains(selected)) throw new ProtocolException("Map assets have not been verified"); return selected;
+        if (!content.Travel.LoadableMaps.Contains(selected)) throw new ProtocolException("Map assets have not been verified"); return selected;
     }
     private (Message Data, long Slot) Team()
     {
@@ -138,7 +152,8 @@ public sealed partial class GameApplication
             case "CS_ROLE_LOGIN":
                 if (request.I("role_id") != Role) return [R("SC_ROLE_LOGIN", ("result", catalog.Code("ENM_TEXT_RPC_GET_ROLE_DATA_ERROR")))];
                 if (phase == "account") foreach (var recovery in Quests.RecoverInterruptedBattles()) Diagnose("QUEST_INTERRUPTED_BATTLE_RECOVERED", recovery);
-                map = SelectedMap(); phase = "role"; return [R("SC_ROLE_LOGIN", ("result", 0), ("game_svr_url", Encoding.ASCII.GetBytes("127.0.0.1")), ("port", port), ("map_id", map), ("current_savepoint", 0), ("login_id", connection), ("is_inited_name", true))];
+                map = SelectedMap(); RepairLegacyStoryPosition(); (entryTeleport, entrySavepoint) = StoredEntryPoint(map); phase = "role"; return [R("SC_ROLE_LOGIN", ("result", 0), ("game_svr_url", Encoding.ASCII.GetBytes("127.0.0.1")), ("port", port), ("map_id", map), ("current_savepoint", 0), ("login_id", connection), ("is_inited_name", true))];
+            case "CS_REQ_ROLE_LOGOUT": return Logout(request);
             case "CS_ENTER_MAP": case "CS_FIN_ENTER_MAP":
                 return MapTravel(name, request);
             case "CS_OUTSIDE_ATTRIB_QUERY":
@@ -161,8 +176,13 @@ public sealed partial class GameApplication
         }
         var startupReplies = startup.Handle(name, request); if (startupReplies != null) return startupReplies;
         if (EmptyReads.TryGetValue(name, out var emptyResponse)) return [R(emptyResponse, ("result", 0))];
-        var unsupported = name.Replace("CS_", "SC_", StringComparison.Ordinal);
-        if (name.StartsWith("CS_", StringComparison.Ordinal) && catalog.Ids.TryGetValue(unsupported, out var command) && catalog.Commands[command].Type is { } type && catalog.Has(type, "result")) return [R(unsupported, ("result", catalog.Code("ENM_TEXT_CMD_FORBIDDEN_BY_SERVER")))];
+        var unavailable = catalog.Responses.Reject(name, request, catalog.Code("ENM_TEXT_CMD_FORBIDDEN_BY_SERVER"));
+        if (unavailable != null)
+        {
+            var contract = catalog.Responses.Pairs[name];
+            Diagnose("APPLICATION_UNSUPPORTED", Of(("request_command", name), ("response_command", contract.Response), ("result", catalog.Code("ENM_TEXT_CMD_FORBIDDEN_BY_SERVER")), ("reason", "Feature handler is unavailable; native request receives an explicit error instead of waiting indefinitely"), ("contract_evidence", contract.Evidence)));
+            return [unavailable];
+        }
         return null;
     }
     private Envelope Normalize(Envelope reply)
@@ -170,11 +190,15 @@ public sealed partial class GameApplication
         var name = catalog.Commands[reply.Command].Name;
         if (name is not ("SC_ROLE_LOGIN" or "SC_MAP_READY_NTF" or "SC_ENTER_MAP" or "SC_FIN_ENTER_MAP")) return reply;
         var m = catalog.Decode(reply); if (m.I("result") != 0) return reply; var type = catalog.Type(reply.Command); var target = map; m["map_id"] = target;
-        foreach (var field in new[] { "world_map_id", "current_savepoint", "savepoint_id", "teleport_id" }) if (catalog.Has(type, field)) m[field] = field == "world_map_id" ? target : 0L;
+        foreach (var field in new[] { "world_map_id", "current_savepoint", "savepoint_id", "teleport_id" }) if (catalog.Has(type, field)) m[field] = field switch { "world_map_id" => target, "current_savepoint" => entrySavepoint > 0 ? entrySavepoint : CurrentSavepoint(), "savepoint_id" => entrySavepoint, "teleport_id" => entryTeleport, _ => 0L };
+        if (catalog.Has(type, "unlocked_savepoints")) m["unlocked_savepoints"] = UnlockedSavepoints().Cast<object>().ToArray();
+        if (catalog.Has(type, "unlocked_teleport_id_list")) m["unlocked_teleport_id_list"] = UnlockedTeleports().Cast<object>().ToArray();
         if (catalog.Has(type, "born_pos_type"))
         {
             m["born_pos_type"] = E("EnmBornPosType", "ENM_BORN_DEFAULT_POS"); var position = Position.Position(target);
-            if (position != null)
+            if (entryTeleport > 0) m["born_pos_type"] = E("EnmBornPosType", "ENM_BORN_TELEPORT");
+            else if (entrySavepoint > 0) m["born_pos_type"] = E("EnmBornPosType", "ENM_BORN_SAVE_POINT");
+            else if (position != null)
             {
                 m["born_pos_type"] = E("EnmBornPosType", "ENM_BORN_POSITION"); m["last_logout_location"] = position.Child("position");
                 if (catalog.Has(type, "rotation") && position.ContainsKey("rotation")) m["rotation"] = position.Child("rotation");

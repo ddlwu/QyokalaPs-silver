@@ -1,0 +1,9654 @@
+{
+  "client_sha256": "a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45",
+  "tables": {
+    "p_newbiestagetable": [
+      {
+        "ID": 1,
+        "Reward": [
+          "770004=1600",
+          "770002=100",
+          "1=20000",
+          "72100001=1"
+        ]
+      },
+      {
+        "ID": 2,
+        "Reward": [
+          "770004=1000",
+          "770002=100",
+          "1=20000",
+          "72100002=1"
+        ]
+      },
+      {
+        "ID": 3,
+        "Reward": [
+          "770004=1000",
+          "770002=100",
+          "1=20000",
+          "72200001=1"
+        ]
+      },
+      {
+        "ID": 4,
+        "Reward": [
+          "770004=1000",
+          "770002=100",
+          "1=20000",
+          "72200002=1"
+        ]
+      },
+      {
+        "ID": 5,
+        "Reward": [
+          "770004=1000",
+          "770002=100",
+          "1=20000",
+          "72200004=1"
+        ]
+      },
+      {
+        "ID": 6,
+        "Reward": [
+          "770004=1000",
+          "770002=100",
+          "1=20000",
+          "72200003=1"
+        ]
+      },
+      {
+        "ID": 7,
+        "Reward": [
+          "770004=1000",
+          "770002=100",
+          "1=20000"
+        ]
+      },
+      {
+        "ID": 8,
+        "Reward": [
+          "770004=1000",
+          "770002=100",
+          "1=20000"
+        ]
+      }
+    ],
+    "p_newbietable": [
+      {
+        "ID": 101,
+        "StageID": 1,
+        "Reward": [
+          "770004=800",
+          "11740004=1"
+        ],
+        "SubType": 1,
+        "NeedCount": 1,
+        "Args": [
+          "20"
+        ],
+        "JumpID": 11201
+      },
+      {
+        "ID": 102,
+        "StageID": 1,
+        "Reward": [
+          "770004=800",
+          "41030001=3"
+        ],
+        "SubType": 27,
+        "NeedCount": 1,
+        "Args": [
+          "11112401"
+        ],
+        "JumpID": 10607
+      },
+      {
+        "ID": 103,
+        "StageID": 1,
+        "Reward": [
+          "770004=800",
+          "1=5000"
+        ],
+        "SubType": 29,
+        "NeedCount": 2,
+        "JumpID": 12001
+      },
+      {
+        "ID": 104,
+        "StageID": 1,
+        "Reward": [
+          "770004=800",
+          "12041002=1"
+        ],
+        "SubType": 10,
+        "NeedCount": 1,
+        "Args": [
+          "320000"
+        ],
+        "JumpID": 10111
+      },
+      {
+        "ID": 105,
+        "StageID": 1,
+        "Reward": [
+          "770004=800",
+          "14020001=3"
+        ],
+        "SubType": 10,
+        "NeedCount": 1,
+        "Args": [
+          "201011",
+          "201012",
+          "201013",
+          "201014",
+          "201015",
+          "201016"
+        ],
+        "JumpID": 20101
+      },
+      {
+        "ID": 106,
+        "StageID": 1,
+        "Reward": [
+          "770004=800",
+          "11201002=3"
+        ],
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "11007"
+        ],
+        "JumpID": 10904
+      },
+      {
+        "ID": 107,
+        "StageID": 1,
+        "Reward": [
+          "770004=800",
+          "770002=20"
+        ],
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "31100"
+        ],
+        "JumpID": 10905
+      },
+      {
+        "ID": 201,
+        "StageID": 2,
+        "Reward": [
+          "770004=200",
+          "71401111=1",
+          "71401112=1",
+          "71401113=1",
+          "71401114=1"
+        ],
+        "SubType": 1,
+        "NeedCount": 1,
+        "Args": [
+          "40"
+        ],
+        "JumpID": 11201
+      },
+      {
+        "ID": 202,
+        "StageID": 2,
+        "Reward": [
+          "770004=200",
+          "11401001=4"
+        ],
+        "SubType": 40,
+        "NeedCount": 1,
+        "Args": [
+          "3"
+        ],
+        "JumpID": 11204
+      },
+      {
+        "ID": 203,
+        "StageID": 2,
+        "Reward": [
+          "770004=200",
+          "770002=20"
+        ],
+        "SubType": 129,
+        "NeedCount": 1,
+        "Args": [
+          "10031"
+        ],
+        "JumpID": 27000
+      },
+      {
+        "ID": 204,
+        "StageID": 2,
+        "Reward": [
+          "770004=400",
+          "11201002=3"
+        ],
+        "SubType": 44,
+        "NeedCount": 1,
+        "Args": [
+          "11410311"
+        ],
+        "JumpID": 11905
+      },
+      {
+        "ID": 205,
+        "StageID": 2,
+        "Reward": [
+          "770004=200",
+          "11201003=3"
+        ],
+        "SubType": 37,
+        "NeedCount": 9,
+        "JumpID": 10607
+      },
+      {
+        "ID": 206,
+        "StageID": 2,
+        "Reward": [
+          "770004=400",
+          "770002=20"
+        ],
+        "SubType": 94,
+        "NeedCount": 1,
+        "JumpID": 14001
+      },
+      {
+        "ID": 207,
+        "StageID": 2,
+        "Reward": [
+          "770004=400",
+          "21308001=1"
+        ],
+        "SubType": 65,
+        "NeedCount": 3,
+        "JumpID": 13401
+      },
+      {
+        "ID": 301,
+        "StageID": 3,
+        "Reward": [
+          "1=5000",
+          "71401061=1",
+          "71401062=1",
+          "71401063=1",
+          "71401064=1"
+        ],
+        "SubType": 35,
+        "NeedCount": 1,
+        "Args": [
+          "40"
+        ],
+        "JumpID": 11203
+      },
+      {
+        "ID": 302,
+        "StageID": 3,
+        "Reward": [
+          "770004=200",
+          "11201002=3"
+        ],
+        "SubType": 106,
+        "NeedCount": 2,
+        "JumpID": 14002
+      },
+      {
+        "ID": 303,
+        "StageID": 3,
+        "Reward": [
+          "770004=200",
+          "11402001=4"
+        ],
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "41012"
+        ],
+        "JumpID": 10910
+      },
+      {
+        "ID": 304,
+        "StageID": 3,
+        "Reward": [
+          "1=5000",
+          "11403001=4"
+        ],
+        "SubType": 10,
+        "NeedCount": 1,
+        "Args": [
+          "320006"
+        ],
+        "JumpID": 10111
+      },
+      {
+        "ID": 305,
+        "StageID": 3,
+        "Reward": [
+          "770004=200",
+          "11201003=3"
+        ],
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "11014"
+        ],
+        "JumpID": 10906
+      },
+      {
+        "ID": 306,
+        "StageID": 3,
+        "Reward": [
+          "770004=200",
+          "11201003=3"
+        ],
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "41006"
+        ],
+        "JumpID": 10909
+      },
+      {
+        "ID": 307,
+        "StageID": 3,
+        "Reward": [
+          "1=5000",
+          "11405001=4"
+        ],
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "31101"
+        ],
+        "JumpID": 10907
+      },
+      {
+        "ID": 401,
+        "StageID": 4,
+        "Reward": [
+          "1=5000",
+          "11406001=4"
+        ],
+        "SubType": 1,
+        "NeedCount": 2,
+        "Args": [
+          "40"
+        ],
+        "JumpID": 11201
+      },
+      {
+        "ID": 402,
+        "StageID": 4,
+        "Reward": [
+          "1=5000",
+          "71401051=1",
+          "71401052=1",
+          "71401053=1",
+          "71401054=1"
+        ],
+        "SubType": 35,
+        "NeedCount": 2,
+        "Args": [
+          "40"
+        ],
+        "JumpID": 11203
+      },
+      {
+        "ID": 403,
+        "StageID": 4,
+        "Reward": [
+          "1=5000",
+          "12230001=3"
+        ],
+        "SubType": 158,
+        "NeedCount": 1,
+        "Args": [
+          "0"
+        ],
+        "JumpID": 14003
+      },
+      {
+        "ID": 404,
+        "StageID": 4,
+        "Reward": [
+          "1=5000",
+          "770002=50"
+        ],
+        "SubType": 28,
+        "NeedCount": 1,
+        "Args": [
+          "10103"
+        ],
+        "JumpID": 10106
+      },
+      {
+        "ID": 405,
+        "StageID": 4,
+        "Reward": [
+          "1=5000",
+          "11201003=3"
+        ],
+        "SubType": 10,
+        "NeedCount": 1,
+        "Args": [
+          "320007"
+        ],
+        "JumpID": 10111
+      },
+      {
+        "ID": 406,
+        "StageID": 4,
+        "Reward": [
+          "1=5000",
+          "11201003=3"
+        ],
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "11026"
+        ],
+        "JumpID": 10908
+      },
+      {
+        "ID": 407,
+        "StageID": 4,
+        "Reward": [
+          "1=5000",
+          "12240001=3"
+        ],
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "41008"
+        ],
+        "JumpID": 10911
+      },
+      {
+        "ID": 501,
+        "StageID": 5,
+        "Reward": [
+          "1=5000",
+          "12041002=1"
+        ],
+        "SubType": 81,
+        "NeedCount": 3,
+        "Args": [
+          "1"
+        ],
+        "JumpID": 11205
+      },
+      {
+        "ID": 502,
+        "StageID": 5,
+        "Reward": [
+          "1=5000",
+          "11404001=4"
+        ],
+        "SubType": 40,
+        "NeedCount": 1,
+        "Args": [
+          "6"
+        ],
+        "JumpID": 11204
+      },
+      {
+        "ID": 503,
+        "StageID": 5,
+        "Reward": [
+          "1=5000",
+          "21308001=1"
+        ],
+        "SubType": 23,
+        "NeedCount": 1,
+        "Args": [
+          "2"
+        ],
+        "JumpID": 10102
+      },
+      {
+        "ID": 504,
+        "StageID": 5,
+        "Reward": [
+          "1=5000",
+          "12042003=1"
+        ],
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "21120"
+        ],
+        "JumpID": 10912
+      },
+      {
+        "ID": 505,
+        "StageID": 5,
+        "Reward": [
+          "1=5000",
+          "12240001=3"
+        ],
+        "SubType": 38,
+        "NeedCount": 20,
+        "Args": [
+          "100001001002"
+        ],
+        "JumpID": 12201
+      },
+      {
+        "ID": 506,
+        "StageID": 5,
+        "Reward": [
+          "1=5000",
+          "71401041=1",
+          "71401042=1",
+          "71401043=1",
+          "71401044=1"
+        ],
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "41004"
+        ],
+        "JumpID": 10913
+      },
+      {
+        "ID": 601,
+        "StageID": 6,
+        "Reward": [
+          "1=5000",
+          "12041002=1"
+        ],
+        "SubType": 1,
+        "NeedCount": 3,
+        "Args": [
+          "40"
+        ],
+        "JumpID": 11201
+      },
+      {
+        "ID": 602,
+        "StageID": 6,
+        "Reward": [
+          "1=5000",
+          "12046003=1"
+        ],
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "21001"
+        ],
+        "JumpID": 10914
+      },
+      {
+        "ID": 603,
+        "StageID": 6,
+        "Reward": [
+          "1=5000",
+          "21308001=1"
+        ],
+        "SubType": 64,
+        "NeedCount": 1,
+        "JumpID": 20501
+      },
+      {
+        "ID": 604,
+        "StageID": 6,
+        "Reward": [
+          "1=5000",
+          "770002=20"
+        ],
+        "SubType": 31,
+        "NeedCount": 3,
+        "JumpID": 13303
+      },
+      {
+        "ID": 605,
+        "StageID": 6,
+        "Reward": [
+          "1=5000",
+          "12240001=3"
+        ],
+        "SubType": 38,
+        "NeedCount": 20,
+        "Args": [
+          "100001004001"
+        ],
+        "JumpID": 12201
+      },
+      {
+        "ID": 606,
+        "StageID": 6,
+        "Reward": [
+          "1=5000",
+          "770002=20"
+        ],
+        "SubType": 56,
+        "NeedCount": 12,
+        "Args": [
+          "1000"
+        ],
+        "JumpID": 13301
+      },
+      {
+        "ID": 701,
+        "StageID": 7,
+        "Reward": [
+          "1=5000",
+          "11201003=3"
+        ],
+        "SubType": 28,
+        "NeedCount": 1,
+        "Args": [
+          "10104"
+        ],
+        "JumpID": 10106
+      },
+      {
+        "ID": 702,
+        "StageID": 7,
+        "Reward": [
+          "1=5000",
+          "12042002=1"
+        ],
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "31011"
+        ],
+        "JumpID": 10915
+      },
+      {
+        "ID": 703,
+        "StageID": 7,
+        "Reward": [
+          "1=5000",
+          "21308001=1"
+        ],
+        "SubType": 160,
+        "NeedCount": 5,
+        "JumpID": 11205
+      },
+      {
+        "ID": 704,
+        "StageID": 7,
+        "Reward": [
+          "1=5000",
+          "12041002=1"
+        ],
+        "SubType": 56,
+        "NeedCount": 18,
+        "Args": [
+          "1000"
+        ],
+        "JumpID": 13301
+      },
+      {
+        "ID": 705,
+        "StageID": 7,
+        "Reward": [
+          "1=5000",
+          "21308001=1"
+        ],
+        "SubType": 64,
+        "NeedCount": 2,
+        "JumpID": 20501
+      },
+      {
+        "ID": 706,
+        "StageID": 7,
+        "Reward": [
+          "1=5000",
+          "770002=20"
+        ],
+        "SubType": 29,
+        "NeedCount": 10,
+        "JumpID": 12001
+      },
+      {
+        "ID": 801,
+        "StageID": 8,
+        "Reward": [
+          "1=5000",
+          "12240001=3"
+        ],
+        "SubType": 28,
+        "NeedCount": 1,
+        "Args": [
+          "10105"
+        ],
+        "JumpID": 10106
+      },
+      {
+        "ID": 802,
+        "StageID": 8,
+        "Reward": [
+          "1=5000",
+          "770002=20"
+        ],
+        "SubType": 56,
+        "NeedCount": 21,
+        "Args": [
+          "1000"
+        ],
+        "JumpID": 13301
+      },
+      {
+        "ID": 803,
+        "StageID": 8,
+        "Reward": [
+          "1=5000",
+          "21308001=1"
+        ],
+        "SubType": 38,
+        "NeedCount": 20,
+        "Args": [
+          "100001002006"
+        ],
+        "JumpID": 12201
+      },
+      {
+        "ID": 804,
+        "StageID": 8,
+        "Reward": [
+          "1=5000",
+          "12041002=1"
+        ],
+        "SubType": 52,
+        "NeedCount": 1,
+        "Args": [
+          "3001",
+          "30011121",
+          "30011131",
+          "3001114"
+        ],
+        "JumpID": 10916
+      },
+      {
+        "ID": 805,
+        "StageID": 8,
+        "Reward": [
+          "1=5000",
+          "770002=20"
+        ],
+        "SubType": 9,
+        "NeedCount": 1,
+        "Args": [
+          "100100221"
+        ],
+        "JumpID": 12001
+      },
+      {
+        "ID": 806,
+        "StageID": 8,
+        "Reward": [
+          "1=5000",
+          "11201003=3"
+        ],
+        "SubType": 68,
+        "NeedCount": 2,
+        "Args": [
+          "1001"
+        ],
+        "JumpID": 12801
+      }
+    ],
+    "p_achievementtable": [
+      {
+        "ID": 10101,
+        "GroupID": 101,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "10001"
+        ]
+      },
+      {
+        "ID": 10102,
+        "GroupID": 101,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 2,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "11001"
+        ]
+      },
+      {
+        "ID": 10103,
+        "GroupID": 101,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 2,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "11002"
+        ]
+      },
+      {
+        "ID": 10104,
+        "GroupID": 101,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 2,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "11003"
+        ]
+      },
+      {
+        "ID": 10105,
+        "GroupID": 101,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 2,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "11009"
+        ]
+      },
+      {
+        "ID": 10106,
+        "GroupID": 101,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 2,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "11005"
+        ]
+      },
+      {
+        "ID": 10107,
+        "GroupID": 101,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 2,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "11007"
+        ]
+      },
+      {
+        "ID": 10108,
+        "GroupID": 101,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 2,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "11010"
+        ]
+      },
+      {
+        "ID": 10109,
+        "GroupID": 101,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 2,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "11011"
+        ]
+      },
+      {
+        "ID": 10110,
+        "GroupID": 101,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 2,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "11014"
+        ]
+      },
+      {
+        "ID": 10111,
+        "GroupID": 101,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 2,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "11017"
+        ]
+      },
+      {
+        "ID": 10112,
+        "GroupID": 101,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 2,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "11020"
+        ]
+      },
+      {
+        "ID": 10113,
+        "GroupID": 101,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 2,
+        "SubType": 5,
+        "NeedCount": 1,
+        "Args": [
+          "11028001"
+        ]
+      },
+      {
+        "ID": 10114,
+        "GroupID": 101,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 2,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "11028"
+        ]
+      },
+      {
+        "ID": 10115,
+        "GroupID": 101,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 2,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "11029"
+        ]
+      },
+      {
+        "ID": 10116,
+        "GroupID": 101,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 2,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "11030"
+        ]
+      },
+      {
+        "ID": 10117,
+        "GroupID": 101,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 2,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "11031"
+        ]
+      },
+      {
+        "ID": 10118,
+        "GroupID": 101,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 2,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "11034"
+        ]
+      },
+      {
+        "ID": 10201,
+        "GroupID": 102,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "21001"
+        ]
+      },
+      {
+        "ID": 10202,
+        "GroupID": 102,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "31011"
+        ]
+      },
+      {
+        "ID": 10203,
+        "GroupID": 102,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 2,
+        "SubType": 3,
+        "NeedCount": 999
+      },
+      {
+        "ID": 10204,
+        "GroupID": 102,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "21125"
+        ]
+      },
+      {
+        "ID": 10205,
+        "GroupID": 102,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "21122"
+        ]
+      },
+      {
+        "ID": 10206,
+        "GroupID": 102,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 2,
+        "SubType": 3,
+        "NeedCount": 999
+      },
+      {
+        "ID": 10207,
+        "GroupID": 102,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "21137"
+        ]
+      },
+      {
+        "ID": 10302,
+        "GroupID": 103,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 52,
+        "NeedCount": 1,
+        "Args": [
+          "3001",
+          "30011121",
+          "30011131",
+          "3001114"
+        ]
+      },
+      {
+        "ID": 10303,
+        "GroupID": 103,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 52,
+        "NeedCount": 1,
+        "Args": [
+          "3001",
+          "3001114"
+        ]
+      },
+      {
+        "ID": 10304,
+        "GroupID": 103,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 53,
+        "NeedCount": 1,
+        "Args": [
+          "2"
+        ]
+      },
+      {
+        "ID": 10401,
+        "GroupID": 104,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 44,
+        "NeedCount": 3,
+        "Args": [
+          "31001",
+          "31009",
+          "31015"
+        ]
+      },
+      {
+        "ID": 10402,
+        "GroupID": 104,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 44,
+        "NeedCount": 2,
+        "Args": [
+          "31046",
+          "31063"
+        ]
+      },
+      {
+        "ID": 10403,
+        "GroupID": 104,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 44,
+        "NeedCount": 1,
+        "Args": [
+          "31037"
+        ]
+      },
+      {
+        "ID": 10404,
+        "GroupID": 104,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 44,
+        "NeedCount": 2,
+        "Args": [
+          "31004",
+          "31028"
+        ]
+      },
+      {
+        "ID": 10405,
+        "GroupID": 104,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 44,
+        "NeedCount": 2,
+        "Args": [
+          "31106",
+          "31122"
+        ]
+      },
+      {
+        "ID": 10406,
+        "GroupID": 104,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 44,
+        "NeedCount": 1,
+        "Args": [
+          "31083"
+        ]
+      },
+      {
+        "ID": 10407,
+        "GroupID": 104,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 44,
+        "NeedCount": 3,
+        "Args": [
+          "31033",
+          "31081",
+          "31110"
+        ]
+      },
+      {
+        "ID": 10408,
+        "GroupID": 104,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 44,
+        "NeedCount": 2,
+        "Args": [
+          "31031",
+          "31136"
+        ]
+      },
+      {
+        "ID": 10409,
+        "GroupID": 104,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 2,
+        "SubType": 3,
+        "NeedCount": 999
+      },
+      {
+        "ID": 10410,
+        "GroupID": 104,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 44,
+        "NeedCount": 1,
+        "Args": [
+          "31002"
+        ]
+      },
+      {
+        "ID": 10411,
+        "GroupID": 104,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 44,
+        "NeedCount": 3,
+        "Args": [
+          "31084",
+          "31086",
+          "31112"
+        ]
+      },
+      {
+        "ID": 10412,
+        "GroupID": 104,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 44,
+        "NeedCount": 2,
+        "Args": [
+          "31017",
+          "31109"
+        ]
+      },
+      {
+        "ID": 10413,
+        "GroupID": 104,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 44,
+        "NeedCount": 2,
+        "Args": [
+          "80702",
+          "80703"
+        ]
+      },
+      {
+        "ID": 10414,
+        "GroupID": 104,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 44,
+        "NeedCount": 4,
+        "Args": [
+          "80817",
+          "80818",
+          "81513",
+          "81514"
+        ]
+      },
+      {
+        "ID": 10415,
+        "GroupID": 104,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "80801"
+        ]
+      },
+      {
+        "ID": 10416,
+        "GroupID": 104,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "31117"
+        ]
+      },
+      {
+        "ID": 10417,
+        "GroupID": 104,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "31116"
+        ]
+      },
+      {
+        "ID": 10418,
+        "GroupID": 104,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "30310"
+        ]
+      },
+      {
+        "ID": 20101,
+        "GroupID": 201,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 42,
+        "NeedCount": 20,
+        "Args": [
+          "11112401",
+          "11112402",
+          "11122401",
+          "11122402",
+          "11132401",
+          "11142401",
+          "11142402",
+          "11212401",
+          "11222401",
+          "11222402",
+          "11232401",
+          "11232404",
+          "11242401",
+          "11252401",
+          "11262401",
+          "11262404",
+          "11412401",
+          "11412403",
+          "11422401",
+          "11422402"
+        ]
+      },
+      {
+        "ID": 20102,
+        "GroupID": 201,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 107,
+        "NeedCount": 1,
+        "Args": [
+          "12"
+        ]
+      },
+      {
+        "ID": 20103,
+        "GroupID": 201,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 107,
+        "NeedCount": 2,
+        "Args": [
+          "12"
+        ]
+      },
+      {
+        "ID": 20104,
+        "GroupID": 201,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 68,
+        "NeedCount": 10,
+        "Args": [
+          "1001"
+        ]
+      },
+      {
+        "ID": 20105,
+        "GroupID": 201,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 158,
+        "NeedCount": 1,
+        "Args": [
+          "6,7,8,10"
+        ]
+      },
+      {
+        "ID": 20106,
+        "GroupID": 201,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 158,
+        "NeedCount": 4,
+        "Args": [
+          "6,7,8,10"
+        ]
+      },
+      {
+        "ID": 20107,
+        "GroupID": 201,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 107,
+        "NeedCount": 1,
+        "Args": [
+          "2"
+        ]
+      },
+      {
+        "ID": 20108,
+        "GroupID": 201,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 107,
+        "NeedCount": 34,
+        "Args": [
+          "2"
+        ]
+      },
+      {
+        "ID": 20109,
+        "GroupID": 201,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 107,
+        "NeedCount": 1,
+        "Args": [
+          "3"
+        ]
+      },
+      {
+        "ID": 20110,
+        "GroupID": 201,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 107,
+        "NeedCount": 38,
+        "Args": [
+          "3"
+        ]
+      },
+      {
+        "ID": 20111,
+        "GroupID": 201,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 107,
+        "NeedCount": 1,
+        "Args": [
+          "4"
+        ]
+      },
+      {
+        "ID": 20112,
+        "GroupID": 201,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 107,
+        "NeedCount": 13,
+        "Args": [
+          "4"
+        ]
+      },
+      {
+        "ID": 20113,
+        "GroupID": 201,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 107,
+        "NeedCount": 1,
+        "Args": [
+          "6"
+        ]
+      },
+      {
+        "ID": 20114,
+        "GroupID": 201,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 107,
+        "NeedCount": 7,
+        "Args": [
+          "6"
+        ]
+      },
+      {
+        "ID": 20115,
+        "GroupID": 201,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 107,
+        "NeedCount": 1,
+        "Args": [
+          "5"
+        ]
+      },
+      {
+        "ID": 20116,
+        "GroupID": 201,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 107,
+        "NeedCount": 17,
+        "Args": [
+          "5"
+        ]
+      },
+      {
+        "ID": 20117,
+        "GroupID": 201,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 107,
+        "NeedCount": 1,
+        "Args": [
+          "7"
+        ]
+      },
+      {
+        "ID": 20118,
+        "GroupID": 201,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 107,
+        "NeedCount": 13,
+        "Args": [
+          "7"
+        ]
+      },
+      {
+        "ID": 20119,
+        "GroupID": 201,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 107,
+        "NeedCount": 1,
+        "Args": [
+          "14"
+        ]
+      },
+      {
+        "ID": 20120,
+        "GroupID": 201,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 107,
+        "NeedCount": 27,
+        "Args": [
+          "14"
+        ]
+      },
+      {
+        "ID": 20201,
+        "GroupID": 202,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 108,
+        "NeedCount": 1,
+        "Args": [
+          "5"
+        ]
+      },
+      {
+        "ID": 20202,
+        "GroupID": 202,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 108,
+        "NeedCount": 4,
+        "Args": [
+          "5"
+        ]
+      },
+      {
+        "ID": 20203,
+        "GroupID": 202,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 107,
+        "NeedCount": 1,
+        "Args": [
+          "11"
+        ]
+      },
+      {
+        "ID": 20204,
+        "GroupID": 203,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 43,
+        "NeedCount": 50,
+        "Args": [
+          "200,201,202,203",
+          "100001001001,100001001002,100001001003,100001001004"
+        ]
+      },
+      {
+        "ID": 20205,
+        "GroupID": 202,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 107,
+        "NeedCount": 1,
+        "Args": [
+          "19"
+        ]
+      },
+      {
+        "ID": 20206,
+        "GroupID": 202,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 107,
+        "NeedCount": 3,
+        "Args": [
+          "19"
+        ]
+      },
+      {
+        "ID": 20207,
+        "GroupID": 202,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 107,
+        "NeedCount": 1,
+        "Args": [
+          "8"
+        ]
+      },
+      {
+        "ID": 20208,
+        "GroupID": 202,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 107,
+        "NeedCount": 35,
+        "Args": [
+          "8"
+        ]
+      },
+      {
+        "ID": 20209,
+        "GroupID": 202,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 107,
+        "NeedCount": 1,
+        "Args": [
+          "21"
+        ]
+      },
+      {
+        "ID": 20210,
+        "GroupID": 202,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 107,
+        "NeedCount": 3,
+        "Args": [
+          "21"
+        ]
+      },
+      {
+        "ID": 20211,
+        "GroupID": 202,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 107,
+        "NeedCount": 1,
+        "Args": [
+          "20"
+        ]
+      },
+      {
+        "ID": 20212,
+        "GroupID": 202,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 107,
+        "NeedCount": 6,
+        "Args": [
+          "20"
+        ]
+      },
+      {
+        "ID": 20213,
+        "GroupID": 202,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "25200101"
+        ]
+      },
+      {
+        "ID": 20214,
+        "GroupID": 202,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "25200201"
+        ]
+      },
+      {
+        "ID": 20215,
+        "GroupID": 202,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "25200301"
+        ]
+      },
+      {
+        "ID": 20216,
+        "GroupID": 202,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "25200401"
+        ]
+      },
+      {
+        "ID": 20217,
+        "GroupID": 202,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "25200501"
+        ]
+      },
+      {
+        "ID": 20218,
+        "GroupID": 202,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "25200601"
+        ]
+      },
+      {
+        "ID": 20301,
+        "GroupID": 203,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 42,
+        "NeedCount": 7,
+        "Args": [
+          "11112401",
+          "11112402",
+          "11122401",
+          "11122402",
+          "11132401",
+          "11142401",
+          "11142402"
+        ]
+      },
+      {
+        "ID": 20302,
+        "GroupID": 203,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 2,
+        "SubType": 3,
+        "NeedCount": 999
+      },
+      {
+        "ID": 20303,
+        "GroupID": 203,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 2,
+        "SubType": 3,
+        "NeedCount": 999
+      },
+      {
+        "ID": 20304,
+        "GroupID": 204,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 43,
+        "NeedCount": 50,
+        "Args": [
+          "200,201,202,203",
+          "100001004001,100001004002"
+        ]
+      },
+      {
+        "ID": 20305,
+        "GroupID": 203,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "11120702"
+        ]
+      },
+      {
+        "ID": 20306,
+        "GroupID": 203,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "11130901"
+        ]
+      },
+      {
+        "ID": 20307,
+        "GroupID": 203,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "11140901"
+        ]
+      },
+      {
+        "ID": 20308,
+        "GroupID": 203,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "9018"
+        ]
+      },
+      {
+        "ID": 20401,
+        "GroupID": 204,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 42,
+        "NeedCount": 4,
+        "Args": [
+          "11412401",
+          "11412403",
+          "11422401",
+          "11422402"
+        ]
+      },
+      {
+        "ID": 20402,
+        "GroupID": 205,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 43,
+        "NeedCount": 50,
+        "Args": [
+          "200,201,202,203",
+          "100001002001,100001002002,100001002003,100001002004,100001002005,100001002006"
+        ]
+      },
+      {
+        "ID": 20403,
+        "GroupID": 204,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 2,
+        "SubType": 3,
+        "NeedCount": 999
+      },
+      {
+        "ID": 20404,
+        "GroupID": 204,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "11410901"
+        ]
+      },
+      {
+        "ID": 20405,
+        "GroupID": 204,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "11420901"
+        ]
+      },
+      {
+        "ID": 20501,
+        "GroupID": 205,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 42,
+        "NeedCount": 9,
+        "Args": [
+          "11212401",
+          "11222401",
+          "11222402",
+          "11232401",
+          "11232404",
+          "11242401",
+          "11252401",
+          "11262401",
+          "11262404"
+        ]
+      },
+      {
+        "ID": 20502,
+        "GroupID": 202,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 107,
+        "NeedCount": 5,
+        "Args": [
+          "11"
+        ]
+      },
+      {
+        "ID": 20503,
+        "GroupID": 205,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 2,
+        "SubType": 3,
+        "NeedCount": 999
+      },
+      {
+        "ID": 20504,
+        "GroupID": 205,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "11210901"
+        ]
+      },
+      {
+        "ID": 20505,
+        "GroupID": 205,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "11220901"
+        ]
+      },
+      {
+        "ID": 20506,
+        "GroupID": 205,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "11230901"
+        ]
+      },
+      {
+        "ID": 20507,
+        "GroupID": 205,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "11240901"
+        ]
+      },
+      {
+        "ID": 20508,
+        "GroupID": 205,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "11250901"
+        ]
+      },
+      {
+        "ID": 20509,
+        "GroupID": 205,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 4,
+        "NeedCount": 1,
+        "Args": [
+          "11260901"
+        ]
+      },
+      {
+        "ID": 20601,
+        "GroupID": 206,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 166,
+        "NeedCount": 10,
+        "Args": [
+          "44"
+        ]
+      },
+      {
+        "ID": 20602,
+        "GroupID": 206,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 166,
+        "NeedCount": 10,
+        "Args": [
+          "45"
+        ]
+      },
+      {
+        "ID": 30101,
+        "GroupID": 301,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 87,
+        "NeedCount": 1,
+        "Args": [
+          "8",
+          "0"
+        ]
+      },
+      {
+        "ID": 30102,
+        "GroupID": 301,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 87,
+        "NeedCount": 10,
+        "Args": [
+          "8",
+          "0"
+        ]
+      },
+      {
+        "ID": 30103,
+        "GroupID": 301,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 28,
+        "NeedCount": 1,
+        "Args": [
+          "0"
+        ]
+      },
+      {
+        "ID": 30104,
+        "GroupID": 301,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 28,
+        "NeedCount": 10,
+        "Args": [
+          "0"
+        ]
+      },
+      {
+        "ID": 30105,
+        "GroupID": 301,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 93,
+        "NeedCount": 54,
+        "Args": [
+          "1"
+        ]
+      },
+      {
+        "ID": 30106,
+        "GroupID": 301,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 93,
+        "NeedCount": 27,
+        "Args": [
+          "1"
+        ]
+      },
+      {
+        "ID": 30107,
+        "GroupID": 301,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 28,
+        "NeedCount": 50,
+        "Args": [
+          "0"
+        ]
+      },
+      {
+        "ID": 30201,
+        "GroupID": 302,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 64,
+        "NeedCount": 1
+      },
+      {
+        "ID": 30202,
+        "GroupID": 302,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 64,
+        "NeedCount": 5
+      },
+      {
+        "ID": 30203,
+        "GroupID": 302,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 64,
+        "NeedCount": 15
+      },
+      {
+        "ID": 30204,
+        "GroupID": 302,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 64,
+        "NeedCount": 1,
+        "Args": [
+          "3"
+        ]
+      },
+      {
+        "ID": 30205,
+        "GroupID": 302,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 64,
+        "NeedCount": 5,
+        "Args": [
+          "3"
+        ]
+      },
+      {
+        "ID": 30301,
+        "GroupID": 303,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 67,
+        "NeedCount": 1000000,
+        "Args": [
+          "21000000"
+        ]
+      },
+      {
+        "ID": 30302,
+        "GroupID": 303,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 67,
+        "NeedCount": 5000000,
+        "Args": [
+          "21000000"
+        ]
+      },
+      {
+        "ID": 30303,
+        "GroupID": 303,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 67,
+        "NeedCount": 10000000,
+        "Args": [
+          "21000000"
+        ]
+      },
+      {
+        "ID": 30304,
+        "GroupID": 303,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 67,
+        "NeedCount": 100000000,
+        "Args": [
+          "21000000"
+        ]
+      },
+      {
+        "ID": 30305,
+        "GroupID": 303,
+        "Reward": [
+          "770002=20"
+        ],
+        "Rare": 3,
+        "Visibility": 1,
+        "SubType": 67,
+        "NeedCount": 500000000,
+        "Args": [
+          "21000000"
+        ]
+      },
+      {
+        "ID": 30306,
+        "GroupID": 303,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 137,
+        "NeedCount": 1,
+        "Args": [
+          "0"
+        ]
+      },
+      {
+        "ID": 30307,
+        "GroupID": 303,
+        "Reward": [
+          "770002=20"
+        ],
+        "Rare": 3,
+        "Visibility": 1,
+        "SubType": 137,
+        "NeedCount": 3,
+        "Args": [
+          "0"
+        ]
+      },
+      {
+        "ID": 30308,
+        "GroupID": 303,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 135,
+        "NeedCount": 1
+      },
+      {
+        "ID": 30309,
+        "GroupID": 303,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 2,
+        "SubType": 3,
+        "NeedCount": 999
+      },
+      {
+        "ID": 30310,
+        "GroupID": 303,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 2,
+        "SubType": 3,
+        "NeedCount": 999
+      },
+      {
+        "ID": 30311,
+        "GroupID": 303,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 132,
+        "NeedCount": 1,
+        "Args": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "ID": 30312,
+        "GroupID": 303,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 132,
+        "NeedCount": 50,
+        "Args": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "ID": 30313,
+        "GroupID": 303,
+        "Reward": [
+          "770002=20"
+        ],
+        "Rare": 3,
+        "Visibility": 1,
+        "SubType": 132,
+        "NeedCount": 150,
+        "Args": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "ID": 30401,
+        "GroupID": 304,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 94,
+        "NeedCount": 1,
+        "Args": [
+          "108,203,303,403,503,603"
+        ]
+      },
+      {
+        "ID": 30402,
+        "GroupID": 304,
+        "Reward": [
+          "770002=20"
+        ],
+        "Rare": 3,
+        "Visibility": 1,
+        "SubType": 95,
+        "NeedCount": 8,
+        "Args": [
+          "0",
+          "4"
+        ]
+      },
+      {
+        "ID": 30403,
+        "GroupID": 304,
+        "Reward": [
+          "770002=20"
+        ],
+        "Rare": 3,
+        "Visibility": 1,
+        "SubType": 96,
+        "NeedCount": 1,
+        "Args": [
+          "104,105,106,107,108,201,202,203,301,302,303,401,402,403,501,502,503,601,602,603"
+        ]
+      },
+      {
+        "ID": 30404,
+        "GroupID": 304,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 97,
+        "NeedCount": 250000,
+        "Args": [
+          "0"
+        ]
+      },
+      {
+        "ID": 30405,
+        "GroupID": 304,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 2,
+        "SubType": 98,
+        "NeedCount": 999
+      },
+      {
+        "ID": 30406,
+        "GroupID": 304,
+        "Reward": [
+          "770002=20"
+        ],
+        "Rare": 3,
+        "Visibility": 1,
+        "SubType": 99,
+        "NeedCount": 300,
+        "Args": [
+          "0"
+        ]
+      },
+      {
+        "ID": 30407,
+        "GroupID": 304,
+        "Reward": [
+          "770002=20"
+        ],
+        "Rare": 3,
+        "Visibility": 1,
+        "SubType": 100,
+        "NeedCount": 5,
+        "Args": [
+          "0",
+          "2,3,4,5"
+        ]
+      },
+      {
+        "ID": 40101,
+        "GroupID": 401,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 159,
+        "NeedCount": 1,
+        "Args": [
+          "3"
+        ]
+      },
+      {
+        "ID": 40102,
+        "GroupID": 401,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 146,
+        "NeedCount": 1,
+        "Args": [
+          "0",
+          "6"
+        ]
+      },
+      {
+        "ID": 40103,
+        "GroupID": 401,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 162,
+        "NeedCount": 50
+      },
+      {
+        "ID": 40104,
+        "GroupID": 401,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 146,
+        "NeedCount": 50,
+        "Args": [
+          "0",
+          "7"
+        ]
+      },
+      {
+        "ID": 40105,
+        "GroupID": 401,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 152,
+        "NeedCount": 50
+      },
+      {
+        "ID": 40106,
+        "GroupID": 401,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 151,
+        "NeedCount": 50
+      },
+      {
+        "ID": 40107,
+        "GroupID": 401,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 150,
+        "NeedCount": 50
+      },
+      {
+        "ID": 40108,
+        "GroupID": 401,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 149,
+        "NeedCount": 1,
+        "Args": [
+          "0",
+          "100"
+        ]
+      },
+      {
+        "ID": 40109,
+        "GroupID": 401,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 147,
+        "NeedCount": 10000,
+        "Args": [
+          "0"
+        ]
+      },
+      {
+        "ID": 40110,
+        "GroupID": 401,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 147,
+        "NeedCount": 100000,
+        "Args": [
+          "0"
+        ]
+      },
+      {
+        "ID": 40111,
+        "GroupID": 401,
+        "Reward": [
+          "770002=20"
+        ],
+        "Rare": 3,
+        "Visibility": 1,
+        "SubType": 147,
+        "NeedCount": 10000000,
+        "Args": [
+          "0"
+        ]
+      },
+      {
+        "ID": 40201,
+        "GroupID": 402,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 146,
+        "NeedCount": 100,
+        "Args": [
+          "1001,1002",
+          "8"
+        ]
+      },
+      {
+        "ID": 40202,
+        "GroupID": 402,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 171,
+        "NeedCount": 100,
+        "Args": [
+          "1501",
+          "15013001"
+        ]
+      },
+      {
+        "ID": 40203,
+        "GroupID": 402,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 146,
+        "NeedCount": 100,
+        "Args": [
+          "1504",
+          "8"
+        ]
+      },
+      {
+        "ID": 40204,
+        "GroupID": 402,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 146,
+        "NeedCount": 100,
+        "Args": [
+          "1503",
+          "8"
+        ]
+      },
+      {
+        "ID": 40205,
+        "GroupID": 402,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 146,
+        "NeedCount": 100,
+        "Args": [
+          "1505",
+          "8"
+        ]
+      },
+      {
+        "ID": 40206,
+        "GroupID": 402,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 146,
+        "NeedCount": 100,
+        "Args": [
+          "1502",
+          "8"
+        ]
+      },
+      {
+        "ID": 40207,
+        "GroupID": 402,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 146,
+        "NeedCount": 100,
+        "Args": [
+          "1507",
+          "8"
+        ]
+      },
+      {
+        "ID": 40208,
+        "GroupID": 402,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 146,
+        "NeedCount": 100,
+        "Args": [
+          "1509",
+          "8"
+        ]
+      },
+      {
+        "ID": 40209,
+        "GroupID": 402,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 146,
+        "NeedCount": 100,
+        "Args": [
+          "1006",
+          "8"
+        ]
+      },
+      {
+        "ID": 40210,
+        "GroupID": 402,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 146,
+        "NeedCount": 100,
+        "Args": [
+          "1004",
+          "8"
+        ]
+      },
+      {
+        "ID": 40211,
+        "GroupID": 402,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 146,
+        "NeedCount": 100,
+        "Args": [
+          "1008",
+          "8"
+        ]
+      },
+      {
+        "ID": 40212,
+        "GroupID": 402,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 146,
+        "NeedCount": 100,
+        "Args": [
+          "1007",
+          "8"
+        ]
+      },
+      {
+        "ID": 40213,
+        "GroupID": 402,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 146,
+        "NeedCount": 100,
+        "Args": [
+          "1003",
+          "8"
+        ]
+      },
+      {
+        "ID": 40214,
+        "GroupID": 402,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 146,
+        "NeedCount": 100,
+        "Args": [
+          "1014",
+          "8"
+        ]
+      },
+      {
+        "ID": 40215,
+        "GroupID": 402,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 146,
+        "NeedCount": 100,
+        "Args": [
+          "1005",
+          "8"
+        ]
+      },
+      {
+        "ID": 40216,
+        "GroupID": 402,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 146,
+        "NeedCount": 100,
+        "Args": [
+          "1016",
+          "8"
+        ]
+      },
+      {
+        "ID": 40217,
+        "GroupID": 402,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 146,
+        "NeedCount": 100,
+        "Args": [
+          "1009",
+          "8"
+        ]
+      },
+      {
+        "ID": 40218,
+        "GroupID": 402,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 146,
+        "NeedCount": 100,
+        "Args": [
+          "1011",
+          "8"
+        ]
+      },
+      {
+        "ID": 40219,
+        "GroupID": 402,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 146,
+        "NeedCount": 100,
+        "Args": [
+          "1010",
+          "8"
+        ]
+      },
+      {
+        "ID": 40220,
+        "GroupID": 402,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 146,
+        "NeedCount": 100,
+        "Args": [
+          "1013",
+          "8"
+        ]
+      },
+      {
+        "ID": 40301,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 2,
+        "SubType": 148,
+        "NeedCount": 1,
+        "Args": [
+          "70101"
+        ]
+      },
+      {
+        "ID": 40302,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 2,
+        "SubType": 148,
+        "NeedCount": 1,
+        "Args": [
+          "71001"
+        ]
+      },
+      {
+        "ID": 40303,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 2,
+        "SubType": 148,
+        "NeedCount": 1,
+        "Args": [
+          "72002,72003,7200302"
+        ]
+      },
+      {
+        "ID": 40304,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 2,
+        "SubType": 148,
+        "NeedCount": 1,
+        "Args": [
+          "9001,9002,9003,9004,9005,900101,900201,900301,900401"
+        ]
+      },
+      {
+        "ID": 40305,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 5,
+        "NeedCount": 1,
+        "Args": [
+          "11030007"
+        ]
+      },
+      {
+        "ID": 40306,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 148,
+        "NeedCount": 1,
+        "Args": [
+          "76001,76002"
+        ]
+      },
+      {
+        "ID": 40307,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 2,
+        "SubType": 3,
+        "NeedCount": 999
+      },
+      {
+        "ID": 40308,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 2,
+        "SubType": 3,
+        "NeedCount": 999
+      },
+      {
+        "ID": 40309,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 148,
+        "NeedCount": 1,
+        "Args": [
+          "73001,73002,73003"
+        ]
+      },
+      {
+        "ID": 40310,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 148,
+        "NeedCount": 50,
+        "Args": [
+          "72001"
+        ]
+      },
+      {
+        "ID": 40311,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 148,
+        "NeedCount": 50,
+        "Args": [
+          "79001"
+        ]
+      },
+      {
+        "ID": 40312,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 148,
+        "NeedCount": 50,
+        "Args": [
+          "78002"
+        ]
+      },
+      {
+        "ID": 40313,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 148,
+        "NeedCount": 50,
+        "Args": [
+          "30020"
+        ]
+      },
+      {
+        "ID": 40314,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 148,
+        "NeedCount": 50,
+        "Args": [
+          "78001"
+        ]
+      },
+      {
+        "ID": 40315,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 148,
+        "NeedCount": 50,
+        "Args": [
+          "80201"
+        ]
+      },
+      {
+        "ID": 40316,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 148,
+        "NeedCount": 50,
+        "Args": [
+          "80101"
+        ]
+      },
+      {
+        "ID": 40317,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 148,
+        "NeedCount": 50,
+        "Args": [
+          "75001"
+        ]
+      },
+      {
+        "ID": 40318,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 148,
+        "NeedCount": 50,
+        "Args": [
+          "74001"
+        ]
+      },
+      {
+        "ID": 40319,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 148,
+        "NeedCount": 50,
+        "Args": [
+          "77001"
+        ]
+      },
+      {
+        "ID": 40320,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 148,
+        "NeedCount": 100,
+        "Args": [
+          "31006"
+        ]
+      },
+      {
+        "ID": 40321,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 148,
+        "NeedCount": 100,
+        "Args": [
+          "30010"
+        ]
+      },
+      {
+        "ID": 40322,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 148,
+        "NeedCount": 100,
+        "Args": [
+          "35004,35003"
+        ]
+      },
+      {
+        "ID": 40323,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 148,
+        "NeedCount": 100,
+        "Args": [
+          "35002,35005,35006"
+        ]
+      },
+      {
+        "ID": 40324,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 148,
+        "NeedCount": 100,
+        "Args": [
+          "31010"
+        ]
+      },
+      {
+        "ID": 40325,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 148,
+        "NeedCount": 100,
+        "Args": [
+          "33004"
+        ]
+      },
+      {
+        "ID": 40326,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 148,
+        "NeedCount": 100,
+        "Args": [
+          "32004"
+        ]
+      },
+      {
+        "ID": 40327,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 148,
+        "NeedCount": 100,
+        "Args": [
+          "36001"
+        ]
+      },
+      {
+        "ID": 40328,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 148,
+        "NeedCount": 100,
+        "Args": [
+          "38001,38002"
+        ]
+      },
+      {
+        "ID": 40329,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 148,
+        "NeedCount": 100,
+        "Args": [
+          "41010"
+        ]
+      },
+      {
+        "ID": 40330,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 148,
+        "NeedCount": 100,
+        "Args": [
+          "37001"
+        ]
+      },
+      {
+        "ID": 40331,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 148,
+        "NeedCount": 100,
+        "Args": [
+          "34001,34004"
+        ]
+      },
+      {
+        "ID": 40332,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 148,
+        "NeedCount": 500,
+        "Args": [
+          "31001,31002,31003,31004,31005"
+        ]
+      },
+      {
+        "ID": 40333,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 148,
+        "NeedCount": 500,
+        "Args": [
+          "33003"
+        ]
+      },
+      {
+        "ID": 40334,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 148,
+        "NeedCount": 500,
+        "Args": [
+          "30004"
+        ]
+      },
+      {
+        "ID": 40335,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 148,
+        "NeedCount": 500,
+        "Args": [
+          "30001,30002"
+        ]
+      },
+      {
+        "ID": 40336,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 148,
+        "NeedCount": 500,
+        "Args": [
+          "33002"
+        ]
+      },
+      {
+        "ID": 40337,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 148,
+        "NeedCount": 500,
+        "Args": [
+          "34003,34002"
+        ]
+      },
+      {
+        "ID": 40338,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 148,
+        "NeedCount": 500,
+        "Args": [
+          "42001,42010,42011,42012,42002,4201109"
+        ]
+      },
+      {
+        "ID": 40339,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 148,
+        "NeedCount": 500,
+        "Args": [
+          "39001"
+        ]
+      },
+      {
+        "ID": 40340,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 148,
+        "NeedCount": 500,
+        "Args": [
+          "32001,32002,32003"
+        ]
+      },
+      {
+        "ID": 40341,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 148,
+        "NeedCount": 500,
+        "Args": [
+          "35007,35001"
+        ]
+      },
+      {
+        "ID": 40342,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 148,
+        "NeedCount": 500,
+        "Args": [
+          "36006,36008,36005,36007"
+        ]
+      },
+      {
+        "ID": 40343,
+        "GroupID": 403,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 148,
+        "NeedCount": 500,
+        "Args": [
+          "43001,43002,43003,43004,43005,43006,43007"
+        ]
+      },
+      {
+        "ID": 50101,
+        "GroupID": 501,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 47,
+        "NeedCount": 1,
+        "Args": [
+          "5",
+          "1001,1002"
+        ]
+      },
+      {
+        "ID": 50102,
+        "GroupID": 501,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 47,
+        "NeedCount": 5,
+        "Args": [
+          "5",
+          "1001,1002"
+        ]
+      },
+      {
+        "ID": 50103,
+        "GroupID": 501,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 1,
+        "NeedCount": 1,
+        "Args": [
+          "20"
+        ]
+      },
+      {
+        "ID": 50104,
+        "GroupID": 501,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 1,
+        "NeedCount": 1,
+        "Args": [
+          "40"
+        ]
+      },
+      {
+        "ID": 50105,
+        "GroupID": 501,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 1,
+        "NeedCount": 1,
+        "Args": [
+          "60"
+        ]
+      },
+      {
+        "ID": 50106,
+        "GroupID": 501,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 1,
+        "NeedCount": 1,
+        "Args": [
+          "80"
+        ]
+      },
+      {
+        "ID": 50107,
+        "GroupID": 501,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 48,
+        "NeedCount": 1,
+        "Args": [
+          "0"
+        ]
+      },
+      {
+        "ID": 50108,
+        "GroupID": 501,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 40,
+        "NeedCount": 1,
+        "Args": [
+          "53"
+        ]
+      },
+      {
+        "ID": 50109,
+        "GroupID": 501,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 49,
+        "NeedCount": 2
+      },
+      {
+        "ID": 50110,
+        "GroupID": 501,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 49,
+        "NeedCount": 4
+      },
+      {
+        "ID": 50111,
+        "GroupID": 501,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 49,
+        "NeedCount": 6
+      },
+      {
+        "ID": 50112,
+        "GroupID": 501,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 47,
+        "NeedCount": 18,
+        "Args": [
+          "0",
+          "1001,1002"
+        ]
+      },
+      {
+        "ID": 50113,
+        "GroupID": 501,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 154,
+        "NeedCount": 1,
+        "Args": [
+          "0"
+        ]
+      },
+      {
+        "ID": 50114,
+        "GroupID": 501,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 154,
+        "NeedCount": 6,
+        "Args": [
+          "0"
+        ]
+      },
+      {
+        "ID": 50115,
+        "GroupID": 501,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 129,
+        "NeedCount": 1,
+        "Args": [
+          "10011"
+        ]
+      },
+      {
+        "ID": 50116,
+        "GroupID": 501,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 129,
+        "NeedCount": 1,
+        "Args": [
+          "10021"
+        ]
+      },
+      {
+        "ID": 50117,
+        "GroupID": 501,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 129,
+        "NeedCount": 1,
+        "Args": [
+          "10251"
+        ]
+      },
+      {
+        "ID": 50118,
+        "GroupID": 501,
+        "Reward": [
+          "770002=20"
+        ],
+        "Rare": 3,
+        "Visibility": 1,
+        "SubType": 129,
+        "NeedCount": 1,
+        "Args": [
+          "10391"
+        ]
+      },
+      {
+        "ID": 50119,
+        "GroupID": 501,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 166,
+        "NeedCount": 1,
+        "Args": [
+          "34"
+        ]
+      },
+      {
+        "ID": 50120,
+        "GroupID": 501,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 58,
+        "NeedCount": 8,
+        "Args": [
+          "56,57,58,59,60,61,62,63"
+        ]
+      },
+      {
+        "ID": 50201,
+        "GroupID": 502,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 8,
+        "NeedCount": 1,
+        "Args": [
+          "5"
+        ]
+      },
+      {
+        "ID": 50202,
+        "GroupID": 502,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 8,
+        "NeedCount": 5,
+        "Args": [
+          "5"
+        ]
+      },
+      {
+        "ID": 50203,
+        "GroupID": 502,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 51,
+        "NeedCount": 20
+      },
+      {
+        "ID": 50204,
+        "GroupID": 502,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 51,
+        "NeedCount": 40
+      },
+      {
+        "ID": 50205,
+        "GroupID": 502,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 51,
+        "NeedCount": 60
+      },
+      {
+        "ID": 50206,
+        "GroupID": 502,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 51,
+        "NeedCount": 80
+      },
+      {
+        "ID": 50207,
+        "GroupID": 502,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 50,
+        "NeedCount": 2,
+        "Args": [
+          "1"
+        ]
+      },
+      {
+        "ID": 50208,
+        "GroupID": 502,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 50,
+        "NeedCount": 4,
+        "Args": [
+          "1"
+        ]
+      },
+      {
+        "ID": 50209,
+        "GroupID": 502,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 50,
+        "NeedCount": 6,
+        "Args": [
+          "1"
+        ]
+      },
+      {
+        "ID": 50301,
+        "GroupID": 503,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 54,
+        "NeedCount": 1,
+        "Args": [
+          "1"
+        ]
+      },
+      {
+        "ID": 50302,
+        "GroupID": 503,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 54,
+        "NeedCount": 10,
+        "Args": [
+          "1"
+        ]
+      },
+      {
+        "ID": 50303,
+        "GroupID": 503,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 54,
+        "NeedCount": 30,
+        "Args": [
+          "1"
+        ]
+      },
+      {
+        "ID": 50304,
+        "GroupID": 503,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 80,
+        "NeedCount": 1,
+        "Args": [
+          "1"
+        ]
+      },
+      {
+        "ID": 50305,
+        "GroupID": 503,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 80,
+        "NeedCount": 5,
+        "Args": [
+          "1"
+        ]
+      },
+      {
+        "ID": 50306,
+        "GroupID": 503,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 160,
+        "NeedCount": 1,
+        "Args": [
+          "0"
+        ]
+      },
+      {
+        "ID": 50307,
+        "GroupID": 503,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 160,
+        "NeedCount": 20,
+        "Args": [
+          "0"
+        ]
+      },
+      {
+        "ID": 50308,
+        "GroupID": 503,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 160,
+        "NeedCount": 50,
+        "Args": [
+          "0"
+        ]
+      },
+      {
+        "ID": 50309,
+        "GroupID": 503,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 55,
+        "NeedCount": 1,
+        "Args": [
+          "1"
+        ]
+      },
+      {
+        "ID": 50310,
+        "GroupID": 503,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 81,
+        "NeedCount": 1,
+        "Args": [
+          "70"
+        ]
+      },
+      {
+        "ID": 50311,
+        "GroupID": 503,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 81,
+        "NeedCount": 1,
+        "Args": [
+          "40"
+        ]
+      },
+      {
+        "ID": 50312,
+        "GroupID": 503,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 81,
+        "NeedCount": 1,
+        "Args": [
+          "60"
+        ]
+      },
+      {
+        "ID": 50313,
+        "GroupID": 503,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 81,
+        "NeedCount": 1,
+        "Args": [
+          "20"
+        ]
+      },
+      {
+        "ID": 50401,
+        "GroupID": 504,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 70,
+        "NeedCount": 1,
+        "Args": [
+          "10"
+        ]
+      },
+      {
+        "ID": 50402,
+        "GroupID": 504,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 70,
+        "NeedCount": 5,
+        "Args": [
+          "10"
+        ]
+      },
+      {
+        "ID": 50403,
+        "GroupID": 504,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 105,
+        "NeedCount": 10
+      },
+      {
+        "ID": 50404,
+        "GroupID": 504,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 75,
+        "NeedCount": 100
+      },
+      {
+        "ID": 50405,
+        "GroupID": 504,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 72,
+        "NeedCount": 1,
+        "Args": [
+          "100"
+        ]
+      },
+      {
+        "ID": 50406,
+        "GroupID": 504,
+        "Reward": [
+          "770002=5"
+        ],
+        "Rare": 1,
+        "Visibility": 1,
+        "SubType": 73,
+        "NeedCount": 5
+      },
+      {
+        "ID": 50407,
+        "GroupID": 504,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 74,
+        "NeedCount": 30
+      },
+      {
+        "ID": 50408,
+        "GroupID": 504,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 104,
+        "NeedCount": 100
+      },
+      {
+        "ID": 50409,
+        "GroupID": 504,
+        "Reward": [
+          "770002=10"
+        ],
+        "Rare": 2,
+        "Visibility": 1,
+        "SubType": 153,
+        "NeedCount": 5
+      }
+    ],
+    "p_achievementgrouptable": [
+      {
+        "ID": 101,
+        "CategoryID": 1
+      },
+      {
+        "ID": 102,
+        "CategoryID": 1
+      },
+      {
+        "ID": 103,
+        "CategoryID": 1
+      },
+      {
+        "ID": 104,
+        "CategoryID": 1
+      },
+      {
+        "ID": 201,
+        "CategoryID": 2,
+        "Reward": [
+          "22240002=1"
+        ]
+      },
+      {
+        "ID": 202,
+        "CategoryID": 2,
+        "Reward": [
+          "22240003=1"
+        ]
+      },
+      {
+        "ID": 203,
+        "CategoryID": 2
+      },
+      {
+        "ID": 204,
+        "CategoryID": 2
+      },
+      {
+        "ID": 205,
+        "CategoryID": 2
+      },
+      {
+        "ID": 206,
+        "CategoryID": 2
+      },
+      {
+        "ID": 301,
+        "CategoryID": 3
+      },
+      {
+        "ID": 302,
+        "CategoryID": 3
+      },
+      {
+        "ID": 303,
+        "CategoryID": 3
+      },
+      {
+        "ID": 304,
+        "CategoryID": 3
+      },
+      {
+        "ID": 401,
+        "CategoryID": 4,
+        "Reward": [
+          "22240005=1"
+        ]
+      },
+      {
+        "ID": 402,
+        "CategoryID": 4
+      },
+      {
+        "ID": 403,
+        "CategoryID": 4
+      },
+      {
+        "ID": 501,
+        "CategoryID": 5
+      },
+      {
+        "ID": 502,
+        "CategoryID": 5
+      },
+      {
+        "ID": 503,
+        "CategoryID": 5
+      },
+      {
+        "ID": 504,
+        "CategoryID": 5
+      }
+    ],
+    "p_storetable_item": [
+      {
+        "ID": 30001,
+        "Charge_Type": 4,
+        "Secondary_Tab": 5,
+        "Item_Id": 21100002,
+        "Item_num": 1,
+        "Currency_Type": 2,
+        "Currency_Param": 21100003,
+        "Original_Price": 12,
+        "Limit_Count": 0,
+        "Is_Hide": false
+      },
+      {
+        "ID": 30002,
+        "Charge_Type": 4,
+        "Secondary_Tab": 5,
+        "Item_Id": 21100005,
+        "Item_num": 1,
+        "Currency_Type": 2,
+        "Currency_Param": 21100003,
+        "Original_Price": 12,
+        "Limit_Count": 0,
+        "Is_Hide": false
+      },
+      {
+        "ID": 30003,
+        "Charge_Type": 4,
+        "Secondary_Tab": 5,
+        "Item_Id": 21100001,
+        "Item_num": 1,
+        "Currency_Type": 2,
+        "Currency_Param": 21100003,
+        "Original_Price": 12,
+        "Limit_Count": 0,
+        "Is_Hide": false
+      },
+      {
+        "ID": 30004,
+        "Charge_Type": 4,
+        "Secondary_Tab": 5,
+        "Item_Id": 12051001,
+        "Item_num": 1,
+        "Currency_Type": 2,
+        "Currency_Param": 21100003,
+        "Original_Price": 480,
+        "Limit_Type": 4,
+        "Limit_Count": 1,
+        "Is_Hide": false,
+        "Sold_Out_Display": 2
+      },
+      {
+        "ID": 30005,
+        "Charge_Type": 4,
+        "Secondary_Tab": 5,
+        "Item_Id": 11801505,
+        "Item_num": 1,
+        "Currency_Type": 2,
+        "Currency_Param": 21100003,
+        "Original_Price": 540,
+        "Limit_Type": 4,
+        "Limit_Count": 1,
+        "Requirement_Type": 2,
+        "Requirement_Param": [
+          "1505"
+        ],
+        "Unavailable_Type": 3,
+        "Unavailable_Param": [
+          "11801505",
+          "6"
+        ],
+        "Is_Hide": false,
+        "Sold_Out_Display": 2
+      },
+      {
+        "ID": 30006,
+        "Charge_Type": 4,
+        "Secondary_Tab": 5,
+        "Item_Id": 11801502,
+        "Item_num": 1,
+        "Currency_Type": 2,
+        "Currency_Param": 21100003,
+        "Original_Price": 540,
+        "Limit_Type": 4,
+        "Limit_Count": 1,
+        "Requirement_Type": 2,
+        "Requirement_Param": [
+          "1502"
+        ],
+        "Unavailable_Type": 3,
+        "Unavailable_Param": [
+          "11801502",
+          "6"
+        ],
+        "Is_Hide": false,
+        "Sold_Out_Display": 2
+      },
+      {
+        "ID": 30007,
+        "Charge_Type": 4,
+        "Secondary_Tab": 5,
+        "Item_Id": 11801503,
+        "Item_num": 1,
+        "Currency_Type": 2,
+        "Currency_Param": 21100003,
+        "Original_Price": 540,
+        "Limit_Type": 4,
+        "Limit_Count": 1,
+        "Requirement_Type": 2,
+        "Requirement_Param": [
+          "1503"
+        ],
+        "Unavailable_Type": 3,
+        "Unavailable_Param": [
+          "11801503",
+          "6"
+        ],
+        "Is_Hide": false,
+        "Sold_Out_Display": 2
+      },
+      {
+        "ID": 30008,
+        "Charge_Type": 4,
+        "Secondary_Tab": 5,
+        "Item_Id": 11801507,
+        "Item_num": 1,
+        "Currency_Type": 2,
+        "Currency_Param": 21100003,
+        "Original_Price": 540,
+        "Limit_Type": 4,
+        "Limit_Count": 1,
+        "Requirement_Type": 2,
+        "Requirement_Param": [
+          "1507"
+        ],
+        "Unavailable_Type": 3,
+        "Unavailable_Param": [
+          "11801507",
+          "6"
+        ],
+        "Is_Hide": false,
+        "Sold_Out_Display": 2
+      },
+      {
+        "ID": 30009,
+        "Charge_Type": 4,
+        "Secondary_Tab": 5,
+        "Item_Id": 11801509,
+        "Item_num": 1,
+        "Currency_Type": 2,
+        "Currency_Param": 21100003,
+        "Original_Price": 540,
+        "Limit_Type": 4,
+        "Limit_Count": 1,
+        "Requirement_Type": 2,
+        "Requirement_Param": [
+          "1509"
+        ],
+        "Unavailable_Type": 3,
+        "Unavailable_Param": [
+          "11801509",
+          "6"
+        ],
+        "Is_Hide": false,
+        "Sold_Out_Display": 2
+      },
+      {
+        "ID": 30010,
+        "Charge_Type": 4,
+        "Secondary_Tab": 6,
+        "Item_Id": 21100002,
+        "Item_num": 1,
+        "Currency_Type": 2,
+        "Currency_Param": 21100006,
+        "Original_Price": 60,
+        "Limit_Type": 4,
+        "Limit_Count": 5,
+        "Is_Hide": false,
+        "Fake_Original_Price": 120,
+        "Sold_Out_Display": 2
+      },
+      {
+        "ID": 30011,
+        "Charge_Type": 4,
+        "Secondary_Tab": 6,
+        "Item_Id": 21100005,
+        "Item_num": 1,
+        "Currency_Type": 2,
+        "Currency_Param": 21100006,
+        "Original_Price": 60,
+        "Limit_Type": 4,
+        "Limit_Count": 5,
+        "Is_Hide": false,
+        "Fake_Original_Price": 120,
+        "Sold_Out_Display": 2
+      },
+      {
+        "ID": 30012,
+        "Charge_Type": 4,
+        "Secondary_Tab": 6,
+        "Item_Id": 21100001,
+        "Item_num": 1,
+        "Currency_Type": 2,
+        "Currency_Param": 21100006,
+        "Original_Price": 60,
+        "Limit_Type": 4,
+        "Limit_Count": 5,
+        "Is_Hide": false,
+        "Fake_Original_Price": 120,
+        "Sold_Out_Display": 2
+      },
+      {
+        "ID": 30013,
+        "Charge_Type": 4,
+        "Secondary_Tab": 6,
+        "Item_Id": 11201001,
+        "Item_num": 1,
+        "Currency_Type": 2,
+        "Currency_Param": 21100006,
+        "Original_Price": 12,
+        "Limit_Type": 4,
+        "Limit_Count": 20,
+        "Is_Hide": false,
+        "Sold_Out_Display": 2
+      },
+      {
+        "ID": 30014,
+        "Charge_Type": 4,
+        "Secondary_Tab": 6,
+        "Item_Id": 11201002,
+        "Item_num": 1,
+        "Currency_Type": 2,
+        "Currency_Param": 21100006,
+        "Original_Price": 30,
+        "Limit_Type": 4,
+        "Limit_Count": 20,
+        "Is_Hide": false,
+        "Sold_Out_Display": 2
+      },
+      {
+        "ID": 30015,
+        "Charge_Type": 4,
+        "Secondary_Tab": 6,
+        "Item_Id": 11201003,
+        "Item_num": 1,
+        "Currency_Type": 2,
+        "Currency_Param": 21100006,
+        "Original_Price": 60,
+        "Limit_Type": 4,
+        "Limit_Count": 20,
+        "Is_Hide": false,
+        "Sold_Out_Display": 2
+      },
+      {
+        "ID": 30016,
+        "Charge_Type": 4,
+        "Secondary_Tab": 6,
+        "Item_Id": 11201004,
+        "Item_num": 1,
+        "Currency_Type": 2,
+        "Currency_Param": 21100006,
+        "Original_Price": 120,
+        "Limit_Type": 4,
+        "Limit_Count": 20,
+        "Is_Hide": false,
+        "Sold_Out_Display": 2
+      },
+      {
+        "ID": 30017,
+        "Charge_Type": 4,
+        "Secondary_Tab": 6,
+        "Item_Id": 12220001,
+        "Item_num": 1,
+        "Currency_Type": 2,
+        "Currency_Param": 21100006,
+        "Original_Price": 12,
+        "Limit_Type": 4,
+        "Limit_Count": 20,
+        "Is_Hide": false,
+        "Sold_Out_Display": 2
+      },
+      {
+        "ID": 30018,
+        "Charge_Type": 4,
+        "Secondary_Tab": 6,
+        "Item_Id": 12230001,
+        "Item_num": 1,
+        "Currency_Type": 2,
+        "Currency_Param": 21100006,
+        "Original_Price": 30,
+        "Limit_Type": 4,
+        "Limit_Count": 20,
+        "Is_Hide": false,
+        "Sold_Out_Display": 2
+      },
+      {
+        "ID": 30019,
+        "Charge_Type": 4,
+        "Secondary_Tab": 6,
+        "Item_Id": 12240001,
+        "Item_num": 1,
+        "Currency_Type": 2,
+        "Currency_Param": 21100006,
+        "Original_Price": 60,
+        "Limit_Type": 4,
+        "Limit_Count": 20,
+        "Is_Hide": false,
+        "Sold_Out_Display": 2
+      },
+      {
+        "ID": 30020,
+        "Charge_Type": 4,
+        "Secondary_Tab": 6,
+        "Item_Id": 12250001,
+        "Item_num": 1,
+        "Currency_Type": 2,
+        "Currency_Param": 21100006,
+        "Original_Price": 120,
+        "Limit_Type": 4,
+        "Limit_Count": 20,
+        "Is_Hide": false,
+        "Sold_Out_Display": 2
+      },
+      {
+        "ID": 30021,
+        "Charge_Type": 4,
+        "Secondary_Tab": 6,
+        "Item_Id": 11740001,
+        "Item_num": 1,
+        "Currency_Type": 2,
+        "Currency_Param": 21100006,
+        "Original_Price": 150,
+        "Limit_Type": 4,
+        "Limit_Count": 20,
+        "Is_Hide": false,
+        "Sold_Out_Display": 2
+      },
+      {
+        "ID": 30022,
+        "Charge_Type": 4,
+        "Secondary_Tab": 6,
+        "Item_Id": 11740002,
+        "Item_num": 1,
+        "Currency_Type": 2,
+        "Currency_Param": 21100006,
+        "Original_Price": 150,
+        "Limit_Type": 4,
+        "Limit_Count": 20,
+        "Is_Hide": false,
+        "Sold_Out_Display": 2
+      },
+      {
+        "ID": 30023,
+        "Charge_Type": 4,
+        "Secondary_Tab": 6,
+        "Item_Id": 11740003,
+        "Item_num": 1,
+        "Currency_Type": 2,
+        "Currency_Param": 21100006,
+        "Original_Price": 150,
+        "Limit_Type": 4,
+        "Limit_Count": 20,
+        "Is_Hide": false,
+        "Sold_Out_Display": 2
+      },
+      {
+        "ID": 30024,
+        "Charge_Type": 4,
+        "Secondary_Tab": 6,
+        "Item_Id": 11740004,
+        "Item_num": 1,
+        "Currency_Type": 2,
+        "Currency_Param": 21100006,
+        "Original_Price": 150,
+        "Limit_Type": 4,
+        "Limit_Count": 20,
+        "Is_Hide": false,
+        "Sold_Out_Display": 2
+      },
+      {
+        "ID": 30025,
+        "Charge_Type": 4,
+        "Secondary_Tab": 6,
+        "Item_Id": 11740005,
+        "Item_num": 1,
+        "Currency_Type": 2,
+        "Currency_Param": 21100006,
+        "Original_Price": 150,
+        "Limit_Type": 4,
+        "Limit_Count": 20,
+        "Is_Hide": false,
+        "Sold_Out_Display": 2
+      },
+      {
+        "ID": 30026,
+        "Charge_Type": 4,
+        "Secondary_Tab": 6,
+        "Item_Id": 11740006,
+        "Item_num": 1,
+        "Currency_Type": 2,
+        "Currency_Param": 21100006,
+        "Original_Price": 150,
+        "Limit_Type": 4,
+        "Limit_Count": 20,
+        "Is_Hide": false,
+        "Sold_Out_Display": 2
+      },
+      {
+        "ID": 30027,
+        "Charge_Type": 4,
+        "Secondary_Tab": 6,
+        "Item_Id": 11740007,
+        "Item_num": 1,
+        "Currency_Type": 2,
+        "Currency_Param": 21100006,
+        "Original_Price": 150,
+        "Limit_Type": 4,
+        "Limit_Count": 20,
+        "Is_Hide": false,
+        "Sold_Out_Display": 2
+      },
+      {
+        "ID": 30028,
+        "Charge_Type": 4,
+        "Secondary_Tab": 6,
+        "Item_Id": 1,
+        "Item_num": 2000,
+        "Currency_Type": 2,
+        "Currency_Param": 21100006,
+        "Original_Price": 12,
+        "Limit_Type": 4,
+        "Limit_Count": 100,
+        "Is_Hide": false,
+        "Sold_Out_Display": 2
+      },
+      {
+        "ID": 30029,
+        "Charge_Type": 4,
+        "Secondary_Tab": 6,
+        "Item_Id": 1,
+        "Item_num": 2000,
+        "Currency_Type": 2,
+        "Currency_Param": 21100006,
+        "Original_Price": 30,
+        "Limit_Count": 0,
+        "Is_Hide": false
+      },
+      {
+        "ID": 30030,
+        "Charge_Type": 4,
+        "Secondary_Tab": 8,
+        "Item_Id": 21100002,
+        "Item_num": 1,
+        "Currency_Type": 2,
+        "Currency_Param": 770002,
+        "Original_Price": 160,
+        "Limit_Count": 0,
+        "Is_Hide": false
+      },
+      {
+        "ID": 30031,
+        "Charge_Type": 4,
+        "Secondary_Tab": 8,
+        "Item_Id": 21100005,
+        "Item_num": 1,
+        "Currency_Type": 2,
+        "Currency_Param": 770002,
+        "Original_Price": 160,
+        "Limit_Count": 0,
+        "Is_Hide": false
+      },
+      {
+        "ID": 30032,
+        "Charge_Type": 4,
+        "Secondary_Tab": 8,
+        "Item_Id": 21100001,
+        "Item_num": 1,
+        "Currency_Type": 2,
+        "Currency_Param": 770002,
+        "Original_Price": 160,
+        "Limit_Count": 0,
+        "Is_Hide": false
+      },
+      {
+        "ID": 30033,
+        "Charge_Type": 4,
+        "Secondary_Tab": 5,
+        "Item_Id": 11300000,
+        "Item_num": 1,
+        "Currency_Type": 2,
+        "Currency_Param": 21100003,
+        "Original_Price": 90,
+        "Limit_Type": 4,
+        "Limit_Count": 1,
+        "Is_Hide": false,
+        "Sold_Out_Display": 2
+      }
+    ],
+    "p_storetable_gift": [
+      {
+        "ID": 11001,
+        "Charge_Type": 3,
+        "Secondary_Tab": 2,
+        "Item_Id": 60100001,
+        "Item_num": 1,
+        "Currency_Type": 1,
+        "Currency_Param": 210001,
+        "On_Shelf_Time": "2026-09-26 00:00:00",
+        "Take_Down_Time": "2027-01-04 11:59:59",
+        "max_count_once": 1,
+        "Limit_Type": 5,
+        "Limit_Count": 1,
+        "Is_Hide": false,
+        "Sold_Out_Display": 2
+      },
+      {
+        "ID": 11002,
+        "Charge_Type": 3,
+        "Secondary_Tab": 2,
+        "Item_Id": 60100002,
+        "Item_num": 1,
+        "Currency_Type": 1,
+        "Currency_Param": 210002,
+        "On_Shelf_Time": "2026-09-26 00:00:00",
+        "Take_Down_Time": "2027-01-04 11:59:59",
+        "max_count_once": 1,
+        "Limit_Type": 5,
+        "Limit_Count": 1,
+        "Is_Hide": false,
+        "Sold_Out_Display": 2
+      },
+      {
+        "ID": 11003,
+        "Charge_Type": 3,
+        "Secondary_Tab": 3,
+        "Item_Id": 60100003,
+        "Item_num": 1,
+        "Currency_Type": 2,
+        "Currency_Param": 770001,
+        "Original_Price": 120,
+        "max_count_once": 1,
+        "Limit_Type": 3,
+        "Limit_Count": 1,
+        "Is_Hide": false,
+        "Fake_Original_Price": 140,
+        "Sold_Out_Display": 2
+      },
+      {
+        "ID": 11004,
+        "Charge_Type": 3,
+        "Secondary_Tab": 3,
+        "Item_Id": 60100004,
+        "Item_num": 1,
+        "Currency_Type": 2,
+        "Currency_Param": 770001,
+        "Original_Price": 150,
+        "max_count_once": 1,
+        "Limit_Type": 3,
+        "Limit_Count": 1,
+        "Is_Hide": false,
+        "Fake_Original_Price": 175,
+        "Sold_Out_Display": 2
+      },
+      {
+        "ID": 11005,
+        "Charge_Type": 3,
+        "Secondary_Tab": 3,
+        "Item_Id": 60100005,
+        "Item_num": 1,
+        "Currency_Type": 2,
+        "Currency_Param": 770001,
+        "Original_Price": 600,
+        "On_Shelf_Time": "2026-09-01 00:00:00",
+        "Take_Down_Time": "2027-01-25 05:59:59",
+        "max_count_once": 1,
+        "Limit_Type": 5,
+        "Limit_Count": 1,
+        "Is_Hide": false,
+        "Fake_Original_Price": 760,
+        "Sold_Out_Display": 2
+      },
+      {
+        "ID": 11006,
+        "Charge_Type": 3,
+        "Secondary_Tab": 3,
+        "Item_Id": 60100006,
+        "Item_num": 1,
+        "Currency_Type": 2,
+        "Currency_Param": 770001,
+        "Original_Price": 750,
+        "On_Shelf_Time": "2026-09-01 00:00:00",
+        "Take_Down_Time": "2027-01-25 05:59:59",
+        "max_count_once": 1,
+        "Limit_Type": 5,
+        "Limit_Count": 1,
+        "Is_Hide": false,
+        "Fake_Original_Price": 940,
+        "Sold_Out_Display": 2
+      },
+      {
+        "ID": 11007,
+        "Charge_Type": 3,
+        "Secondary_Tab": 3,
+        "Item_Id": 60100007,
+        "Item_num": 1,
+        "Currency_Type": 2,
+        "Currency_Param": 770001,
+        "Original_Price": 980,
+        "On_Shelf_Time": "2026-09-01 00:00:00",
+        "Take_Down_Time": "2027-01-25 05:59:59",
+        "max_count_once": 1,
+        "Limit_Type": 5,
+        "Limit_Count": 1,
+        "Is_Hide": false,
+        "Fake_Original_Price": 1600,
+        "Sold_Out_Display": 2
+      },
+      {
+        "ID": 11008,
+        "Charge_Type": 3,
+        "Secondary_Tab": 2,
+        "Item_Id": 60100001,
+        "Item_num": 1,
+        "Currency_Type": 1,
+        "Currency_Param": 210003,
+        "On_Shelf_Time": "2027-01-04 12:00:00",
+        "Take_Down_Time": "2027-01-25 05:59:59",
+        "max_count_once": 1,
+        "Limit_Type": 5,
+        "Limit_Count": 1,
+        "Is_Hide": false,
+        "Sold_Out_Display": 2
+      },
+      {
+        "ID": 11009,
+        "Charge_Type": 3,
+        "Secondary_Tab": 2,
+        "Item_Id": 60100002,
+        "Item_num": 1,
+        "Currency_Type": 1,
+        "Currency_Param": 210004,
+        "On_Shelf_Time": "2027-01-04 12:00:00",
+        "Take_Down_Time": "2027-01-25 05:59:59",
+        "max_count_once": 1,
+        "Limit_Type": 5,
+        "Limit_Count": 1,
+        "Is_Hide": false,
+        "Sold_Out_Display": 2
+      }
+    ],
+    "c_newstoretable": [
+      {
+        "ID": 1,
+        "ChargeType": 1,
+        "SubStoreIds": [
+          1,
+          10,
+          11,
+          12
+        ],
+        "SystemFunctionType": "389"
+      },
+      {
+        "ID": 2,
+        "ChargeType": 3,
+        "SystemFunctionType": "385"
+      },
+      {
+        "ID": 3,
+        "ChargeType": 4,
+        "SystemFunctionType": "386"
+      },
+      {
+        "ID": 4,
+        "ChargeType": 2,
+        "SystemFunctionType": "387"
+      },
+      {
+        "ID": 5,
+        "ChargeType": 7,
+        "SystemFunctionType": "388"
+      }
+    ],
+    "p_worldskilltreenodetable": [
+      {
+        "ID": 1,
+        "TreeType": 1
+      },
+      {
+        "ID": 2,
+        "TreeType": 1,
+        "PrerequisiteIDs": [
+          1
+        ],
+        "PrerequisiteLevels": [
+          1
+        ]
+      },
+      {
+        "ID": 3,
+        "TreeType": 1,
+        "PrerequisiteIDs": [
+          1
+        ],
+        "PrerequisiteLevels": [
+          1
+        ]
+      },
+      {
+        "ID": 4,
+        "TreeType": 1,
+        "PrerequisiteIDs": [
+          2
+        ],
+        "PrerequisiteLevels": [
+          1
+        ]
+      },
+      {
+        "ID": 5,
+        "TreeType": 1,
+        "PrerequisiteIDs": [
+          2
+        ],
+        "PrerequisiteLevels": [
+          2
+        ]
+      },
+      {
+        "ID": 6,
+        "TreeType": 1,
+        "PrerequisiteIDs": [
+          3,
+          4
+        ],
+        "PrerequisiteLevels": [
+          1,
+          1
+        ]
+      },
+      {
+        "ID": 1001,
+        "TreeType": 2,
+        "NodeDisplayType": 1
+      },
+      {
+        "ID": 1002,
+        "TreeType": 2,
+        "PrerequisiteIDs": [
+          1001
+        ],
+        "PrerequisiteLevels": [
+          1
+        ],
+        "NodeUnlockCondition": 41501001,
+        "NodeDisplayType": 2
+      },
+      {
+        "ID": 1003,
+        "TreeType": 2,
+        "PrerequisiteIDs": [
+          1002
+        ],
+        "PrerequisiteLevels": [
+          1
+        ],
+        "NodeDisplayType": 2
+      },
+      {
+        "ID": 1004,
+        "TreeType": 2,
+        "PrerequisiteIDs": [
+          1003
+        ],
+        "PrerequisiteLevels": [
+          1
+        ],
+        "NodeDisplayType": 3
+      },
+      {
+        "ID": 1005,
+        "TreeType": 2,
+        "PrerequisiteIDs": [
+          1003
+        ],
+        "PrerequisiteLevels": [
+          1
+        ],
+        "NodeDisplayType": 3
+      },
+      {
+        "ID": 1006,
+        "TreeType": 2,
+        "PrerequisiteIDs": [
+          1004
+        ],
+        "PrerequisiteLevels": [
+          1
+        ],
+        "NodeDisplayType": 3
+      },
+      {
+        "ID": 1007,
+        "TreeType": 2,
+        "PrerequisiteIDs": [
+          1005
+        ],
+        "PrerequisiteLevels": [
+          1
+        ],
+        "NodeDisplayType": 3
+      },
+      {
+        "ID": 1008,
+        "TreeType": 2,
+        "PrerequisiteIDs": [
+          1006,
+          1007
+        ],
+        "PrerequisiteLevels": [
+          1,
+          1
+        ],
+        "NodeUnlockCondition": 41501101,
+        "NodeDisplayType": 2
+      },
+      {
+        "ID": 1009,
+        "TreeType": 2,
+        "PrerequisiteIDs": [
+          1008
+        ],
+        "PrerequisiteLevels": [
+          1
+        ],
+        "NodeDisplayType": 2
+      },
+      {
+        "ID": 1010,
+        "TreeType": 2,
+        "PrerequisiteIDs": [
+          1008
+        ],
+        "PrerequisiteLevels": [
+          1
+        ],
+        "NodeDisplayType": 3
+      },
+      {
+        "ID": 1011,
+        "TreeType": 2,
+        "PrerequisiteIDs": [
+          1009
+        ],
+        "PrerequisiteLevels": [
+          1
+        ],
+        "NodeDisplayType": 3
+      },
+      {
+        "ID": 1012,
+        "TreeType": 2,
+        "PrerequisiteIDs": [
+          1010
+        ],
+        "PrerequisiteLevels": [
+          1
+        ],
+        "NodeDisplayType": 3
+      },
+      {
+        "ID": 1013,
+        "TreeType": 2,
+        "PrerequisiteIDs": [
+          1011
+        ],
+        "PrerequisiteLevels": [
+          1
+        ],
+        "NodeDisplayType": 3
+      },
+      {
+        "ID": 1014,
+        "TreeType": 2,
+        "PrerequisiteIDs": [
+          1012
+        ],
+        "PrerequisiteLevels": [
+          1
+        ],
+        "NodeDisplayType": 3
+      },
+      {
+        "ID": 1015,
+        "TreeType": 2,
+        "PrerequisiteIDs": [
+          1013,
+          1014
+        ],
+        "PrerequisiteLevels": [
+          1,
+          1
+        ],
+        "NodeUnlockCondition": 41501201,
+        "NodeDisplayType": 2
+      },
+      {
+        "ID": 1016,
+        "TreeType": 2,
+        "PrerequisiteIDs": [
+          1015
+        ],
+        "PrerequisiteLevels": [
+          1
+        ],
+        "NodeDisplayType": 3
+      },
+      {
+        "ID": 1017,
+        "TreeType": 2,
+        "PrerequisiteIDs": [
+          1015
+        ],
+        "PrerequisiteLevels": [
+          1
+        ],
+        "NodeDisplayType": 2
+      },
+      {
+        "ID": 1018,
+        "TreeType": 2,
+        "PrerequisiteIDs": [
+          1015
+        ],
+        "PrerequisiteLevels": [
+          1
+        ],
+        "NodeDisplayType": 3
+      },
+      {
+        "ID": 1019,
+        "TreeType": 2,
+        "PrerequisiteIDs": [
+          1016
+        ],
+        "PrerequisiteLevels": [
+          1
+        ],
+        "NodeDisplayType": 3
+      },
+      {
+        "ID": 1020,
+        "TreeType": 2,
+        "PrerequisiteIDs": [
+          1017
+        ],
+        "PrerequisiteLevels": [
+          1
+        ],
+        "NodeDisplayType": 3
+      },
+      {
+        "ID": 1021,
+        "TreeType": 2,
+        "PrerequisiteIDs": [
+          1018
+        ],
+        "PrerequisiteLevels": [
+          1
+        ],
+        "NodeDisplayType": 3
+      },
+      {
+        "ID": 1022,
+        "TreeType": 2,
+        "PrerequisiteIDs": [
+          1019
+        ],
+        "PrerequisiteLevels": [
+          1
+        ],
+        "NodeDisplayType": 3
+      },
+      {
+        "ID": 1023,
+        "TreeType": 2,
+        "PrerequisiteIDs": [
+          1020
+        ],
+        "PrerequisiteLevels": [
+          1
+        ],
+        "NodeDisplayType": 2
+      },
+      {
+        "ID": 1024,
+        "TreeType": 2,
+        "PrerequisiteIDs": [
+          1021
+        ],
+        "PrerequisiteLevels": [
+          1
+        ],
+        "NodeDisplayType": 3
+      },
+      {
+        "ID": 1025,
+        "TreeType": 2,
+        "PrerequisiteIDs": [
+          1022,
+          1023,
+          1024
+        ],
+        "PrerequisiteLevels": [
+          1,
+          1,
+          1
+        ],
+        "NodeUnlockCondition": 41501301,
+        "NodeDisplayType": 2
+      },
+      {
+        "ID": 1026,
+        "TreeType": 2,
+        "PrerequisiteIDs": [
+          1025
+        ],
+        "PrerequisiteLevels": [
+          1
+        ],
+        "NodeDisplayType": 3
+      },
+      {
+        "ID": 1027,
+        "TreeType": 2,
+        "PrerequisiteIDs": [
+          1025
+        ],
+        "PrerequisiteLevels": [
+          1
+        ],
+        "NodeDisplayType": 3
+      },
+      {
+        "ID": 1028,
+        "TreeType": 2,
+        "PrerequisiteIDs": [
+          1026
+        ],
+        "PrerequisiteLevels": [
+          1
+        ],
+        "NodeDisplayType": 3
+      },
+      {
+        "ID": 1029,
+        "TreeType": 2,
+        "PrerequisiteIDs": [
+          1027
+        ],
+        "PrerequisiteLevels": [
+          1
+        ],
+        "NodeDisplayType": 3
+      },
+      {
+        "ID": 1030,
+        "TreeType": 2,
+        "PrerequisiteIDs": [
+          1028
+        ],
+        "PrerequisiteLevels": [
+          1
+        ],
+        "NodeDisplayType": 3
+      },
+      {
+        "ID": 1031,
+        "TreeType": 2,
+        "PrerequisiteIDs": [
+          1029
+        ],
+        "PrerequisiteLevels": [
+          1
+        ],
+        "NodeDisplayType": 3
+      },
+      {
+        "ID": 1032,
+        "TreeType": 2,
+        "PrerequisiteIDs": [
+          1030,
+          1031
+        ],
+        "PrerequisiteLevels": [
+          1,
+          1
+        ],
+        "NodeUnlockCondition": 41501401,
+        "NodeDisplayType": 2
+      },
+      {
+        "ID": 1033,
+        "TreeType": 2,
+        "PrerequisiteIDs": [
+          1032
+        ],
+        "PrerequisiteLevels": [
+          1
+        ],
+        "NodeDisplayType": 3
+      },
+      {
+        "ID": 1034,
+        "TreeType": 2,
+        "PrerequisiteIDs": [
+          1032
+        ],
+        "PrerequisiteLevels": [
+          1
+        ],
+        "NodeDisplayType": 3
+      },
+      {
+        "ID": 1035,
+        "TreeType": 2,
+        "PrerequisiteIDs": [
+          1033
+        ],
+        "PrerequisiteLevels": [
+          1
+        ],
+        "NodeDisplayType": 3
+      },
+      {
+        "ID": 1036,
+        "TreeType": 2,
+        "PrerequisiteIDs": [
+          1034
+        ],
+        "PrerequisiteLevels": [
+          1
+        ],
+        "NodeDisplayType": 3
+      },
+      {
+        "ID": 1037,
+        "TreeType": 2,
+        "PrerequisiteIDs": [
+          1035
+        ],
+        "PrerequisiteLevels": [
+          1
+        ],
+        "NodeDisplayType": 3
+      },
+      {
+        "ID": 1038,
+        "TreeType": 2,
+        "PrerequisiteIDs": [
+          1036
+        ],
+        "PrerequisiteLevels": [
+          1
+        ],
+        "NodeDisplayType": 3
+      },
+      {
+        "ID": 1039,
+        "TreeType": 2,
+        "PrerequisiteIDs": [
+          1037,
+          1038
+        ],
+        "PrerequisiteLevels": [
+          1,
+          1
+        ],
+        "NodeUnlockCondition": 41501501,
+        "NodeDisplayType": 2
+      }
+    ],
+    "p_worldskilltreenodeleveltable": [
+      {
+        "ID": 1,
+        "NodeID": 1,
+        "Level": 1,
+        "CostPoints": 1,
+        "CostItems": [
+          "22100001:1"
+        ],
+        "EffectType": [
+          1
+        ],
+        "EffectParams": [
+          "10"
+        ]
+      },
+      {
+        "ID": 2,
+        "NodeID": 1,
+        "Level": 2,
+        "CostPoints": 2,
+        "CostItems": [
+          "22100001:1"
+        ],
+        "EffectType": [
+          1
+        ],
+        "EffectParams": [
+          "20"
+        ]
+      },
+      {
+        "ID": 3,
+        "NodeID": 1,
+        "Level": 3,
+        "CostPoints": 3,
+        "CostItems": [
+          "22100001:1"
+        ],
+        "EffectType": [
+          1
+        ],
+        "EffectParams": [
+          "30"
+        ]
+      },
+      {
+        "ID": 4,
+        "NodeID": 2,
+        "Level": 1,
+        "CostPoints": 1,
+        "CostItems": [
+          "22100001:1"
+        ],
+        "EffectType": [
+          1
+        ],
+        "EffectParams": [
+          "10"
+        ]
+      },
+      {
+        "ID": 5,
+        "NodeID": 2,
+        "Level": 2,
+        "CostPoints": 2,
+        "CostItems": [
+          "22100001:1"
+        ],
+        "EffectType": [
+          1
+        ],
+        "EffectParams": [
+          "25"
+        ]
+      },
+      {
+        "ID": 6,
+        "NodeID": 3,
+        "Level": 1,
+        "CostPoints": 1,
+        "CostItems": [
+          "22100001:1"
+        ],
+        "EffectType": [
+          1
+        ],
+        "EffectParams": [
+          "10"
+        ]
+      },
+      {
+        "ID": 7,
+        "NodeID": 3,
+        "Level": 2,
+        "CostPoints": 2,
+        "CostItems": [
+          "22100001:1"
+        ],
+        "EffectType": [
+          1
+        ],
+        "EffectParams": [
+          "20"
+        ]
+      },
+      {
+        "ID": 8,
+        "NodeID": 3,
+        "Level": 3,
+        "CostPoints": 3,
+        "CostItems": [
+          "22100001:1"
+        ],
+        "EffectType": [
+          1
+        ],
+        "EffectParams": [
+          "35"
+        ]
+      },
+      {
+        "ID": 9,
+        "NodeID": 4,
+        "Level": 1,
+        "CostPoints": 2,
+        "CostItems": [
+          "22100001:1"
+        ],
+        "EffectType": [
+          1
+        ],
+        "EffectParams": [
+          "15"
+        ]
+      },
+      {
+        "ID": 10,
+        "NodeID": 4,
+        "Level": 2,
+        "CostPoints": 3,
+        "CostItems": [
+          "22100001:1"
+        ],
+        "EffectType": [
+          1
+        ],
+        "EffectParams": [
+          "30"
+        ]
+      },
+      {
+        "ID": 11,
+        "NodeID": 5,
+        "Level": 1,
+        "CostPoints": 2,
+        "CostItems": [
+          "22100001:1"
+        ],
+        "EffectType": [
+          1
+        ],
+        "EffectParams": [
+          "20"
+        ]
+      },
+      {
+        "ID": 12,
+        "NodeID": 5,
+        "Level": 2,
+        "CostPoints": 4,
+        "CostItems": [
+          "22100001:1"
+        ],
+        "EffectType": [
+          1
+        ],
+        "EffectParams": [
+          "45"
+        ]
+      },
+      {
+        "ID": 13,
+        "NodeID": 6,
+        "Level": 1,
+        "CostPoints": 3,
+        "CostItems": [
+          "22100001:1"
+        ],
+        "EffectType": [
+          1
+        ],
+        "EffectParams": [
+          "30"
+        ]
+      },
+      {
+        "ID": 14,
+        "NodeID": 6,
+        "Level": 2,
+        "CostPoints": 5,
+        "CostItems": [
+          "22100001:1"
+        ],
+        "EffectType": [
+          1
+        ],
+        "EffectParams": [
+          "60"
+        ]
+      },
+      {
+        "ID": 10011,
+        "NodeID": 1001,
+        "Level": 1,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:1"
+        ],
+        "EffectType": [
+          19
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10021,
+        "NodeID": 1002,
+        "Level": 1,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:2"
+        ],
+        "EffectType": [
+          21
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10031,
+        "NodeID": 1003,
+        "Level": 1,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:3"
+        ],
+        "CostCoin": [
+          "17:5000"
+        ],
+        "EffectType": [
+          10,
+          11
+        ],
+        "EffectParams": [
+          "1",
+          "1"
+        ]
+      },
+      {
+        "ID": 10041,
+        "NodeID": 1004,
+        "Level": 1,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:1"
+        ],
+        "CostCoin": [
+          "17:1000"
+        ],
+        "EffectType": [
+          12
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10042,
+        "NodeID": 1004,
+        "Level": 2,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:1"
+        ],
+        "CostCoin": [
+          "17:1500"
+        ],
+        "EffectType": [
+          12
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10051,
+        "NodeID": 1005,
+        "Level": 1,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:1"
+        ],
+        "CostCoin": [
+          "17:1000"
+        ],
+        "EffectType": [
+          17
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10052,
+        "NodeID": 1005,
+        "Level": 2,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:1"
+        ],
+        "CostCoin": [
+          "17:1500"
+        ],
+        "EffectType": [
+          17
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10061,
+        "NodeID": 1006,
+        "Level": 1,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:1"
+        ],
+        "CostCoin": [
+          "17:2000"
+        ],
+        "EffectType": [
+          13
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10071,
+        "NodeID": 1007,
+        "Level": 1,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:1"
+        ],
+        "CostCoin": [
+          "17:2000"
+        ],
+        "EffectType": [
+          18
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10081,
+        "NodeID": 1008,
+        "Level": 1,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:3"
+        ],
+        "CostCoin": [
+          "17:5000"
+        ],
+        "EffectType": [
+          15,
+          16
+        ],
+        "EffectParams": [
+          "1",
+          "1"
+        ]
+      },
+      {
+        "ID": 10091,
+        "NodeID": 1009,
+        "Level": 1,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:2"
+        ],
+        "CostCoin": [
+          "17:7500"
+        ],
+        "EffectType": [
+          22
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10101,
+        "NodeID": 1010,
+        "Level": 1,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:2"
+        ],
+        "CostCoin": [
+          "17:7500"
+        ],
+        "EffectType": [
+          27
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10111,
+        "NodeID": 1011,
+        "Level": 1,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:1"
+        ],
+        "CostCoin": [
+          "17:2500"
+        ],
+        "EffectType": [
+          23
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10121,
+        "NodeID": 1012,
+        "Level": 1,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:2"
+        ],
+        "CostCoin": [
+          "17:10000"
+        ],
+        "EffectType": [
+          26
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10131,
+        "NodeID": 1013,
+        "Level": 1,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:1"
+        ],
+        "CostCoin": [
+          "17:3000"
+        ],
+        "EffectType": [
+          24
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10141,
+        "NodeID": 1014,
+        "Level": 1,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:1"
+        ],
+        "CostCoin": [
+          "17:3000"
+        ],
+        "EffectType": [
+          26
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10151,
+        "NodeID": 1015,
+        "Level": 1,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:3"
+        ],
+        "CostCoin": [
+          "17:15000"
+        ],
+        "EffectType": [
+          29
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10161,
+        "NodeID": 1016,
+        "Level": 1,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:1"
+        ],
+        "CostCoin": [
+          "17:3000"
+        ],
+        "EffectType": [
+          12
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10162,
+        "NodeID": 1016,
+        "Level": 2,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:1"
+        ],
+        "CostCoin": [
+          "17:4500"
+        ],
+        "EffectType": [
+          12
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10171,
+        "NodeID": 1017,
+        "Level": 1,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:2"
+        ],
+        "CostCoin": [
+          "17:10000"
+        ],
+        "EffectType": [
+          10,
+          11
+        ],
+        "EffectParams": [
+          "1",
+          "1"
+        ]
+      },
+      {
+        "ID": 10181,
+        "NodeID": 1018,
+        "Level": 1,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:1"
+        ],
+        "CostCoin": [
+          "17:3000"
+        ],
+        "EffectType": [
+          17
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10182,
+        "NodeID": 1018,
+        "Level": 2,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:1"
+        ],
+        "CostCoin": [
+          "17:4500"
+        ],
+        "EffectType": [
+          17
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10191,
+        "NodeID": 1019,
+        "Level": 1,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:1"
+        ],
+        "CostCoin": [
+          "17:4000"
+        ],
+        "EffectType": [
+          14
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10201,
+        "NodeID": 1020,
+        "Level": 1,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:2"
+        ],
+        "CostCoin": [
+          "17:10000"
+        ],
+        "EffectType": [
+          30
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10211,
+        "NodeID": 1021,
+        "Level": 1,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:2"
+        ],
+        "CostCoin": [
+          "17:10000"
+        ],
+        "EffectType": [
+          32
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10221,
+        "NodeID": 1022,
+        "Level": 1,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:1"
+        ],
+        "CostCoin": [
+          "17:4500"
+        ],
+        "EffectType": [
+          12
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10222,
+        "NodeID": 1022,
+        "Level": 2,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:1"
+        ],
+        "CostCoin": [
+          "17:5500"
+        ],
+        "EffectType": [
+          12
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10223,
+        "NodeID": 1022,
+        "Level": 3,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:1"
+        ],
+        "CostCoin": [
+          "17:6500"
+        ],
+        "EffectType": [
+          12
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10231,
+        "NodeID": 1023,
+        "Level": 1,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:2"
+        ],
+        "CostCoin": [
+          "17:15000"
+        ],
+        "EffectType": [
+          31
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10241,
+        "NodeID": 1024,
+        "Level": 1,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:1"
+        ],
+        "CostCoin": [
+          "17:4500"
+        ],
+        "EffectType": [
+          34
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10242,
+        "NodeID": 1024,
+        "Level": 2,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:1"
+        ],
+        "CostCoin": [
+          "17:5500"
+        ],
+        "EffectType": [
+          34
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10251,
+        "NodeID": 1025,
+        "Level": 1,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:3"
+        ],
+        "CostCoin": [
+          "17:20000"
+        ],
+        "EffectType": [
+          36
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10261,
+        "NodeID": 1026,
+        "Level": 1,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:2"
+        ],
+        "CostCoin": [
+          "17:5000"
+        ],
+        "EffectType": [
+          13
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10262,
+        "NodeID": 1026,
+        "Level": 2,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:2"
+        ],
+        "CostCoin": [
+          "17:7500"
+        ],
+        "EffectType": [
+          13
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10271,
+        "NodeID": 1027,
+        "Level": 1,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:2"
+        ],
+        "CostCoin": [
+          "17:5000"
+        ],
+        "EffectType": [
+          23
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10272,
+        "NodeID": 1027,
+        "Level": 2,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:2"
+        ],
+        "CostCoin": [
+          "17:7500"
+        ],
+        "EffectType": [
+          23
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10281,
+        "NodeID": 1028,
+        "Level": 1,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:2"
+        ],
+        "CostCoin": [
+          "17:6000"
+        ],
+        "EffectType": [
+          14
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10282,
+        "NodeID": 1028,
+        "Level": 2,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:2"
+        ],
+        "CostCoin": [
+          "17:8000"
+        ],
+        "EffectType": [
+          14
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10291,
+        "NodeID": 1029,
+        "Level": 1,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:2"
+        ],
+        "CostCoin": [
+          "17:6000"
+        ],
+        "EffectType": [
+          24
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10292,
+        "NodeID": 1029,
+        "Level": 2,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:2"
+        ],
+        "CostCoin": [
+          "17:8000"
+        ],
+        "EffectType": [
+          24
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10301,
+        "NodeID": 1030,
+        "Level": 1,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:2"
+        ],
+        "CostCoin": [
+          "17:6000"
+        ],
+        "EffectType": [
+          12
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10302,
+        "NodeID": 1030,
+        "Level": 2,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:2"
+        ],
+        "CostCoin": [
+          "17:8000"
+        ],
+        "EffectType": [
+          12
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10303,
+        "NodeID": 1030,
+        "Level": 3,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:2"
+        ],
+        "CostCoin": [
+          "17:10000"
+        ],
+        "EffectType": [
+          12
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10311,
+        "NodeID": 1031,
+        "Level": 1,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:2"
+        ],
+        "CostCoin": [
+          "17:6000"
+        ],
+        "EffectType": [
+          25
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10312,
+        "NodeID": 1031,
+        "Level": 2,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:2"
+        ],
+        "CostCoin": [
+          "17:8000"
+        ],
+        "EffectType": [
+          25
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10313,
+        "NodeID": 1031,
+        "Level": 3,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:2"
+        ],
+        "CostCoin": [
+          "17:10000"
+        ],
+        "EffectType": [
+          25
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10321,
+        "NodeID": 1032,
+        "Level": 1,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:5"
+        ],
+        "CostCoin": [
+          "17:75000"
+        ],
+        "EffectType": [
+          15,
+          16
+        ],
+        "EffectParams": [
+          "1",
+          "1"
+        ]
+      },
+      {
+        "ID": 10331,
+        "NodeID": 1033,
+        "Level": 1,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:2"
+        ],
+        "CostCoin": [
+          "17:7500"
+        ],
+        "EffectType": [
+          37
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10332,
+        "NodeID": 1033,
+        "Level": 2,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:2"
+        ],
+        "CostCoin": [
+          "17:10000"
+        ],
+        "EffectType": [
+          37
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10333,
+        "NodeID": 1033,
+        "Level": 3,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:2"
+        ],
+        "CostCoin": [
+          "17:12500"
+        ],
+        "EffectType": [
+          37
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10341,
+        "NodeID": 1034,
+        "Level": 1,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:2"
+        ],
+        "CostCoin": [
+          "17:7500"
+        ],
+        "EffectType": [
+          17
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10342,
+        "NodeID": 1034,
+        "Level": 2,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:2"
+        ],
+        "CostCoin": [
+          "17:10000"
+        ],
+        "EffectType": [
+          17
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10343,
+        "NodeID": 1034,
+        "Level": 3,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:2"
+        ],
+        "CostCoin": [
+          "17:12500"
+        ],
+        "EffectType": [
+          17
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10351,
+        "NodeID": 1035,
+        "Level": 1,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:2"
+        ],
+        "CostCoin": [
+          "17:9000"
+        ],
+        "EffectType": [
+          26
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10352,
+        "NodeID": 1035,
+        "Level": 2,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:2"
+        ],
+        "CostCoin": [
+          "17:12000"
+        ],
+        "EffectType": [
+          26
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10361,
+        "NodeID": 1036,
+        "Level": 1,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:2"
+        ],
+        "CostCoin": [
+          "17:9000"
+        ],
+        "EffectType": [
+          18
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10362,
+        "NodeID": 1036,
+        "Level": 2,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:2"
+        ],
+        "CostCoin": [
+          "17:12000"
+        ],
+        "EffectType": [
+          18
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10371,
+        "NodeID": 1037,
+        "Level": 1,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:2"
+        ],
+        "CostCoin": [
+          "17:10000"
+        ],
+        "EffectType": [
+          30
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10372,
+        "NodeID": 1037,
+        "Level": 2,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:2"
+        ],
+        "CostCoin": [
+          "17:12500"
+        ],
+        "EffectType": [
+          30
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10373,
+        "NodeID": 1037,
+        "Level": 3,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:2"
+        ],
+        "CostCoin": [
+          "17:15000"
+        ],
+        "EffectType": [
+          30
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10381,
+        "NodeID": 1038,
+        "Level": 1,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:2"
+        ],
+        "CostCoin": [
+          "17:10000"
+        ],
+        "EffectType": [
+          17
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10382,
+        "NodeID": 1038,
+        "Level": 2,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:2"
+        ],
+        "CostCoin": [
+          "17:12500"
+        ],
+        "EffectType": [
+          17
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10383,
+        "NodeID": 1038,
+        "Level": 3,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:2"
+        ],
+        "CostCoin": [
+          "17:15000"
+        ],
+        "EffectType": [
+          17
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      },
+      {
+        "ID": 10391,
+        "NodeID": 1039,
+        "Level": 1,
+        "CostPoints": 0,
+        "CostItems": [
+          "22100001:5"
+        ],
+        "CostCoin": [
+          "17:120000"
+        ],
+        "EffectType": [
+          39
+        ],
+        "EffectParams": [
+          "1"
+        ]
+      }
+    ],
+    "c_mainmenulefttable": [
+      {
+        "ID": 1,
+        "Priority": 1,
+        "JumpID": 11701
+      },
+      {
+        "ID": 2,
+        "Priority": 2,
+        "JumpID": 10107
+      },
+      {
+        "ID": 3,
+        "Priority": 3,
+        "JumpID": 11201
+      },
+      {
+        "ID": 4,
+        "Priority": 4,
+        "JumpID": 11501
+      },
+      {
+        "ID": 5,
+        "Priority": 5,
+        "JumpID": 13401
+      },
+      {
+        "ID": 6,
+        "Priority": 6,
+        "JumpID": 11101
+      },
+      {
+        "ID": 7,
+        "Priority": 7,
+        "JumpID": 10801
+      },
+      {
+        "ID": 8,
+        "Priority": 8,
+        "JumpID": 10109
+      },
+      {
+        "ID": 9,
+        "Priority": 9,
+        "JumpID": 13303
+      },
+      {
+        "ID": 10,
+        "Priority": 10,
+        "JumpID": 20501
+      },
+      {
+        "ID": 11,
+        "Priority": 11,
+        "JumpID": 25001
+      },
+      {
+        "ID": 12,
+        "Priority": 12,
+        "JumpID": 12201
+      },
+      {
+        "ID": 13,
+        "Priority": 13,
+        "JumpID": 27001
+      },
+      {
+        "ID": 14,
+        "Priority": 14,
+        "JumpID": 13501
+      }
+    ],
+    "c_mainmenurighttable": [
+      {
+        "ID": 1,
+        "Priority": 1,
+        "JumpID": 26001
+      },
+      {
+        "ID": 2,
+        "Priority": 2,
+        "JumpID": 11001
+      },
+      {
+        "ID": 3,
+        "Priority": 3,
+        "JumpID": 24001
+      },
+      {
+        "ID": 4,
+        "Priority": 4,
+        "JumpID": 10607
+      },
+      {
+        "ID": 5,
+        "Priority": 5,
+        "JumpID": 13302
+      },
+      {
+        "ID": 6,
+        "Priority": 6,
+        "JumpID": 27000
+      },
+      {
+        "ID": 7,
+        "Priority": 7,
+        "JumpID": 12001
+      },
+      {
+        "ID": 8,
+        "Priority": 8,
+        "JumpID": 12106
+      },
+      {
+        "ID": 9,
+        "Priority": 9,
+        "JumpID": 12601
+      },
+      {
+        "ID": 10,
+        "Priority": 10,
+        "JumpID": 20901
+      },
+      {
+        "ID": 11,
+        "Priority": 11,
+        "JumpID": 11903
+      },
+      {
+        "ID": 12,
+        "Priority": 12,
+        "JumpID": 13101
+      },
+      {
+        "ID": 13,
+        "Priority": 13,
+        "JumpID": 13001
+      },
+      {
+        "ID": 14,
+        "Priority": 14,
+        "JumpID": 28001
+      }
+    ],
+    "c_mainmenutoptable": [
+      {
+        "ID": 1,
+        "Priority": 5,
+        "JumpID": 11601
+      },
+      {
+        "ID": 2,
+        "Priority": 4,
+        "JumpID": 11401
+      },
+      {
+        "ID": 3,
+        "Priority": 3,
+        "JumpID": 12301
+      },
+      {
+        "ID": 4,
+        "Priority": 2,
+        "JumpID": 12901,
+        "FucKey": "CloseMainMenu"
+      }
+    ],
+    "c_systemjumptable": [
+      {
+        "ID": 10102,
+        "JumpTypeID": 1,
+        "IntArgs": [
+          109,
+          7
+        ]
+      },
+      {
+        "ID": 10103,
+        "JumpTypeID": 1
+      },
+      {
+        "ID": 10104,
+        "JumpTypeID": 1,
+        "IntArgs": [
+          110
+        ]
+      },
+      {
+        "ID": 10105,
+        "JumpTypeID": 1,
+        "IntArgs": [
+          109,
+          3
+        ]
+      },
+      {
+        "ID": 10106,
+        "JumpTypeID": 1,
+        "IntArgs": [
+          132
+        ]
+      },
+      {
+        "ID": 10107,
+        "JumpTypeID": 1,
+        "StrArgs": [
+          "MainMenu"
+        ]
+      },
+      {
+        "ID": 10108,
+        "JumpTypeID": 1,
+        "IntArgs": [
+          109,
+          5
+        ]
+      },
+      {
+        "ID": 10109,
+        "JumpTypeID": 69,
+        "IntArgs": [
+          166
+        ]
+      },
+      {
+        "ID": 10110,
+        "JumpTypeID": 1,
+        "IntArgs": [
+          243,
+          243
+        ]
+      },
+      {
+        "ID": 10111,
+        "JumpTypeID": 1,
+        "IntArgs": [
+          243,
+          358
+        ]
+      },
+      {
+        "ID": 10112,
+        "JumpTypeID": 1,
+        "IntArgs": [
+          182
+        ]
+      },
+      {
+        "ID": 10113,
+        "JumpTypeID": 1,
+        "IntArgs": [
+          109,
+          4
+        ]
+      },
+      {
+        "ID": 10301,
+        "JumpTypeID": 3,
+        "IntArgs": [
+          1
+        ]
+      },
+      {
+        "ID": 10401,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          8,
+          11133911
+        ]
+      },
+      {
+        "ID": 10402,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          8,
+          11223911
+        ]
+      },
+      {
+        "ID": 10403,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          8,
+          11263911
+        ]
+      },
+      {
+        "ID": 10404,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          8,
+          11253911
+        ]
+      },
+      {
+        "ID": 10405,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          8,
+          11233911
+        ]
+      },
+      {
+        "ID": 10406,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          8,
+          11413911
+        ]
+      },
+      {
+        "ID": 10407,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          8,
+          11263912
+        ]
+      },
+      {
+        "ID": 10408,
+        "JumpTypeID": 4,
+        "IntArgs": [
+          20201
+        ]
+      },
+      {
+        "ID": 10409,
+        "JumpTypeID": 4,
+        "IntArgs": [
+          20202
+        ]
+      },
+      {
+        "ID": 10410,
+        "JumpTypeID": 61,
+        "IntArgs": [
+          310001
+        ]
+      },
+      {
+        "ID": 10411,
+        "JumpTypeID": 61,
+        "IntArgs": [
+          310002
+        ]
+      },
+      {
+        "ID": 10412,
+        "JumpTypeID": 61,
+        "IntArgs": [
+          310003
+        ]
+      },
+      {
+        "ID": 10413,
+        "JumpTypeID": 61,
+        "IntArgs": [
+          310004
+        ]
+      },
+      {
+        "ID": 10414,
+        "JumpTypeID": 61,
+        "IntArgs": [
+          310005
+        ]
+      },
+      {
+        "ID": 10415,
+        "JumpTypeID": 61,
+        "IntArgs": [
+          310006
+        ]
+      },
+      {
+        "ID": 10416,
+        "JumpTypeID": 61,
+        "IntArgs": [
+          310007
+        ]
+      },
+      {
+        "ID": 10417,
+        "JumpTypeID": 61,
+        "IntArgs": [
+          310008
+        ]
+      },
+      {
+        "ID": 10501,
+        "JumpTypeID": 5,
+        "IntArgs": [
+          2
+        ]
+      },
+      {
+        "ID": 10601,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          6,
+          17010017
+        ]
+      },
+      {
+        "ID": 10602,
+        "JumpTypeID": 6
+      },
+      {
+        "ID": 10603,
+        "JumpTypeID": 6
+      },
+      {
+        "ID": 10604,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          6,
+          14010029
+        ]
+      },
+      {
+        "ID": 10605,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          6,
+          17010011
+        ]
+      },
+      {
+        "ID": 10606,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          9,
+          6001
+        ]
+      },
+      {
+        "ID": 10607,
+        "JumpTypeID": 6
+      },
+      {
+        "ID": 10608,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          6,
+          17010015
+        ]
+      },
+      {
+        "ID": 10609,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          6,
+          17010014
+        ]
+      },
+      {
+        "ID": 10610,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          6,
+          17010013
+        ]
+      },
+      {
+        "ID": 10611,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          6,
+          17010016
+        ]
+      },
+      {
+        "ID": 10612,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          24,
+          8001
+        ]
+      },
+      {
+        "ID": 10613,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          29,
+          8002
+        ]
+      },
+      {
+        "ID": 10614,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          6,
+          21020029
+        ]
+      },
+      {
+        "ID": 10615,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          6,
+          16010012
+        ]
+      },
+      {
+        "ID": 10616,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          6,
+          32011001
+        ]
+      },
+      {
+        "ID": 10617,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          6,
+          13010039
+        ]
+      },
+      {
+        "ID": 10618,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          6,
+          16010013
+        ]
+      },
+      {
+        "ID": 10619,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          6,
+          14010010
+        ]
+      },
+      {
+        "ID": 10620,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          6,
+          21020027
+        ]
+      },
+      {
+        "ID": 10621,
+        "JumpTypeID": 23,
+        "IntArgs": [
+          401
+        ]
+      },
+      {
+        "ID": 10622,
+        "JumpTypeID": 23,
+        "IntArgs": [
+          402
+        ]
+      },
+      {
+        "ID": 10623,
+        "JumpTypeID": 23,
+        "IntArgs": [
+          403
+        ]
+      },
+      {
+        "ID": 10624,
+        "JumpTypeID": 23,
+        "IntArgs": [
+          405
+        ]
+      },
+      {
+        "ID": 10625,
+        "JumpTypeID": 23,
+        "IntArgs": [
+          406
+        ]
+      },
+      {
+        "ID": 10626,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          6,
+          23011012
+        ]
+      },
+      {
+        "ID": 10627,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          6,
+          10210600
+        ]
+      },
+      {
+        "ID": 10628,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          6,
+          17010021
+        ]
+      },
+      {
+        "ID": 10629,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          6,
+          26010002
+        ]
+      },
+      {
+        "ID": 10630,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          6,
+          15010015
+        ]
+      },
+      {
+        "ID": 10631,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          6,
+          33010002
+        ]
+      },
+      {
+        "ID": 10632,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          6,
+          651305036
+        ]
+      },
+      {
+        "ID": 10633,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          6,
+          651305034
+        ]
+      },
+      {
+        "ID": 10634,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          6,
+          651305032
+        ]
+      },
+      {
+        "ID": 10635,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          6,
+          681305036
+        ]
+      },
+      {
+        "ID": 10636,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          6,
+          681305037
+        ]
+      },
+      {
+        "ID": 10637,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          6,
+          661305027
+        ]
+      },
+      {
+        "ID": 10638,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          6,
+          651305033
+        ]
+      },
+      {
+        "ID": 10639,
+        "JumpTypeID": 23,
+        "IntArgs": [
+          404
+        ]
+      },
+      {
+        "ID": 10701,
+        "JumpTypeID": 7
+      },
+      {
+        "ID": 10801,
+        "JumpTypeID": 8
+      },
+      {
+        "ID": 10901,
+        "JumpTypeID": 9
+      },
+      {
+        "ID": 10902,
+        "JumpTypeID": 20,
+        "IntArgs": [
+          1
+        ]
+      },
+      {
+        "ID": 10903,
+        "JumpTypeID": 60,
+        "IntArgs": [
+          1
+        ]
+      },
+      {
+        "ID": 10904,
+        "JumpTypeID": 8,
+        "IntArgs": [
+          11007
+        ],
+        "StrArgs": [
+          "1011400013"
+        ]
+      },
+      {
+        "ID": 10905,
+        "JumpTypeID": 8,
+        "IntArgs": [
+          31100
+        ],
+        "StrArgs": [
+          "1011400012"
+        ]
+      },
+      {
+        "ID": 10906,
+        "JumpTypeID": 8,
+        "IntArgs": [
+          11014
+        ],
+        "StrArgs": [
+          "1011400013"
+        ]
+      },
+      {
+        "ID": 10907,
+        "JumpTypeID": 8,
+        "IntArgs": [
+          31101
+        ],
+        "StrArgs": [
+          "1011400012"
+        ]
+      },
+      {
+        "ID": 10908,
+        "JumpTypeID": 8,
+        "IntArgs": [
+          11024
+        ],
+        "StrArgs": [
+          "1011400013"
+        ]
+      },
+      {
+        "ID": 10909,
+        "JumpTypeID": 8,
+        "IntArgs": [
+          41002
+        ],
+        "StrArgs": [
+          "1011400012"
+        ]
+      },
+      {
+        "ID": 10910,
+        "JumpTypeID": 8,
+        "IntArgs": [
+          41005
+        ]
+      },
+      {
+        "ID": 10911,
+        "JumpTypeID": 8,
+        "IntArgs": [
+          41003
+        ]
+      },
+      {
+        "ID": 10912,
+        "JumpTypeID": 8,
+        "IntArgs": [
+          21120,
+          21122
+        ]
+      },
+      {
+        "ID": 10913,
+        "JumpTypeID": 8,
+        "IntArgs": [
+          41004
+        ]
+      },
+      {
+        "ID": 10914,
+        "JumpTypeID": 8,
+        "IntArgs": [
+          21001
+        ]
+      },
+      {
+        "ID": 10915,
+        "JumpTypeID": 8,
+        "IntArgs": [
+          31011
+        ]
+      },
+      {
+        "ID": 10916,
+        "JumpTypeID": 8,
+        "IntArgs": [
+          70100,
+          70127,
+          70112,
+          70128,
+          70113,
+          70101,
+          70102,
+          70103,
+          70104,
+          70105,
+          70109,
+          70110,
+          70111,
+          70106,
+          70117,
+          70122,
+          70107,
+          70118,
+          70125,
+          70123,
+          70108,
+          70114,
+          70121,
+          70126,
+          70124,
+          70115,
+          70116
+        ]
+      },
+      {
+        "ID": 10917,
+        "JumpTypeID": 8,
+        "IntArgs": [
+          21006
+        ]
+      },
+      {
+        "ID": 10918,
+        "JumpTypeID": 8,
+        "IntArgs": [
+          21125,
+          22125
+        ]
+      },
+      {
+        "ID": 10919,
+        "JumpTypeID": 8,
+        "IntArgs": [
+          20100
+        ]
+      },
+      {
+        "ID": 10920,
+        "JumpTypeID": 8,
+        "IntArgs": [
+          21135,
+          21136,
+          21137
+        ]
+      },
+      {
+        "ID": 10921,
+        "JumpTypeID": 8,
+        "IntArgs": [
+          1
+        ],
+        "StrArgs": [
+          "1011400014"
+        ]
+      },
+      {
+        "ID": 10922,
+        "JumpTypeID": 8,
+        "IntArgs": [
+          10001,
+          11001,
+          11002,
+          91001,
+          91003,
+          11003,
+          11009,
+          11004,
+          11005,
+          91004,
+          111006,
+          11007,
+          11008,
+          11010,
+          11011,
+          11012,
+          11014,
+          11015,
+          11017,
+          11018,
+          11020,
+          11023,
+          11024,
+          11025,
+          11026,
+          11027,
+          11036,
+          11035,
+          11028,
+          11037,
+          11029,
+          11038,
+          11030,
+          11031,
+          11034,
+          11033
+        ]
+      },
+      {
+        "ID": 11001,
+        "JumpTypeID": 10
+      },
+      {
+        "ID": 11002,
+        "JumpTypeID": 10,
+        "IntArgs": [
+          1001
+        ]
+      },
+      {
+        "ID": 11101,
+        "JumpTypeID": 11
+      },
+      {
+        "ID": 11102,
+        "JumpTypeID": 11,
+        "IntArgs": [
+          3
+        ]
+      },
+      {
+        "ID": 11103,
+        "JumpTypeID": 11,
+        "IntArgs": [
+          7
+        ]
+      },
+      {
+        "ID": 11104,
+        "JumpTypeID": 11,
+        "IntArgs": [
+          8
+        ]
+      },
+      {
+        "ID": 11105,
+        "JumpTypeID": 11,
+        "IntArgs": [
+          4
+        ]
+      },
+      {
+        "ID": 11106,
+        "JumpTypeID": 10,
+        "IntArgs": [
+          2001
+        ]
+      },
+      {
+        "ID": 11107,
+        "JumpTypeID": 10,
+        "IntArgs": [
+          2002
+        ]
+      },
+      {
+        "ID": 11201,
+        "JumpTypeID": 12
+      },
+      {
+        "ID": 11202,
+        "JumpTypeID": 46
+      },
+      {
+        "ID": 11203,
+        "JumpTypeID": 12,
+        "IntArgs": [
+          3
+        ]
+      },
+      {
+        "ID": 11204,
+        "JumpTypeID": 12,
+        "IntArgs": [
+          2
+        ]
+      },
+      {
+        "ID": 11205,
+        "JumpTypeID": 12,
+        "IntArgs": [
+          4
+        ]
+      },
+      {
+        "ID": 11301,
+        "JumpTypeID": 13
+      },
+      {
+        "ID": 11401,
+        "JumpTypeID": 14
+      },
+      {
+        "ID": 11501,
+        "JumpTypeID": 15
+      },
+      {
+        "ID": 11601,
+        "JumpTypeID": 16,
+        "IntArgs": [
+          1
+        ]
+      },
+      {
+        "ID": 11602,
+        "JumpTypeID": 16,
+        "IntArgs": [
+          2
+        ]
+      },
+      {
+        "ID": 11603,
+        "JumpTypeID": 16,
+        "IntArgs": [
+          3
+        ]
+      },
+      {
+        "ID": 11604,
+        "JumpTypeID": 16,
+        "IntArgs": [
+          1,
+          9
+        ]
+      },
+      {
+        "ID": 11701,
+        "JumpTypeID": 17
+      },
+      {
+        "ID": 11702,
+        "JumpTypeID": 17,
+        "IntArgs": [
+          1008
+        ]
+      },
+      {
+        "ID": 11703,
+        "JumpTypeID": 17,
+        "IntArgs": [
+          1012
+        ]
+      },
+      {
+        "ID": 11704,
+        "JumpTypeID": 17,
+        "IntArgs": [
+          1020
+        ]
+      },
+      {
+        "ID": 11705,
+        "JumpTypeID": 17,
+        "IntArgs": [
+          1001
+        ]
+      },
+      {
+        "ID": 11801,
+        "JumpTypeID": 18
+      },
+      {
+        "ID": 11901,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          20,
+          11420201
+        ]
+      },
+      {
+        "ID": 11902,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          20,
+          11120201
+        ]
+      },
+      {
+        "ID": 11903,
+        "JumpTypeID": 21
+      },
+      {
+        "ID": 11904,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          20,
+          11260201
+        ]
+      },
+      {
+        "ID": 11905,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          45,
+          150110503
+        ]
+      },
+      {
+        "ID": 12001,
+        "JumpTypeID": 22
+      },
+      {
+        "ID": 12101,
+        "JumpTypeID": 23,
+        "IntArgs": [
+          199
+        ]
+      },
+      {
+        "ID": 12102,
+        "JumpTypeID": 23,
+        "IntArgs": [
+          198
+        ]
+      },
+      {
+        "ID": 12103,
+        "JumpTypeID": 5,
+        "IntArgs": [
+          4
+        ]
+      },
+      {
+        "ID": 12105,
+        "JumpTypeID": 23,
+        "IntArgs": [
+          304
+        ]
+      },
+      {
+        "ID": 12106,
+        "JumpTypeID": 23,
+        "IntArgs": [
+          302
+        ]
+      },
+      {
+        "ID": 12201,
+        "JumpTypeID": 24
+      },
+      {
+        "ID": 12301,
+        "JumpTypeID": 19
+      },
+      {
+        "ID": 12401,
+        "JumpTypeID": 25
+      },
+      {
+        "ID": 12501,
+        "JumpTypeID": 4,
+        "IntArgs": [
+          20700,
+          207001
+        ]
+      },
+      {
+        "ID": 12502,
+        "JumpTypeID": 4,
+        "IntArgs": [
+          20700,
+          207002
+        ]
+      },
+      {
+        "ID": 12503,
+        "JumpTypeID": 4,
+        "IntArgs": [
+          20700,
+          207003
+        ]
+      },
+      {
+        "ID": 12504,
+        "JumpTypeID": 4,
+        "IntArgs": [
+          20700,
+          207004
+        ]
+      },
+      {
+        "ID": 12505,
+        "JumpTypeID": 4,
+        "IntArgs": [
+          20700,
+          207005
+        ]
+      },
+      {
+        "ID": 12506,
+        "JumpTypeID": 4,
+        "IntArgs": [
+          20700,
+          207006
+        ]
+      },
+      {
+        "ID": 12507,
+        "JumpTypeID": 4,
+        "IntArgs": [
+          20700,
+          207007
+        ]
+      },
+      {
+        "ID": 12508,
+        "JumpTypeID": 4,
+        "IntArgs": [
+          20700,
+          207008
+        ]
+      },
+      {
+        "ID": 12509,
+        "JumpTypeID": 4,
+        "IntArgs": [
+          20700,
+          207009
+        ]
+      },
+      {
+        "ID": 12601,
+        "JumpTypeID": 26
+      },
+      {
+        "ID": 12701,
+        "JumpTypeID": 27,
+        "IntArgs": [
+          1
+        ]
+      },
+      {
+        "ID": 12801,
+        "JumpTypeID": 32,
+        "IntArgs": [
+          1001
+        ]
+      },
+      {
+        "ID": 12901,
+        "JumpTypeID": 33
+      },
+      {
+        "ID": 13001,
+        "JumpTypeID": 34
+      },
+      {
+        "ID": 13101,
+        "JumpTypeID": 35
+      },
+      {
+        "ID": 13201,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          9,
+          12030001
+        ]
+      },
+      {
+        "ID": 13202,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          9,
+          12030002
+        ]
+      },
+      {
+        "ID": 13203,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          9,
+          104116
+        ]
+      },
+      {
+        "ID": 13301,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          10,
+          20300201
+        ]
+      },
+      {
+        "ID": 13302,
+        "JumpTypeID": 36
+      },
+      {
+        "ID": 13303,
+        "JumpTypeID": 31
+      },
+      {
+        "ID": 13304,
+        "JumpTypeID": 36
+      },
+      {
+        "ID": 13310,
+        "JumpTypeID": 31,
+        "IntArgs": [
+          2
+        ]
+      },
+      {
+        "ID": 13311,
+        "JumpTypeID": 31,
+        "IntArgs": [
+          2,
+          128
+        ]
+      },
+      {
+        "ID": 13312,
+        "JumpTypeID": 31,
+        "IntArgs": [
+          2,
+          132
+        ]
+      },
+      {
+        "ID": 13313,
+        "JumpTypeID": 31,
+        "IntArgs": [
+          2,
+          136
+        ]
+      },
+      {
+        "ID": 13314,
+        "JumpTypeID": 31,
+        "IntArgs": [
+          2,
+          140
+        ]
+      },
+      {
+        "ID": 13315,
+        "JumpTypeID": 31,
+        "IntArgs": [
+          2,
+          144
+        ]
+      },
+      {
+        "ID": 13316,
+        "JumpTypeID": 31,
+        "IntArgs": [
+          2,
+          148
+        ]
+      },
+      {
+        "ID": 13321,
+        "JumpTypeID": 31,
+        "IntArgs": [
+          2,
+          102
+        ]
+      },
+      {
+        "ID": 13322,
+        "JumpTypeID": 31,
+        "IntArgs": [
+          2,
+          106
+        ]
+      },
+      {
+        "ID": 13323,
+        "JumpTypeID": 31,
+        "IntArgs": [
+          2,
+          110
+        ]
+      },
+      {
+        "ID": 13324,
+        "JumpTypeID": 31,
+        "IntArgs": [
+          2,
+          114
+        ]
+      },
+      {
+        "ID": 13325,
+        "JumpTypeID": 31,
+        "IntArgs": [
+          2,
+          118
+        ]
+      },
+      {
+        "ID": 13326,
+        "JumpTypeID": 31,
+        "IntArgs": [
+          2,
+          122
+        ]
+      },
+      {
+        "ID": 13327,
+        "JumpTypeID": 31,
+        "IntArgs": [
+          2,
+          126
+        ]
+      },
+      {
+        "ID": 13401,
+        "JumpTypeID": 40
+      },
+      {
+        "ID": 13402,
+        "JumpTypeID": 41
+      },
+      {
+        "ID": 13403,
+        "JumpTypeID": 42
+      },
+      {
+        "ID": 13404,
+        "JumpTypeID": 23,
+        "IntArgs": [
+          302
+        ]
+      },
+      {
+        "ID": 13405,
+        "JumpTypeID": 50
+      },
+      {
+        "ID": 13501,
+        "JumpTypeID": 80
+      },
+      {
+        "ID": 14001,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          30,
+          1119
+        ]
+      },
+      {
+        "ID": 14002,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          30,
+          105004
+        ]
+      },
+      {
+        "ID": 14003,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          22,
+          1991005
+        ]
+      },
+      {
+        "ID": 14004,
+        "JumpTypeID": 70,
+        "IntArgs": [
+          3
+        ]
+      },
+      {
+        "ID": 15001,
+        "JumpTypeID": 70,
+        "IntArgs": [
+          1,
+          1010101,
+          1010102,
+          1010103
+        ]
+      },
+      {
+        "ID": 15002,
+        "JumpTypeID": 70,
+        "IntArgs": [
+          1,
+          1010401,
+          1010402,
+          1010403
+        ]
+      },
+      {
+        "ID": 15003,
+        "JumpTypeID": 70,
+        "IntArgs": [
+          1,
+          1010301
+        ]
+      },
+      {
+        "ID": 15004,
+        "JumpTypeID": 70,
+        "IntArgs": [
+          1,
+          1010201
+        ]
+      },
+      {
+        "ID": 15101,
+        "JumpTypeID": 70,
+        "IntArgs": [
+          2,
+          103
+        ]
+      },
+      {
+        "ID": 15104,
+        "JumpTypeID": 70,
+        "IntArgs": [
+          2,
+          101
+        ]
+      },
+      {
+        "ID": 15106,
+        "JumpTypeID": 70,
+        "IntArgs": [
+          2,
+          105
+        ]
+      },
+      {
+        "ID": 15107,
+        "JumpTypeID": 70,
+        "IntArgs": [
+          2,
+          104
+        ]
+      },
+      {
+        "ID": 15108,
+        "JumpTypeID": 70,
+        "IntArgs": [
+          2,
+          102
+        ]
+      },
+      {
+        "ID": 16002,
+        "JumpTypeID": 23,
+        "IntArgs": [
+          406
+        ]
+      },
+      {
+        "ID": 16003,
+        "JumpTypeID": 23,
+        "IntArgs": [
+          405
+        ]
+      },
+      {
+        "ID": 16004,
+        "JumpTypeID": 23,
+        "IntArgs": [
+          404
+        ]
+      },
+      {
+        "ID": 20101,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          8,
+          104115
+        ]
+      },
+      {
+        "ID": 20102,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          8,
+          104114
+        ]
+      },
+      {
+        "ID": 20103,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          8,
+          12030001
+        ]
+      },
+      {
+        "ID": 20301,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          8,
+          104103
+        ]
+      },
+      {
+        "ID": 20302,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          8,
+          11133902
+        ]
+      },
+      {
+        "ID": 20303,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          8,
+          104105
+        ]
+      },
+      {
+        "ID": 20304,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          8,
+          104106
+        ]
+      },
+      {
+        "ID": 20305,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          8,
+          104107
+        ]
+      },
+      {
+        "ID": 20306,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          8,
+          11143902
+        ]
+      },
+      {
+        "ID": 20401,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          9,
+          104109
+        ]
+      },
+      {
+        "ID": 20402,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          9,
+          104110
+        ]
+      },
+      {
+        "ID": 20403,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          9,
+          104111
+        ]
+      },
+      {
+        "ID": 20404,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          9,
+          104112
+        ]
+      },
+      {
+        "ID": 20405,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          9,
+          12030002
+        ]
+      },
+      {
+        "ID": 20406,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          9,
+          11223901
+        ]
+      },
+      {
+        "ID": 20407,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          9,
+          11143901
+        ]
+      },
+      {
+        "ID": 20408,
+        "JumpTypeID": 6,
+        "IntArgs": [
+          100,
+          9,
+          11413912
+        ]
+      },
+      {
+        "ID": 20501,
+        "JumpTypeID": 37
+      },
+      {
+        "ID": 20502,
+        "JumpTypeID": 23,
+        "IntArgs": [
+          303
+        ]
+      },
+      {
+        "ID": 20601,
+        "JumpTypeID": 38
+      },
+      {
+        "ID": 20701,
+        "JumpTypeID": 39
+      },
+      {
+        "ID": 20801,
+        "JumpTypeID": 44,
+        "IntArgs": [
+          1001
+        ]
+      },
+      {
+        "ID": 20901,
+        "JumpTypeID": 45
+      },
+      {
+        "ID": 20902,
+        "JumpTypeID": 45,
+        "StrArgs": [
+          "TaskNavLetter"
+        ]
+      },
+      {
+        "ID": 21001,
+        "JumpTypeID": 47
+      },
+      {
+        "ID": 22001,
+        "JumpTypeID": 48
+      },
+      {
+        "ID": 23001,
+        "JumpTypeID": 51,
+        "IntArgs": [
+          1001,
+          1
+        ]
+      },
+      {
+        "ID": 23002,
+        "JumpTypeID": 51,
+        "IntArgs": [
+          1002,
+          1
+        ]
+      },
+      {
+        "ID": 23003,
+        "JumpTypeID": 51,
+        "IntArgs": [
+          1003,
+          1
+        ]
+      },
+      {
+        "ID": 23004,
+        "JumpTypeID": 51,
+        "IntArgs": [
+          1004,
+          1
+        ]
+      },
+      {
+        "ID": 23005,
+        "JumpTypeID": 51,
+        "IntArgs": [
+          1005,
+          1
+        ]
+      },
+      {
+        "ID": 23006,
+        "JumpTypeID": 51,
+        "IntArgs": [
+          1006,
+          1
+        ]
+      },
+      {
+        "ID": 23007,
+        "JumpTypeID": 51,
+        "IntArgs": [
+          2001,
+          2
+        ]
+      },
+      {
+        "ID": 23008,
+        "JumpTypeID": 51,
+        "IntArgs": [
+          3001,
+          3
+        ]
+      },
+      {
+        "ID": 23009,
+        "JumpTypeID": 51,
+        "IntArgs": [
+          4001,
+          4
+        ]
+      },
+      {
+        "ID": 23010,
+        "JumpTypeID": 51,
+        "IntArgs": [
+          4002,
+          4
+        ]
+      },
+      {
+        "ID": 23011,
+        "JumpTypeID": 51,
+        "IntArgs": [
+          2002,
+          2
+        ]
+      },
+      {
+        "ID": 23012,
+        "JumpTypeID": 51,
+        "IntArgs": [
+          2003,
+          2
+        ]
+      },
+      {
+        "ID": 23013,
+        "JumpTypeID": 51,
+        "IntArgs": [
+          2004,
+          2
+        ]
+      },
+      {
+        "ID": 23014,
+        "JumpTypeID": 51,
+        "IntArgs": [
+          2005,
+          2
+        ]
+      },
+      {
+        "ID": 23015,
+        "JumpTypeID": 51,
+        "IntArgs": [
+          2006,
+          2
+        ]
+      },
+      {
+        "ID": 23016,
+        "JumpTypeID": 51,
+        "IntArgs": [
+          2007,
+          2
+        ]
+      },
+      {
+        "ID": 23017,
+        "JumpTypeID": 51,
+        "IntArgs": [
+          2008,
+          2
+        ]
+      },
+      {
+        "ID": 23018,
+        "JumpTypeID": 51,
+        "IntArgs": [
+          4003,
+          4
+        ]
+      },
+      {
+        "ID": 23019,
+        "JumpTypeID": 51,
+        "IntArgs": [
+          2009,
+          2
+        ]
+      },
+      {
+        "ID": 23020,
+        "JumpTypeID": 51,
+        "IntArgs": [
+          2010,
+          2
+        ]
+      },
+      {
+        "ID": 23021,
+        "JumpTypeID": 51,
+        "IntArgs": [
+          2011,
+          2
+        ]
+      },
+      {
+        "ID": 23022,
+        "JumpTypeID": 51,
+        "IntArgs": [
+          2012,
+          2
+        ]
+      },
+      {
+        "ID": 23023,
+        "JumpTypeID": 51,
+        "IntArgs": [
+          2013,
+          2
+        ]
+      },
+      {
+        "ID": 23024,
+        "JumpTypeID": 51,
+        "IntArgs": [
+          2014,
+          2
+        ]
+      },
+      {
+        "ID": 23025,
+        "JumpTypeID": 51,
+        "IntArgs": [
+          2015,
+          2
+        ]
+      },
+      {
+        "ID": 23026,
+        "JumpTypeID": 51,
+        "IntArgs": [
+          2016,
+          2
+        ]
+      },
+      {
+        "ID": 23027,
+        "JumpTypeID": 51,
+        "IntArgs": [
+          2017,
+          2
+        ]
+      },
+      {
+        "ID": 23028,
+        "JumpTypeID": 51,
+        "IntArgs": [
+          2018,
+          2
+        ]
+      },
+      {
+        "ID": 24001,
+        "JumpTypeID": 67
+      },
+      {
+        "ID": 25001,
+        "JumpTypeID": 66,
+        "IntArgs": [
+          2
+        ]
+      },
+      {
+        "ID": 25002,
+        "JumpTypeID": 81
+      },
+      {
+        "ID": 26001,
+        "JumpTypeID": 5
+      },
+      {
+        "ID": 26002,
+        "JumpTypeID": 5,
+        "IntArgs": [
+          4
+        ]
+      },
+      {
+        "ID": 27000,
+        "JumpTypeID": 74
+      },
+      {
+        "ID": 27001,
+        "JumpTypeID": 73,
+        "IntArgs": [
+          2,
+          4
+        ]
+      },
+      {
+        "ID": 27002,
+        "JumpTypeID": 73,
+        "IntArgs": [
+          1,
+          1
+        ]
+      },
+      {
+        "ID": 27003,
+        "JumpTypeID": 75
+      },
+      {
+        "ID": 27004,
+        "JumpTypeID": 73,
+        "IntArgs": [
+          1,
+          2
+        ]
+      },
+      {
+        "ID": 28001,
+        "JumpTypeID": 76
+      },
+      {
+        "ID": 29001,
+        "JumpTypeID": 77
+      },
+      {
+        "ID": 29002,
+        "JumpTypeID": 78
+      },
+      {
+        "ID": 29003,
+        "JumpTypeID": 79
+      }
+    ],
+    "c_systemjumptype": [
+      {
+        "ID": 1,
+        "SystemFunctionGroup": "DetectiveGuide"
+      },
+      {
+        "ID": 2
+      },
+      {
+        "ID": 3
+      },
+      {
+        "ID": 4,
+        "SystemFunctionGroup": "DungeonsLvSelectUI"
+      },
+      {
+        "ID": 5,
+        "SystemFunctionGroup": "StoreUI"
+      },
+      {
+        "ID": 6,
+        "SystemFunctionGroup": "BigMapPanel"
+      },
+      {
+        "ID": 7,
+        "SystemFunctionGroup": "SilverCreatureUI"
+      },
+      {
+        "ID": 8,
+        "SystemFunctionGroup": "TaskPanel"
+      },
+      {
+        "ID": 9,
+        "SystemFunctionGroup": "WantedPosterEnterUI"
+      },
+      {
+        "ID": 10,
+        "SystemFunctionGroup": "GachaUI",
+        "JumpReason": "SystemJump"
+      },
+      {
+        "ID": 11,
+        "SystemFunctionGroup": "MainHUD_BagShow",
+        "JumpReason": "SystemJump"
+      },
+      {
+        "ID": 12,
+        "SystemFunctionGroup": "MainHUD_CharacterShow",
+        "JumpReason": "Full",
+        "IntArgsTypeMapping": [
+          "TrainingFunction",
+          "CharacterlD "
+        ]
+      },
+      {
+        "ID": 13,
+        "SystemFunctionGroup": "MainHUD_CharacterShow",
+        "JumpReason": "Preview"
+      },
+      {
+        "ID": 14,
+        "SystemFunctionGroup": "Announcement"
+      },
+      {
+        "ID": 15,
+        "SystemFunctionGroup": "MainMenu_TeamShow"
+      },
+      {
+        "ID": 16,
+        "SystemFunctionGroup": "GameSettingUI"
+      },
+      {
+        "ID": 17,
+        "SystemFunctionGroup": "ActivityMainEntry"
+      },
+      {
+        "ID": 18,
+        "SystemFunctionGroup": "MainHUD_MainMenu"
+      },
+      {
+        "ID": 19,
+        "SystemFunctionGroup": "MailUI"
+      },
+      {
+        "ID": 20,
+        "SystemFunctionGroup": "WantedPoster_ViewBuildEntry",
+        "JumpReason": "WPViewBuildJump"
+      },
+      {
+        "ID": 21,
+        "SystemFunctionGroup": "GraphicHandBook"
+      },
+      {
+        "ID": 22,
+        "SystemFunctionGroup": "RealtySystem"
+      },
+      {
+        "ID": 23,
+        "SystemFunctionGroup": "CommonShopUI",
+        "JumpReason": "SystemJump"
+      },
+      {
+        "ID": 24,
+        "SystemFunctionGroup": "RegionalExplorationTotal"
+      },
+      {
+        "ID": 25,
+        "SystemFunctionGroup": "GameTimeControlUI"
+      },
+      {
+        "ID": 26,
+        "SystemFunctionGroup": "CaseBoard"
+      },
+      {
+        "ID": 27,
+        "SystemFunctionGroup": "WantedPoster_ViewBuildEntry",
+        "JumpReason": "OpenViewBuild"
+      },
+      {
+        "ID": 28,
+        "SystemFunctionGroup": "OutsideAttributeDisplayList",
+        "JumpReason": "Character"
+      },
+      {
+        "ID": 29,
+        "SystemFunctionGroup": "OutsideAttributeDisplayList",
+        "JumpReason": "PreviewCharacter"
+      },
+      {
+        "ID": 30,
+        "SystemFunctionGroup": "OutsideAttributeDisplayList",
+        "JumpReason": "TempCharacter"
+      },
+      {
+        "ID": 31,
+        "SystemFunctionGroup": "ItemComposeUI"
+      },
+      {
+        "ID": 32,
+        "SystemFunctionGroup": "CoreCollectionSubmitUI",
+        "JumpReason": "SystemJump"
+      },
+      {
+        "ID": 33,
+        "SystemFunctionGroup": "MainHUD_Photo",
+        "JumpReason": "SystemJump"
+      },
+      {
+        "ID": 34,
+        "SystemFunctionGroup": "AchievementMainUI"
+      },
+      {
+        "ID": 35,
+        "SystemFunctionGroup": "CompendiumUIModule"
+      },
+      {
+        "ID": 36,
+        "SystemFunctionGroup": "AffinityMainUI"
+      },
+      {
+        "ID": 37,
+        "SystemFunctionGroup": "HuntProcessBoardUI"
+      },
+      {
+        "ID": 38,
+        "SystemFunctionGroup": "RealtyShopUI"
+      },
+      {
+        "ID": 39,
+        "SystemFunctionGroup": "AbyssEntrance"
+      },
+      {
+        "ID": 40,
+        "SystemFunctionGroup": "IntelCenterUI"
+      },
+      {
+        "ID": 41,
+        "SystemFunctionGroup": "GameplayEntryUI"
+      },
+      {
+        "ID": 42,
+        "SystemFunctionGroup": "CharacterNetworkUI"
+      },
+      {
+        "ID": 43,
+        "SystemFunctionGroup": "IntelShopUI"
+      },
+      {
+        "ID": 44,
+        "SystemFunctionGroup": "WantedPosterBattlePassUI"
+      },
+      {
+        "ID": 45,
+        "SystemFunctionGroup": "LetterUI"
+      },
+      {
+        "ID": 46,
+        "SystemFunctionGroup": "MainHUD_CharacterShow",
+        "JumpReason": "Team"
+      },
+      {
+        "ID": 47,
+        "SystemFunctionGroup": "BalatroEntranceUI"
+      },
+      {
+        "ID": 48,
+        "SystemFunctionGroup": "GinkgoCafe"
+      },
+      {
+        "ID": 49,
+        "SystemFunctionGroup": "CommonStamina",
+        "JumpReason": "StaminaExchangeUI"
+      },
+      {
+        "ID": 50,
+        "SystemFunctionGroup": "IntelRealtyUI"
+      },
+      {
+        "ID": 51,
+        "SystemFunctionGroup": "ClueBoard",
+        "JumpReason": "ClueBoard",
+        "IntArgsTypeMapping": [
+          "CaseID",
+          "CaseType"
+        ]
+      },
+      {
+        "ID": 60,
+        "SystemFunctionGroup": "HilbertActivatorBagUI",
+        "JumpReason": "SystemJump"
+      },
+      {
+        "ID": 61,
+        "SystemFunctionGroup": "DungeonJump",
+        "JumpReason": "SystemJump"
+      },
+      {
+        "ID": 62,
+        "SystemFunctionGroup": "FriendUI"
+      },
+      {
+        "ID": 63,
+        "SystemFunctionGroup": "ProfileUI",
+        "JumpReason": "ProfileUI"
+      },
+      {
+        "ID": 64,
+        "SystemFunctionGroup": "ProfileEditUI",
+        "JumpReason": "ProfileEditUI",
+        "IntArgsTypeMapping": [
+          "TabIndex"
+        ]
+      },
+      {
+        "ID": 65,
+        "SystemFunctionGroup": "ProfilePreviewUI",
+        "JumpReason": "ProfilePreviewUI",
+        "IntArgsTypeMapping": [
+          "ItemID"
+        ]
+      },
+      {
+        "ID": 66,
+        "SystemFunctionGroup": "SocializationUI",
+        "JumpReason": "SocializationUI",
+        "IntArgsTypeMapping": [
+          "TabIndex"
+        ]
+      },
+      {
+        "ID": 67,
+        "SystemFunctionGroup": "BigMonthCardUI"
+      },
+      {
+        "ID": 68,
+        "SystemFunctionGroup": "CharacterGuideBook",
+        "JumpReason": "CharacterGuideBook",
+        "IntArgsTypeMapping": [
+          "CharacterID",
+          "TabIndex"
+        ]
+      },
+      {
+        "ID": 69,
+        "SystemFunctionGroup": "BeginnerGameStage"
+      },
+      {
+        "ID": 70,
+        "SystemFunctionGroup": "BigMapPanel",
+        "JumpReason": "GoTrack"
+      },
+      {
+        "ID": 71,
+        "SystemFunctionGroup": "AccessPathUI",
+        "JumpReason": "UnlockCondition"
+      },
+      {
+        "ID": 72,
+        "SystemFunctionGroup": "AccessPathUI",
+        "JumpReason": "AcquireItem",
+        "IntArgsTypeMapping": [
+          "ItemID"
+        ]
+      },
+      {
+        "ID": 73,
+        "SystemFunctionGroup": "VehicleUI",
+        "JumpReason": "VehicleUI"
+      },
+      {
+        "ID": 74,
+        "SystemFunctionGroup": "ExplorationAbilityUI"
+      },
+      {
+        "ID": 75,
+        "SystemFunctionGroup": "ProjectionPuzzleMainUI"
+      },
+      {
+        "ID": 76,
+        "SystemFunctionGroup": "FollowRewardUI"
+      },
+      {
+        "ID": 77,
+        "SystemFunctionGroup": "HomesteadButlerUI"
+      },
+      {
+        "ID": 78,
+        "SystemFunctionGroup": "HomesteadDecorationUI"
+      },
+      {
+        "ID": 79,
+        "SystemFunctionGroup": "HomesteadHandbookUI"
+      },
+      {
+        "ID": 80,
+        "SystemFunctionGroup": "NewspaperMainUI",
+        "JumpReason": "SystemJump"
+      },
+      {
+        "ID": 81,
+        "SystemFunctionGroup": "ChatUI"
+      }
+    ]
+  },
+  "enums": {
+    "StoreCurrencyType": {
+      "FiatCurrency": 1,
+      "GameCurrency": 2
+    },
+    "StoreLimitType": {
+      "Unlimited": 1,
+      "Daily": 2,
+      "Weekly": 3,
+      "Monthly": 4,
+      "Forever": 5,
+      "Activity": 6
+    },
+    "StoreRequirementType": {
+      "PlayerLv": 1,
+      "CharacterOwned": 2,
+      "AccumulateItem": 3
+    },
+    "WorldSkillTreeType": {
+      "LockPicking": 1,
+      "HorseMountSkill": 2
+    }
+  }
+}

@@ -1,4 +1,5 @@
 using System.Text;
+using System.Globalization;
 using Qyokala.Server.Protocol;
 using static Qyokala.Server.Protocol.Message;
 
@@ -7,7 +8,8 @@ namespace Qyokala.Server.Gameplay;
 public sealed class Social(Catalog catalog, State state, Quests quests, Economy economy, long role)
 {
     public Message Profile { get; set; } = new();
-    private const string Help = "/give all | /give <item_id> <quantity> | /wallet | /inventory | /quest list | /battle | /battle stop";
+    private const string Help = "/give all | /give all characters|weapons|currency|costumes | /give <item_id> <quantity> | /level max | /reputation max | /character max | /talent max | /constellation max | /stamina max | /unlock all | /gacha rules | /wallet | /inventory | /quest list | /battle | /battle stop";
+    private const string BulkHelp = "Use /give all, /give all characters, /give all weapons, /give all currency [target], or /give all costumes.";
     private static readonly HashSet<string> Commands = ["CS_PROFILE_QUERY_REQ", "CS_FRIEND_LIST_REQ", "CS_FRIEND_RELATION_QUERY_REQ", "CS_CHAT_GET_CONV_LIST", "CS_CHAT_CREATE_CONV", "CS_CHAT_DEL_CONV", "CS_CHAT_GET_MSG_LIST", "CS_CHAT_SEND_MSG", "CS_CHAT_CLEAR_UNREAD"];
     private Envelope R(string name, params (string, object)[] fields) => catalog.Reply(name, Of(fields));
     private Message ProfileFor(long uid)
@@ -53,10 +55,34 @@ public sealed class Social(Catalog catalog, State state, Quests quests, Economy 
     {
         var parts = text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
         if (parts.Length == 0 || parts[0] == "/help") return (Help, []);
+        if (parts.SequenceEqual(["/gacha", "rules"])) return (economy.GachaRulesDescription(), []);
         var reason = catalog.Enum("EnmItemReason", "ENM_ITEM_CHANGE_GM");
-        if (parts.SequenceEqual(["/give", "all"]))
+        if (parts.SequenceEqual(["/unlock", "all"])) return economy.UnlockAllMenus();
+        if (parts.SequenceEqual(["/stamina", "max"])) return economy.MaximumStamina();
+        if (parts.Length == 2 && parts[1] == "max")
         {
-            return economy.GiveAll();
+            var category = parts[0] switch { "/level" or "/reputation" => "level", "/character" => "characters", "/talent" => "talents", "/constellation" => "constellations", _ => null };
+            if (category != null) return economy.Maximize(category);
+        }
+        if (parts.Length >= 2 && parts[0] == "/give" && parts[1] == "all")
+        {
+            var category = parts.Length == 2 ? BulkGrantCategory.All : parts[2] switch
+            {
+                "characters" => BulkGrantCategory.Characters,
+                "weapons" => BulkGrantCategory.Weapons,
+                "currency" => BulkGrantCategory.Currency,
+                "costumes" => BulkGrantCategory.Costumes,
+                _ => throw new ArgumentException(BulkHelp)
+            };
+            var target = Economy.BulkCurrencyTarget;
+            if (parts.Length == 4 && category == BulkGrantCategory.Currency)
+            {
+                var value = parts[3];
+                if (value.Length is < 1 or > 7 || !value.All(char.IsAsciiDigit) || !long.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out target) || target is < 1 or > Economy.BulkCurrencyTarget)
+                    throw new ArgumentException($"Currency target must be between 1 and {Economy.BulkCurrencyTarget}.");
+            }
+            else if (parts.Length > 3) throw new ArgumentException(BulkHelp);
+            return economy.GiveAll(category, target);
         }
         if (parts.Length == 3 && parts[0] == "/give")
         {

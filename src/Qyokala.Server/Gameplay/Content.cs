@@ -20,13 +20,19 @@ public sealed class Content
     public OwnedAttributeContent OwnedAttributes { get; }
     public CollectibleContent Collectibles { get; }
     public QuestActionContent QuestActions { get; }
+    public SystemsContent Systems { get; }
+    public GraphicGuideContent GraphicGuides { get; }
+    public MenuContent Menus { get; }
+    public TravelContent Travel { get; }
+    public GachaContent Gacha { get; }
+    public EventContent Events { get; }
     public Dictionary<(long Type, long Id), Message> Tasks { get; } = [];
     public Dictionary<(long Type, long Id), Message> Steps { get; } = [];
     public Dictionary<(long Type, long Id), Message> Actions { get; } = [];
     public Dictionary<(long Type, long Id), Message> Variables { get; } = [];
     public long Male { get; }
     public HashSet<long> AvailableMaps { get; }
-    public Content(string dataDirectory)
+    public Content(string dataDirectory, string? gachaRules = null)
     {
         var directory = Path.Combine(dataDirectory, "content"); var manifest = Message.Json(File.ReadAllBytes(Path.Combine(directory, "manifest.json")));
         Tables = Message.Json(Catalog.VerifiedFile(directory, "catalog.json", manifest, "catalog_sha256", 16 * 1024 * 1024));
@@ -35,6 +41,11 @@ public sealed class Content
         Collectibles = new(directory, Economy.UseEffects);
         QuestActions = new(directory);
         OwnedAttributes = new(directory);
+        Systems = new(directory);
+        GraphicGuides = new(directory, Systems);
+        Menus = new(directory);
+        Events = new(directory, this);
+        Gacha = new(this, rulesPath: gachaRules);
         if (OwnedAttributes.Characters.Keys.Any(p => !Characters.ContainsKey(p.Character)) || !OwnedAttributes.Equipment.Keys.ToHashSet().SetEquals(Economy.MainEquipment.Keys.Concat(Economy.SubEquipment.Keys)) || !OwnedAttributes.Motives.Keys.ToHashSet().SetEquals(Economy.Motives.Keys)) throw new ProtocolException("Owned attribute references differ from the item catalog");
         BattleFields = Index("c_battlefieldsystemtable");
         var battleManifest = Message.Json(File.ReadAllBytes(Path.Combine(directory, "battle_attributes_manifest.json")));
@@ -68,6 +79,7 @@ public sealed class Content
         if (attributes.Length is < 1 or > 256 || attributes.Select(a => a.I("attrib_type")).Distinct().Count() != attributes.Length) throw new ProtocolException("Initial attribute count is invalid");
         foreach (var a in attributes) if (!a.Keys.ToHashSet().SetEquals(["attrib_type", "total_base", "total_add", "total_multi"]) || a.I("attrib_type") <= 0 || a.Values.Any(v => v is not long n || n < int.MinValue || n > int.MaxValue)) throw new ProtocolException("Initial attribute shape is invalid");
         var clock = InitialCharacter.Child("world_time"); if (clock.I("minutes") is < 0 or >= 1440 || clock.I("weather") is <= 0 or > uint.MaxValue) throw new ProtocolException("Initial environment is invalid");
+        Travel = new(directory, this);
     }
     private Dictionary<long, Message> Index(string name)
     {

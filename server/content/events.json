@@ -1,0 +1,729 @@
+{
+  "client_sha256": "a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45",
+  "tables": {
+    "p_newactivitytable": [
+      {
+        "ID": 1001,
+        "Type": 3,
+        "SortID": 89,
+        "ClientSystemType": 81,
+        "LockDisplay": 1,
+        "ShowUnlimitedActivityInLimitedTab": 1
+      },
+      {
+        "ID": 1002,
+        "Type": 6,
+        "SortID": 88,
+        "ClientSystemType": 229,
+        "LockDisplay": 1,
+        "ShowUnlimitedActivityInLimitedTab": 1
+      },
+      {
+        "ID": 1003,
+        "Type": 6,
+        "SortID": 87,
+        "ClientSystemType": 218,
+        "LockDisplay": 1,
+        "ShowUnlimitedActivityInLimitedTab": 1
+      },
+      {
+        "ID": 1005,
+        "Type": 6,
+        "SortID": 78,
+        "ClientSystemType": 231,
+        "FeatureLock": 8,
+        "LockDisplay": 0,
+        "ShowUnlimitedActivityInLimitedTab": 1
+      },
+      {
+        "ID": 1006,
+        "Type": 6,
+        "SortID": 84,
+        "ClientSystemType": 218,
+        "LockDisplay": 0,
+        "ShowUnlimitedActivityInLimitedTab": 1
+      },
+      {
+        "ID": 1007,
+        "Type": 6,
+        "SortID": 77,
+        "ClientSystemType": 231,
+        "FeatureLock": 38,
+        "LockDisplay": 0,
+        "ShowUnlimitedActivityInLimitedTab": 1
+      },
+      {
+        "ID": 1008,
+        "Type": 6,
+        "SortID": 85,
+        "ClientSystemType": 318,
+        "FeatureLock": 17,
+        "LockDisplay": 0
+      },
+      {
+        "ID": 1010,
+        "Type": 6,
+        "SortID": 68,
+        "ClientSystemType": 231,
+        "LockDisplay": 1
+      },
+      {
+        "ID": 1011,
+        "Type": 6,
+        "SortID": 66,
+        "ClientSystemType": 231,
+        "LockDisplay": 1
+      },
+      {
+        "ID": 1012,
+        "Type": 6,
+        "SortID": 85,
+        "ClientSystemType": 318,
+        "FeatureLock": 17,
+        "LockDisplay": 0
+      },
+      {
+        "ID": 1013,
+        "Type": 6,
+        "SortID": 86,
+        "ClientSystemType": 231,
+        "FeatureLock": 37,
+        "LockDisplay": 0,
+        "ShowUnlimitedActivityInLimitedTab": 1
+      },
+      {
+        "ID": 1014,
+        "Type": 5,
+        "SortID": 79,
+        "ClientSystemType": 379,
+        "FeatureLock": 37,
+        "LockDisplay": 0,
+        "ShowUnlimitedActivityInLimitedTab": 1
+      },
+      {
+        "ID": 1015,
+        "Type": 6,
+        "SortID": 67,
+        "ClientSystemType": 231,
+        "LockDisplay": 1
+      },
+      {
+        "ID": 1016,
+        "Type": 8,
+        "SortID": 83,
+        "ClientSystemType": 402,
+        "FeatureLock": 3,
+        "LockDisplay": 0
+      },
+      {
+        "ID": 1019,
+        "Type": 3,
+        "SortID": 88,
+        "ClientSystemType": 81,
+        "LockDisplay": 1
+      },
+      {
+        "ID": 1020,
+        "Type": 9,
+        "SortID": 87,
+        "ClientSystemType": 420,
+        "FeatureLock": 49,
+        "LockDisplay": 0
+      },
+      {
+        "ID": 1021,
+        "Type": 6,
+        "SortID": 84,
+        "ClientSystemType": 218,
+        "FeatureLock": 2,
+        "LockDisplay": 0
+      },
+      {
+        "ID": 1022,
+        "Type": 6,
+        "SortID": 69,
+        "ClientSystemType": 231,
+        "LockDisplay": 1
+      },
+      {
+        "ID": 1031,
+        "Type": 6,
+        "SortID": 66,
+        "ClientSystemType": 231,
+        "LockDisplay": 1
+      }
+    ],
+    "p_signinactivityrewardtable": [
+      {
+        "ID": 101,
+        "ActivityID": 1001,
+        "Day": 1,
+        "Items": [
+          "21100001=2"
+        ]
+      },
+      {
+        "ID": 102,
+        "ActivityID": 1001,
+        "Day": 2,
+        "Items": [
+          "11051008=1"
+        ]
+      },
+      {
+        "ID": 103,
+        "ActivityID": 1001,
+        "Day": 3,
+        "Items": [
+          "11051505=1"
+        ]
+      },
+      {
+        "ID": 104,
+        "ActivityID": 1001,
+        "Day": 4,
+        "Items": [
+          "21100001=3"
+        ]
+      },
+      {
+        "ID": 105,
+        "ActivityID": 1001,
+        "Day": 5,
+        "Items": [
+          "21100001=5"
+        ]
+      },
+      {
+        "ID": 106,
+        "ActivityID": 1001,
+        "Day": 6,
+        "Items": [
+          "21100001=2"
+        ]
+      },
+      {
+        "ID": 107,
+        "ActivityID": 1001,
+        "Day": 7,
+        "Items": [
+          "22300002=1"
+        ]
+      },
+      {
+        "ID": 108,
+        "ActivityID": 1001,
+        "Day": 8,
+        "Items": [
+          "21100001=3"
+        ]
+      },
+      {
+        "ID": 109,
+        "ActivityID": 1001,
+        "Day": 9,
+        "Items": [
+          "21100001=5"
+        ]
+      },
+      {
+        "ID": 110,
+        "ActivityID": 1001,
+        "Day": 10,
+        "Items": [
+          "21100002=1"
+        ]
+      },
+      {
+        "ID": 111,
+        "ActivityID": 1001,
+        "Day": 11,
+        "Items": [
+          "21100002=2"
+        ]
+      },
+      {
+        "ID": 112,
+        "ActivityID": 1001,
+        "Day": 12,
+        "Items": [
+          "21100002=5"
+        ]
+      },
+      {
+        "ID": 113,
+        "ActivityID": 1001,
+        "Day": 13,
+        "Items": [
+          "21100002=2"
+        ]
+      },
+      {
+        "ID": 114,
+        "ActivityID": 1001,
+        "Day": 14,
+        "Items": [
+          "12056001=1"
+        ]
+      },
+      {
+        "ID": 201,
+        "ActivityID": 1019,
+        "Day": 1,
+        "Items": [
+          "21100002=1"
+        ]
+      },
+      {
+        "ID": 202,
+        "ActivityID": 1019,
+        "Day": 2,
+        "Items": [
+          "21100002=2"
+        ]
+      },
+      {
+        "ID": 203,
+        "ActivityID": 1019,
+        "Day": 3,
+        "Items": [
+          "21100002=1"
+        ]
+      },
+      {
+        "ID": 204,
+        "ActivityID": 1019,
+        "Day": 4,
+        "Items": [
+          "21100002=1"
+        ]
+      },
+      {
+        "ID": 205,
+        "ActivityID": 1019,
+        "Day": 5,
+        "Items": [
+          "21100002=2"
+        ]
+      },
+      {
+        "ID": 206,
+        "ActivityID": 1019,
+        "Day": 6,
+        "Items": [
+          "21100002=1"
+        ]
+      },
+      {
+        "ID": 207,
+        "ActivityID": 1019,
+        "Day": 7,
+        "Items": [
+          "21100002=2"
+        ]
+      }
+    ],
+    "p_abysstable": [
+      {
+        "ID": 1000,
+        "Condition": 402031101
+      },
+      {
+        "ID": 2000,
+        "Condition": 402032101,
+        "StartTime": "2026-12-14 04:00:00",
+        "EndTime": "2027-01-11 03:59:59",
+        "StartTimeType": 1
+      },
+      {
+        "ID": 3000,
+        "Condition": 402032101,
+        "StartTime": "2027-01-11 04:00:00",
+        "EndTime": "2027-01-25 05:59:59",
+        "EndTimeType": 1
+      }
+    ],
+    "p_abysslayertable": [
+      {
+        "ID": 1001,
+        "AbyssID": 1000,
+        "LayerIndex": 1,
+        "RoomID": [
+          100101
+        ],
+        "TargetTasks": [
+          100101,
+          100102,
+          100103
+        ],
+        "MapID": 203001001001,
+        "DungeonTime": 180000
+      },
+      {
+        "ID": 1002,
+        "AbyssID": 1000,
+        "LayerIndex": 2,
+        "RoomID": [
+          100201
+        ],
+        "TargetTasks": [
+          100101,
+          100102,
+          100103
+        ],
+        "MapID": 203001001001,
+        "DungeonTime": 180000
+      },
+      {
+        "ID": 1003,
+        "AbyssID": 1000,
+        "LayerIndex": 3,
+        "RoomID": [
+          100301
+        ],
+        "TargetTasks": [
+          100101,
+          100102,
+          100103
+        ],
+        "MapID": 203001001001,
+        "DungeonTime": 180000
+      },
+      {
+        "ID": 1004,
+        "AbyssID": 1000,
+        "LayerIndex": 4,
+        "RoomID": [
+          100401
+        ],
+        "TargetTasks": [
+          100101,
+          100102,
+          100103
+        ],
+        "MapID": 203001001001,
+        "DungeonTime": 180000
+      },
+      {
+        "ID": 1005,
+        "AbyssID": 1000,
+        "LayerIndex": 5,
+        "RoomID": [
+          100501,
+          100502
+        ],
+        "TargetTasks": [
+          100104,
+          100105,
+          100106
+        ],
+        "MapID": 203001001001,
+        "DungeonTime": 180000
+      },
+      {
+        "ID": 1006,
+        "AbyssID": 1000,
+        "LayerIndex": 6,
+        "RoomID": [
+          100601,
+          100602
+        ],
+        "TargetTasks": [
+          100104,
+          100105,
+          100106
+        ],
+        "MapID": 203001001001,
+        "DungeonTime": 180000
+      },
+      {
+        "ID": 1007,
+        "AbyssID": 1000,
+        "LayerIndex": 7,
+        "RoomID": [
+          100701,
+          100702
+        ],
+        "TargetTasks": [
+          100104,
+          100105,
+          100106
+        ],
+        "MapID": 203001001001,
+        "DungeonTime": 180000
+      },
+      {
+        "ID": 1008,
+        "AbyssID": 1000,
+        "LayerIndex": 8,
+        "RoomID": [
+          100801,
+          100802
+        ],
+        "TargetTasks": [
+          100104,
+          100105,
+          100106
+        ],
+        "MapID": 203001001001,
+        "DungeonTime": 180000
+      },
+      {
+        "ID": 1009,
+        "AbyssID": 1000,
+        "LayerIndex": 9,
+        "RoomID": [
+          100901,
+          100902
+        ],
+        "TargetTasks": [
+          100104,
+          100105,
+          100106
+        ],
+        "MapID": 203001001001,
+        "DungeonTime": 180000
+      },
+      {
+        "ID": 1010,
+        "AbyssID": 1000,
+        "LayerIndex": 10,
+        "RoomID": [
+          101001,
+          101002
+        ],
+        "TargetTasks": [
+          100104,
+          100105,
+          100106
+        ],
+        "MapID": 203001001001,
+        "DungeonTime": 180000
+      },
+      {
+        "ID": 2001,
+        "AbyssID": 2000,
+        "LayerIndex": 1,
+        "RoomID": [
+          200101,
+          200102
+        ],
+        "TargetTasks": [
+          100104,
+          100105,
+          100106
+        ],
+        "MapID": 203001001001,
+        "DungeonTime": 180000
+      },
+      {
+        "ID": 2002,
+        "AbyssID": 2000,
+        "LayerIndex": 2,
+        "RoomID": [
+          200201,
+          200202
+        ],
+        "TargetTasks": [
+          100104,
+          100105,
+          100106
+        ],
+        "MapID": 203001001001,
+        "DungeonTime": 180000
+      },
+      {
+        "ID": 2003,
+        "AbyssID": 2000,
+        "LayerIndex": 3,
+        "RoomID": [
+          200301,
+          200302
+        ],
+        "TargetTasks": [
+          100104,
+          100105,
+          100106
+        ],
+        "MapID": 203001001001,
+        "DungeonTime": 180000
+      },
+      {
+        "ID": 2004,
+        "AbyssID": 2000,
+        "LayerIndex": 4,
+        "RoomID": [
+          200401,
+          200402
+        ],
+        "TargetTasks": [
+          100104,
+          100105,
+          100106
+        ],
+        "MapID": 203001001001,
+        "DungeonTime": 180000
+      },
+      {
+        "ID": 2005,
+        "AbyssID": 2000,
+        "LayerIndex": 5,
+        "RoomID": [
+          200501,
+          200502
+        ],
+        "TargetTasks": [
+          100104,
+          100105,
+          100106
+        ],
+        "MapID": 203001001001,
+        "DungeonTime": 180000
+      },
+      {
+        "ID": 2006,
+        "AbyssID": 2000,
+        "LayerIndex": 6,
+        "RoomID": [
+          200601,
+          200602
+        ],
+        "TargetTasks": [
+          100104,
+          100105,
+          100106
+        ],
+        "MapID": 203001001001,
+        "DungeonTime": 180000
+      },
+      {
+        "ID": 2007,
+        "AbyssID": 2000,
+        "LayerIndex": 7,
+        "RoomID": [
+          200701,
+          200702
+        ],
+        "TargetTasks": [
+          100104,
+          100105,
+          100106
+        ],
+        "MapID": 203001001001,
+        "DungeonTime": 180000
+      },
+      {
+        "ID": 3001,
+        "AbyssID": 3000,
+        "LayerIndex": 1,
+        "RoomID": [
+          300101,
+          300102
+        ],
+        "TargetTasks": [
+          100104,
+          100105,
+          100106
+        ],
+        "MapID": 203001001001,
+        "DungeonTime": 180000
+      },
+      {
+        "ID": 3002,
+        "AbyssID": 3000,
+        "LayerIndex": 2,
+        "RoomID": [
+          300201,
+          300202
+        ],
+        "TargetTasks": [
+          100104,
+          100105,
+          100106
+        ],
+        "MapID": 203001001001,
+        "DungeonTime": 180000
+      },
+      {
+        "ID": 3003,
+        "AbyssID": 3000,
+        "LayerIndex": 3,
+        "RoomID": [
+          300301,
+          300302
+        ],
+        "TargetTasks": [
+          100104,
+          100105,
+          100106
+        ],
+        "MapID": 203001001001,
+        "DungeonTime": 180000
+      },
+      {
+        "ID": 3004,
+        "AbyssID": 3000,
+        "LayerIndex": 4,
+        "RoomID": [
+          300401,
+          300402
+        ],
+        "TargetTasks": [
+          100104,
+          100105,
+          100106
+        ],
+        "MapID": 203001001001,
+        "DungeonTime": 180000
+      },
+      {
+        "ID": 3005,
+        "AbyssID": 3000,
+        "LayerIndex": 5,
+        "RoomID": [
+          300501,
+          300502
+        ],
+        "TargetTasks": [
+          100104,
+          100105,
+          100106
+        ],
+        "MapID": 203001001001,
+        "DungeonTime": 180000
+      },
+      {
+        "ID": 3006,
+        "AbyssID": 3000,
+        "LayerIndex": 6,
+        "RoomID": [
+          300601,
+          300602
+        ],
+        "TargetTasks": [
+          100104,
+          100105,
+          100106
+        ],
+        "MapID": 203001001001,
+        "DungeonTime": 180000
+      },
+      {
+        "ID": 3007,
+        "AbyssID": 3000,
+        "LayerIndex": 7,
+        "RoomID": [
+          300701,
+          300702
+        ],
+        "TargetTasks": [
+          100104,
+          100105,
+          100106
+        ],
+        "MapID": 203001001001,
+        "DungeonTime": 180000
+      }
+    ]
+  }
+}

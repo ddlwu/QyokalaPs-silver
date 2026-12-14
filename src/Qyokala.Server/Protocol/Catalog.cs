@@ -13,6 +13,7 @@ public sealed class Catalog
     public Dictionary<string, int> Ids { get; } = new(StringComparer.Ordinal);
     public Dictionary<string, DescriptorProto> Messages { get; } = new(StringComparer.Ordinal);
     public Dictionary<string, Dictionary<string, int>> Enums { get; } = new(StringComparer.Ordinal);
+    public ResponseContracts Responses { get; }
     public Catalog(string directory)
     {
         var manifest = Message.Json(File.ReadAllBytes(Path.Combine(directory, "manifest.json")));
@@ -28,6 +29,7 @@ public sealed class Catalog
             var row = (Message)value; var n = int.Parse(id);
             Commands.Add(n, (row.Text("name"), row["message_type"] as string)); Ids.Add(row.Text("name"), n);
         }
+        Responses = new(this);
     }
     public static byte[] VerifiedFile(string dir, string name, Message manifest, string hash, int bound)
     {
