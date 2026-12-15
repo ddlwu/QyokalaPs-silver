@@ -1,10 +1,43 @@
 # QyokalaPs-silver
 
-A local Silver Palace private-server backend in **C# / .NET 10**, with a **C++20 / x64 DLL** connection adapter. HTTP bootstrap, encrypted TCP/UDP gateways, gameplay handlers, and SQLite run in one backend process. Client preparation and administration tools are also C#. This repository includes server and adapter source code and interoperability metadata; game files and gameplay mods are excluded.
+The new backend is native **Rust**, using **Hyper HTTP/1.1** directly with Tokio
+and per-username SQLite profiles. Economy, configurable gacha, Motive/character
+progression, battle registration and encrypted attributes, configured quest
+actions, map travel and menu handlers now have Rust implementations. It does
+not launch .NET or forward gameplay to C#.
+
+The migration is still **experimental**: unrecovered quest operations and
+unavailable subsystems remain explicitly gated, and live-client parity has not
+been verified. Handler coverage and passing backend tests do not establish a
+complete playable campaign. See [parity and limits](docs/RUST-PARITY.md) and
+[executed checks](docs/RUST-VALIDATION.md).
+
+Build and run the isolated Rust backend:
+
+```powershell
+cargo test --workspace --locked
+cargo build --release --locked -p qyokala-server
+.\Start-Rust-Server.cmd --experimental-gate-port 31214
+```
+
+HTTP is `127.0.0.1:31280`; the explicit experimental native gateway is
+`127.0.0.1:31214` (TCP and UDP). Open `http://127.0.0.1:31280/login` to review
+account creation and tutorial choices. The authored native login controller
+extension has not been deployed in-game. Without the gateway argument,
+`/server_info` advertises no gameplay server.
+
+[Rust setup and maintenance](docs/RUST-MIGRATION.md) explains profiles,
+configuration, commands, content auditing and diagnostics. Original game files
+and gameplay mods are excluded from this repository.
+
+The retained **C# / .NET 10** backend and **C++20 / x64 DLL** connection adapter
+provide the historical implementation and client-integration reference.
+The sections below describe that legacy deployment. Its existing launcher is
+preserved while Rust live-client integration is verified.
 
 Reference client build: **1.0.1.1**, executable SHA-256 `a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45`. Other builds have not been verified.
 
-## Build and run
+## Legacy C# build and run
 
 Tested environment: Windows 11 x64 and .NET SDK **10.0.302**. Dependencies are pinned in `packages.lock.json`.
 

@@ -5,6 +5,7 @@ __pycache__/
 *.pyi
 *.ipynb
 build/
+target/
 **/bin/
 **/obj/
 publish/

@@ -1,0 +1,6 @@
+{
+  "client_sha256": "a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45",
+  "play": { "map_id": 205001001001, "task_type": 1, "task_id": 10001, "completed_tasks": [] },
+  "skip": { "map_id": 100001001001, "task_type": 1, "task_id": 11002, "completed_tasks": [10001, 11000, 11001] },
+  "provenance": "Local starting-profile policy for reference build 1.0.1.1. Maps and quest IDs are validated against build_profile.json and content/catalog.json. The skip path follows the previously tested city-free profile. Completing these checkpoint quests does not grant their rewards. It does not complete later stories or unlock every item."
+}

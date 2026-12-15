@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark"><title>Qyokala · Silver Palace</title>
+  <link rel="stylesheet" href="/assets/login.css"><script src="/assets/login.js" defer></script>
+</head>
+<body>
+  <main>
+    <div class="brand">QYOKALA<span>PRIVATE SERVER</span></div>
+    <section class="login" aria-label="Player login">
+      <div class="server"><span class="server-light"></span>Qyokala<span class="region">LOCAL</span></div>
+      <form id="login-form">
+        <label class="sr-only" for="username">Username</label>
+        <input id="username" name="username" placeholder="Username" autocomplete="username" minlength="1" maxlength="32" pattern="[A-Za-z0-9_.\-]+" required spellcheck="false">
+        <label class="sr-only" for="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="Password" autocomplete="current-password" minlength="1" maxlength="128" required>
+        <fieldset>
+          <legend>Your first adventure</legend>
+          <div class="modes">
+            <label><input type="radio" name="tutorial" value="play" checked><span>Play with tutorials<small>Begin the story from the prologue</small></span></label>
+            <label><input type="radio" name="tutorial" value="skip"><span>Skip all tutorials<small>Start in the city with a fresh inventory</small></span></label>
+          </div>
+        </fieldset>
+        <p class="hint">This choice is saved when a username is first created. Your existing progress is kept on later logins.</p>
+        <button id="start" type="submit"><span>Click Start</span></button>
+        <p id="status" role="status" aria-live="polite"></p>
+      </form>
+      <section id="profile" hidden aria-label="Active profile">
+        <p id="welcome"></p><dl><dt>UID</dt><dd id="role"></dd><dt>Tutorials</dt><dd id="mode"></dd></dl>
+        <p class="integration">Rust profile preview. In-game login integration is still under migration.</p>
+        <button id="signout" type="button">Switch username</button>
+      </section>
+    </section>
+    <footer>Rust migration preview · Separate player saves · No game files changed</footer>
+  </main>
+</body></html>
