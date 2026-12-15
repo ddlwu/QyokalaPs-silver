@@ -9,7 +9,7 @@ Reference client build: **1.0.1.1**, executable SHA-256 `a100d60c3fd46452060778b
 Tested environment: Windows 11 x64 and .NET SDK **10.0.302**. Dependencies are pinned in `packages.lock.json`.
 
 ```powershell
-git clone https://github.com/lvmqay/QyokalaPs-silver.git
+git clone https://github.com/qyokala-dev/QyokalaPs-silver.git
 cd QyokalaPs-silver
 dotnet restore QyokalaPs-silver.slnx --locked-mode
 dotnet build QyokalaPs-silver.slnx -c Release --no-restore
