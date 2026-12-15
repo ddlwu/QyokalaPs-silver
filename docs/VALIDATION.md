@@ -1,5 +1,31 @@
 # Validation evidence
 
+## Parallel-world exit and exposure queries — December 15, 2026
+
+The Release suite passed **2,145 assertions with the private saved-city
+fixture**. Regression checks reproduce the recording's unfinished Mind Palace
+quest and native `NO_USE` return, retain its entry transform through reconnect,
+reject stale TCP/UDP coordinates and validate scoped re-entry. Existing normal
+return modes, story transitions and native point selection remain covered.
+
+Exposure tests serialize the native response, retain exact authored integer
+weights and region identity, admit loading-time requests, and reject invalid
+worlds. Eleven city regions are complete; one references missing NPC group
+`30310001` and remains gated. The repeated "maximum length" text is not fixed
+or counted as a passing UI check. See [area transitions](AREA-TRANSITIONS.md).
+
+Development used separate test databases. The live recording backend, game,
+connection DLL and schema-10 save were left running unchanged. These results
+do not claim manual gameplay verification of this candidate.
+
+The exact staged public export restored locked dependencies and passed
+**2,135 backend assertions without private fixtures** and **20 C# client
+preparation assertions with synthetic fixtures**. The self-contained candidate
+reached `SERVER_READY` with schema 11 on isolated loopback ports and stopped
+normally. The public index contained 275 files, no prohibited runtime artifacts
+or Python files, and no match for the resource key used by this local adapter
+configuration. No candidate was deployed into the recording session.
+
 ## Native affinity and gift tutorial — December 15, 2026
 
 The Release suite passed **2,098 assertions with the private saved-city

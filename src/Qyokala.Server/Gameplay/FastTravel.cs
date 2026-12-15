@@ -49,6 +49,7 @@ public sealed partial class GameApplication
     }
     private bool RecordLocation(Message request)
     {
+        if (!AcceptParallelReturnLocation(request)) return false;
         var authoredSpawn = Quests.ActiveSpawn(map);
         if (authoredSpawn != null && Position.AcceptsMap(request.I("map_id")))
         {

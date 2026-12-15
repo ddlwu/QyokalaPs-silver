@@ -21,7 +21,7 @@ public sealed partial class GameApplication
         if (parts.Length != 2 || !long.TryParse(parts[0], NumberStyles.None, CultureInfo.InvariantCulture, out var source) ||
             !long.TryParse(parts[1], NumberStyles.None, CultureInfo.InvariantCulture, out var target) || source != committedMap || source == target ||
             !content.Travel.LoadableMaps.Contains(target) ||
-            !(Quests.AuthorizesMapTravel(source, target) || IsParallelReturn(source, target) || MapUnlocked(target) || MapWorld(source) == MapWorld(target) && ValidStoredPoint(target))) throw new ProtocolException("Stored map-travel intent no longer matches an authorized destination");
+            !(Quests.AuthorizesMapTravel(source, target) || IsParallelReturn(source, target) || CanResumeParallel(source, target) || MapUnlocked(target) || MapWorld(source) == MapWorld(target) && ValidStoredPoint(target))) throw new ProtocolException("Stored map-travel intent no longer matches an authorized destination");
         departedMap = source;
         Diagnose("MAP_TRAVEL_RESUMED", Of(("source_map_id", source), ("destination_map_id", target)));
         return target;
@@ -51,11 +51,12 @@ public sealed partial class GameApplication
             if (phase == "entered" && battles.Count != 0) return RejectMapTravel(response, target, "Map entry is unavailable during a registered battle");
             if (target != map)
             {
-                if (phase != "entered" || !explicitPoint && !Quests.AuthorizesMapTravel(map, target) && !IsParallelReturn(map, target) && !MapUnlocked(target))
+                if (phase != "entered" || !explicitPoint && !Quests.AuthorizesMapTravel(map, target) && !IsParallelReturn(map, target) && !CanResumeParallel(map, target) && !MapUnlocked(target))
                     return RejectMapTravel(response, target, "Destination needs an authored story transition, unlocked native point, or local admin map unlock");
                 if (explicitPoint && MapWorld(target) != MapWorld(map) && !MapUnlocked(target) && !Quests.AuthorizesMapTravel(map, target))
                     return RejectMapTravel(response, target, "A cross-world point still requires story access or a local admin map unlock");
                 departedMap = map;
+                PrepareParallelReturn(map, target, explicitPoint);
                 RememberParallelEntry(map, target, request);
                 if (!explicitPoint) PreserveStoryPosition(map, target);
                 db.SetSetting(PendingTravelKey, Encoding.ASCII.GetBytes(map.ToString(CultureInfo.InvariantCulture) + ":" + target.ToString(CultureInfo.InvariantCulture)));

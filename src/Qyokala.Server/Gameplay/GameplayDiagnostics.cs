@@ -15,6 +15,7 @@ public static class GameplayDiagnostics
             "CS_GET_BATTLE_DATA_REQ" => ["battle_key"],
             "CS_SET_TMP_TEAM_REQ" or "CS_CHARACTER_TMP_TEAM_QUERY" => ["team_type"],
             "CS_SAVEPOINT_UNLOCK" or "CS_SAVEPOINT_SYNC" => ["savepoint_id"],
+            "CS_EXPOSE_GET_MONSTER_LIST" => ["subregion"],
             "CS_REQ_UNLOCK_TELEPORT" => ["teleport_id"],
             "CS_REQ_CHECK_TELEPORT" => ["teleport_id", "location"],
             "CS_PROGRESS_EVENT_TRIGGER" => ["event"],

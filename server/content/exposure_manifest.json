@@ -1,0 +1,9 @@
+{
+  "client_sha256": "a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45",
+  "exposure_sha256": "ee1646028e3141f7c10c032b6ffc9adc8a7504137694f62a995ed638026e5db8",
+  "source_sha256": {
+    "p_npcgroupenterbattle": "49cdba6619059e5b420439fb2345c7d63e6a3ccd1f31bfd526e191d3a9b8233d",
+    "p_subregionnpcgroup": "a37d543cd608d049f1dd7cd2ff08d9ff074b307f2287d4f174b1703e5d333499"
+  },
+  "native_reader_sha256": "548ef839e948b452086359ae95bc76f69448aea8123de2ff97a354ef03a24edd"
+}

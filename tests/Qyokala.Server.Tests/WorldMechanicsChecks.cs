@@ -90,7 +90,9 @@ internal static class WorldMechanicsChecks
             check(Reply(Call("CS_ENTER_MAP", Enter(211001001001)), "SC_ENTER_MAP").I("result") != 0, "A parallel return token cannot authorize another world sharing the city's physical level");
             var rootEntry = Call("CS_ENTER_MAP", Enter(city));
             check(Reply(rootEntry, "SC_ENTER_MAP").I("result") == 0 && Reply(rootEntry, "SC_MAP_READY_NTF").Child("last_logout_location").I("x") == 154767, "Mind Palace can return to its previously entered main world without an unrelated quest destination or admin unlock");
-            check(Reply(Call("CS_FIN_ENTER_MAP", Enter(city)), "SC_FIN_ENTER_MAP").I("world_map_id") == city && db.Setting("parallel_return_" + role).Length == 0, "Confirmed position-preserving parallel return clears its durable return intent");
+            check(Reply(Call("CS_FIN_ENTER_MAP", Enter(city)), "SC_FIN_ENTER_MAP").I("world_map_id") == city && db.Setting("parallel_return_" + role).Length != 0, "Position-preserving return retains its entry snapshot until location acknowledgement");
+            Call("CS_LOCATION_SYNC", Of(("map_id", city), ("location", Of(("x", 154767), ("y", 39095), ("z", 32214)))));
+            check(db.Setting("parallel_return_" + role).Length == 0, "Matching world position acknowledges and clears the durable return snapshot");
             check(!content.Travel.LoadableMaps.Contains(510001001001), "Directory presence alone does not expose a client test map without an authored story destination");
         }
         using (var db = new ProfileStore(Path.Combine(temp, "parallel-return-reconnect.sqlite3"), Path.Combine(data, "schema.sql")))

@@ -61,6 +61,14 @@ location confirms the return. Interrupted entry and interrupted return survive
 fresh account/role login. Malformed persisted contexts are rejected without
 changing the committed map.
 
+The [area-transition recovery](AREA-TRANSITIONS.md) adds an explicit local
+exception for leaving an unfinished parallel-world quest: it restores the
+immutable entry transform and permits scoped re-entry while that quest remains
+active. Authored story spawns and explicit native travel points keep priority.
+This update also implements native exposure-list queries using authored battle
+weights, with one missing city pool still gated. The repeated loading-popup
+text remains under investigation.
+
 Logical regions may report positions under a subregion ID. They are accepted
 only when the authenticated root and reported region have the same world and
 physical level, are controllable and are admitted. Different worlds sharing

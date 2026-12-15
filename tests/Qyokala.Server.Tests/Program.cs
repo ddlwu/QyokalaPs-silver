@@ -61,6 +61,8 @@ try
     MenuChecks.Run(catalog, content, data, temp, Check);
     EventMenuChecks.Run(catalog, content, data, temp, Check);
     WorldMechanicsChecks.Run(catalog, content, data, temp, Check);
+    ParallelExitChecks.Run(catalog, content, data, temp, Check);
+    ExposureChecks.Run(catalog, content, data, temp, Check);
     StorageConcurrencyChecks.Run(data, temp, Check);
     CaseChecks.Run(catalog, content, data, temp, Check);
     CaseStageChecks.Run(catalog, content, data, temp, Check);

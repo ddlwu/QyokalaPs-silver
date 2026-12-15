@@ -1,0 +1,3809 @@
+{
+  "client_sha256": "a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45",
+  "provenance": "Latest mounted numeric region/group/battle-weight tables, read by the installed s_BW_E_ExposeBattleData client. These are encounter choices, not a spawn-position or respawn simulation.",
+  "tables": {
+    "p_subregionnpcgroup": [
+      {
+        "ID": 303001001001,
+        "NPCGroupIDList": [
+          901,
+          917,
+          9101,
+          9111,
+          100400204
+        ]
+      },
+      {
+        "ID": 100001001001,
+        "NPCGroupIDList": [
+          100100101,
+          100100102,
+          100100103,
+          100100104,
+          100100105,
+          100100106,
+          100100107,
+          100100108,
+          1001001001,
+          1001001002,
+          1001001003,
+          1101001001,
+          1101001002,
+          1101001003
+        ]
+      },
+      {
+        "ID": 100001001002,
+        "NPCGroupIDList": [
+          100100201,
+          100100202,
+          100100203,
+          100100204,
+          100100205,
+          100100206,
+          100100207,
+          100100208,
+          1001002001,
+          1001002002,
+          1001002003,
+          1101002001,
+          1101002002,
+          1101002003
+        ]
+      },
+      {
+        "ID": 100001001003,
+        "NPCGroupIDList": [
+          100100301,
+          100100302,
+          100100303,
+          100100304,
+          100100305,
+          100100306,
+          100100307,
+          100100308,
+          1001003001,
+          1001003002,
+          1101003001,
+          1101003002
+        ]
+      },
+      {
+        "ID": 100001001004,
+        "NPCGroupIDList": [
+          100100401,
+          100100402,
+          100100403,
+          100100404,
+          100100405,
+          100100406,
+          100100407,
+          100100408,
+          3110701,
+          1001004001,
+          1001003003,
+          1101004001,
+          1101003003
+        ]
+      },
+      {
+        "ID": 100001002001,
+        "NPCGroupIDList": [
+          100200101,
+          100200102,
+          100200103,
+          100200104,
+          100200105,
+          100200106,
+          100200107,
+          100200108,
+          1002001001,
+          1102001001
+        ]
+      },
+      {
+        "ID": 100001002002,
+        "NPCGroupIDList": [
+          100200201,
+          100200202,
+          100200203,
+          100200204,
+          100200205,
+          100200206,
+          100200207,
+          100200208
+        ]
+      },
+      {
+        "ID": 100001002003,
+        "NPCGroupIDList": [
+          100200301,
+          100200302,
+          100200303,
+          100200304,
+          100200305,
+          100200306,
+          100200307,
+          100200308,
+          1002003001,
+          1102003001
+        ]
+      },
+      {
+        "ID": 100001002004,
+        "NPCGroupIDList": [
+          100200401,
+          100200402,
+          100200403,
+          100200404,
+          100200405,
+          100200406,
+          100200407,
+          100200408,
+          1002004001,
+          1102004001
+        ]
+      },
+      {
+        "ID": 100001002005,
+        "NPCGroupIDList": [
+          100200501,
+          100200502,
+          100200503,
+          100200504,
+          100200505,
+          100200506,
+          100200507,
+          100200508,
+          1001003003,
+          1101003003
+        ]
+      },
+      {
+        "ID": 100001002006,
+        "NPCGroupIDList": [
+          100200601,
+          100200602,
+          100200603,
+          100200604,
+          100200605,
+          100200606,
+          100200607,
+          100200608
+        ]
+      },
+      {
+        "ID": 100001004001,
+        "NPCGroupIDList": [
+          100400101,
+          100400102,
+          100400103,
+          100400104,
+          100400105,
+          100400106,
+          100400107,
+          100400108,
+          30310001,
+          1004001001,
+          1004001002,
+          1104001001,
+          1104001002
+        ]
+      },
+      {
+        "ID": 100001004002,
+        "NPCGroupIDList": [
+          100400201,
+          100400202,
+          100400203,
+          100400204,
+          100400205,
+          100400206,
+          100400207,
+          100400208,
+          1004002002,
+          1004002003,
+          100400211,
+          1104002002,
+          1104002003,
+          1104002001
+        ]
+      },
+      {
+        "ID": 211001001001,
+        "NPCGroupIDList": [
+          9011,
+          9171,
+          9021,
+          9161
+        ]
+      }
+    ],
+    "p_npcgroupenterbattle": [
+      {
+        "ID": 1,
+        "NPCGroupID": 901,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "101100401",
+              "50"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100402",
+              "50"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100701",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101101201",
+              "20"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 2,
+        "NPCGroupID": 916,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "101100401",
+              "50"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100402",
+              "50"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100701",
+              "20"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 3,
+        "NPCGroupID": 9101,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "101100401",
+              "50"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100402",
+              "50"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100701",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101101201",
+              "20"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 4,
+        "NPCGroupID": 9121,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "101100401",
+              "50"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100402",
+              "50"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100701",
+              "20"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 5,
+        "NPCGroupID": 908,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "101100401",
+              "50"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100402",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100701",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101101201",
+              "20"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 6,
+        "NPCGroupID": 9162,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "101100401",
+              "50"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100402",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100701",
+              "20"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 7,
+        "NPCGroupID": 9102,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "101100401",
+              "50"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100402",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100701",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101101201",
+              "20"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 8,
+        "NPCGroupID": 9122,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "101100401",
+              "50"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100402",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100701",
+              "20"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 9,
+        "NPCGroupID": 907,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "101100401",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100402",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100701",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101101201",
+              "50"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 10,
+        "NPCGroupID": 9163,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "101100401",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100402",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100701",
+              "20"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 11,
+        "NPCGroupID": 9103,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "101100401",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100402",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100701",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101101201",
+              "50"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 12,
+        "NPCGroupID": 9123,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "101100401",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100402",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100701",
+              "20"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 13,
+        "NPCGroupID": 905,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "101100401",
+              "50"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100402",
+              "50"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100701",
+              "50"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101101201",
+              "50"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 14,
+        "NPCGroupID": 9172,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "101100401",
+              "50"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100402",
+              "50"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100701",
+              "50"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 15,
+        "NPCGroupID": 9092,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "101100401",
+              "50"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100402",
+              "50"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100701",
+              "50"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101101201",
+              "50"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 16,
+        "NPCGroupID": 9112,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "101100401",
+              "50"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100402",
+              "50"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100701",
+              "50"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 17,
+        "NPCGroupID": 9011,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "1040102",
+              "50"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 18,
+        "NPCGroupID": 9171,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "1040102",
+              "50"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 19,
+        "NPCGroupID": 9021,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "1040102",
+              "50"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 20,
+        "NPCGroupID": 9161,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "1040102",
+              "50"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 21,
+        "NPCGroupID": 917,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "101100401",
+              "50"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100402",
+              "50"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100701",
+              "50"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 22,
+        "NPCGroupID": 9111,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "101100401",
+              "50"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100402",
+              "50"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100701",
+              "50"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 23,
+        "NPCGroupID": 906,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "101100401",
+              "50"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100402",
+              "50"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100701",
+              "50"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101101201",
+              "50"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 24,
+        "NPCGroupID": 904,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "101100401",
+              "50"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100402",
+              "50"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100701",
+              "50"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101101201",
+              "50"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 25,
+        "NPCGroupID": 9091,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "101100401",
+              "50"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100402",
+              "50"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100701",
+              "50"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101101201",
+              "50"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 26,
+        "NPCGroupID": 919,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "101100401",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100402",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100701",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101101201",
+              "50"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 27,
+        "NPCGroupID": 920,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "101100401",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100402",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "101100701",
+              "20"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 28,
+        "NPCGroupID": 100100101,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100102",
+              "35"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100100103",
+              "35"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 29,
+        "NPCGroupID": 100100102,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100102",
+              "35"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100100103",
+              "35"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 30,
+        "NPCGroupID": 100100103,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100102",
+              "35"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100100103",
+              "35"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 31,
+        "NPCGroupID": 100100104,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100102",
+              "35"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100100103",
+              "35"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 32,
+        "NPCGroupID": 100100105,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100102",
+              "35"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100100103",
+              "35"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 33,
+        "NPCGroupID": 100100106,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100102",
+              "35"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100100103",
+              "35"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 34,
+        "NPCGroupID": 100100107,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100102",
+              "35"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100100103",
+              "35"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 35,
+        "NPCGroupID": 100100108,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100102",
+              "35"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100100103",
+              "35"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 36,
+        "NPCGroupID": 100100201,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100201",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 37,
+        "NPCGroupID": 100100202,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100201",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 38,
+        "NPCGroupID": 100100203,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100201",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 39,
+        "NPCGroupID": 100100204,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100201",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 40,
+        "NPCGroupID": 100100205,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100201",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 41,
+        "NPCGroupID": 100100206,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100201",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 42,
+        "NPCGroupID": 100100207,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100201",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 43,
+        "NPCGroupID": 100100208,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100201",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 44,
+        "NPCGroupID": 100100301,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100301",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100100302",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100100303",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 45,
+        "NPCGroupID": 100100302,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100301",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100100302",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100100303",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 46,
+        "NPCGroupID": 100100303,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100301",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100100302",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100100303",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 47,
+        "NPCGroupID": 100100304,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100301",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100100302",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100100303",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 48,
+        "NPCGroupID": 100100305,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100301",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100100302",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100100303",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 49,
+        "NPCGroupID": 100100306,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100301",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100100302",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100100303",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 50,
+        "NPCGroupID": 100100307,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100301",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100100302",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100100303",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 51,
+        "NPCGroupID": 100100308,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100301",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100100302",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100100303",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 52,
+        "NPCGroupID": 100100401,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100401",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100100402",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 53,
+        "NPCGroupID": 100100402,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100401",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100100402",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 54,
+        "NPCGroupID": 100100403,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100401",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100100402",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 55,
+        "NPCGroupID": 100100404,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100401",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100100402",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 56,
+        "NPCGroupID": 100100405,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100401",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100100402",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 57,
+        "NPCGroupID": 100100406,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100401",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100100402",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 58,
+        "NPCGroupID": 100100407,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100401",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100100402",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 59,
+        "NPCGroupID": 100100408,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100401",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100100402",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 60,
+        "NPCGroupID": 100200101,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200101",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200102",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 61,
+        "NPCGroupID": 100200102,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200101",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200102",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 62,
+        "NPCGroupID": 100200103,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200101",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200102",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 63,
+        "NPCGroupID": 100200104,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200101",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200102",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 64,
+        "NPCGroupID": 100200105,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200101",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200102",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 65,
+        "NPCGroupID": 100200106,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200101",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200102",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 66,
+        "NPCGroupID": 100200107,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200101",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200102",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 67,
+        "NPCGroupID": 100200108,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200101",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200102",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 68,
+        "NPCGroupID": 100200201,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200201",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200202",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 69,
+        "NPCGroupID": 100200202,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200201",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200202",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 70,
+        "NPCGroupID": 100200203,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200201",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200202",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 71,
+        "NPCGroupID": 100200204,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200201",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200202",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 72,
+        "NPCGroupID": 100200205,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200201",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200202",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 73,
+        "NPCGroupID": 100200206,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200201",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200202",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 74,
+        "NPCGroupID": 100200207,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200201",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200202",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 75,
+        "NPCGroupID": 100200208,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200201",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200202",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 76,
+        "NPCGroupID": 100200301,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200301",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200302",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200303",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 77,
+        "NPCGroupID": 100200302,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200301",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200302",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200303",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 78,
+        "NPCGroupID": 100200303,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200301",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200302",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200303",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 79,
+        "NPCGroupID": 100200304,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200301",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200302",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200303",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 80,
+        "NPCGroupID": 100200305,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200301",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200302",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200303",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 81,
+        "NPCGroupID": 100200306,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200301",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200302",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200303",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 82,
+        "NPCGroupID": 100200307,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200301",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200302",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200303",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 83,
+        "NPCGroupID": 100200308,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200301",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200302",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200303",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 84,
+        "NPCGroupID": 100200401,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200401",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200402",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200401",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 85,
+        "NPCGroupID": 100200402,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200401",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200402",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200401",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 86,
+        "NPCGroupID": 100200403,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200401",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200402",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200401",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 87,
+        "NPCGroupID": 100200404,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200401",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200402",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200401",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 88,
+        "NPCGroupID": 100200405,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200401",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200402",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200401",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 89,
+        "NPCGroupID": 100200406,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200401",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200402",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200401",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 90,
+        "NPCGroupID": 100200407,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200401",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200402",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200401",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 91,
+        "NPCGroupID": 100200408,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200401",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200402",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200401",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 92,
+        "NPCGroupID": 100200501,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200501",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200502",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200503",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 93,
+        "NPCGroupID": 100200502,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200501",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200502",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200503",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 94,
+        "NPCGroupID": 100200503,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200501",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200502",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200503",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 95,
+        "NPCGroupID": 100200504,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200501",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200502",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200503",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 96,
+        "NPCGroupID": 100200505,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200501",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200502",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200503",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 97,
+        "NPCGroupID": 100200506,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200501",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200502",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200503",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 98,
+        "NPCGroupID": 100200507,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200501",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200502",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200503",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 99,
+        "NPCGroupID": 100200508,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200501",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200502",
+              "20"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200503",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 100,
+        "NPCGroupID": 100200601,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200601",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200602",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 101,
+        "NPCGroupID": 100200602,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200601",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200602",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 102,
+        "NPCGroupID": 100200603,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200601",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200602",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 103,
+        "NPCGroupID": 100200604,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200601",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200602",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 104,
+        "NPCGroupID": 100200605,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200601",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200602",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 105,
+        "NPCGroupID": 100200606,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200601",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200602",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 106,
+        "NPCGroupID": 100200607,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200601",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200602",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 107,
+        "NPCGroupID": 100200608,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200601",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100200602",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 108,
+        "NPCGroupID": 100400101,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100400101",
+              "90"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100400102",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 109,
+        "NPCGroupID": 100400102,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100400101",
+              "90"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100400102",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 110,
+        "NPCGroupID": 100400103,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100400101",
+              "90"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100400102",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 111,
+        "NPCGroupID": 100400104,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100400101",
+              "90"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100400102",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 112,
+        "NPCGroupID": 100400105,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100400101",
+              "90"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100400102",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 113,
+        "NPCGroupID": 100400106,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100400101",
+              "90"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100400102",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 114,
+        "NPCGroupID": 100400107,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100400101",
+              "90"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100400102",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 115,
+        "NPCGroupID": 100400108,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100400101",
+              "90"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100400102",
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 116,
+        "NPCGroupID": 100400201,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100400201",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100400202",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 117,
+        "NPCGroupID": 100400202,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100400201",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100400202",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 118,
+        "NPCGroupID": 100400203,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100400201",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100400202",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 119,
+        "NPCGroupID": 100400204,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100400201",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100400202",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 120,
+        "NPCGroupID": 100400205,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100400201",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100400202",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 121,
+        "NPCGroupID": 100400206,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100400201",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100400202",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 122,
+        "NPCGroupID": 100400207,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100400201",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100400202",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 123,
+        "NPCGroupID": 100400208,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100400201",
+              "70"
+            ]
+          },
+          {
+            "items": [
+              "FIntPoint",
+              "100400202",
+              "30"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 124,
+        "NPCGroupID": 3110701,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "1030114",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 125,
+        "NPCGroupID": 1001001001,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100402",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 126,
+        "NPCGroupID": 1001001002,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200503",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 127,
+        "NPCGroupID": 1001001003,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100400102",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 128,
+        "NPCGroupID": 1001002001,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100402",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 129,
+        "NPCGroupID": 1001002002,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200503",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 130,
+        "NPCGroupID": 1001002003,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100400102",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 131,
+        "NPCGroupID": 1001003001,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100402",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 132,
+        "NPCGroupID": 1001003002,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200503",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 133,
+        "NPCGroupID": 1001003003,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100400102",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 134,
+        "NPCGroupID": 1001004001,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100402",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 135,
+        "NPCGroupID": 1001004002,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200503",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 136,
+        "NPCGroupID": 1001004003,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100400102",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 137,
+        "NPCGroupID": 1004001001,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100402",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 138,
+        "NPCGroupID": 1004001002,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200503",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 139,
+        "NPCGroupID": 1004001003,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100400102",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 140,
+        "NPCGroupID": 1004002001,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100402",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 141,
+        "NPCGroupID": 1004002002,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200503",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 142,
+        "NPCGroupID": 1004002003,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100400102",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 143,
+        "NPCGroupID": 1002003001,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100402",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 144,
+        "NPCGroupID": 1002004001,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200503",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 145,
+        "NPCGroupID": 1002001001,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100400102",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 146,
+        "NPCGroupID": 100400211,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100400211",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 147,
+        "NPCGroupID": 1101001001,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100402",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 148,
+        "NPCGroupID": 1101001002,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200503",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 149,
+        "NPCGroupID": 1101001003,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100400102",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 150,
+        "NPCGroupID": 1101002001,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100402",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 151,
+        "NPCGroupID": 1101002002,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200503",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 152,
+        "NPCGroupID": 1101002003,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100400102",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 153,
+        "NPCGroupID": 1101003001,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100402",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 154,
+        "NPCGroupID": 1101003002,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200503",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 155,
+        "NPCGroupID": 1101003003,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100400102",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 156,
+        "NPCGroupID": 1101004001,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100402",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 157,
+        "NPCGroupID": 1101004002,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200503",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 158,
+        "NPCGroupID": 1101004003,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100400102",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 159,
+        "NPCGroupID": 1104001001,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100402",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 160,
+        "NPCGroupID": 1104001002,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200503",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 161,
+        "NPCGroupID": 1104001003,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100400102",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 162,
+        "NPCGroupID": 1104002001,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100402",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 163,
+        "NPCGroupID": 1104002002,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200503",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 164,
+        "NPCGroupID": 1104002003,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100400102",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 165,
+        "NPCGroupID": 1102003001,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100100402",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 166,
+        "NPCGroupID": 1102004001,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100200503",
+              "100"
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 167,
+        "NPCGroupID": 1102001001,
+        "Expand": false,
+        "EnterBattleList": [
+          {
+            "items": [
+              "FIntPoint",
+              "100400102",
+              "100"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
