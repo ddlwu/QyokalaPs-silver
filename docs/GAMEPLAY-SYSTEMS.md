@@ -122,7 +122,7 @@ dotnet publish src/Qyokala.Server -c Release -r win-x64 --self-contained true -o
   explicit unavailable result instead of fabricating world coordinates.
 - Random drop-group payloads and two missing quest rewards. The verified
   `S_DropGroupTable` payload is empty.
-- Behavior for the 12 pending server action types and unrecovered case
+- Behavior for the 10 pending server action types and unrecovered case
   parameter modes, plus later quest,
   NPC/puzzle/interaction and combat systems. See [QUEST-ACTIONS.md](QUEST-ACTIONS.md).
 - Rules for remaining item effects, timed batches, buffs,

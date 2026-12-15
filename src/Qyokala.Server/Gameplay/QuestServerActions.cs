@@ -52,6 +52,7 @@ public sealed partial class Quests
         if (!content.QuestActions.Rules.TryGetValue(type, out var rule)) { Pending(kind, task, action, content.QuestActions.PendingRules.GetValueOrDefault(type)?.Text("reason") ?? $"Server action type {type} has no validated implementation."); return false; }
         if (!MatchesWorld(action)) return false;
         if (db.Query("SELECT progress FROM offline_quest_action WHERE role=$p0 AND type=$p1 AND task=$p2 AND action=$p3", role, kind, task, id).FirstOrDefault()?.I("progress") >= 1) return false;
+        if (!PrepareAffinityQuota(kind, task, action, rule, notifications)) return false;
         var signalled = db.Query("SELECT 1 FROM qy_quest_signal WHERE role=$p0 AND type=$p1 AND task=$p2 AND action=$p3", role, kind, task, id).Length != 0;
         if (!content.QuestActions.AutomaticClientTypes.Contains(action.I("target_type")) && !signalled) return false;
         List<Envelope> output = []; var complete = false;

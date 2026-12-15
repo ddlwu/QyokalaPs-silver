@@ -4,7 +4,7 @@ The [gameplay systems continuation](GAMEPLAY-SYSTEMS.md) adds saved teams,
 talents/constellations, savepoints, selection boxes, stamina, static shops,
 activity milestones, sign-in rewards, weapon skins and a configurable
 [gacha engine with labelled local defaults](GACHA.md).
-Its [latest audit](content-coverage-quest-actions-20261215.json) records 2,945
+Its [latest audit](content-coverage-affinity-20261215.json) records 2,945
 grantable definitions and 540 gated definitions. Grant coverage is not
 usable-effect coverage or proof of gameplay.
 
@@ -18,7 +18,7 @@ runtime language or database service is required.
 The [quest-action and collectible continuation](QUEST-ACTIONS.md) supersedes
 the initial coverage figures below: 2,945 item definitions now have grant
 handlers, 540 remain gated, 126 of 128 reward references have handlers, and
-12 server action types remain unimplemented. Twenty-two derived action rules await
+10 server action types remain unimplemented. Twenty-four derived action rules await
 gameplay verification. The earlier counts below document the initial economy
 checkpoint rather than current coverage.
 

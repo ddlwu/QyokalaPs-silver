@@ -7,7 +7,7 @@ Backend tests do not establish gameplay. Runtime checks use isolated save copies
 ## Implemented action rules
 
 `quest_action_rules.json` binds the following local implementation names to
-the matching client build. Its manifest records source hashes. These twenty-two
+the matching client build. Its manifest records source hashes. These twenty-four
 mappings are **derived from authored client tables**, rather than captured
 official server code or confirmed gameplay. `runtime_verified` remains false
 and the coverage audit reports them separately.
@@ -18,6 +18,7 @@ and the coverage audit reports them separately.
 | 2 | Spend authored item pairs | Validates the complete cost and rolls back all deductions if any component is missing. |
 | 3 | Wait for actual ownership | Checks stacks, wallets, owned characters, equipment/motive instances, and supported permanent unlocks. |
 | 6 | Wait for team level | Compares the authored threshold with persisted team progression. |
+| 42, 53 | Actual quest gifting and dedicated quota | [Native affinity](AFFINITY.md) prepares quota before the client guide finishes and requires a real corresponding gift; preparing quota does not complete the guide. |
 | 18, 26, 31, 37, 41, 44, 47, 48, 49, 50 | Environment, letters, scene entry, restrictions and namespaced children | See [quest continuation](QUEST-CONTINUATION.md) for the ten additional derived mappings and their verification limits. |
 | 15 | Start an authored main subquest | The city parent action `110010600` references subquest `11000`; its initial cutscene step `1100100` is preserved. |
 | 20 | Wait for a completed subquest | Uses the authored task ID and namespace, including main-quest parents waiting on a POI quest. |
@@ -88,8 +89,8 @@ system/mono tables. The other **126 of 128** distinct quest reward references
 now have grant handlers for every defined component; real capacity and
 ownership checks can still leave a particular grant pending.
 
-Twelve server action types remain unimplemented:
-`9, 10, 23, 27, 28, 33, 42, 43, 51, 52, 53, 54`.
+Ten server action types remain unimplemented:
+`9, 10, 23, 27, 28, 33, 43, 51, 52, 54`.
 Their numeric parameters exist, but the original server enum/behavior does
 not. Implementing them as unconditional success would skip authored systems
 and is not official parity. The shortest next verification is the user's

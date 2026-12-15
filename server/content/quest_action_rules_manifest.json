@@ -1,6 +1,6 @@
 {
   "client_sha256": "a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45",
-  "rules_sha256": "64f69b820e78ed4944306721f13ac362987c92b5417010d63ac5d56a1f195b65",
+  "rules_sha256": "570549517a8a9ba65e833e9cfa68548acdefa4fce02ace7ee541bdbeee87d847",
   "source_sha256": {
     "p_taskactions_questmain": "5f85b4747c3d1698614cf100a8655774419442a7574f468b10fcc5b71d8e267e",
     "p_taskslist_questmain": "cb023532bd3a40a36384d8a58d7e1fb6569cd75a043f8dc8a7b19f0d1e94f3e0",
@@ -9,7 +9,10 @@
     "p_casetable": "3bbfedc90022f0c72fa55acbf7b190641eaf6bf33a15e1b510ecee10c9bbd4d1",
     "p_casecluetable": "d46952bd98f9c42d49d5419af22058d00f2112dfb789c3b7d2c2f9a185cd815c",
     "p_letter_replycontent": "73b4c27ff4cea371db92fc09188564a21d21eb40ad368da2da65cc7a85556ca0",
-    "p_letters": "6eaf482be6ca5c5913a8bd9458a8db54831185d2baed309be1d62df732366367"
+    "p_letters": "6eaf482be6ca5c5913a8bd9458a8db54831185d2baed309be1d62df732366367",
+    "p_affinitycommon": "322810cdf03c3c438d63d5ba7d1218f8465072b1ce3633b21fcc2d468c7b1edb",
+    "p_affinitygift": "078332001d35d591768cad6623db41e06fbf400ab064ed613b8dfc40b61c2431",
+    "p_affinitylevel": "56086f85e38a3871dfb42d518f78f4dc52ae819b207a78c4ffa222f4246a3033"
   },
   "client_default_action_source_sha256": "330d823780dc1d99694548251411e7092a81062ff2ad6ff77a030adc93c16f5a",
   "native_case_descriptor_sha256": "aceb951b20e954891b52c79cc46d905f9e211c432f6bde189309ba4e7762161a"

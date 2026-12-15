@@ -23,7 +23,9 @@ public static class ContentCommands
         {
             Economy.Supports(content, p.Id, out var reason); return Of(("item_id", p.Id), ("use_type", content.Items[p.Id].I("UseType")), ("reason", reason));
         }).ToArray();
+        var referencedActions = content.Steps.SelectMany(p => p.Value.Numbers("actions").Select(id => (p.Key.Type, Id: id))).ToHashSet();
         var serverTypes = content.Actions.Values.GroupBy(a => a.I("server_target_type")).OrderBy(g => g.Key).Select(g => Of(("type", g.Key), ("actions", g.Count()),
+            ("referenced_actions", g.Select(a => (Type: a.I("TaskType"), Id: a.I("ID"))).Count(referencedActions.Contains)),
             ("implemented", content.QuestActions.Handles(g.Key)), ("runtime_verified", g.Key is 0 or 4 or 46 || content.QuestActions.Rules.GetValueOrDefault(g.Key)?.Flag("runtime_verified") == true),
             ("implementation", g.Key switch { 0 => "validated client action report", 4 => "matching map arrival", 46 => "authorized map travel and confirmed arrival", _ => content.QuestActions.Rules.GetValueOrDefault(g.Key)?.Text("operation") ?? "unknown server-side behavior; gated" }),
             ("pending_reason", content.QuestActions.PendingRules.GetValueOrDefault(g.Key)?.Text("reason") ?? ""),
@@ -39,7 +41,8 @@ public static class ContentCommands
                 ("vehicle_templates", content.WorldMechanics.Vehicles.Count), ("vehicle_skins", content.WorldMechanics.VehicleSkins.Count),
                 ("verified_story_levels", content.WorldMechanics.StoryLevels.Length), ("admitted_logical_maps", content.Travel.LoadableMaps.Count),
                 ("case_definitions", content.Cases.Cases.Count), ("case_server_stages", content.Cases.Stages.Count), ("case_clues", content.Cases.Clues.Count), ("case_evidence", content.Cases.Evidence.Count),
-                ("case_unmatched_client_stages", content.Cases.MissingClientStageReferences.Length), ("case_unknown_advance_types", content.Cases.UnknownStageAdvanceTypes.Length))),
+                ("case_unmatched_client_stages", content.Cases.MissingClientStageReferences.Length), ("case_unknown_advance_types", content.Cases.UnknownStageAdvanceTypes.Length),
+                ("affinity_characters", content.Affinity.Characters.Count), ("affinity_gifts", content.Affinity.Gifts.Count), ("affinity_levels", content.Affinity.Levels.Count))),
             ("systems_limitations", new[] { "Backend checks are not in-game verification.", "Normal startup loads a labelled local gacha profile unless disabled; content-only audits omit operator rules. Official probabilities remain unknown.", "Patrol cluster payloads lack position/rotation and refresh rules; arbitrary spawning remains unavailable.", "Static shop purchases are implemented; timed/limited shops remain gated.", $"Buffs, expiration, missing random drop graphs and {serverTypes.Count(r => !r.Flag("implemented"))} quest action types still need behavior/data.", "Case advance type 4 has no recovered meaning; five authored stages remain gated. One client stage references an unavailable server stage." }),
             ("case_unmatched_client_stage_ids", content.Cases.MissingClientStageReferences), ("case_unknown_advance_types", content.Cases.UnknownStageAdvanceTypes),
             ("missing_quest_reward_ids", missingRewards), ("reward_coverage", rewardCoverage), ("gated_items", unsupported), ("server_action_types", serverTypes),

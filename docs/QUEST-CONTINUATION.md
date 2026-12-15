@@ -1,5 +1,10 @@
 # Quest continuation: environment, letters and scene entry
 
+This page records the schema-10 checkpoint. The subsequent
+[affinity continuation](AFFINITY.md) adds types 42/53; current coverage is
+27 handled types and 10 pending types. The counts below retain this earlier
+checkpoint's validation history.
+
 This C# continuation implements **10 of the previous 22 pending types**. The
 registry now has **25 handled types and 12 gated types**. Handler coverage is
 not a count of working quests or proof of official parity.

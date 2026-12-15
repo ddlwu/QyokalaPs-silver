@@ -109,6 +109,12 @@
       "runtime_verified": false
     },
     {
+      "type": 42,
+      "operation": "wait_task_gift",
+      "evidence": "The authored character-1004 gift tutorial pairs this wait with type-53 quota. Completion requires a real native gift consuming that quest-specific allowance, never pre-existing character ownership or a client progress claim. This is a derived local mapping, not a recovered server enum.",
+      "runtime_verified": false
+    },
+    {
       "type": 44,
       "operation": "stage_spawn_transform",
       "evidence": "Authored map/centimeter-position/degree-rotation triples occur before map entry. The local implementation stages a durable transform and applies it only after normal map admission, never as immediate movement or travel authorization.",
@@ -136,6 +142,12 @@
       "type": 50,
       "operation": "wait_letter_read",
       "evidence": "The referenced letters are delivered by preceding quest triggers and checked after OpenLetterUI or at a subsequent quest. Only persisted read/replied state satisfies the wait.",
+      "runtime_verified": false
+    },
+    {
+      "type": 53,
+      "operation": "grant_task_gift_quota",
+      "evidence": "The authored character/count pair matches native TaskGiftQuotaEntry and the client tutorial checks this allowance before gifting. Quota is prepared at current-step activation, independently of character ownership; the attached client guide must still signal completion before the action progresses.",
       "runtime_verified": false
     }
   ],
@@ -171,11 +183,6 @@
       "next_evidence": "Official behavior and packet trace for action 4100600100."
     },
     {
-      "type": 42,
-      "reason": "Character 1004 participates in an affinity-gifting tutorial, not a gacha pool; the exact gift/affinity completion predicate is unknown.",
-      "next_evidence": "Official affinity gift completion and resulting quest action update."
-    },
-    {
       "type": 43,
       "reason": "The sole zero-valued form before returning to the city does not identify a subsystem or native state field.",
       "next_evidence": "Official behavior and packet trace for action 4100800200."
@@ -189,11 +196,6 @@
       "type": 52,
       "reason": "202 is a valid shop, but neither ownership nor a historic purchase proves the intended unlock/open/purchase predicate.",
       "next_evidence": "Official shop and task responses during action 1100304000."
-    },
-    {
-      "type": 53,
-      "reason": "The pair character 1004 / value 1 occurs on the affinity-gifting guide. Granting ownership or inventing affinity points would conflate different systems.",
-      "next_evidence": "Official affinity state change and guide request/response."
     },
     {
       "type": 54,

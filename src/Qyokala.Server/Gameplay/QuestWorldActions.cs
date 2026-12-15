@@ -92,6 +92,10 @@ public sealed partial class Quests
     {
         switch (operation)
         {
+            case "grant_task_gift_quota":
+                return applied;
+            case "wait_task_gift":
+                return Affinity.HasQuestGift(kind, task, Positive(action.Text("server_param1")));
             case "wait_case_stage_identity":
                 var stage = Positive(action.Text("server_param1"));
                 if (!content.Cases.Stages.TryGetValue(stage, out var definition)) throw new ArgumentException("Authored case stage is unavailable.");

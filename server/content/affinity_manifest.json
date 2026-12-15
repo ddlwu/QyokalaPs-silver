@@ -1,0 +1,11 @@
+{
+  "client_sha256": "a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45",
+  "affinity_sha256": "b970c3fa30908a103bdcf2cede03872059f42023742c1ed184701772d777fff9",
+  "source_sha256": {
+    "c_affinitycharacterbaseinfo": "988eebef437cc59441db2fce105ce60c4aa036950c9cb580c7353247402fe17f",
+    "p_affinitycommon": "322810cdf03c3c438d63d5ba7d1218f8465072b1ce3633b21fcc2d468c7b1edb",
+    "p_affinitygift": "078332001d35d591768cad6623db41e06fbf400ab064ed613b8dfc40b61c2431",
+    "p_affinitylevel": "56086f85e38a3871dfb42d518f78f4dc52ae819b207a78c4ffa222f4246a3033"
+  },
+  "enum_source_sha256": "11da6f54e94b52e8a10caccad25659e091ee0cbc96251e73c3ecd51722d98f39"
+}

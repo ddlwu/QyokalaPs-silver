@@ -83,7 +83,7 @@ public sealed partial class GameApplication
             {
                 settleMapArrival = false;
                 Quests.CurrentMap = phase == "entered" ? map : null;
-                replies = Quests.FunctionRequest(name) ?? Quests.Letters.Handle(name, request) ?? Quests.Cases.Handle(name, request) ?? Quests.Handle(name, request) ?? rookieGuides.Handle(name, request) ?? economy.Handle(name, request) ?? worldClock.Handle(name, request) ?? cityActivities.Handle(name, request) ?? abyssAgenda.Handle(name, request) ?? social.Handle(name, request) ?? gacha.Handle(name, request) ?? Battle(name, request) ?? TeamTransition(name, request) ?? RegularTeams(name, request) ?? Savepoints(name, request) ?? FastTravel(name, request) ?? PatrolMonsters(name, request) ?? Features(name, request) ?? World(name, request);
+                replies = Quests.FunctionRequest(name) ?? Quests.Affinity.Handle(name, request) ?? Quests.Letters.Handle(name, request) ?? Quests.Cases.Handle(name, request) ?? Quests.Handle(name, request) ?? rookieGuides.Handle(name, request) ?? economy.Handle(name, request) ?? worldClock.Handle(name, request) ?? cityActivities.Handle(name, request) ?? abyssAgenda.Handle(name, request) ?? social.Handle(name, request) ?? gacha.Handle(name, request) ?? Battle(name, request) ?? TeamTransition(name, request) ?? RegularTeams(name, request) ?? Savepoints(name, request) ?? FastTravel(name, request) ?? PatrolMonsters(name, request) ?? Features(name, request) ?? World(name, request);
                 if (name == "CS_LOCATION_SYNC") { if (phase == "entered") RecordLocation(request); replies = []; }
                 if (replies == null) return;
                 if (phase == "entered") replies.AddRange(Quests.Pump(map));

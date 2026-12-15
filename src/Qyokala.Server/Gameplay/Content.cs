@@ -21,6 +21,7 @@ public sealed class Content
     public CollectibleContent Collectibles { get; }
     public QuestActionContent QuestActions { get; }
     public LetterContent Letters { get; }
+    public AffinityContent Affinity { get; }
     public SystemsContent Systems { get; }
     public GraphicGuideContent GraphicGuides { get; }
     public MenuContent Menus { get; }
@@ -72,6 +73,7 @@ public sealed class Content
             Add(Tasks, "p_taskslist" + suffix); Add(Steps, "p_tasksteps" + suffix); Add(Actions, "p_taskactions" + suffix);
             if (suffix != "") Add(Variables, "p_tasklocalvar" + suffix);
         }
+        Affinity = new(directory, this);
         Profile = Message.Json(File.ReadAllBytes(Path.Combine(dataDirectory, "build_profile.json"))); Contracts = Message.Json(File.ReadAllBytes(Path.Combine(dataDirectory, "contracts.json")));
         if (!string.Equals(Profile.Text("client_sha256"), Catalog.ClientSha256, StringComparison.OrdinalIgnoreCase)) throw new ProtocolException("World profile build differs");
         AvailableMaps = Profile.Numbers("available_map_ids").ToHashSet(); if (!AvailableMaps.IsSubsetOf(Maps.Keys)) throw new ProtocolException("World profile has unknown map IDs");

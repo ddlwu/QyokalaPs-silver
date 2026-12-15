@@ -1,5 +1,37 @@
 # Validation evidence
 
+## Native affinity and gift tutorial — December 15, 2026
+
+The Release suite passed **2,098 assertions with the private saved-city
+fixture**. Native affinity data covers 19 acquaintances, 27 gifts and 190
+authored levels. Actual gifting, fixed rewards, ordinary/quest quota isolation,
+UTC reset/rollback, unlocked reads, saved-state provenance and reopening are
+tested. Dedicated quota is prepared before the guide without completing it;
+only a real gift and later guide acknowledgement advance quest `41012`.
+
+Coverage now reports **27 handled server types and 10 pending types**, with
+24 derived mappings awaiting gameplay verification. Type 23 has 219 raw
+definitions but only two are referenced by actual steps; the audit exports
+`referenced_actions` to distinguish these from unused metadata.
+
+The user's separate recording session ran the preserved schema-10 package.
+Its log showed successful gameplay requests and explicit result-100 responses
+for the unimplemented `CS_EXPOSE_GET_MONSTER_LIST`. No recording-session
+restart, live schema migration, UI control or official file write was used
+for this development change. See [AFFINITY.md](AFFINITY.md) for remaining gates.
+
+The self-contained package reached `SERVER_READY` on isolated ports with
+schema 11. Migration of a consistent schema-10 recording-save snapshot added
+exactly three affinity tables; **all 54 previous tables had zero row
+differences**, and SQLite `quick_check` returned `ok`. The live recording save
+was not migrated or replaced.
+
+The exact staged public export restored locked dependencies and passed
+**2,088 backend assertions without private fixtures** and **20 C# client
+preparation assertions using synthetic fixtures**. The public staged-file
+allowlist and resource-key exclusion checks passed. Neither the active game
+process nor its connection DLL was replaced during those checks.
+
 ## Quest continuation — December 15, 2026
 
 The full Release suite passed **2,044 assertions with the private city-save

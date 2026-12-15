@@ -55,6 +55,7 @@ try
     CollectibleChecks.Run(catalog, content, data, temp, Check);
     QuestServerActionChecks.Run(catalog, content, data, temp, Check);
     QuestContinuationChecks.Run(catalog, content, data, temp, Check);
+    AffinityChecks.Run(catalog, content, data, temp, Check);
     RookieGuideChecks.Run(catalog, content, data, temp, Check);
     GraphicGuideChecks.Run(catalog, content, data, temp, Check);
     MenuChecks.Run(catalog, content, data, temp, Check);
@@ -109,6 +110,14 @@ try
             {
                 var bag = catalog.Decode(replies.Single());
                 Check(bag.I("result") == 0 && bag.Rows("items").Any(r => r.I("item_id") == 21501018) && bag.Rows("items").All(r => !content.Economy.CurrencyItems.ContainsKey(r.I("item_id")) && content.Items[r.I("item_id")].I("UseType") is not (7 or 13)), "Post-grant bag contains gems and excludes currencies/instances");
+                continue;
+            }
+            if (exchange.Text("name") == "CS_REQ_AFFINITY_INFO")
+            {
+                var info = catalog.Decode(replies.Single());
+                var ownedAffinity = db.Query("SELECT instance,character FROM qy_character WHERE role=$p0", GameApplication.Role).Where(r => content.Affinity.Characters.Contains(r.I("character"))).Select(r => r.I("instance")).Order().ToArray();
+                Check(replies[0].Command == catalog.Ids["SC_RES_AFFINITY_INFO"] && info.I("result") == 0 && info.I("total_remaining_day_gift_cnt") == content.Affinity.TotalDailyLimit, "Historical empty affinity response now contains its authored ordinary gift allowance");
+                Check(info.Rows("affinity_list").Select(r => r.I("char_uid")).Order().SequenceEqual(ownedAffinity) && info.Rows("affinity_list").All(r => r.I("level") == 1 && r.I("remaining_day_gift_cnt") == content.Affinity.CharacterDailyLimit), "Historical affinity initialization now exposes exactly the real owned acquaintance instances");
                 continue;
             }
             Check(replies.Count == expected.Length, exchange.Text("name") + " response count");

@@ -20,12 +20,12 @@ in [validation evidence](VALIDATION.md); unknown systems are not marked complete
 | Partners | Saved teams, names and member changes. | User verification of this menu in the staged build. |
 | City Affairs | Empty intel-center initialization. | Intel acquisition, risk, income and progression. |
 | Inventory | Native stacks, currencies, gear instances, gems and supported item use. | Buffs, expiration and unrecovered automatic effects. |
-| Commissions | Authored quest snapshots, tracking and implemented actions, including [quest continuation](QUEST-CONTINUATION.md). | 12 unknown server action types, unrecovered parameter modes, later NPC/encounter state and campaign verification. |
+| Commissions | Authored quest snapshots, tracking and implemented actions, including [quest continuation](QUEST-CONTINUATION.md) and [affinity gifting](AFFINITY.md). | 10 unknown server action types, unrecovered parameter modes, later NPC/encounter state and campaign verification. |
 | Phase Plan | **New:** all 52 targets and 8 stages, supported objective evaluation, durable completion and one-time rewards. | Unknown event predicates and official stage-unlock rules. |
 | Store | **New:** 42 authored item/gift products, five tab responses, exact static game-currency purchases. | Timed stock, resets, unknown requirements, discounts and real-money orders. |
 | Revelation | Seven banners with configurable, explicitly non-official local weights/costs/pity/conversions; atomic draws, receipts and history. | Manual animation/UI verification and official probability parity. See [Revelation](GACHA.md). |
 | Map | Position persistence, native teleport/savepoint travel, validated activation, region ownership snapshots and admin map unlocks; see [fast travel](FAST-TRAVEL.md). | Dynamic exploration targets/rewards, unavailable physical levels and monster state. |
-| Acquaintances | Empty affinity initialization. | Gifts, appointments, levels, memoirs and rewards. |
+| Acquaintances | Real owned native instances, gifts below the unresolved return threshold, level rewards, quest quotas and unlocked read state. | Gameplay verification, return gifts/efficiency, appointments, assistants and memoir progression. See [AFFINITY.md](AFFINITY.md). |
 | Detective Talents | Both native trees, 45 nodes / 78 levels, authored prerequisites, unlocks, point/item/coin costs and atomic persistence. See [world skills](WORLD-SKILLS.md). | Official point earning, gameplay effects and complete UI verification. Explicit local admin funding is separate. |
 | Property | Empty house initialization; furniture inventory already exists. | Acquisition, income, residents, placement effects and property tasks. |
 | Argent Port | Shop 302 routing and supported static shop exchanges. | Timed stock and unknown purchase prerequisites. |

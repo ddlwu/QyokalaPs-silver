@@ -116,7 +116,7 @@ internal static class QuestContinuationChecks
         LetterChecks.Run(catalog, content, data, temp, check);
         QuestSpawnFlowChecks.Run(catalog, content, data, temp, check);
         var audit = Qyokala.Server.ContentCommands.Audit(content);
-        check(audit.Child("counts").I("server_action_types_implemented") == 25 && audit.Child("counts").I("server_action_types_pending") == 12, "Measured quest coverage separates 25 handlers from 12 unresolved types");
+        check(audit.Child("counts").I("server_action_types_implemented") == 27 && audit.Child("counts").I("server_action_types_pending") == 10, "Measured quest coverage separates 27 handlers from 10 unresolved types");
         foreach (var pending in audit.Rows("server_action_types").Where(r => !r.Flag("implemented")))
             check(pending.Text("pending_reason").Length > 0 && pending.Text("next_evidence").Length > 0, "Every unresolved quest type has an explicit blocker and next evidence: " + pending.I("type"));
     }
