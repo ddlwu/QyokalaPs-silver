@@ -169,7 +169,7 @@ Covered original code uses the **Qyokala Community License 1.0**, a custom sourc
 - Distributed forks must include complete source. Network operators must provide complete source for the version actually running, including changes and build instructions, under the same license.
 - Voluntary donations without benefits are permitted. Donations cannot be required for access or exchanged for VIP status, items, features, priority, or promised benefits.
 - Other parties are not authorized to sell builds, access, accounts, subscriptions, items, or hosting based on the project, or monetize it through advertising, paid sponsorships, or affiliate arrangements.
-- The commercial rights of the **Original Developer, `lvmqay (Qyokala)`**, remain reserved for code they own or have sufficient commercial permission to use. Fork authors and contributors do not automatically receive that exception, and third-party contributions are not automatically commercially available to the Original Developer.
+- The commercial rights of the **Original Developer, `qyokala-dev (Qyokala)`**, remain reserved for code they own or have sufficient commercial permission to use. Fork authors and contributors do not automatically receive that exception, and third-party contributions are not automatically commercially available to the Original Developer.
 
 This is not AGPL/GPL or an OSI-approved open-source license. This summary does not replace the [complete terms](LICENSE).
 

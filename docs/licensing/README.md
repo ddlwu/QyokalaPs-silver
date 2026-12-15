@@ -45,7 +45,7 @@ without authorization.
 
 ## Original Developer's commercial exception
 
-The Original Developer is **lvmqay (Qyokala)** in the
+The Original Developer is **qyokala-dev (Qyokala)** in the
 [original repository](https://github.com/qyokala-dev/QyokalaPs-silver). Becoming a
 fork author, contributor, maintainer, or server operator does not confer that
 status or commercial exception.
