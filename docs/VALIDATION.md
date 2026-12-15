@@ -1,5 +1,36 @@
 # Validation evidence
 
+## Duplicate Motives, breakthrough and decomposition — December 15, 2026
+
+The Release suite passed **2,269 assertions with the private saved-city
+fixture**. The new checks cover locked/equipped/foreign duplicate materials,
+self/duplicate IDs, refined-source tier contribution, unused sources after the
+cap, target-lock preservation, real equipped-attribute changes, subsequent
+Amplify, all seven breakthroughs on a controlled target, authored costs and
+world limits, final skin selection, native errors and SQLite reopening.
+
+Forced target-write failures restore consumed duplicates or paid breakthrough
+materials, coins and audits. Decomposition checks protect souvenirs, rarity-5
+and developed cards, reject repeated IDs, verify exact local-policy refunds,
+and restore source cards when output inventory is full. Generic attribute
+profiles cannot authorize impossible souvenir breakthrough states.
+
+The numeric catalog now includes 30,624 profiles produced offline by the
+matching client functions for all 72 Motives at 87 level/break combinations
+and supported refinement tiers. Source/output hashes are retained. Client
+affix references do not establish complete combat effect support. See
+[duplicates](DUPLICATES.md) for local settlement policy and remaining systems.
+
+These are backend/native serialization checks. Manual refinement, breakthrough
+animations, decomposition UI and later item/quest feature chains remain
+unverified. No official file writes, UAC or game-input automation were used.
+
+The exact staged public export restored locked dependencies and passed
+**2,259 backend assertions without private fixtures** and **20 synthetic
+client-preparation assertions**. Its 287-file index excluded Python, private
+runtime files and the local adapter resource key. The self-contained candidate
+served bootstrap on isolated loopback ports with schema 12 and stopped normally.
+
 ## Motive Amplify and full-stack gacha — December 15, 2026
 
 The Release suite passed **2,227 assertions with the private saved-city

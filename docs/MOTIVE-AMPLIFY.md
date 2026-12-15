@@ -38,16 +38,17 @@ resource copy is required.
 
 `motive_progression.json` is checked against its hash manifest and executable
 identity before listeners start. It includes 240 cost rows, 87 level/break
-combinations, 16 constants, eight break-limit rows and 6,264 numeric attribute
-profiles: all 72 templates at those combinations, refinement 1. Profiles were
+combinations, 16 constants, eight break-limit rows and 30,624 numeric attribute
+profiles: all 72 templates at those combinations and their supported refinements. Profiles were
 produced offline by matching client attribute functions and checked against
 the existing base-level profiles. The server runs C# and JSON; Python and
 client Lua are not runtime dependencies or public source files.
 
 Equipped characters now use upgraded Motive profiles. The old level-1-only
 gate would otherwise break later character/equipment operations after Amplify.
-Unknown refinements remain gated. Motive breakthrough, refinement and
-decomposition commands are separate, unimplemented systems.
+The [duplicate progression continuation](DUPLICATES.md) now implements native
+refinement, breakthrough and base-card decomposition. Unknown profiles and
+developed-card decomposition settlement remain gated.
 
 ## Explicit local overflow rule
 

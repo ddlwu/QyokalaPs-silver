@@ -49,6 +49,7 @@ try
     }
     EconomyChecks.Run(catalog, content, data, temp, Check);
     MotiveGrowthChecks.Run(catalog, content, data, temp, Check);
+    MotiveOperationChecks.Run(catalog, content, data, temp, Check);
     BulkGrantChecks.Run(catalog, content, data, temp, Check);
     SystemsChecks.Run(catalog, content, data, temp, Check);
     GachaChecks.Run(catalog, content, data, temp, Check);

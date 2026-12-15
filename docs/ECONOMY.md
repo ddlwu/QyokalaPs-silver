@@ -50,7 +50,8 @@ the research scripts and original client scripts are not runtime dependencies.
 Character profiles cover 30 templates at the 86 level/break combinations
 actually declared by the client, up to level 80. Equipment profiles cover
 unrefined equipment. [Motive Amplify](MOTIVE-AMPLIFY.md) extends Motive profiles
-to all 87 authored level/break combinations at refinement 1 (6,264 profiles).
+to all 87 authored level/break combinations and supported refinement tiers
+(30,624 profiles). See [duplicate progression](DUPLICATES.md).
 Fixed attributes and battle affixes remain client-filled. Five independent
 full native-function combinations check the C# attribute merger, including
 equipped characters and higher levels.
