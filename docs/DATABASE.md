@@ -13,7 +13,10 @@ read lock. WAL mode must be supported by the chosen local save location.
 Use the `db backup` command or SQLite's backup API for a live save; copying
 only the `.sqlite3` file can omit committed pages still in its `-wal` file.
 
-The idempotent schema is in `server/schema.sql`. Saves with `PRAGMA user_version=0` through `8` are accepted and upgraded transactionally to schema version `9`. Versions above `9` are rejected. Older backend builds reject the newer version, preventing silent reuse of incompatible state semantics. Keep a backup before upgrading or downgrading.
+The idempotent schema is in `server/schema.sql`. Saves with `PRAGMA user_version=0` through `9` are accepted and upgraded transactionally to schema version `10`. Versions above `10` are rejected. Older backend builds reject the newer version, preventing silent reuse of incompatible state semantics. Keep a backup before upgrading or downgrading.
+
+Schema 10 adds `qy_letter`, `qy_quest_function` and `qy_quest_spawn`. `db status`
+includes their row counts. See [quest continuation](QUEST-CONTINUATION.md).
 
 Transactions use nested savepoints through `ProfileStore.Atomic`. Application requests are wrapped in transactions. Settings are validated after merging; failures roll back both values and versions.
 

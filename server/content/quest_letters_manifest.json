@@ -1,0 +1,8 @@
+{
+  "client_sha256": "a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45",
+  "letters_sha256": "c053a47fdc76748dd692cc92c714ed9069fdda9fb2a7018ce78097d44765f10d",
+  "source_sha256": {
+    "p_letter_replycontent": "73b4c27ff4cea371db92fc09188564a21d21eb40ad368da2da65cc7a85556ca0",
+    "p_letters": "6eaf482be6ca5c5913a8bd9458a8db54831185d2baed309be1d62df732366367"
+  }
+}

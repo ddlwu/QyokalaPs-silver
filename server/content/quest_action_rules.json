@@ -4,7 +4,7 @@
     0,
     2
   ],
-  "provenance": "Derived from this build's authored item grant/cost pairs, level thresholds, and nested main-quest call/wait graphs. Operation names below are local implementation names, not recovered official enum symbols. In-game verification remains pending. Case and clue operations are additionally derived from current authored case-ID references and native case contracts; these server action mappings still require gameplay verification.",
+  "provenance": "Local implementation names derived from this build's authored item pairs, thresholds, quest references, case graphs, environment, letters, transforms and native function-list contracts. These mappings are not recovered official server enum names and are not gameplay verified. Unresolved types remain pending with explicit evidence requirements.",
   "rules": [
     {
       "type": 1,
@@ -31,18 +31,6 @@
       "runtime_verified": false
     },
     {
-      "type": 15,
-      "operation": "begin_main_subquest",
-      "evidence": "The city parent at 1100106 references main subquest 11000; other authored call/wait sequences reference existing main subquests.",
-      "runtime_verified": false
-    },
-    {
-      "type": 20,
-      "operation": "wait_finished_subquest",
-      "evidence": "Parameters identify a referenced task and its actual task namespace, including type-2 task 9034; parent sequences wait on called subquests.",
-      "runtime_verified": false
-    },
-    {
       "type": 7,
       "operation": "unlock_case",
       "evidence": "25 of 26 authored case-unlock parameters identify current P_CaseTable cases; legacy case 1000 is unavailable and remains gated. Effects require the real current quest interaction.",
@@ -55,9 +43,39 @@
       "runtime_verified": false
     },
     {
+      "type": 15,
+      "operation": "begin_main_subquest",
+      "evidence": "The city parent at 1100106 references main subquest 11000; other authored call/wait sequences reference existing main subquests.",
+      "runtime_verified": false
+    },
+    {
       "type": 17,
       "operation": "wait_owned_case_clue",
       "evidence": "Default-form authored conditions identify the corresponding clues in acquisition/wait sequences and require all listed clues to be owned. Explicit mode 2 has unrecovered semantics and remains gated.",
+      "runtime_verified": false
+    },
+    {
+      "type": 18,
+      "operation": "wait_case_stage_identity",
+      "evidence": "Stage-only parameters resolve to current P_CaseStageTable identities; these waits follow task advancement and case-board interaction. Completion requires the saved stage or ending path.",
+      "runtime_verified": false
+    },
+    {
+      "type": 20,
+      "operation": "wait_finished_subquest",
+      "evidence": "Parameters identify a referenced task and its actual task namespace, including type-2 task 9034; parent sequences wait on called subquests.",
+      "runtime_verified": false
+    },
+    {
+      "type": 26,
+      "operation": "set_world_time",
+      "evidence": "Authored minute-of-day values are applied through the recovered SC_GAMETIME_SLIP_NTF contract while preserving the tracked-task lock.",
+      "runtime_verified": false
+    },
+    {
+      "type": 31,
+      "operation": "select_savepoint",
+      "evidence": "Parameters resolve to current savepoint identities, including selections authored before returning from parallel worlds. Ownership and selected savepoint persist by destination world.",
       "runtime_verified": false
     },
     {
@@ -67,16 +85,120 @@
       "runtime_verified": false
     },
     {
+      "type": 35,
+      "operation": "hide_case",
+      "evidence": "The authored action 1101000400 removes introductory case 1001 when the later main-case sequence begins. Current native SC_CASE_HIDE_NTF removes that case from the client case table without completing its graph.",
+      "runtime_verified": false
+    },
+    {
       "type": 36,
       "operation": "wait_finished_case_stage",
       "evidence": "Authored case/stage parameter pairs in server-only waits reference the matching case graph, including separate deduction endings. Saved stage or ending-path completion is required.",
       "runtime_verified": false
     },
     {
-      "type": 35,
-      "operation": "hide_case",
-      "evidence": "The authored action 1101000400 removes introductory case 1001 when the later main-case sequence begins. Current native SC_CASE_HIDE_NTF removes that case from the client case table without completing its graph.",
+      "type": 37,
+      "operation": "set_world_weather",
+      "evidence": "The authored value 2 is a valid current weather identity in the world-262 entry sequence; the recovered game-time notification carries cur_weather. This mapping is derived, not a recovered server enum name.",
       "runtime_verified": false
+    },
+    {
+      "type": 41,
+      "operation": "wait_letter_reply",
+      "evidence": "All seven letter identities have authored reply templates containing the referenced options. Zero accepts any actual reply; client progress alone never completes the wait.",
+      "runtime_verified": false
+    },
+    {
+      "type": 44,
+      "operation": "stage_spawn_transform",
+      "evidence": "Authored map/centimeter-position/degree-rotation triples occur before map entry. The local implementation stages a durable transform and applies it only after normal map admission, never as immediate movement or travel authorization.",
+      "runtime_verified": false
+    },
+    {
+      "type": 47,
+      "operation": "restrict_functions",
+      "evidence": "Twelve POI puzzle entry actions carry function-ID lists matching their paired type-48 exits. The recovered client consumes the complete SC_DISABLE_FUNCTION_LIST_UPDATE_NTF set. Restriction ownership is retained per quest.",
+      "runtime_verified": false
+    },
+    {
+      "type": 48,
+      "operation": "release_functions",
+      "evidence": "Paired POI puzzle exit actions release only restrictions owned by their quest, preserving restrictions from other active quests.",
+      "runtime_verified": false
+    },
+    {
+      "type": 49,
+      "operation": "begin_quest",
+      "evidence": "All ten authored references identify existing quests in the explicit task namespace. Local begin semantics preserve an existing child and never reset or force-finish it; the official server enum remains unavailable.",
+      "runtime_verified": false
+    },
+    {
+      "type": 50,
+      "operation": "wait_letter_read",
+      "evidence": "The referenced letters are delivered by preceding quest triggers and checked after OpenLetterUI or at a subsequent quest. Only persisted read/replied state satisfies the wait.",
+      "runtime_verified": false
+    }
+  ],
+  "pending_rules": [
+    {
+      "type": 9,
+      "reason": "The sole parameter is legacy evidence 10001.0, absent from the current case-evidence catalog; the operation enum is unrecovered.",
+      "next_evidence": "Matching legacy case/evidence metadata and a native official response."
+    },
+    {
+      "type": 10,
+      "reason": "Paired legacy evidence action 10001.0 has no current definition or recovered operation semantics.",
+      "next_evidence": "Matching legacy evidence workflow and an official packet trace."
+    },
+    {
+      "type": 23,
+      "reason": "World-context parameters occur in 219 required actions, including world-100 values while running in world 212. Treating them as current-map equality would deadlock the authored chain.",
+      "next_evidence": "An official transition trace showing world context, return position and the optional mode flag."
+    },
+    {
+      "type": 27,
+      "reason": "Item and secondary IDs are present, but zero-item forms and the relationship to use, reading or decryption are unrecovered.",
+      "next_evidence": "A matching item-use/decryption completion request and official quest update."
+    },
+    {
+      "type": 28,
+      "reason": "The six IDs resolve to repeatable dungeon definitions, but the second parameter does not establish whether the action unlocks, counts or waits for completion.",
+      "next_evidence": "Official dungeon entry/completion and quest progress responses."
+    },
+    {
+      "type": 33,
+      "reason": "The only authored form has two zero parameters. No operation meaning can be inferred safely.",
+      "next_evidence": "Official behavior and packet trace for action 4100600100."
+    },
+    {
+      "type": 42,
+      "reason": "Character 1004 participates in an affinity-gifting tutorial, not a gacha pool; the exact gift/affinity completion predicate is unknown.",
+      "next_evidence": "Official affinity gift completion and resulting quest action update."
+    },
+    {
+      "type": 43,
+      "reason": "The sole zero-valued form before returning to the city does not identify a subsystem or native state field.",
+      "next_evidence": "Official behavior and packet trace for action 4100800200."
+    },
+    {
+      "type": 51,
+      "reason": "20002 and 20003 resolve to tutorial groups, but the action does not reveal whether it starts, completes, resets or waits for a guide.",
+      "next_evidence": "Official guide state before and after the matching quest action."
+    },
+    {
+      "type": 52,
+      "reason": "202 is a valid shop, but neither ownership nor a historic purchase proves the intended unlock/open/purchase predicate.",
+      "next_evidence": "Official shop and task responses during action 1100304000."
+    },
+    {
+      "type": 53,
+      "reason": "The pair character 1004 / value 1 occurs on the affinity-gifting guide. Granting ownership or inventing affinity points would conflate different systems.",
+      "next_evidence": "Official affinity state change and guide request/response."
+    },
+    {
+      "type": 54,
+      "reason": "The referenced quests exist, but the final boolean polarity and operation (activation, cancellation or completion) are unknown.",
+      "next_evidence": "Official processing/finished task snapshots for both boolean values."
     }
   ]
 }

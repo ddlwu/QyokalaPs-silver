@@ -20,7 +20,7 @@ in [validation evidence](VALIDATION.md); unknown systems are not marked complete
 | Partners | Saved teams, names and member changes. | User verification of this menu in the staged build. |
 | City Affairs | Empty intel-center initialization. | Intel acquisition, risk, income and progression. |
 | Inventory | Native stacks, currencies, gear instances, gems and supported item use. | Buffs, expiration and unrecovered automatic effects. |
-| Commissions | Authored quest snapshots, tracking and implemented actions. | 22 unknown server action types, unrecovered parameter modes, later NPC/encounter state and campaign verification. |
+| Commissions | Authored quest snapshots, tracking and implemented actions, including [quest continuation](QUEST-CONTINUATION.md). | 12 unknown server action types, unrecovered parameter modes, later NPC/encounter state and campaign verification. |
 | Phase Plan | **New:** all 52 targets and 8 stages, supported objective evaluation, durable completion and one-time rewards. | Unknown event predicates and official stage-unlock rules. |
 | Store | **New:** 42 authored item/gift products, five tab responses, exact static game-currency purchases. | Timed stock, resets, unknown requirements, discounts and real-money orders. |
 | Revelation | Seven banners with configurable, explicitly non-official local weights/costs/pity/conversions; atomic draws, receipts and history. | Manual animation/UI verification and official probability parity. See [Revelation](GACHA.md). |

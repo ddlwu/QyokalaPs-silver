@@ -20,6 +20,7 @@ public sealed class Content
     public OwnedAttributeContent OwnedAttributes { get; }
     public CollectibleContent Collectibles { get; }
     public QuestActionContent QuestActions { get; }
+    public LetterContent Letters { get; }
     public SystemsContent Systems { get; }
     public GraphicGuideContent GraphicGuides { get; }
     public MenuContent Menus { get; }
@@ -43,6 +44,7 @@ public sealed class Content
         Economy = new(directory, Items);
         Collectibles = new(directory, Economy.UseEffects);
         QuestActions = new(directory);
+        Letters = new(directory);
         OwnedAttributes = new(directory);
         Systems = new(directory);
         GraphicGuides = new(directory, Systems);

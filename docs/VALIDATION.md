@@ -1,5 +1,33 @@
 # Validation evidence
 
+## Quest continuation — December 15, 2026
+
+The full Release suite passed **2,044 assertions with the private city-save
+backup**. Ten additional derived server-action mappings cover 127 authored
+rows. The content audit records **25 handled types and 12 gated types**;
+all 22 derived mappings retain `runtime_verified: false`.
+
+New checks serialize native map entry from its actual authored source world,
+verify rotation in `SC_MAP_READY_NTF` and position in `SC_FIN_ENTER_MAP`, reject
+stale TCP/UDP coordinates, retain admitted spawns across reopening, and verify
+explicit savepoint precedence. Letter checks cover read/reply predicates,
+wrong templates, unrequested items, cost rollback, repeat-safe fixed rewards,
+quest reply events and malformed saved state. Restriction checks retain
+independent quest owners and send complete native function lists.
+
+The latest recovered quest tables exactly match all five quest namespaces in
+the published catalog. New letter metadata contains 119 letters and 70 options,
+with source and raw output hashes. Schema 10 adds three tables without
+rewriting official resources. No live gameplay check is claimed for these
+derived mappings. See [quest continuation](QUEST-CONTINUATION.md) for the
+unresolved types and their specific evidence requirements.
+
+The exact staged public export restored locked dependencies and passed
+**2,034 backend assertions without private fixtures**, plus **20 C# client
+preparation assertions with synthetic fixtures**. The self-contained Windows
+package started and stopped normally on isolated loopback ports with schema 10.
+The staged-file allowlist and resource-key exclusion checks passed.
+
 ## World skill upgrades — December 15, 2026
 
 The full Release suite passed **1,922 assertions** with the private pre-test

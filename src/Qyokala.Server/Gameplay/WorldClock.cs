@@ -39,6 +39,19 @@ public sealed class WorldClock(Catalog catalog, ProfileStore db, Content content
         var now = Now; var state = State(now);
         return Of(("current_gametime", Minutes(state, now)), ("current_weather", state.I("weather")));
     }
+    public List<Envelope> ApplyQuest(long? minutes = null, long? weather = null)
+    {
+        if (minutes == null && weather == null || minutes is < 0 or >= MinutesPerDay || weather != null && !content.WorldMechanics.WeatherTypes.Contains(weather.Value))
+            throw new ArgumentException("Authored quest clock parameters are invalid.");
+        var now = Now;
+        var state = State(now);
+        var effectiveNow = Math.Max(now, state.I("observed"));
+        var target = minutes ?? Minutes(state, now);
+        var selectedWeather = weather ?? state.I("weather");
+        var updated = Of(("minutes", target), ("weather", selectedWeather), ("anchor", effectiveNow), ("observed", effectiveNow), ("locked", state.Flag("locked")));
+        db.SetSetting(Key, JsonSerializer.SerializeToUtf8Bytes(updated));
+        return [catalog.Reply("SC_GAMETIME_SLIP_NTF", Of(("slip_to_time", target), ("cur_weather", selectedWeather)))];
+    }
     public List<Envelope>? Handle(string name, Message request)
     {
         if (name is not ("CS_GAMETIME_ALIGN_REQ" or "CS_GAMETIME_SETUP_REQ")) return null;

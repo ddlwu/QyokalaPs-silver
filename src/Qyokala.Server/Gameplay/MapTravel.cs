@@ -63,6 +63,8 @@ public sealed partial class GameApplication
                 Diagnose("MAP_TRAVEL_REQUESTED", Of(("source_map_id", departedMap.Value), ("destination_map_id", target)));
             }
             if (phase == "entered" || explicitPoint) SelectEntryPoint(map, teleport, savepoint);
+            if (!explicitPoint) Quests.ActivateSpawn(map);
+            else Quests.DiscardSpawn(map);
             phase = "map_ready";
             var ready = R("SC_MAP_READY_NTF", ("map_id", map), ("born_pos_type", E("EnmBornPosType", "ENM_BORN_DEFAULT_POS")));
             var accepted = R(response, ("result", 0), ("role_id", Role), ("map_id", map), ("map_info", worldClock.MapInfo()));

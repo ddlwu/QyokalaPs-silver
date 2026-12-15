@@ -4,7 +4,7 @@ The [gameplay systems continuation](GAMEPLAY-SYSTEMS.md) adds saved teams,
 talents/constellations, savepoints, selection boxes, stamina, static shops,
 activity milestones, sign-in rewards, weapon skins and a configurable
 [gacha engine with labelled local defaults](GACHA.md).
-Its [latest audit](content-coverage-world-20261215.json) records 2,945
+Its [latest audit](content-coverage-quest-actions-20261215.json) records 2,945
 grantable definitions and 540 gated definitions. Grant coverage is not
 usable-effect coverage or proof of gameplay.
 
@@ -16,9 +16,9 @@ owned vehicle instances and compatible skin rewards; no new
 runtime language or database service is required.
 
 The [quest-action and collectible continuation](QUEST-ACTIONS.md) supersedes
-the initial coverage figures below: 2,940 item definitions now have grant
-handlers, 545 remain gated, 126 of 128 reward references have handlers, and
-28 server action types remain unimplemented. Six derived action rules await
+the initial coverage figures below: 2,945 item definitions now have grant
+handlers, 540 remain gated, 126 of 128 reward references have handlers, and
+12 server action types remain unimplemented. Twenty-two derived action rules await
 gameplay verification. The earlier counts below document the initial economy
 checkpoint rather than current coverage.
 
@@ -198,7 +198,7 @@ dotnet publish src/Qyokala.Server -c Release -r win-x64 --self-contained true -o
 
 The audit output file must not already exist. The committed
 [content coverage report](content-coverage-20261214.json) lists every quest,
-gated item, reward issue, and server action type. It currently identifies
+gated item, reward issue, and server action type. That initial checkpoint identified
 34 server action types whose behavior is not implemented; only validated
 client reports and authored map arrival/travel types are handled. Quest
 acceptance conditions, savepoints, NPC/puzzle systems, shops, gacha, and the

@@ -8,6 +8,12 @@ namespace Qyokala.Server.Gameplay;
 public sealed partial class Quests(Catalog catalog, ProfileStore db, Content content, long role, Economy? economyService = null)
 {
     private readonly Economy economy = economyService ?? new(catalog, db, content, role);
+    private Letters? letterService;
+    public Letters Letters => letterService ??= new(catalog, db, content, role, economy)
+    {
+        BeginQuest = (kind, id) => Data(kind, id) == null ? [Notification(Begin(kind, id), "ETASK_ACTION_UPDATE_TYPE_NEW")] : [],
+        Diagnostic = (name, fields) => Diagnostic?.Invoke(name, fields)
+    };
     private Cases? caseService;
     public Cases Cases
     {
@@ -118,6 +124,7 @@ public sealed partial class Quests(Catalog catalog, ProfileStore db, Content con
             db.Execute("UPDATE offline_quest SET step=$p0,finished=$p1 WHERE role=$p2 AND type=$p3 AND task=$p4", next, finished ? 1 : 0, role, kind, task);
             notifications.Add(Notification(Data(kind, task)!.Value.Data, finished ? "ETASK_ACTION_UPDATE_TYPE_FINISH" : "ETASK_ACTION_UPDATE_TYPE_NORMAL"));
             if (!finished) return;
+            notifications.AddRange(ReleaseTaskFunctions(kind, task));
             db.Execute("DELETE FROM offline_quest_track WHERE role=$p0 AND type=$p1 AND task=$p2", role, kind, task);
             var reward = content.Tasks[(kind, task)].I("reward_id");
             if (reward > 0) notifications.AddRange(economy.Reward($"quest:{kind}:{task}", reward).Notifications);

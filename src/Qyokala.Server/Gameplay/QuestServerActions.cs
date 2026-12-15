@@ -44,13 +44,13 @@ public sealed partial class Quests
         var previous = db.Query("SELECT reason FROM qy_quest_pending WHERE role=$p0 AND type=$p1 AND task=$p2 AND action=$p3", role, kind, task, action.I("ID")).FirstOrDefault()?.Text("reason");
         if (previous == reason) return;
         db.Execute("INSERT INTO qy_quest_pending VALUES($p0,$p1,$p2,$p3,$p4) ON CONFLICT(role,type,task,action) DO UPDATE SET reason=excluded.reason", role, kind, task, action.I("ID"), reason);
-        Diagnostic?.Invoke("QUEST_SERVER_ACTION_PENDING", Of(("task_type", kind), ("task_id", task), ("step_id", action.I("origin_step")), ("action_id", action.I("ID")), ("server_target_type", action.I("server_target_type")), ("reason", reason)));
+        Diagnostic?.Invoke("QUEST_SERVER_ACTION_PENDING", Of(("task_type", kind), ("task_id", task), ("step_id", action.I("origin_step")), ("action_id", action.I("ID")), ("server_target_type", action.I("server_target_type")), ("authored_world_id", action.I("MapID")), ("server_param1", action.Text("server_param1")), ("server_param2", action.Text("server_param2")), ("server_param3", action.Text("server_param3")), ("reason", reason)));
     }
     private bool ApplyServerAction(long kind, long task, Message action, List<Envelope> notifications)
     {
         var id = action.I("ID"); var type = action.I("server_target_type");
+        if (!content.QuestActions.Rules.TryGetValue(type, out var rule)) { Pending(kind, task, action, content.QuestActions.PendingRules.GetValueOrDefault(type)?.Text("reason") ?? $"Server action type {type} has no validated implementation."); return false; }
         if (!MatchesWorld(action)) return false;
-        if (!content.QuestActions.Rules.TryGetValue(type, out var rule)) { Pending(kind, task, action, $"Server action type {type} has no validated implementation."); return false; }
         if (db.Query("SELECT progress FROM offline_quest_action WHERE role=$p0 AND type=$p1 AND task=$p2 AND action=$p3", role, kind, task, id).FirstOrDefault()?.I("progress") >= 1) return false;
         var signalled = db.Query("SELECT 1 FROM qy_quest_signal WHERE role=$p0 AND type=$p1 AND task=$p2 AND action=$p3", role, kind, task, id).Length != 0;
         if (!content.QuestActions.AutomaticClientTypes.Contains(action.I("target_type")) && !signalled) return false;
@@ -111,10 +111,13 @@ public sealed partial class Quests
                         complete = Data(namespaceId, prerequisite)?.Finished == true;
                         if (!complete) Pending(kind, task, action, $"Waiting for finished quest {namespaceId}:{prerequisite}.");
                         break;
-                    default: throw new ProtocolException("Unrecognized configured quest operation");
+                    default:
+                        complete = ApplyWorldAction(operation, kind, task, action, effectApplied, output);
+                        if (!complete) Pending(kind, task, action, "Waiting for persisted condition: " + operation + ".");
+                        break;
                 }
                 if (!complete) return;
-                if (operation is "grant_items" or "spend_items" or "begin_main_subquest" or "unlock_case" or "grant_case_clue" or "advance_case_task_stage" or "hide_case") db.Execute("INSERT OR IGNORE INTO qy_quest_effect VALUES($p0,$p1,$p2,$p3)", role, kind, task, id);
+                if (operation is "grant_items" or "spend_items" or "begin_main_subquest" or "unlock_case" or "grant_case_clue" or "advance_case_task_stage" or "hide_case" or "set_world_time" or "set_world_weather" or "select_savepoint" or "stage_spawn_transform" or "restrict_functions" or "release_functions" or "begin_quest") db.Execute("INSERT OR IGNORE INTO qy_quest_effect VALUES($p0,$p1,$p2,$p3)", role, kind, task, id);
                 SetAction(kind, task, id, 1);
                 db.Execute("DELETE FROM qy_quest_signal WHERE role=$p0 AND type=$p1 AND task=$p2 AND action=$p3", role, kind, task, id);
                 db.Execute("DELETE FROM qy_quest_pending WHERE role=$p0 AND type=$p1 AND task=$p2 AND action=$p3", role, kind, task, id);
@@ -137,6 +140,7 @@ public sealed partial class Quests
     public List<Envelope> Pump(long map)
     {
         CurrentMap = map; List<Envelope> notifications = [];
+        notifications.AddRange(Letters.DeliverQuestLetters());
         for (var pass = 0; pass < 64; pass++) // Local bound for automatic chains; no packet can run an unbounded quest loop.
         {
             var changed = false;
@@ -155,6 +159,7 @@ public sealed partial class Quests
                 changed |= localChange || advanced;
             }
             if (!changed) break;
+            notifications.AddRange(Letters.DeliverQuestLetters());
         }
         return notifications;
     }

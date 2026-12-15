@@ -25,7 +25,9 @@ public static class ContentCommands
         }).ToArray();
         var serverTypes = content.Actions.Values.GroupBy(a => a.I("server_target_type")).OrderBy(g => g.Key).Select(g => Of(("type", g.Key), ("actions", g.Count()),
             ("implemented", content.QuestActions.Handles(g.Key)), ("runtime_verified", g.Key is 0 or 4 or 46 || content.QuestActions.Rules.GetValueOrDefault(g.Key)?.Flag("runtime_verified") == true),
-            ("implementation", g.Key switch { 0 => "validated client action report", 4 => "matching map arrival", 46 => "authorized map travel and confirmed arrival", _ => content.QuestActions.Rules.GetValueOrDefault(g.Key)?.Text("operation") ?? "unknown server-side behavior; gated" }))).ToArray();
+            ("implementation", g.Key switch { 0 => "validated client action report", 4 => "matching map arrival", 46 => "authorized map travel and confirmed arrival", _ => content.QuestActions.Rules.GetValueOrDefault(g.Key)?.Text("operation") ?? "unknown server-side behavior; gated" }),
+            ("pending_reason", content.QuestActions.PendingRules.GetValueOrDefault(g.Key)?.Text("reason") ?? ""),
+            ("next_evidence", content.QuestActions.PendingRules.GetValueOrDefault(g.Key)?.Text("next_evidence") ?? ""))).ToArray();
         return Of(("client_sha256", Catalog.ClientSha256), ("implementation_language", "C#"), ("gameplay_verification", "Definition coverage is not in-game verification."),
             ("counts", Of(("item_definitions", content.Items.Count), ("currency_types", economy.Money.Count), ("currency_item_aliases", economy.CurrencyItems.Count), ("main_equipment", economy.MainEquipment.Count), ("sub_equipment", economy.SubEquipment.Count),
                 ("motives", economy.Motives.Count), ("ordinary_gems", economy.Gems.Count), ("quest_definitions", content.Tasks.Count), ("quest_steps", content.Steps.Count), ("quest_actions", content.Actions.Count), ("quest_reward_references", rewards.Length),

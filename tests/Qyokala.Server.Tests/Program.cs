@@ -54,6 +54,7 @@ try
     EnergyChecks.Run(catalog, content, data, temp, Check);
     CollectibleChecks.Run(catalog, content, data, temp, Check);
     QuestServerActionChecks.Run(catalog, content, data, temp, Check);
+    QuestContinuationChecks.Run(catalog, content, data, temp, Check);
     RookieGuideChecks.Run(catalog, content, data, temp, Check);
     GraphicGuideChecks.Run(catalog, content, data, temp, Check);
     MenuChecks.Run(catalog, content, data, temp, Check);

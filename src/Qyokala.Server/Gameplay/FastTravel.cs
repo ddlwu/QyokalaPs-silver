@@ -49,6 +49,16 @@ public sealed partial class GameApplication
     }
     private bool RecordLocation(Message request)
     {
+        var authoredSpawn = Quests.ActiveSpawn(map);
+        if (authoredSpawn != null && Position.AcceptsMap(request.I("map_id")))
+        {
+            var target = authoredSpawn.Child("position"); var incoming = request.Child("location");
+            if (new[] { "x", "y", "z" }.Sum(axis => Math.Pow(incoming.I(axis) - target.I(axis), 2)) > (double)PointArrivalRadiusCm * PointArrivalRadiusCm)
+            {
+                if (!loggedStaleSpawnPosition) Diagnose("QUEST_SPAWN_STALE_POSITION_IGNORED", Of(("location", incoming.Copy()), ("spawn", authoredSpawn)));
+                loggedStaleSpawnPosition = true; return false;
+            }
+        }
         if (entryTeleport > 0 || entrySavepoint > 0)
         {
             var point = entryTeleport > 0 ? content.Travel.Teleports[entryTeleport] : content.Systems.Savepoints[entrySavepoint];
@@ -60,6 +70,7 @@ public sealed partial class GameApplication
             }
         }
         Position.Sync(request);
+        Quests.ConsumeSpawn(map);
         CompleteParallelReturn(map, true);
         if (entryTeleport > 0 || entrySavepoint > 0) ClearEntryPoint();
         return true;
