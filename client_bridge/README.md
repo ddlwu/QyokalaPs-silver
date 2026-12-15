@@ -1,14 +1,16 @@
 # Qyokala Client Bridge 0.1
 
+Current server and preparation commands use Rust. The original map-entry results below are historical predecessor-backend evidence. The latest Rust session reached the native login screen displaying Qyokala Rust (experimental); this does not establish map entry or full campaign parity. Source INI/default port: 31280.
+
 ## Simple explanation
 
-This adapter connects a game started by the official launcher to the local C# backend.
+This adapter connects the supported game to the local Rust backend on HTTP port 31280.
 Think of the game as a hotel: the launcher opens the door, the DLL directs guests
-to local reception, and C# handles login, character data, and map entry.
+to local reception, and the backend handles login, character data, and map entry.
 Resources are supplies already in the warehouse; the engine receives a list of
 existing archives so it can use them directly.
 
-The successfully tested session followed this sequence:
+Historical adapter validation against the predecessor backend followed this sequence:
 
 1. `QyokalaConnect.exe` checked the game build hashes and localhost backend.
 2. The watcher identified the official launcher, wrapper, and game process chain.
@@ -28,7 +30,7 @@ Gameplay mods such as NoClip, ESP, and ImGui are excluded. Original code uses th
 [Qyokala Community License 1.0](../LICENSE); client metadata and dependencies
 retain the exclusions described in the [notices](THIRD_PARTY_NOTICES.md).
 
-Experimental C++20 x64 adapter for the C# backend. The 2026-12-14 installed-content
+Experimental C++20 x64 adapter for the Rust backend. The 2026-12-14 installed-content
 test mounted 79 existing archives without resource copies, completed shader
 compilation, logged in to the local C# gate, and displayed the prologue map with
 UID 1337, the player character and NPCs. Gate entry/finish responses returned
@@ -77,10 +79,10 @@ CMake installs `Qyokala.InstalledContent.tsv` from the tested build manifest.
 It contains only relative paths, sizes, and hashes; the DLL validates local
 archives before mounting them.
 
-An optional C# archive check is available from the repository root:
+An optional Rust archive check is available from the repository root:
 
 ```powershell
-dotnet run --project src/Qyokala.ClientTools -c Release -- installed --install "<install>" --check-only
+.\Prepare-ClientContent.cmd installed --install "<install>" --check-only
 ```
 
 `<install>` is the directory containing `SilverPalaceClient.exe` and the
@@ -90,7 +92,7 @@ small manifest to `client_bridge/package/`. Game files are read only. If a hash 
 using the old manifest and update metadata from research on the actual build.
 
 The CRT and MinHook are linked statically. The package contains the launcher, one
-bridge DLL, a local-server INI, the archive manifest and notices. The C# backend
+bridge DLL, a local-server INI, the archive manifest and notices. The Rust backend
 remains separate. From the repository root, run `Start-Private-Server.cmd`,
 open the official launcher with the game still closed, then run
 `Start-Private-Client.cmd`. The helper requests the installation directory,
@@ -160,7 +162,7 @@ completed shader compilation and displayed the prologue map. See
   a temporary binding failure makes no mount call and can be retried.
 
 The installed-content manifest is installed from the committed build template.
-The optional C# preparation CLI validates the same metadata against the installation.
+The optional Rust preparation CLI validates the same metadata against the installation.
 The manifest contains relative paths, archive sizes and SHA-256 hashes, and
 copies no resource files. It describes 79 existing base/prologue archives and is
 installation-specific; it must be regenerated after a resource update. The

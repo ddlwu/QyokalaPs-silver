@@ -61,7 +61,7 @@ int main() {
         {
             String environment(L"Release"), path(L"/query_client_url"); EndpointParameters params{environment.value,false,{},path.value}; Frame frame{{},&params}; bridge::FString result{};
             reinterpret_cast<bridge::NativeExec>(endpoint_slot)(nullptr,&frame,&result);
-            Check(std::wstring_view(result.data) == L"http://127.0.0.1:31080/query_client_url", "native endpoint result redirected within original capacity");
+            Check(std::wstring_view(result.data) == L"http://127.0.0.1:31280/query_client_url", "native endpoint result redirected within original capacity");
             Check(std::wstring_view(path.value.data) == L"/query_client_url", "native endpoint input remains owned by caller"); delete[] result.data;
         }
         {

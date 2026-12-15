@@ -1,5 +1,7 @@
 # Story temporary teams
 
+> Subsystem behavior/provenance note. Current implementation and commands are Rust; see [RUNNING.md](RUNNING.md) and [RUST-PARITY.md](RUST-PARITY.md). Historical source identifiers and assertion totals below describe the predecessor and are not new Rust gameplay evidence.
+
 The prologue world source `100010135`, extension `1`, selects authored team
 `13` during quest `10001` steps `1000177` through `1000188`. Its two temporary
 character templates are `1011001` and `1011002`. Both train at level 40 for
@@ -48,7 +50,7 @@ those snapshots must be rejected when their initialization identity differs.
 Tests cover publication ordering, gender selection, reference attributes,
 repeat requests, outside-attribute queries, member selection, invalid slots,
 source expiry, restoration and preservation of the owned-character database.
-The full C# suite currently passes 610 assertions. On reconnect, a completed
+The historical predecessor suite passed 610 assertions; current Rust checks are recorded in [RUST-VALIDATION.md](RUST-VALIDATION.md). On reconnect, a completed
 start-battle action inside an unfinished encounter, or its WaitBattle step,
 uses the earlier `rollback_step_when_fail` checkpoint. Recovery clears only the
 encounter interval's action progress and restores that checkpoint. Earlier

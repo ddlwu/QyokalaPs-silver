@@ -1,5 +1,7 @@
 # Private client data without elevation
 
+> Subsystem behavior/provenance note. Current implementation and commands are Rust; see [RUNNING.md](RUNNING.md) and [RUST-PARITY.md](RUST-PARITY.md). Historical source identifiers and assertion totals below describe the predecessor and are not new Rust gameplay evidence.
+
 The experimental `--game-userdir` connector mode runs the supported installed
 game with the caller's existing token. It never calls the elevation helper.
 Both the packaged wrapper and shipping executable are verified against the
@@ -12,7 +14,7 @@ request `asInvoker`.
   "<writable-directory-outside-install>"
 ```
 
-Start the C# backend first. Keep the connector running; its owned job contains
+Start the Rust backend first. Keep the connector running; its owned job contains
 the newly created packaged wrapper and validated game child. Closing the
 connector ends those owned processes. Existing official processes are never
 selected by this mode. The package still needs matching installed-content

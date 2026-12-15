@@ -31,40 +31,41 @@ Original notices and terms are preserved in
 See [the adapter notices](client_bridge/THIRD_PARTY_NOTICES.md). Gameplay mods,
 including NoClip, ESP and ImGui menus, are not included.
 
-## C# package inventory
+## Rust dependency inventory
 
-The source project references NuGet packages; it does not vendor their source
-or native binaries into this repository. The following license expressions
-were read from the installed package metadata corresponding to the committed
-lock files. This inventory does not replace the packages' full license and
-notice files.
+The workspace uses Cargo. Exact versions are pinned in `Cargo.lock`. The following direct runtime/test dependency license expressions were read from the resolved Windows Cargo metadata; this table does not replace upstream license and notice files.
 
-| Package | Version | Declared license |
+| Crate | Resolved version | Declared license |
 | --- | --- | --- |
-| [BouncyCastle.Cryptography](https://www.nuget.org/packages/BouncyCastle.Cryptography/2.6.2) | 2.6.2 | MIT; preserve the package's complete `LICENSE.md`, including any additional component notices. |
-| [Google.Protobuf](https://www.nuget.org/packages/Google.Protobuf/3.33.5) | 3.33.5 | BSD-3-Clause |
-| [Microsoft.Data.Sqlite](https://www.nuget.org/packages/Microsoft.Data.Sqlite/10.0.10) | 10.0.10 | MIT |
-| [Microsoft.Data.Sqlite.Core](https://www.nuget.org/packages/Microsoft.Data.Sqlite.Core/10.0.10) | 10.0.10 | MIT |
-| [SQLitePCLRaw.bundle_e_sqlite3](https://www.nuget.org/packages/SQLitePCLRaw.bundle_e_sqlite3/3.0.2) | 3.0.2 | Apache-2.0 |
-| [SQLitePCLRaw.config.e_sqlite3](https://www.nuget.org/packages/SQLitePCLRaw.config.e_sqlite3/3.0.2) | 3.0.2 | Apache-2.0 |
-| [SQLitePCLRaw.core](https://www.nuget.org/packages/SQLitePCLRaw.core/3.0.2) | 3.0.2 | Apache-2.0 |
-| [SQLitePCLRaw.provider.e_sqlite3](https://www.nuget.org/packages/SQLitePCLRaw.provider.e_sqlite3/3.0.2) | 3.0.2 | Apache-2.0 |
-| [SourceGear.sqlite3](https://www.nuget.org/packages/SourceGear.sqlite3/3.50.4.2) | 3.50.4.2 | The inspected nuspec declares no SPDX license expression. Its description identifies native builds of SQLite; see the package's own terms and upstream notices. It is not relicensed by this project. |
+| aes | 0.8.4 | MIT OR Apache-2.0 |
+| aes-gcm | 0.10.3 | Apache-2.0 OR MIT |
+| anyhow | 1.0.105 | MIT OR Apache-2.0 |
+| argon2 | 0.5.3 | MIT OR Apache-2.0 |
+| blake2 | 0.10.6 | MIT OR Apache-2.0 |
+| getrandom | 0.3.4 | MIT OR Apache-2.0 |
+| hex | 0.4.3 | MIT OR Apache-2.0 |
+| http-body-util | 0.1.5 | MIT |
+| hyper | 1.13.1 | MIT |
+| hyper-util | 0.1.22 | MIT |
+| mlua | 0.11.6 | MIT |
+| prost | 0.14.6 | Apache-2.0 |
+| prost-types | 0.14.6 | Apache-2.0 |
+| rusqlite | 0.32.1 | MIT |
+| serde | 1.0.230 | MIT OR Apache-2.0 |
+| serde_json | 1.0.157 | MIT OR Apache-2.0 |
+| sha2 | 0.10.9 | MIT OR Apache-2.0 |
+| subtle | 2.6.1 | BSD-3-Clause |
+| tempfile | 3.27.0 | MIT OR Apache-2.0 |
+| tokio | 1.54.2 | MIT |
+| tracing | 0.1.45 | MIT |
+| tracing-subscriber | 0.3.24 | MIT |
+| x25519-dalek | 2.0.1 | BSD-3-Clause |
+| zeroize | 1.9.2 | Apache-2.0 OR MIT |
 
-The Bouncy Castle package credits The Legion of the Bouncy Castle Inc. Its
-notice and other applicable upstream attributions must not be replaced with
-a claim that Qyokala owns those components.
+Transitive dependencies retain their own terms. Bundled SQLite and vendored Lua test support also retain upstream notices. Use `cargo metadata --locked --format-version 1` and the resolved crate sources when preparing a binary notice bundle. No dependency is relicensed under the project license.
 
-## Archives and binary distributions
+## Historical implementations and distributions
 
-The pre-migration Python implementation, its dependency list, and one-time
-generators are available in Git history, rather than the current source tree.
-Their dependencies were not vendored and retain their own licenses; they are
-not part of the C# runtime. See [fixture provenance](tests/Fixtures/README.md)
-for the historical revision used to generate the committed exchanges.
+The former C# and Python implementations are available only in Git history. Their packages and notices apply to those historical versions, not the current Rust build requirements. Fixed reference fixtures remain committed; see [fixture provenance](tests/Fixtures/README.md).
 
-A self-contained .NET publish also carries runtime and native components.
-Anyone distributing such an output must retain the applicable upstream
-license, copyright and notice files for the actual components distributed,
-as well as the project LICENSE. This source-repository inventory alone is
-not a complete notice bundle for every possible binary distribution.
+Distributions must retain notices for the actual native/runtime components they include. This source inventory alone is not a complete binary notice bundle. Game files, resource keys, saves and gameplay mods are excluded.

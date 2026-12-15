@@ -1,11 +1,13 @@
 # Quest continuation: environment, letters and scene entry
 
+> Subsystem behavior/provenance note. Current implementation and commands are Rust; see [RUNNING.md](RUNNING.md) and [RUST-PARITY.md](RUST-PARITY.md). Historical source identifiers and assertion totals below describe the predecessor and are not new Rust gameplay evidence.
+
 This page records the schema-10 checkpoint. The subsequent
 [affinity continuation](AFFINITY.md) adds types 42/53; current coverage is
 27 handled types and 10 pending types. The counts below retain this earlier
 checkpoint's validation history.
 
-This C# continuation implements **10 of the previous 22 pending types**. The
+The historical continuation implemented **10 of the previous 22 pending types**; the current configured operations are ported to Rust. The
 registry now has **25 handled types and 12 gated types**. Handler coverage is
 not a count of working quests or proof of official parity.
 
@@ -92,9 +94,8 @@ Schema 10 adds `qy_letter`, `qy_quest_function` and `qy_quest_spawn` without
 changing existing progress rows. Use the backup command for a live WAL save.
 
 ```powershell
-dotnet run --project tests/Qyokala.Server.Tests -c Release
-dotnet run --project src/Qyokala.Server -c Release -- content audit --data server --output quest-coverage.json
-dotnet run --project src/Qyokala.Server -c Release -- db backup --database server/state/offline.sqlite3 --destination server/state/before-schema10.sqlite3
+cargo test --workspace --locked
+.\target\release\qyokala-server.exe --data server --audit-content
 ```
 
 The Release suite passed **2,044 assertions with a private city-save fixture**,

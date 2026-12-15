@@ -16,7 +16,7 @@ using GetIni = FString* (__fastcall*)(FString*, FString*, FString*, FString*, st
 using GetEndpoint = FString* (__fastcall*)(FString*, FString*, bool, FString*, bool);
 using AssignWide = FString* (__fastcall*)(FString*, const wchar_t*);
 struct Bindings { GetIni get_ini; GetEndpoint get_endpoint; AssignWide assign; };
-struct Config { std::uint16_t http_port = 31080; std::wstring endpoint = L"http://127.0.0.1:31080/query_client_url"; };
+struct Config { std::uint16_t http_port = 31280; std::wstring endpoint = L"http://127.0.0.1:31280/query_client_url"; };
 struct Counters { std::atomic<std::uint64_t> ini_calls{0}, ini_overrides{0}, endpoint_calls{0}, endpoint_overrides{0}, rejected_reads{0}; };
 enum class State : std::uint32_t { loading = 0, rejected = 1, hooks_ready = 2 };
 

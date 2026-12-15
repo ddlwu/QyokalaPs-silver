@@ -30,7 +30,7 @@ HTTP listens on loopback port 31280. The explicit gateway argument binds both
 TCP and UDP on 31214. Advertised ports come from successful bindings. Omitting
 the argument starts only the HTTP account/review surface and returns HTTP 503
 from `/server_info`. Health continues to report `gameplay_ready: false`.
-The legacy client launcher has not been automatically repointed.
+`Start-Private-Server.cmd` now starts the Rust gateway; source adapter settings use HTTP 31280. Existing private package INIs are not overwritten.
 
 ```powershell
 .\Start-Rust-Server.cmd --http-port 31281 --experimental-gate-port 31215 --state server/state/rust-test --data server

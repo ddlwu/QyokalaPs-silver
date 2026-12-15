@@ -1,6 +1,8 @@
 # Acquaintances and quest gifting
 
-The C# backend now implements native affinity initialization, ordinary gifts,
+> Subsystem behavior/provenance note. Current implementation and commands are Rust; see [RUNNING.md](RUNNING.md) and [RUST-PARITY.md](RUST-PARITY.md). Historical source identifiers and assertion totals below describe the predecessor and are not new Rust gameplay evidence.
+
+The Rust backend implements native affinity initialization, ordinary gifts,
 fixed level-reward claims and unlocked stage/intel/voice read state. Metadata
 contains **19 acquaintance characters, 27 gifts and 190 level rows** from the
 latest mounted table layers. Only owned character instances appear in the
@@ -88,7 +90,7 @@ and original count; modified rows cannot manufacture free gifts.
 `AFFINITY_GIFT_COMMITTED` records recipient, item count, gained value and
 ordinary/quest quota usage. `AFFINITY_OPERATION_REJECTED` includes the native
 result and reason. Existing quest diagnostics retain exact action context.
-Back up a live WAL database with the C# `db backup` command before upgrading.
+Stop the backend and back up the entire account/profile state directory before upgrading; see [DATABASE.md](DATABASE.md).
 
 ## Verification
 

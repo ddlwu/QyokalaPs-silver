@@ -1,6 +1,8 @@
 # Gameplay systems and manual test order
 
-This continuation implements backend behavior in C# for client build 1.0.1.1.
+> Subsystem behavior/provenance note. Current implementation and commands are Rust; see [RUNNING.md](RUNNING.md) and [RUST-PARITY.md](RUST-PARITY.md). Historical source identifiers and assertion totals below describe the predecessor and are not new Rust gameplay evidence.
+
+This continuation describes backend behavior now implemented in Rust for client build 1.0.1.1.
 It does not establish official campaign parity. New behavior is checked with
 temporary databases and protocol messages. Isolated native-client observations
 and user gameplay confirmations are reported separately. Installed game files
@@ -107,9 +109,8 @@ Versions 0–4 migrate transactionally. The earlier active backend rejects
 a version-5 save, so retain its original backup and test a copy.
 
 ```powershell
-dotnet build QyokalaPs-silver.slnx -c Release
-dotnet run --project tests/Qyokala.Server.Tests -c Release
-dotnet publish src/Qyokala.Server -c Release -r win-x64 --self-contained true -o publish/gameplay-systems
+cargo test --workspace --locked
+.\target\release\qyokala-server.exe --data server --audit-content
 ```
 
 ## Inputs still missing

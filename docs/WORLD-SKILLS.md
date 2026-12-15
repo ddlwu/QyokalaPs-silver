@@ -1,6 +1,8 @@
 # Detective Talents and riding skill trees
 
-The C# backend persists both native world-skill trees, their remaining points
+> Subsystem behavior/provenance note. Current implementation and commands are Rust; see [RUNNING.md](RUNNING.md) and [RUST-PARITY.md](RUST-PARITY.md). Historical source identifiers and assertion totals below describe the predecessor and are not new Rust gameplay evidence.
+
+The Rust backend persists both native world-skill trees, their remaining points
 and all 45 node definitions across 78 authored levels. Queries and upgrades use
 the installed build's native protobuf contracts. Schema 9 adds
 `qy_world_skill_tree` and `qy_world_skill_node`; old profiles retain zero trained
@@ -69,5 +71,5 @@ prove those effects work in the game. Official point earning remains missing;
 the local command above is a testing/admin route, not official progression.
 
 Requests log node/tree identifiers and native results. Responses log bounded
-tree state, and `db status` includes point and trained-node snapshots. Game files,
+tree state; the per-account SQLite profile retains points and trained-node snapshots. Game files,
 Lua, effects assets and resource keys are not distributed or modified here.

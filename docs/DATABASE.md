@@ -1,165 +1,98 @@
 # Database integration
 
-The C# backend uses one **SQLite** file, defaulting to `server/state/offline.sqlite3`. It uses `Microsoft.Data.Sqlite` directly, without an ORM or additional database service. The Windows publish includes the native library.
+The Rust backend uses **SQLite** through `rusqlite`, with a bundled SQLite
+library and no ORM or external database service. Each username has its own
+profile, rather than sharing a fixed-role save.
 
-## Connections and transactions
+## Account ownership and files
 
-`Storage/ProfileStore.cs` opens a connection with `ForeignKeys=true`, a five-second timeout, and pooling disabled. The gate serializes access through `ProfileStore.Sync`. Queries return snapshots and close readers; SQL uses parameters such as `$p0` and `$p1`.
-
-The local save uses SQLite WAL mode with `synchronous=FULL`. A passive reader
-can retain a consistent snapshot while gameplay commits newer data. This
-prevents a diagnostic read from holding the writer behind a rollback-journal
-read lock. WAL mode must be supported by the chosen local save location.
-Use the `db backup` command or SQLite's backup API for a live save; copying
-only the `.sqlite3` file can omit committed pages still in its `-wal` file.
-
-The idempotent schema is in `server/schema.sql`. Saves with `PRAGMA user_version=0` through `10` are accepted and upgraded transactionally to schema version `11`. Versions above `11` are rejected. Older backend builds reject the newer version, preventing silent reuse of incompatible state semantics. Keep a backup before upgrading or downgrading.
-
-Schema 10 adds `qy_letter`, `qy_quest_function` and `qy_quest_spawn`. `db status`
-includes their row counts. See [quest continuation](QUEST-CONTINUATION.md).
-
-Schema 11 adds saved acquaintance state, the shared ordinary gift period and
-authored quest gift allowances in `qy_affinity`, `qy_affinity_day` and
-`qy_affinity_task_gift`. See [AFFINITY.md](AFFINITY.md) for actual handlers,
-local policies and the remaining return-gift gate.
-
-Transactions use nested savepoints through `ProfileStore.Atomic`. Application requests are wrapped in transactions. Settings are validated after merging; failures roll back both values and versions.
-
-Example query from a handler already holding the application lock:
-
-```csharp
-var row = db.Query(
-    "SELECT count FROM offline_inventory WHERE role=$p0 AND item=$p1",
-    roleId, itemId).FirstOrDefault();
-long count = row?.I("count") ?? 0;
-```
-
-Persistent handlers use the same `ProfileStore` instance, include the role in their keys, and validate values before writing. Replacing SQLite with a network database requires storage, query, and transaction migration, rather than a connection-string change alone.
-
-## Tables
-
-| Table | Contents |
+| Path under the state directory | Contents |
 | --- | --- |
-| `qy_player` | Local role, name, and last map. |
-| `qy_character` | Character instances, role, content ID, and level. |
-| `qy_vehicle` | Owned vehicle instances, unique per role/template. |
-| `qy_case` | Per-role case ownership and bounded native `ProcessingCase` state, including clues, phases, evidence, performance flags and reward state. |
-| `qy_world_skill_tree`, `qy_world_skill_node` | Remaining points per native tree and actual trained node levels. |
-| `qy_team` | `msg.TeamData` protobuf BLOB and active slot. |
-| `qy_setting_version`, `qy_setting_module` | Settings versions per role/module. |
-| `qy_setting_entry`, `qy_custom_setting` | BLOB values and custom-setting versions. |
-| `qy_saved_team` | Persisted team definitions; `qy_team` retains the active team and member. |
-| `qy_savepoint`, `qy_savepoint_current` | Unlocked savepoints and selected point per world. |
-| `qy_talent`, `qy_constellation` | Owned character node levels and active points. |
-| `qy_shop_purchase`, `qy_activity_claim` | Purchase audit counts and one-time milestone reward claims. |
-| `qy_gacha_state`, `qy_gacha_draw`, `qy_gacha_overflow` | Configured pool counters, history and local excess duplicate-reward reserve. |
-| `qy_gacha_receipt` | Legacy records retained unchanged for inspection; native analytics IDs no longer deduplicate draws. |
-| `qy_energy` | Stamina, recovery anchor and reserved satiety state. |
-| `qy_objective_progress` | Monotonic Phase Plan/achievement progress and first-observed completion timestamps. |
-| `offline_inventory` | Item counts per role/ID, subject to `HoldLimit`. |
-| `offline_chat_conversation`, `offline_chat_message` | Local conversations, read sequences, and messages. |
-| `offline_quest` | Tasks, steps, activation, and completion state. |
-| `offline_quest_action`, `offline_quest_variable` | Persistent action and variable progress. |
-| `offline_quest_track` | Quest tracking by `C_WorldData` world ID, rather than map-package ID. |
-| `offline_position` | Integer centimeter coordinates with Z up. |
-| `local_feature_setting` | Language, feature selections, and quest maps. |
-| `local_role` | Compatibility table for the older account application. |
+| `accounts.sqlite3` | Canonical usernames, salted Argon2 hashes, immutable tutorial mode and ticket digests |
+| `profiles/<numeric-account-id>.sqlite3` | That account's gameplay state |
 
-Role `1337`, teams, and slots follow a single-local-profile policy. Content IDs come from the build catalog. A login name is not a multiplayer account. New profiles create the level-1 male protagonist and opening quest; existing profiles are not reset. Team BLOBs are decoded with the build descriptors, not treated as JSON.
+The default state directory is `server/state/rust`. Role IDs are
+`10000 + account ID`; names are never used as paths. HTTP ownership derives
+from a verified cookie, and native ownership from authenticated account binding.
+Another role ID in a request does not select another profile.
 
-Schema 12 adds `qy_gacha_overflow(role,item,count)` for the explicitly local
-full-stack duplicate-reward reserve. It preserves excess gacha awakening items
-until inventory room opens; awarding and delivery are atomic. Existing rows
-are retained. [Motive Amplify](MOTIVE-AMPLIFY.md) persists level/EXP in existing
-`qy_motive` BLOBs and needs no separate growth table.
+Registration commits the account identity before profile creation. A failed
+first initialization is retried transactionally by that owner. New profiles
+follow `server/profile-defaults.json`; existing rows are not reset at login.
+Play/Skip is fixed when the account is created.
 
-Schema 9 adds persistent [world skill trees](WORLD-SKILLS.md). Native upgrade
-costs and levels commit atomically. Initial zero-point balances and explicit
-admin funding are local policy; official earning triggers remain unavailable.
+The legacy fixed-role save is not automatically imported. Keep an untouched
+backup before any future import; copying only its gameplay tables does not
+create a valid Rust account relationship.
 
-Schema 8 adds `qy_case` without resetting earlier profiles. Hidden case markers
-and first-completion stage receipts use `qy_unlock`; case rewards reuse the
-transactional economic receipt tables. See [cases](CASES.md).
+## Transactions and schema
 
-Schema 7 adds `qy_vehicle`. Vehicle skins use `qy_unlock` kind `vehicle_skin`;
-`vehicle_equipped_<role>` validates the selected owned instance and skin.
-Bounded `world_clock_<role>` stores environment time, weather, lock and clock
-anchors. `parallel_return_<role>` retains the exact main-world/parallel-map
-pair and native return-position mode across interrupted loading. These settings
-live in `local_feature_setting`; they do not contain account credentials.
+Profiles use WAL, foreign keys, a five-second busy timeout and durable commits.
+Supported schema versions are 0 through 12 and are upgraded transactionally
+to **12**. Future versions are rejected. The schema source is
+`server/schema.sql`.
 
-Schema 6 adds objective state without resetting existing profiles. Reward
-claims use `qy_unlock` kinds `newbie_claim`, `newbie_stage_claim`,
-`achievement_claim` and `achievement_group_claim`. Store counters use the
-separate `store:permanent` period in `qy_shop_purchase`. Static purchases and
-claims share the application's nested transaction boundary. See the
-[menu audit](MENU-AUDIT.md) for supported conditions and local stage policy.
+Each application request runs in a savepoint. Nested asset operations have
+their own savepoints; cost, reward, receipt and notification encoding belong
+to the same transaction. A failure rolls back prior writes. In-memory battle,
+team, menu and travel snapshots are restored on application failure.
 
-Fast-travel ownership uses existing `qy_unlock` kinds `teleport`, `map` and
-`subregion`, plus `qy_savepoint`. `story_spawn_repair` marks a handled story
-position handoff or legacy correction. The bounded JSON value
-`local_feature_setting.map_entry_point_<role>` retains a selected native point
-until arrival confirmation; it is separate from the source/target travel intent.
-These changes require no schema beyond version 6. See [fast travel](FAST-TRAVEL.md).
+SQL statements bind parameters. For example, a handler with an open profile uses:
 
-Accepted story travel uses `local_feature_setting.pending_map_travel_<role>`
-to retain a bounded ASCII source/target pair until arrival. This records intent;
-`qy_player.map` remains the committed source until a matching map-finish request.
-Reconnect revalidates the intent against the active quest and resumes its target.
-Arrival atomically commits the map, completes the matching quest action and
-removes the intent. Do not manually set this field to unlock unrelated maps.
-See [story map transitions](STORY-MAP-TRAVEL.md).
-
-Local settings limits are 32 modules, 256 keys per module, 256 custom keys, 4096 bytes per value, and 1 MiB of total values. These are server storage policies, not claimed official client limits.
-
-The C# economy adds `qy_wallet`, `qy_equipment`, `qy_motive`, `qy_progression`,
-`qy_character_growth`, `qy_recipe`, `qy_reward_receipt`, and `qy_asset_audit`.
-Wallets store absolute balances by verified money type; equipment/motives
-have persistent instance IDs. Reward receipts prevent repeated grants and
-record pending failures. Successful quest receipts survive quest resets.
-Initialization adds tables without replacing existing progress. Legacy currency
-aliases migrate using their highest known stack balance. See
-[economy migration and reward semantics](ECONOMY.md#quest-rewards-and-save-compatibility).
-
-Version 3 also stores `qy_unlock`, `qy_book_read`, `qy_character_skin`,
-`qy_furniture`, `qy_silver_creature`, `qy_quest_signal`, `qy_quest_effect`,
-and `qy_quest_pending`. Quest effects and signals have separate lifetimes:
-checkpoint replay removes stale signals without duplicating committed item
-effects. `db status` reports bounded active/pending quest and reward rows
-without opening the database for writing. See [quest action diagnostics](QUEST-ACTIONS.md).
-
-Version 4 adds `qy_guide_state` and `qy_guide_event` for native rookie-guide
-start/completion reports and persisted condition indices. Duplicate reports
-are idempotent; older event snapshots do not erase completed conditions.
-
-## C# administration
-
-After building:
-
-```powershell
-dotnet src/Qyokala.Server/bin/Release/net10.0/Qyokala.Server.dll db init --database server/state/offline.sqlite3
-dotnet src/Qyokala.Server/bin/Release/net10.0/Qyokala.Server.dll db status --database server/state/offline.sqlite3
-dotnet src/Qyokala.Server/bin/Release/net10.0/Qyokala.Server.dll db backup --database server/state/offline.sqlite3 --destination logs/backups/save-01.sqlite3
+```rust
+let count: i64 = db.query_row(
+    "SELECT COALESCE(SUM(count), 0) FROM offline_inventory WHERE role=?1 AND item=?2",
+    rusqlite::params![role_id, item_id],
+    |row| row.get(0),
+)?;
 ```
 
-The published executable accepts the same `db` arguments. `init` creates the schema; the profile is created when the first application session is established. `status` opens the database read-only, checks integrity, and counts the main tables. `backup` uses the SQLite backup API followed by `quick_check`; its destination must not already exist.
+Database work runs on bounded blocking workers; the Tokio reactor does not hold
+a synchronous SQLite connection across an await.
 
-Migrate without changing the original save:
+## Gameplay tables
 
-```powershell
-# Stop the old backend first.
-.\publish\win-x64\Qyokala.Server.exe db backup --database server/state/old-save.sqlite3 --destination server/state/save-csharp.sqlite3
-.\publish\win-x64\Qyokala.Server.exe db status --database server/state/save-csharp.sqlite3
-.\publish\win-x64\Qyokala.Server.exe --database server/state/save-csharp.sqlite3
-```
+| Tables | Purpose |
+| --- | --- |
+| `qy_player`, `qy_character`, `qy_character_growth` | Role/map and owned character progression |
+| `qy_team`, `qy_saved_team` | Protobuf team state and active members |
+| `qy_wallet`, `offline_inventory` | Canonical currency balances and bounded stacks |
+| `qy_equipment`, `qy_motive` | Native instance ownership/progression BLOBs |
+| `qy_recipe`, `qy_reward_receipt`, `qy_asset_audit` | Crafting unlocks, idempotent grants and asset audit |
+| `qy_gacha_state`, `qy_gacha_draw`, `qy_gacha_overflow` | Local pool counters, paid draw history and durable excess duplicate rewards |
+| `offline_quest`, `offline_quest_action`, `offline_quest_variable`, `offline_quest_track` | Quest lifecycle, action/variable progress and tracking |
+| `qy_quest_signal`, `qy_quest_effect`, `qy_quest_pending` | Client signals, one-time effects and pending reasons |
+| `qy_quest_function`, `qy_quest_spawn`, `qy_letter` | Owned restrictions, staged spawn and native letters |
+| `qy_guide_state`, `qy_guide_event`, `qy_unlock` | Guide progress, conditions and owned unlock markers |
+| `qy_case` | Bounded native case state, clue/evidence ownership, stages and claims |
+| `qy_affinity`, `qy_affinity_day`, `qy_affinity_task_gift` | Acquaintance progression and ordinary/task gift quotas |
+| `qy_world_skill_tree`, `qy_world_skill_node` | Remaining points and trained skill levels |
+| `qy_savepoint`, `qy_savepoint_current`, `offline_position` | Travel ownership, selection and centimeter positions |
+| `qy_objective_progress`, `qy_activity_claim`, `qy_shop_purchase` | Monotonic menu goals, one-time claims and purchase counters |
+| `qy_vehicle`, `qy_furniture`, `qy_silver_creature` | Supported ownership records |
+| `qy_setting_version`, `qy_setting_module`, `qy_setting_entry`, `qy_custom_setting` | Validated settings and versions |
+| `offline_chat_conversation`, `offline_chat_message` | Per-account local chat and read state |
+| `local_feature_setting` | Bounded selections, environment, travel intents and return snapshots |
 
-Restore only after stopping the server. Preserve a backup of the current save, select an integrity-checked backup, then run against that file or a fresh copy. Do not replace a database underneath an active connection. There is no automatic importer for unrelated backends. Saves, chats, logs, and backups are ignored by Git.
+Team/instance/case BLOBs use the matching protobuf descriptors, not JSON guesses.
+Currency aliases migrate using the maximum known balance, rather than summing
+aliases. Reward/effect receipts survive replay where needed to prevent duplicate
+grants. Skip checkpoints carry explicit receipts without granting rewards.
 
-City Events retains schema 6. Bounded `local_feature_setting` entries named
-`signin_attendance_<role>_<activity>` hold accrued attendance days and the
-last observed local date; `qy_unlock` kinds `signin_<activity>` hold committed
-reward-day receipts. Attendance alone does not grant items. Each sign-in
-claim commits its assets and receipts in one SQLite transaction. The local
-Revelation profile uses the gacha state, draw and overflow tables; changing
-its rules does not reset saved counters automatically. Legacy action receipts
-are preserved without suppressing new native requests.
+Map intent and committed position are separate. `qy_player.map` changes at
+confirmed arrival. Parallel-world return records retain the immutable entry
+position and scoped unfinished-quest resume permission; do not use a manual
+database edit as travel authorization.
+
+## Backup and restore
+
+Stop the backend before copying **the entire state directory**, including the
+registry, profiles and any WAL/SHM sidecars. Keep the original and copy to a new
+backup directory. Copying only one live .sqlite3 file can omit committed WAL pages.
+For an online backup, use a SQLite-aware backup tool for every database.
+
+The removed legacy `db` CLI is not a Rust command. Current Rust options are
+listed in [RUNNING.md](RUNNING.md). Restore with the backend stopped, preserving
+account/profile filenames and a backup of current data. Do not replace files
+under an active connection. Saves, chats, tickets and backups remain private
+and are excluded from Git.

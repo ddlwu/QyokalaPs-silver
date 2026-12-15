@@ -1,7 +1,9 @@
 # City Events and Agenda
 
+> Subsystem behavior/provenance note. Current implementation and commands are Rust; see [RUNNING.md](RUNNING.md) and [RUST-PARITY.md](RUST-PARITY.md). Historical source identifiers and assertion totals below describe the predecessor and are not new Rust gameplay evidence.
+
 Build: 1.0.1.1, identified by the executable hash in the root README.
-These C# handlers use verified numeric metadata in `server/content/events.json`.
+These Rust handlers use verified numeric metadata in `server/content/events.json`.
 `events_manifest.json` records the content and source-table hashes. Neither
 game packages nor script keys are distributed.
 
@@ -77,8 +79,8 @@ native Abyss snapshots and seasonal availability under the local clock.
 Build and run the normal suite:
 
 ```powershell
-dotnet build QyokalaPs-silver.slnx -c Release
-dotnet run --project tests/Qyokala.Server.Tests -c Release
+cargo test --workspace --locked
+.\target\release\qyokala-server.exe --data server --audit-content
 ```
 
 These are backend tests. The current user's running game/server session is

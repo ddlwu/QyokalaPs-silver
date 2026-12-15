@@ -62,7 +62,7 @@ int wmain(int argc, wchar_t** argv) {
         {
             String environment(L"Release"), path(L"/query_client_url"); bridge::FString result{};
             endpoint(&result, &environment.value, false, &path.value, false);
-            Check(std::wstring_view(result.data) == L"http://127.0.0.1:31080/query_client_url", "endpoint override after native input consumption"); delete[] result.data;
+            Check(std::wstring_view(result.data) == L"http://127.0.0.1:31280/query_client_url", "endpoint override after native input consumption"); delete[] result.data;
         }
         {
             String environment(L"Release"), path(L"/other-route"); bridge::FString result{};

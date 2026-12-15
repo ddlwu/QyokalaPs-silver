@@ -735,6 +735,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "qyokala-client-tools"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "hex",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tempfile",
+ "zeroize",
+]
+
+[[package]]
 name = "qyokala-server"
 version = "0.1.0"
 dependencies = [

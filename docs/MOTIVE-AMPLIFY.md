@@ -1,11 +1,13 @@
 # Motive Amplify
 
+> Subsystem behavior/provenance note. Current implementation and commands are Rust; see [RUNNING.md](RUNNING.md) and [RUST-PARITY.md](RUST-PARITY.md). Historical source identifiers and assertion totals below describe the predecessor and are not new Rust gameplay evidence.
+
 The December 15 recording contains `CS_MOTIVE_LEVEUP` at 08:34:33 and
 08:34:45 UTC, followed by `APPLICATION_UNSUPPORTED` and native result 100.
 The screenshot shows a level 1-to-2 preview with 1,600 selected experience.
 Equipping the card beforehand succeeded; the level-up command had no handler.
 
-The C# backend now implements the native target instance, old/new level,
+The Rust backend implements the native target instance, old/new level,
 remaining experience and recycled-item response fields. Diagnostics record
 bounded material IDs/counts and the actual result, without resource keys.
 
@@ -41,7 +43,7 @@ identity before listeners start. It includes 240 cost rows, 87 level/break
 combinations, 16 constants, eight break-limit rows and 30,624 numeric attribute
 profiles: all 72 templates at those combinations and their supported refinements. Profiles were
 produced offline by matching client attribute functions and checked against
-the existing base-level profiles. The server runs C# and JSON; Python and
+the existing base-level profiles. The server runs Rust and loads JSON; Python and
 client Lua are not runtime dependencies or public source files.
 
 Equipped characters now use upgraded Motive profiles. The old level-1-only

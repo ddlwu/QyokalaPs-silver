@@ -1,6 +1,8 @@
 # Revelation and configurable private-server rules
 
-The server contains a C# gacha engine, not a claim of recovered official
+> Subsystem behavior/provenance note. Current implementation and commands are Rust; see [RUNNING.md](RUNNING.md) and [RUST-PARITY.md](RUST-PARITY.md). Historical source identifiers and assertion totals below describe the predecessor and are not new Rust gameplay evidence.
+
+The server contains a Rust gacha engine, not a claim of recovered official
 probabilities. The matching client declares seven pool IDs and display
 reward lists. Installed `P_GachaTable` has a placeholder row without the
 required drop IDs or rarity rate. The verified server drop-group payload
@@ -24,11 +26,10 @@ All seven client-declared banners are configured. The defaults are:
 - Featured guarantees, rebates and self-selection are explicitly disabled
   until an operator supplies corresponding rules.
 
-Edit this JSON before startup or provide another file with `--gacha-rules`.
+Edit `server/gacha-private-defaults.json` before starting the Rust backend.
 The individual `rewards[].weight` values control the distribution; labels
-and provenance text are descriptive. Editing the source copy requires a
-rebuild/publish; editing a published `data` copy requires a backend restart.
-`--no-gacha` disables all pools; it cannot be combined with `--gacha-rules`.
+and provenance text are descriptive. Rust loads this file from the selected data directory at startup; restart the backend after editing it.
+The Rust CLI does not expose the former gacha override flags. Configure the loaded policy file directly; an empty `pools` array disables all pools.
 Startup prints a local-rules notice and logs the configuration SHA-256.
 The bot command `/gacha rules` reports configured base odds, pity and costs.
 Static client banner text may still describe official rules; the operator
@@ -105,7 +106,8 @@ An operator can supply a complete build-matched file without modifying the
 game or rebuilding the server:
 
 ```powershell
-dotnet run --project src/Qyokala.Server -c Release -- --gacha-rules "D:\ServerConfig\gacha.local.json"
+# Edit server/gacha-private-defaults.json before starting.
+.\Start-Private-Server.cmd
 ```
 
 The file is limited to 1 MiB. Its root requires `client_sha256` matching

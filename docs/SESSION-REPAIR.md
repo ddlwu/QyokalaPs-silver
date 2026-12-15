@@ -1,7 +1,9 @@
 # Tutorial, reconnect, and story ownership recovery
 
+> Subsystem behavior/provenance note. Current implementation and commands are Rust; see [RUNNING.md](RUNNING.md) and [RUST-PARITY.md](RUST-PARITY.md). Historical source identifiers and assertion totals below describe the predecessor and are not new Rust gameplay evidence.
+
 This change targets client build 1.0.1.1, validated by the client SHA-256 in
-`Catalog.ClientSha256`. It changes the C# backend. The connection adapter,
+`CLIENT_SHA256`. The current backend implementation is Rust. The connection adapter,
 official executables, and installed resource archives are not changed.
 
 ## Graphic tutorials
@@ -29,7 +31,7 @@ The matching client function at RVA `0x494C430` reads a 20-byte ServerFinished:
 a four-byte big-endian status and an opaque 16-byte token. The recovered
 OnPktServerHello function at RVA `0x494CA30` sends a 17-byte ClientFinished:
 mode 1 for a new session or mode 2 for resumption, followed by the token.
-These RVAs document the recovered wire format; the C# server does not access
+These RVAs document the recovered wire format; the Rust server does not access
 client memory or use process offsets.
 
 The server issues a random 128-bit token and retains only its SHA-256 lookup

@@ -1,9 +1,5 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-if exist "publish\win-x64\Qyokala.Server.exe" (
-  "publish\win-x64\Qyokala.Server.exe" %*
-) else (
-  dotnet run --project src\Qyokala.Server -c Release -- %*
-)
-if errorlevel 1 pause
+call "%~dp0Start-Rust-Server.cmd" --experimental-gate-port 31214 %*
+exit /b %errorlevel%

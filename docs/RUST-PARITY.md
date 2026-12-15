@@ -24,7 +24,7 @@ mechanic or a playable campaign.
 | Social/admin | Per-account bot/history/read states, max/grant/unlock/debug quest commands, explicit local practice signal |
 | Compatibility reads | Existing starter read/pair contracts, language and friend settings; an empty contract is not a completed mechanic |
 
-All 157 legacy literal request names that occur outside the diagnostic-only
+At the migration checkpoint, all 157 predecessor literal request names that occur outside the diagnostic-only
 `CS_PROGRESS_EVENT_TRIGGER` marker now have corresponding Rust paths.
 This is a static source inventory, not an assertion of equal behavior for
 every input. Additional template contracts are loaded from `server/contracts.json`.
@@ -53,11 +53,10 @@ checks that were actually executed.
 - The native login extension is source/Lua tested, not deployed in-game.
   Native WebView authentication handoff and both tutorial choices need client tests.
 - Existing single-profile saves need an explicit backed-up import workflow.
-  The old launcher and active C# sessions were not switched during backend tests.
+  The primary server launcher now uses Rust. Historical tests did not switch existing sessions.
 - Other client builds and equivalent-workload performance gains are unverified.
 
-The Rust binary does not depend on the C# runtime. The legacy source remains as
-the reference while unresolved semantics and client integration are verified.
+The Rust binary does not depend on the C# runtime. The predecessor source is retained only in [Git history](https://github.com/qyokala-dev/QyokalaPs-silver/tree/f20ab4f) as a reference while unresolved semantics and client integration are verified.
 `gameplay_ready: false` stays in place until actual client evidence supports
 changing it. No official game files are modified by the backend migration.
 

@@ -1,5 +1,7 @@
 # Area-transition fixes and remaining UI investigation
 
+> Subsystem behavior/provenance note. Current implementation and commands are Rust; see [RUNNING.md](RUNNING.md) and [RUST-PARITY.md](RUST-PARITY.md). Historical source identifiers and assertion totals below describe the predecessor and are not new Rust gameplay evidence.
+
 These changes target client build 1.0.1.1, identified by the executable hash
 in the root README. They are backend changes; no official files, adapter
 binary or running recording session were replaced during development.
@@ -42,7 +44,7 @@ response containing the requested `subregion`, authored NPC-group identities,
 and each group's integer battle weights. It also uses the echoed region to
 clear its pending-request state.
 
-The new C# handler returns those native fields from hash-checked metadata in
+The Rust handler returns those native fields from hash-checked metadata in
 `exposure.json`. Queries are restricted to the authenticated main world,
 including its recorded parallel-world context, and are accepted during
 map-ready loading. The handler does not choose replacement battles or return

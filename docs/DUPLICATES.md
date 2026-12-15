@@ -1,6 +1,8 @@
 # Duplicate rewards and Motive progression
 
-This guide describes the C# backend for the reference executable in the root
+> Subsystem behavior/provenance note. Current implementation and commands are Rust; see [RUNNING.md](RUNNING.md) and [RUST-PARITY.md](RUST-PARITY.md). Historical source identifiers and assertion totals below describe the predecessor and are not new Rust gameplay evidence.
+
+This guide describes the implemented Rust domain behavior for the reference executable in the root
 README. Backend tests and numerical client references are separate from
 manual game verification. No official files or gameplay mods are required.
 
@@ -48,7 +50,7 @@ templates at 87 authored level/break combinations and their supported
 refinement tiers. Seventy normal templates support tiers 1–5; two souvenir
 templates support tier 1 only. Values were produced offline by the matching
 client functions, hash-pinned and checked against the previous base profiles.
-The runtime reads numeric JSON in C# and does not execute Lua or Python.
+The runtime reads numeric JSON in Rust and does not execute Lua or Python.
 Client affix references are not proof of complete server combat effects.
 
 ## Decomposition settlement

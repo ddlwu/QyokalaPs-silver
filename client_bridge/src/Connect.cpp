@@ -25,7 +25,7 @@ void CheckBackend(std::uint16_t port) {
     if (!WinHttpSetTimeouts(session.get(), 3000, 3000, 3000, 3000)) throw std::runtime_error("Cannot configure local HTTP timeout");
     Internet connection(WinHttpConnect(session.get(), L"127.0.0.1", port, 0));
     Internet request(WinHttpOpenRequest(connection.get(), L"GET", L"/query_client_url", nullptr, WINHTTP_NO_REFERER, WINHTTP_DEFAULT_ACCEPT_TYPES, 0));
-    if (!WinHttpSendRequest(request.get(), WINHTTP_NO_ADDITIONAL_HEADERS, 0, WINHTTP_NO_REQUEST_DATA, 0, 0, 0) || !WinHttpReceiveResponse(request.get(), nullptr)) throw std::runtime_error("Start the C# backend before launching the client");
+    if (!WinHttpSendRequest(request.get(), WINHTTP_NO_ADDITIONAL_HEADERS, 0, WINHTTP_NO_REQUEST_DATA, 0, 0, 0) || !WinHttpReceiveResponse(request.get(), nullptr)) throw std::runtime_error("Start the Rust backend before launching the client");
     DWORD status = 0, size = sizeof(status);
     if (!WinHttpQueryHeaders(request.get(), WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER, WINHTTP_HEADER_NAME_BY_INDEX, &status, &size, WINHTTP_NO_HEADER_INDEX) || status != 200) throw std::runtime_error("Backend bootstrap did not return HTTP 200");
     std::string body;

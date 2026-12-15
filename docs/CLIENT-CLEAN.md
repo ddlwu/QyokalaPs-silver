@@ -1,5 +1,7 @@
 # Local client with official game payloads preserved
 
+> Subsystem behavior/provenance note. Current implementation and commands are Rust; see [RUNNING.md](RUNNING.md) and [RUST-PARITY.md](RUST-PARITY.md). Historical source identifiers and assertion totals below describe the predecessor and are not new Rust gameplay evidence.
+
 ## Current method: a per-session DLL adapter
 
 On December 14, 2026, the game started through the official launcher logged in to

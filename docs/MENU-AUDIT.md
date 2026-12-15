@@ -1,5 +1,7 @@
 # Main-menu backend audit
 
+> Subsystem behavior/provenance note. Current implementation and commands are Rust; see [RUNNING.md](RUNNING.md) and [RUST-PARITY.md](RUST-PARITY.md). Historical source identifiers and assertion totals below describe the predecessor and are not new Rust gameplay evidence.
+
 This audit covers the 17 tiles in the supplied main-menu screenshot and six
 utility actions. Native jump IDs and destination groups are checked against
 the metadata for client build **1.0.1.1**. Partners opens the saved team menu
@@ -78,12 +80,11 @@ does not establish that its purchase path is implemented.
 ## Reproduce the audit
 
 ```powershell
-dotnet build src/Qyokala.Server -c Release
-dotnet src/Qyokala.Server/bin/Release/net10.0/Qyokala.Server.dll content audit-menus --output logs/menu-audit.json
-dotnet run --project tests/Qyokala.Server.Tests -c Release
+cargo test --workspace --locked
+.\target\release\qyokala-server.exe --data server --audit-content
 ```
 
-The output path must not exist. The [latest generated audit](menu-audit-world-skills-20261215.json)
+The per-menu JSON is a historical snapshot; the Rust content audit prints to standard output and does not regenerate it. The [latest generated audit](menu-audit-world-skills-20261215.json)
 lists all native jump mappings, command names, remaining work and untested UI
 status. `server/content/menus_manifest.json` records payload/schema/source
 hashes; the server verifies the content bundle before opening listeners.

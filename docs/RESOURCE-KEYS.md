@@ -1,5 +1,7 @@
 # Installed resource keys and startup order
 
+> Subsystem behavior/provenance note. Current implementation and commands are Rust; see [RUNNING.md](RUNNING.md) and [RUST-PARITY.md](RUST-PARITY.md). Historical source identifiers and assertion totals below describe the predecessor and are not new Rust gameplay evidence.
+
 The 2026-12-14 runtime test in PID 692 registered 579 dynamic keys through the
 build-validated `UPakMountExt::RegisterPakKey` implementation and accepted all
 695 installed PAKs. The client connected to the local C# backend, received
@@ -15,10 +17,10 @@ GUID key remains engine-owned; the adapter registers only nonzero GUIDs.
 After building the client bridge, prepare a local package:
 
 ```powershell
-dotnet run --project src/Qyokala.ClientTools -c Release -- resources --install "<game installation>" --keyring "<local verified key catalog>"
+.\Prepare-ClientContent.cmd resources --install "<game installation>" --keyring "<local verified key catalog>"
 ```
 
-The C# preparer verifies the executable build, hashes existing PAKs, checks GUID
+The Rust preparer verifies the executable build, hashes existing PAKs, checks GUID
 coverage and key fingerprints, and writes local files under the ignored
 `client_bridge/package/` directory. It does not copy game resources. The key
 file contains Unreal FGuid digits and canonical Base64 encodings of 32-byte
@@ -29,7 +31,7 @@ The private catalog contains `resource_aes_dynamic` entries with
 duplicates, incorrect key sizes/fingerprints, unsupported PAK versions,
 missing GUID coverage, path traversal, and reparse-point paths. It logs counts
 only. No key values or official account tickets are printed. See the
-[C# tool documentation](../src/Qyokala.ClientTools/README.md).
+[Rust tool documentation](../rust/client-tools/README.md).
 
 Four-column archive rows contain relative path, size, SHA-256, and exact NTFS
 last-write FILETIME. During startup the DLL checks size and that timestamp

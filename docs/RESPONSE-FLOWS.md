@@ -1,5 +1,7 @@
 # Native response routing and menu initialization
 
+> Subsystem behavior/provenance note. Current implementation and commands are Rust; see [RUNNING.md](RUNNING.md) and [RUST-PARITY.md](RUST-PARITY.md). Historical source identifiers and assertion totals below describe the predecessor and are not new Rust gameplay evidence.
+
 The December 15 update adds real `CS_REQ_ABYSS_INFO` preview data and
 nonempty City Events lists before this fallback. Abyss info now succeeds
 with authored, unplayed layers; combat entry and settlement still use
@@ -21,7 +23,7 @@ on failure. An explicit unavailable response therefore reaches the client's
 existing cancellation path. Sending an invented successful activity snapshot
 would misrepresent the server's actual support.
 
-`Protocol/ResponseContracts.cs` resolves native status replies from the
+`rust/server/src/game/content.rs` resolves native status replies from the
 build-verified command catalog and protobuf descriptors. It preserves exact
 CS/SC pairs and handles unambiguous REQ/REQUEST and RES/RSP/RESP/RESPONSE/ACK
 prefixes or suffixes. Abyss info has an explicit contract verified against
@@ -48,13 +50,14 @@ These counts describe routing, not completed gameplay features.
 
 The generated [response-contract audit](response-contract-audit-20261214.json)
 lists every resolved pair, its evidence, and the remaining special contracts.
-Regenerate it with:
+That response-contract JSON is a historical snapshot. Current Rust tests and the separate content-level audit run with:
 
 ```powershell
-dotnet run --project src/Qyokala.Server -c Release -- content audit-responses --output reports/native-responses.json
+cargo test --workspace --locked
+.\target\release\qyokala-server.exe --data server --audit-content
 ```
 
-The output path must not already exist. The command reads verified protocol
+The Rust content audit prints to standard output; it does not regenerate the historical response-contract file. The historical generator read verified protocol
 data and does not open the player database or start the game.
 
 The Release regression run passed **1,585 assertions** with a captured

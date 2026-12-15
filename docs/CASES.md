@@ -1,8 +1,10 @@
 # Cases and Evidence Board
 
+> Subsystem behavior/provenance note. Current implementation and commands are Rust; see [RUNNING.md](RUNNING.md) and [RUST-PARITY.md](RUST-PARITY.md). Historical source identifiers and assertion totals below describe the predecessor and are not new Rust gameplay evidence.
+
 The backend implements native case ownership, clue acquisition, board placement,
 deduction, publication, checkpoint rollback/traceback, evidence decryption,
-performance flags and reward claims in C#. State persists in schema 8 SQLite;
+performance flags and supported reward claims in Rust. State persists in schema 8 SQLite;
 official client files are not changed.
 
 ## Build-matched definitions

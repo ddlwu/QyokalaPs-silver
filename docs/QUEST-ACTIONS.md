@@ -1,6 +1,8 @@
 # Server quest actions and collectible continuation
 
-All runtime handlers are C#/.NET 10. They use the same local SQLite save,
+> Subsystem behavior/provenance note. Current implementation and commands are Rust; see [RUNNING.md](RUNNING.md) and [RUST-PARITY.md](RUST-PARITY.md). Historical source identifiers and assertion totals below describe the predecessor and are not new Rust gameplay evidence.
+
+Configured runtime handlers are Rust. They use the account-owned SQLite profile,
 encrypted protocol, and connection DLL. No official game file is modified.
 Backend tests do not establish gameplay. Runtime checks use isolated save copies.
 
@@ -12,7 +14,7 @@ mappings are **derived from authored client tables**, rather than captured
 official server code or confirmed gameplay. `runtime_verified` remains false
 and the coverage audit reports them separately.
 
-| Authored server type | C# behavior | Evidence and execution gate |
+| Authored server type | Implemented behavior | Evidence and execution gate |
 | --- | --- | --- |
 | 1 | Grant authored `item#quantity` pairs | Paired with type-2 removal of the same quest items; waits for nonautomatic client interactions/position actions. |
 | 2 | Spend authored item pairs | Validates the complete cost and rolls back all deductions if any component is missing. |
@@ -111,15 +113,14 @@ No assertion here claims a completed live campaign.
 Current results and evidence requirements are documented in
 [QUEST-CONTINUATION.md](QUEST-CONTINUATION.md).
 
-Useful C# commands:
+Current Rust checks:
 
 ```powershell
-dotnet run --project tests/Qyokala.Server.Tests -c Release
-dotnet run --project src/Qyokala.Server -c Release -- content audit --output logs/coverage-new.json
-dotnet run --project src/Qyokala.Server -c Release -- db status --database server/state/offline.sqlite3
+cargo test --workspace --locked
+.\target\release\qyokala-server.exe --data server --audit-content
 ```
 
-`db status` is read-only and shows up to 128 active quests, pending actions,
+The former `db status` report showed up to 128 active quests, pending actions,
 and pending rewards along with integrity and table counts. JSONL distinguishes
 `QUEST_SERVER_ACTION_PENDING`, `QUEST_SERVER_ACTION_COMPLETED`, protocol
 rejections, and internal exceptions. Action completion diagnostics explicitly

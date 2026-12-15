@@ -1,5 +1,7 @@
 # Validation evidence
 
+> Historical validation archive for the predecessor backend. Its source and test commands are available only in [Git history](https://github.com/qyokala-dev/QyokalaPs-silver/tree/f20ab4f). Current Rust checks, counts and limitations are in [RUST-VALIDATION.md](RUST-VALIDATION.md); use [RUNNING.md](RUNNING.md) for supported commands.
+
 ## Duplicate Motives, breakthrough and decomposition — December 15, 2026
 
 The Release suite passed **2,269 assertions with the private saved-city

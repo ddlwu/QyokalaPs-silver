@@ -1,4 +1,9 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-dotnet run --project src\Qyokala.ClientTools -c Release -- %*
+if exist "target\release\qyokala-client-tools.exe" (
+  "target\release\qyokala-client-tools.exe" %*
+) else (
+  cargo run --locked --release -p qyokala-client-tools -- %*
+)
+exit /b %errorlevel%

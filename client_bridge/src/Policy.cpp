@@ -15,7 +15,7 @@ const wchar_t* IniOverride(std::wstring_view file, std::wstring_view section, st
     return nullptr;
 }
 Config ReadConfig(const std::filesystem::path& ini) {
-    const auto port = GetPrivateProfileIntW(L"LocalServer", L"HttpPort", 31080, ini.c_str());
+    const auto port = GetPrivateProfileIntW(L"LocalServer", L"HttpPort", 31280, ini.c_str());
     if (port < 1 || port > 65535) throw std::runtime_error("Invalid local HTTP port");
     Config result;
     result.http_port = static_cast<std::uint16_t>(port);

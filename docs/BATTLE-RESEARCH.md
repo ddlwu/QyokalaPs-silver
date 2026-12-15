@@ -1,5 +1,7 @@
 # Battle interoperability status
 
+> Subsystem behavior/provenance note. Current implementation and commands are Rust; see [RUNNING.md](RUNNING.md) and [RUST-PARITY.md](RUST-PARITY.md). Historical source identifiers and assertion totals below describe the predecessor and are not new Rust gameplay evidence.
+
 Reference executable: build 1.0.1.1, SHA-256
 `a100d60c3fd46452060778bcb6931c290382a3a83080717ee4e717eebcda0b45`.
 

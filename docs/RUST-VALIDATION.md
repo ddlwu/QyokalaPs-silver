@@ -1,5 +1,42 @@
 # Rust validation checkpoint — 2026-12-15
 
+## Rust-only repository checkpoint
+
+The current tree removes the C# server, client tools, test projects, solution,
+SDK pin and NuGet lock files. The historical implementation remains in Git at
+`f20ab4f`. Fixed JSON reference fixtures are unchanged.
+
+The Cargo workspace now contains `qyokala-server` and
+`qyokala-client-tools`. `Start-Private-Server.cmd --help` and
+`Prepare-ClientContent.cmd --help` both executed Rust binaries successfully.
+The primary server wrapper enables TCP/UDP 31214 with Hyper HTTP 31280.
+Source adapter INI and default settings also use HTTP 31280.
+
+Checks passed after removing C#:
+
+- `cargo fmt --all --check` and Clippy for all workspace targets with warnings denied.
+- **37 Rust tests:** the 34 server checks documented below and three synthetic
+  preparation scenarios. The preparation tests also passed after the final
+  template-path validation adjustment.
+- Native Release build and **all five CTest checks**, including default endpoint
+  routing, reflection dispatch, private user data and key-format validation.
+- Release build of `qyokala-client-tools`; SHA-256:
+  `686f2ea994e4f53dbd17acbf6b10aa542dc9a184a3a2d01eb337cb00350e9a41`.
+- No tracked `.cs`, `.csproj`, `.slnx`, NuGet lock file or `global.json` remains.
+  Markdown links resolve, and active launch scripts do not invoke `dotnet`.
+
+Synthetic preparation checks cover read-only source identity, numeric mount
+order, exact native GUID/Base64/FILETIME fields, zero resource copies,
+check-only output behavior, rejected paths and failure-before-publication.
+No live installed resource preparation is claimed by those tests.
+
+The server gameplay source is unchanged by this repository cleanup. Its prior
+Release artifact/checkpoint is retained below. Existing game/server processes,
+private saves and prepared packages were not replaced. The earlier handoff
+displayed the native Rust login screen; full gameplay remains unverified.
+
+## Earlier backend migration checkpoint
+
 Environment: Windows x64, Rust/Cargo 1.95.0, MSVC toolchain.
 HTTP uses Hyper directly with Tokio. The runtime dependency graph contains
 neither Axum nor Tower; Cargo.lock pins the resolved dependencies.

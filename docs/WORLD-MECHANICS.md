@@ -1,6 +1,8 @@
 # World environment, vehicles and parallel maps
 
-These C# handlers target the executable identity in the root README. Numeric
+> Subsystem behavior/provenance note. Current implementation and commands are Rust; see [RUNNING.md](RUNNING.md) and [RUST-PARITY.md](RUST-PARITY.md). Historical source identifiers and assertion totals below describe the predecessor and are not new Rust gameplay evidence.
+
+These Rust handlers target the executable identity in the root README. Numeric
 metadata and directory evidence are in `world_mechanics.json`; the companion
 manifest checks its exact bytes. No resource keys, game payloads or private
 save files are included.

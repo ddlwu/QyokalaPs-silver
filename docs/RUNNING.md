@@ -1,55 +1,83 @@
-# Running the backend
+# Running the Rust backend
 
-The reference client build is 1.0.1.1. The backend can run without the game; connecting a game requires compatible local bootstrap integration. The server does not modify the official installation.
+Use Windows x64, Rust 1.95.0 and MSVC C++ build tools. No .NET or Python runtime
+is required. The matching client is build 1.0.1.1; other builds are unverified.
 
 ## Build and start
 
-Use .NET SDK 10.0.302 from the repository root:
-
 ```powershell
-dotnet restore QyokalaPs-silver.slnx --locked-mode
-dotnet build QyokalaPs-silver.slnx -c Release --no-restore
-dotnet run --project tests/Qyokala.Server.Tests -c Release --no-restore
+cargo test --workspace --locked
+cargo build --workspace --release --locked
 .\Start-Private-Server.cmd
 ```
 
-Do not run the older Python backend or relays on the same ports. If binding fails, the new server cleans up its own listeners without stopping another process.
+This starts native Rust HTTP at `127.0.0.1:31280` and TCP/UDP at
+`127.0.0.1:31214`. It does not select a published legacy executable.
+Rebuild after source changes; the launcher prefers an existing Release binary.
 
-The launcher uses `publish/win-x64/Qyokala.Server.exe` when available. Republish after source changes so it does not run an outdated executable. For development, use `dotnet run --project src/Qyokala.Server -c Release -- ...`.
-
-## Self-contained Windows publish
+To serve only account/review HTTP routes:
 
 ```powershell
-dotnet publish src/Qyokala.Server -c Release -r win-x64 --self-contained true -o publish/win-x64
-.\publish\win-x64\Qyokala.Server.exe --database server/state/offline.sqlite3
+.\Start-Rust-Server.cmd
 ```
 
-The entire publish directory is required, including `data`, the native SQLite library, and the bundled .NET runtime. The destination PC needs neither Python nor a separately installed .NET runtime.
+HTTP-only mode advertises no gateway. The native gateway remains explicitly
+experimental and health reports `gameplay_ready: false`.
 
-## Options
+## Options and data
 
 ```powershell
-dotnet run --project src/Qyokala.Server -c Release -- --ports 30000-30060 --gate-port 30014 --http-port 31080 --database server/state/offline.sqlite3 --capture logs/session-csharp.jsonl
+.\target\release\qyokala-server.exe --data server --state server/state/rust-test --http-port 31281 --experimental-gate-port 31215
 ```
 
 | Option | Behavior |
 | --- | --- |
-| `--database PATH` | One SQLite file for all state; relative paths use the working directory. |
-| `--capture PATH` | JSONL output; defaults to a timestamped file in `logs/`. |
-| `--ports SPEC` | At most 64 TCP/UDP ports, such as `30014` or `30000-30060`. |
-| `--gate-port PORT` | Must be one of the listener ports. |
-| `--http-port PORT` | Must differ from the gateway ports. |
-| `--data DIR` | Data directory; defaults to `data` beside the assembly. |
-| `--stop-after SECONDS` | A 1–3600-second smoke test. |
-| `--check` | Checks HTTP on the active process; not gameplay proof. |
-| `--no-udp-heartbeat-ack` | Diagnostic option; acknowledgements are enabled by default. |
+| `--data DIR` | Matching content/schema/protocol data, default `server` |
+| `--state DIR` | Account registry and numeric profile files, default `server/state/rust` |
+| `--http-port PORT` | Loopback Hyper port, default 31280 |
+| `--experimental-gate-port PORT` | Explicit native TCP/UDP port; omitted in HTTP-only mode |
+| `--audit-content` | Read-only content/support report; no account database is opened |
+| `--inspect-message msg.Type` | Inspect a recovered message descriptor |
+| `--help` | Show CLI options |
 
-**Ctrl+C** shuts down services cleanly. A `<database>.lock` file prevents two C# runtimes from using the same save; the OS lock is released when the process closes its handle. The file's presence after exit does not prove a process is still running. This mechanism does not lock an older Python backend that does not implement it.
+Run from the repository root or pass explicit data/state paths. Bind failure
+does not stop another process. Do not share a live database with a different
+backend. **Ctrl+C** requests bounded shutdown.
 
-## Saves and interpreting results
+For a source build on a deployment PC, use Cargo. For a prebuilt deployment,
+keep the executable and matching `server/` directory together with the
+required Windows MSVC runtime. SQLite is bundled. The source distribution does
+not include game files, keys or prebuilt binaries.
 
-Stop the old server and use the C# backup CLI before testing an existing save. Version-zero Python schemas are accepted without resetting progress. Choose a new database file to start the story again. See [DATABASE.md](DATABASE.md) for commands.
+## Client connection
 
-`SERVER_READY` means listeners are active; `TRANSPORT_ESTABLISHED` means the handshake completed. Inspect `result_code` in `APPLICATION_REPLIED`: a nonzero value still means the operation was rejected. `APPLICATION_INCOMPLETE` means a handler is missing. `UDP_LOCATION_PERSISTED` proves a position report was stored, not that movement input worked.
+Build the adapter with `Build-ClientBridge.cmd`, prepare its manifest with
+the Rust `Prepare-ClientContent.cmd`, then use `Start-Private-Client.cmd`.
+The source INI defaults to HTTP 31280. Previously prepared packages retain
+their own INI; update that private configuration when selecting another port.
 
-The DLL flow using resources from the original installation has entered the prologue map; see [CLIENT-CLEAN.md](CLIENT-CLEAN.md) for instructions and limitations. Adapter source is in `client_bridge/`. Run `Build-ClientBridge.cmd`, then `Start-Private-Client.cmd` once the backend is ready and the official launcher is open with the game closed. The client script requests the installation directory. The old staging client still has Lua extensions; `/battle` depends on one and does not replace native combat. Separate asset/subtitle/audio errors from protocol errors: successful transport does not supply missing resources.
+For a writable private user directory without elevation, see
+[NO-UAC-CLIENT.md](NO-UAC-CLIENT.md). For startup/resource details, see
+[CLIENT-CLEAN.md](CLIENT-CLEAN.md) and [the adapter](../client_bridge/README.md).
+
+The native screen currently uses **Online Login**. Plain usernames select
+Play; an account created with `QY1|skip|username` selects the local city/guide
+skip policy. Existing account modes and saves are preserved.
+
+## Logs and interpretation
+
+```powershell
+$env:RUST_LOG = 'info,qyokala_server=debug'
+.\Start-Private-Server.cmd
+```
+
+Structured JSON logs go to standard output. `RUST_HTTP_READY` and
+`GATE_READY` establish listeners; `GAME_ACCOUNT_BOUND` establishes account
+binding. `GAME_COMMAND_HANDLED` records a command/reply count.
+`GAME_COMMAND_ROLLED_BACK`, `QUEST_SERVER_ACTION_PENDING` and
+`RUST_HANDLER_PENDING` identify failures or missing behavior.
+Success at one stage does not prove rendering, input or campaign progression.
+
+Private saves, logs and preparation outputs are ignored by Git.
+See [DATABASE.md](DATABASE.md) for ownership and backups, and
+[RUST-VALIDATION.md](RUST-VALIDATION.md) for actual checks.
