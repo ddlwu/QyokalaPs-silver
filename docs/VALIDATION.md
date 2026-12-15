@@ -1,5 +1,47 @@
 # Validation evidence
 
+## Motive Amplify and full-stack gacha — December 15, 2026
+
+The Release suite passed **2,227 assertions with the private saved-city
+fixture**. Amplify checks compare twelve independently executed client
+calculations, cover every authored rarity/break cap, native equipped growth,
+material-card ownership/locks/souvenirs, invalid saved states, exact costs,
+refunds, forced-write rollback and SQLite reopening. The loader checks 6,264
+matching-client numeric Motive attribute profiles at refinement 1. See
+[Amplify](MOTIVE-AMPLIFY.md) for the explicitly local refund policy and the
+remaining breakthrough/refinement/decomposition gates.
+
+Gacha checks reproduce full 999/999 awakening stacks and retain excess
+duplicate rewards in a durable local reserve. They verify actual delivery,
+bot queries, capacity errors, forced ten-pull rollback and reopening. Native
+analytics `action_id` is no longer treated as a unique transaction token:
+tests exercise separate paid requests with the same ID across banners and
+sizes, including a colliding legacy receipt whose bytes remain unchanged.
+Encrypted transport continues to reject replayed packets.
+
+A consistent read-only snapshot of the recording save contained 18 full
+duplicate-conversion stacks for banner 2002. A C# harness replayed the
+observed pool, ten-pull and analytics ID on a separate migrated copy, using
+deterministic reward selection. It returned result 0, spent ten tickets
+(989 to 979), retained the existing 999 awakening items, and reserved ten
+additional items. This is a controlled backend replay, not a live UI test.
+
+The recording backend, client and adapter were left running on their existing
+package. The live save was neither migrated nor used as a test destination.
+Manual Amplify, gacha animations and reserve notices await a new session.
+
+Migration from the schema-10 recording snapshot to schema 12 added four
+tables (three existing affinity tables and the new gacha reserve). All **55
+previous tables had zero row differences**, and SQLite `quick_check` returned
+`ok`. The self-contained candidate reached `SERVER_READY` on isolated
+loopback ports with schema 12, served HTTP bootstrap and stopped normally.
+
+The exact staged public export restored locked dependencies and passed
+**2,217 backend assertions without private fixtures**, plus **20 C# client
+preparation assertions with synthetic fixtures**. Its 284-file index excludes
+Python, saves, runtime payloads and the local adapter's resource key. The
+published source is independent of private research scripts and fixtures.
+
 ## Parallel-world exit and exposure queries — December 15, 2026
 
 The Release suite passed **2,145 assertions with the private saved-city

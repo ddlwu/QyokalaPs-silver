@@ -52,7 +52,8 @@ Persistent handlers use the same `ProfileStore` instance, include the role in th
 | `qy_savepoint`, `qy_savepoint_current` | Unlocked savepoints and selected point per world. |
 | `qy_talent`, `qy_constellation` | Owned character node levels and active points. |
 | `qy_shop_purchase`, `qy_activity_claim` | Purchase audit counts and one-time milestone reward claims. |
-| `qy_gacha_state`, `qy_gacha_draw`, `qy_gacha_receipt` | Configured pool counters, history and atomic action receipts. |
+| `qy_gacha_state`, `qy_gacha_draw`, `qy_gacha_overflow` | Configured pool counters, history and local excess duplicate-reward reserve. |
+| `qy_gacha_receipt` | Legacy records retained unchanged for inspection; native analytics IDs no longer deduplicate draws. |
 | `qy_energy` | Stamina, recovery anchor and reserved satiety state. |
 | `qy_objective_progress` | Monotonic Phase Plan/achievement progress and first-observed completion timestamps. |
 | `offline_inventory` | Item counts per role/ID, subject to `HoldLimit`. |
@@ -65,6 +66,12 @@ Persistent handlers use the same `ProfileStore` instance, include the role in th
 | `local_role` | Compatibility table for the older account application. |
 
 Role `1337`, teams, and slots follow a single-local-profile policy. Content IDs come from the build catalog. A login name is not a multiplayer account. New profiles create the level-1 male protagonist and opening quest; existing profiles are not reset. Team BLOBs are decoded with the build descriptors, not treated as JSON.
+
+Schema 12 adds `qy_gacha_overflow(role,item,count)` for the explicitly local
+full-stack duplicate-reward reserve. It preserves excess gacha awakening items
+until inventory room opens; awarding and delivery are atomic. Existing rows
+are retained. [Motive Amplify](MOTIVE-AMPLIFY.md) persists level/EXP in existing
+`qy_motive` BLOBs and needs no separate growth table.
 
 Schema 9 adds persistent [world skill trees](WORLD-SKILLS.md). Native upgrade
 costs and levels commit atomically. Initial zero-point balances and explicit
@@ -153,5 +160,6 @@ City Events retains schema 6. Bounded `local_feature_setting` entries named
 last observed local date; `qy_unlock` kinds `signin_<activity>` hold committed
 reward-day receipts. Attendance alone does not grant items. Each sign-in
 claim commits its assets and receipts in one SQLite transaction. The local
-Revelation profile uses the existing gacha state, draw and action-receipt
-tables; changing its rules does not reset saved counters automatically.
+Revelation profile uses the gacha state, draw and overflow tables; changing
+its rules does not reset saved counters automatically. Legacy action receipts
+are preserved without suppressing new native requests.

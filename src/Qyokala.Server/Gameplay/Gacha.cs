@@ -39,7 +39,7 @@ public sealed class Gacha(Catalog catalog, ProfileStore db, Content content, Eco
         var converted = !first && unique ? reward.Duplicate : [];
         if (!first && unique && converted.Length == 0) throw new ArgumentException("Verified duplicate conversion is unavailable.");
         changes.AddRange(converted.Length == 0 ? economy.Grant(reward.Item, 1, source, catalog.Enum("EnmItemReason", reason))
-            : economy.Exchange([], converted, source, catalog.Enum("EnmItemReason", reason)));
+            : economy.GachaDuplicateRewards(converted, source, catalog.Enum("EnmItemReason", reason)));
         var extras = first && use == content.Economy.UseEffects.I("AddCharacter") ? content.Characters[definition.Numbers("Param").Single()].Numbers("UnlockGainItems") : [];
         var repeats = converted.Select(r => Of(("item_id", r.Item), ("count", r.Count))).ToArray();
         var additional = extras.Select(id => Of(("item_id", id), ("count", 1))).ToArray();
@@ -69,21 +69,12 @@ public sealed class Gacha(Catalog catalog, ProfileStore db, Content content, Eco
         if (!Rules.Pools.TryGetValue(id, out var pool)) return [R("SC_Gacha_Result", ("result", Unavailable))];
         var instant = Now; var today = Day(pool, instant);
         if (!Open(pool, instant)) return [R("SC_Gacha_Result", ("result", catalog.Code("ENM_TEXT_GACHA_TIME_ERR")))];
-        if (action != "0")
-        {
-            var receipt = db.Query("SELECT pool,multi,precious,cost FROM qy_gacha_receipt WHERE role=$p0 AND action=$p1", role, action).FirstOrDefault();
-            if (receipt != null)
-            {
-                if (receipt.I("pool") != id || receipt.Flag("multi") != request.Flag("is_mult")) return [R("SC_Gacha_Result", ("result", Invalid))];
-                if (receipt.Bytes("precious").Length > Wire.MaxBytes || receipt.Bytes("cost").Length > Wire.MaxBytes) throw new ProtocolException("Stored gacha receipt exceeds bound");
-                var costs = catalog.Decode("msg.SC_Do_Gacha_Result", receipt.Bytes("cost")).Rows("cost");
-                return [new(new() { [1] = 1, [2] = (ulong)catalog.Ids["SC_PRECIOUS_AWARD_SHOW_NTF"] }, receipt.Bytes("precious")), R("SC_Gacha_Result", ("result", 0), ("cost", costs), ("pool_info", new[] { PoolInfo(id) }))];
-            }
-            if (db.Query("SELECT COUNT(*) AS n FROM qy_gacha_receipt WHERE role=$p0", role).Single().I("n") >= 100_000) return [R("SC_Gacha_Result", ("result", Unavailable))];
-        }
+        // Native cs_gacha.proto and s_CSM_G_Gacha use action_id for analytics.
+        // It repeats across real draws, sizes and banners; transport sequences reject packet replay.
+        // Legacy receipt rows are preserved for inspection but never authorize or suppress a new request.
         List<Envelope> changes = []; List<Message> awards = []; List<(long Item, long Count)> costsPaid = [];
         var source = "gacha:" + id; var cost = count == 10 ? pool.TenCost : pool.SingleCost;
-        var failed = catalog.Code("ENM_TEXT_GACHA_DROP_ERR");
+        var failed = catalog.Code("ENM_TEXT_GACHA_DROP_ERR"); var stage = "limits"; long rewardItem = 0;
         try
         {
             db.Atomic(() =>
@@ -91,7 +82,7 @@ public sealed class Gacha(Catalog catalog, ProfileStore db, Content content, Eco
                 EnsureState(pool, today); var state = State(id); var daily = state.Text("day") == today ? state.I("daily") : 0;
                 if (pool.DailyLimit > 0 && count > pool.DailyLimit - daily || pool.MaximumDraws > 0 && count > pool.MaximumDraws - state.I("total") || count > uint.MaxValue - state.I("total"))
                 { failed = catalog.Code("ENM_TEXT_GACHA_DAILY_LIMIT"); throw new ArgumentException("Gacha draw limit reached."); }
-                long remaining = cost; HashSet<string> currencies = [];
+                stage = "cost"; long remaining = cost; HashSet<string> currencies = [];
                 foreach (var item in pool.Currencies)
                 {
                     var unit = content.Economy.CurrencyItems.TryGetValue(item, out var money) ? "money:" + money : "item:" + item;
@@ -105,20 +96,25 @@ public sealed class Gacha(Catalog catalog, ProfileStore db, Content content, Eco
                 for (var n = 0; n < count; n++)
                 {
                     var roll = GachaSampler.Roll(pool, counters, random ?? RandomNumberGenerator.GetInt32); counters = roll.Next;
+                    stage = "reward"; rewardItem = roll.Reward.Item;
                     var award = Award(roll.Reward, changes, source); awards.Add(award);
                     db.Execute("INSERT INTO qy_gacha_draw(role,pool,item,tier,is_new,created) VALUES($p0,$p1,$p2,$p3,$p4,$p5)", role, id, roll.Reward.Item, roll.Reward.Tier, award.Flag("is_new") ? 1 : 0, instant.ToUnixTimeSeconds());
                 }
+                stage = "commit";
                 db.Execute("UPDATE qy_gacha_state SET total=$p0,ssr=$p1,sr=$p2,featured=$p3,day=$p4,daily=$p5,mults=mults+$p6 WHERE role=$p7 AND pool=$p8", counters.Total, counters.SsrMisses, counters.SrMisses, counters.FeaturedMisses, today, daily + count, count == 10 ? 1 : 0, role, id);
                 var precious = R("SC_PRECIOUS_AWARD_SHOW_NTF", ("source", catalog.Enum("EnmItemReason", "ENM_ITEM_CHANGE_GACHA_REWARD")), ("items", awards.ToArray()));
                 var paid = R("SC_Gacha_Result", ("result", 0), ("cost", costsPaid.Select(c => Of(("item_id", c.Item), ("count", c.Count))).ToArray()), ("pool_info", new[] { PoolInfo(id) }));
-                if (action != "0") db.Execute("INSERT INTO qy_gacha_receipt VALUES($p0,$p1,$p2,$p3,$p4,$p5)", role, action, id, count == 10 ? 1 : 0, precious.Body, paid.Body);
                 changes.Add(precious); changes.Add(paid);
                 if (changes.Any(c => c.Body.Length > Wire.MaxBytes)) throw new ProtocolException("Gacha notification exceeds the transport bound");
             });
-            diagnostic?.Invoke("GACHA_DRAW_COMPLETED", Of(("pool_id", id), ("draws", count), ("total", State(id).I("total")), ("evidence", pool.Evidence)));
+            diagnostic?.Invoke("GACHA_DRAW_COMPLETED", Of(("pool_id", id), ("draws", count), ("action_id", action), ("total", State(id).I("total")), ("overflow_reserve", economy.GachaOverflow()), ("evidence", pool.Evidence)));
             return changes;
         }
-        catch (Exception e) when (e is ArgumentException or OverflowException) { return [R("SC_Gacha_Result", ("result", failed))]; }
+        catch (Exception e) when (e is ArgumentException or OverflowException)
+        {
+            diagnostic?.Invoke("GACHA_DRAW_REJECTED", Of(("pool_id", id), ("draws", count), ("action_id", action), ("stage", stage), ("reward_item", rewardItem), ("result", failed), ("reason", e.Message)));
+            return [R("SC_Gacha_Result", ("result", failed))];
+        }
     }
     private List<Envelope> Claim(string name, Message request)
     {

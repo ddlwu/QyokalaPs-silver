@@ -44,6 +44,36 @@ separate from the explicitly authorized distributed local profile.
 
 ## Implemented engine behavior
 
+Full awakening stacks previously caused result 2405 after `/give all`:
+the observed banner 2002 converted owned characters to items already at
+999/999. Schema 12 adds `qy_gacha_overflow` for a **local overflow-reserve
+policy**. Excess ordinary duplicate-conversion items are durably awarded to
+this reserve instead of failing the draw, deleting inventory or inventing a
+currency conversion. The bag still respects its authored cap. Reserved items
+are not spendable until delivered.
+
+A bot notice identifies newly reserved rewards. `/gacha overflow` lists them;
+`/gacha claim` retries delivery. Authenticated gameplay requests also deliver
+items when space opens. Native ceremony conversion lists describe the total
+award, including its reserved portion; inventory notifications contain only
+delivered balances. This is not an official overflow-mail implementation.
+Non-stack effects and unsupported item types retain their existing validation.
+
+Reservations, cost, pity and history commit together. Delivery subtracts
+exactly what was granted and rolls back on failure. `GACHA_DRAW_REJECTED` now records pool, stage, selected reward,
+result and the concrete failure reason; completed draws log remaining reserves.
+
+The matching native protobuf labels `action_id` as an analytics identifier;
+`s_CSM_G_Gacha` reads it from `TrackSystem:GetActionID("Gacha")`. The recording
+reuses `1797325601000` across separate draws and multiple banners. The old
+receipt shortcut incorrectly replayed the first result or rejected a different
+banner/size. New authenticated draw requests now each pay and draw, even when
+their analytics IDs match. Legacy `qy_gacha_receipt` rows remain unchanged for
+inspection and are no longer used to suppress requests. Encrypted TCP sequence
+checks reject replayed packets. There is no native application-level transaction
+token, so a new request after an uncertain disconnect is not deduplicated by
+its analytics ID.
+
 - Positive integer weights and bounded SR/SSR/featured guarantees.
 - Ordered payment across configured item currencies, with wallet aliases
   deduplicated so one balance cannot be spent twice.
@@ -51,12 +81,11 @@ separate from the explicitly authorized distributed local profile.
   reset timezone. UTC is not silently assumed for a missing field.
 - Character unlocks, declared first-unlock extras and configured duplicate
   conversion; native precious-award messages drive client presentation.
-- Atomic costs, rewards, counters, history and action receipts. A failure
+- Atomic costs, rewards, counters, history and overflow reservations. A failure
   during a ten-pull rolls back its earlier draws and cost.
-- A nonzero `action_id` is a persistent idempotency key. Repeating it
-  replays its receipt without new wallet or asset updates. A zero action ID
-  has no application-level retry identity; encrypted transport still rejects
-  replayed packets. This behavior must be checked against real client IDs.
+- Native `action_id` is logged as analytics only; separate requests with the
+  same value perform separate paid draws. Encrypted transport rejects packet
+  replay, and committed history records completed draws.
 - Rebate and self-selection claims with persistent duplicate protection.
 - Bounded history at `/records` (HTML) and `/records.json` (JSON), including
   the version-prefixed URL used by bootstrap. It is local profile history,
@@ -65,8 +94,9 @@ separate from the explicitly authorized distributed local profile.
 The tests independently check interval boundaries, guarantees, duplicate
 conversion, cost failure, daily reset, ten-pull rollback and retry, reopening,
 and the history HTTP routes. Tests also load the distributed local profile,
-verify exact rarity percentages, execute all seven ten-pull paths and retry
-each persistent action receipt. These prove backend behavior, not official
+verify exact rarity percentages, execute repeated paid requests for all seven
+banners, and retain colliding legacy receipts without suppressing new draws.
+These prove backend behavior, not official
 banner parity or game animations.
 
 ## Loading an operator profile
@@ -111,6 +141,7 @@ Store private operator overrides as `*.local.json`, which Git ignores.
 The distributed profile is deliberately named `gacha-private-defaults.json`
 and contains a visible non-official label and provenance statement.
 
-Persistence uses `qy_gacha_state`, `qy_gacha_draw`, and `qy_gacha_receipt`.
+Persistence uses `qy_gacha_state`, `qy_gacha_draw` and `qy_gacha_overflow`.
+Legacy `qy_gacha_receipt` rows are retained but unused by new native draws.
 Changing active pool rules can alter the interpretation of accumulated
 counters; use a separate backed-up profile when testing new rules.

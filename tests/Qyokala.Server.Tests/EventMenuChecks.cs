@@ -82,7 +82,7 @@ internal static class EventMenuChecks
             var list = catalog.Decode(gacha.Handle("CS_Get_Pool_Info_Req", new())!.Single());
             check(list.Rows("pool_info").Length == 7 && list.Rows("pool_info").All(p => p.I("ret") == 0 && p.I("single_cost") == 1 && p.I("mult_cost") == 10), "Revelation returns seven usable native pool descriptions with the configured ticket costs");
             check(catalog.Decode(gacha.Handle("CS_Do_Gacha_Req", Of(("pool_id", 1001), ("is_mult", true), ("action_id", 200)))!.Last()).I("result") != 0 && db.Query("SELECT * FROM qy_gacha_draw").Length == 0, "Local Revelation cannot draw without enough tickets");
-            economy.Grant(21100002, 100, "fixture:local-revelation", catalog.Enum("EnmItemReason", "ENM_ITEM_CHANGE_GM"));
+            economy.Grant(21100002, 200, "fixture:local-revelation", catalog.Enum("EnmItemReason", "ENM_ITEM_CHANGE_GM"));
             foreach (var pool in local.Gacha.Pools.Values.OrderBy(p => p.Id))
             {
                 var request = Of(("pool_id", pool.Id), ("is_mult", true), ("action_id", pool.Id)); var before = economy.Stack(21100002);
@@ -90,7 +90,7 @@ internal static class EventMenuChecks
                 var awards = catalog.Decode(result.Single(r => r.Command == catalog.Ids["SC_PRECIOUS_AWARD_SHOW_NTF"]));
                 check(catalog.Decode(result.Last()).I("result") == 0 && awards.Rows("items").Length == 10 && economy.Stack(21100002) == before - 10, "Local banner " + pool.Id + " grants ten native award results and spends exactly ten tickets");
                 var quantity = economy.Stack(21100002); var rows = db.Query("SELECT * FROM qy_gacha_draw").Length;
-                check(catalog.Decode(gacha.Handle("CS_Do_Gacha_Req", request)!.Last()).I("result") == 0 && quantity == economy.Stack(21100002) && rows == db.Query("SELECT * FROM qy_gacha_draw").Length, "Local banner " + pool.Id + " persistent action receipt prevents retry spending and rewards");
+                check(catalog.Decode(gacha.Handle("CS_Do_Gacha_Req", request)!.Last()).I("result") == 0 && quantity - 10 == economy.Stack(21100002) && rows + 10 == db.Query("SELECT * FROM qy_gacha_draw").Length, "Local banner " + pool.Id + " accepts separate paid draws sharing a native analytics action ID");
             }
             check(economy.GachaRulesDescription().Contains("not official probabilities", StringComparison.Ordinal) && economy.GachaRulesDescription().Contains("SSR 1%", StringComparison.Ordinal), "Bot describes the actual configured local odds without claiming official rates");
         }

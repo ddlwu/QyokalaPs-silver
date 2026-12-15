@@ -39,6 +39,7 @@ public static class GameplayDiagnostics
             "CS_EQUIPMENT_LOCK" => ["uid", "lock_state"],
             "CS_MOTIVE_EQUIP" or "CS_MOTIVE_UNEQUIP" => ["motive_uniq_id", "inst_id"],
             "CS_MOTIVE_LOCK" => ["motive_uniq_id", "lock_state"],
+            "CS_MOTIVE_LEVEUP" => ["motive_uniq_id"],
             "CS_MOTIVE_CHANGE_SKIN_REQ" => ["motive_uniq_id", "skin_id"],
             "CS_CHARACTER_SWITCH_TEAM" => ["team_id"],
             "CS_CHARACTER_SWITCH_MEMBER" => ["member_slot"],
@@ -73,6 +74,12 @@ public static class GameplayDiagnostics
         var request = catalog.Decode(envelope); var result = Of(("command_name", command.Name));
         foreach (var field in fields) if (request.TryGetValue(field, out var value)) result[field] = value;
         if (command.Name == "CS_ITEM_USE_COUNT") result["params"] = request.Numbers("params").Take(128).ToArray();
+        if (command.Name == "CS_MOTIVE_LEVEUP")
+        {
+            result["items"] = request.Rows("items").Take(4).Select(i => Of(("item_id", i.I("item_id")), ("count", i.I("count")))).ToArray();
+            result["motive_uniq_ids"] = request.Numbers("motive_uniq_ids").Take(50).ToArray();
+            result["item_entries"] = request.List("items").Length; result["motive_entries"] = request.List("motive_uniq_ids").Length;
+        }
         if (command.Name == "CS_SHOP_BUY") result["goods"] = request.Rows("goods").Take(64).Select(g => Of(("id", g.I("id")), ("num", g.I("num")))).Cast<object>().ToArray();
         if (command.Name == "CS_GET_BATTLE_DATA_REQ")
         {
@@ -110,6 +117,7 @@ public static class GameplayDiagnostics
             "SC_ITEM_USE_COUNT" => ["result", "item_id", "success", "total"],
             "SC_EQUIPMENT_WEAR" or "SC_EQUIPMENT_UNWEAR" => ["result", "uid", "owner_uid", "other_uid", "other_owner_uid"],
             "SC_MOTIVE_EQUIP" or "SC_MOTIVE_UNEQUIP" => ["result", "motive_uniq_id", "inst_id"],
+            "SC_MOTIVE_LEVEUP" => ["result", "motive_uniq_id", "old_level", "new_level", "exp", "recycle_items"],
             "SC_PLAYER_LEVEL_DATA_NTF" => ["result", "before_list", "update_list"],
             "SC_RES_CHARACTER_LEVEL_UP" or "SC_CHARACTER_LEVEL_BREAK" => ["result", "current_data"],
             "SC_URBAN_MEMORY_READ_BOOK_RESPONSE" => ["result", "book_item_id"],

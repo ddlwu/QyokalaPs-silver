@@ -48,9 +48,11 @@ try
         if (args[i] is not ("--battle-fixtures" or "--profile-fixture") || ++i >= args.Length) throw new ArgumentException("Tests accept --economy-only, --battle-fixtures <local-file>, and --profile-fixture <SQLite-backup>");
     }
     EconomyChecks.Run(catalog, content, data, temp, Check);
+    MotiveGrowthChecks.Run(catalog, content, data, temp, Check);
     BulkGrantChecks.Run(catalog, content, data, temp, Check);
     SystemsChecks.Run(catalog, content, data, temp, Check);
     GachaChecks.Run(catalog, content, data, temp, Check);
+    GachaOverflowChecks.Run(catalog, content, data, temp, Check);
     EnergyChecks.Run(catalog, content, data, temp, Check);
     CollectibleChecks.Run(catalog, content, data, temp, Check);
     QuestServerActionChecks.Run(catalog, content, data, temp, Check);

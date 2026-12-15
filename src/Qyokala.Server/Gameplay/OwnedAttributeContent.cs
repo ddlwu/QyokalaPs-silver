@@ -21,14 +21,16 @@ public sealed class OwnedAttributeContent
         Motives = document.Rows("motives").ToDictionary(r => r.I("id"), r => r.Rows("attributes"));
         if (Characters.Count is < 1 or > 10_000 || Equipment.Count > 10_000 || Motives.Count > 1000) throw new ProtocolException("Owned attribute profile count exceeds bound");
         foreach (var rows in Characters.Values.Concat(Equipment.Values).Concat(Motives.Values))
-        {
-            if (rows.Length is < 1 or > 256 || rows.Select(r => r.I("attrib_type")).Distinct().Count() != rows.Length) throw new ProtocolException("Owned attribute profile is incomplete");
-            foreach (var row in rows)
-                if (!row.Keys.ToHashSet().SetEquals(["attrib_type", "total_base", "total_add", "total_multi"]) || !bounds.ContainsKey(row.I("attrib_type")) || row.Values.Any(v => v is not long n || n < int.MinValue || n > int.MaxValue))
-                    throw new ProtocolException("Owned attribute profile has an invalid field");
-        }
+            ValidateProfile(rows);
     }
-    public Message[]? Build(long character, long level, long breakLevel, IEnumerable<long>? equipment = null, long motive = 0, Message[]? additional = null)
+    public void ValidateProfile(Message[] rows)
+    {
+        if (rows.Length is < 1 or > 256 || rows.Select(r => r.I("attrib_type")).Distinct().Count() != rows.Length) throw new ProtocolException("Owned attribute profile is incomplete");
+        foreach (var row in rows)
+            if (!row.Keys.ToHashSet().SetEquals(["attrib_type", "total_base", "total_add", "total_multi"]) || !bounds.ContainsKey(row.I("attrib_type")) || row.Values.Any(v => v is not long n || n < int.MinValue || n > int.MaxValue))
+                throw new ProtocolException("Owned attribute profile has an invalid field");
+    }
+    public Message[]? Build(long character, long level, long breakLevel, IEnumerable<long>? equipment = null, long motive = 0, Message[]? additional = null, Message[]? motiveAttributes = null)
     {
         if (!Characters.TryGetValue((character, level, breakLevel), out var characterRows)) return null;
         var result = characterRows.ToDictionary(r => r.I("attrib_type"), r => r.Copy());
@@ -41,7 +43,12 @@ public sealed class OwnedAttributeContent
             }
         }
         foreach (var id in equipment ?? []) { if (!Equipment.TryGetValue(id, out var rows)) return null; Add(rows); }
-        if (motive != 0) { if (!Motives.TryGetValue(motive, out var rows)) return null; Add(rows); }
+        if (motive != 0)
+        {
+            if (!Motives.TryGetValue(motive, out var baseRows)) return null;
+            if (motiveAttributes != null) ValidateProfile(motiveAttributes);
+            Add(motiveAttributes ?? baseRows);
+        }
         if (additional != null) Add(additional);
         long Current(long maximum)
         {

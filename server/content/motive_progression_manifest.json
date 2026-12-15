@@ -1,0 +1,39 @@
+{
+  "client_sha256": "A100D60C3FD46452060778BCB6931C290382A3A83080717EE4E717EEBCDA0B45",
+  "motive_progression_sha256": "19aef80f0fa4ecba4b5640b8819e1f3c5dce691772f39cc81011040c36015513",
+  "reference_output_sha256": "6cd41c119154702520844639e629e443ba869156e1bcbae7139104ca5b458d7e",
+  "client_reader_sha256": "b05a76a886cc58e4dcee4b694c84ba9215d2b45e48e5f11a465a995034d8d112",
+  "sources": [
+    {
+      "table": "p_motivebreaklimittable",
+      "source_sha256": "6a82f42ce4a727f30fc2c09202c549015328d62577ad3d8755d696ed14496340",
+      "rows": 8
+    },
+    {
+      "table": "p_motiveconstconfig",
+      "source_sha256": "b781348052f12e627bca6945b91412f02874e98ab215a186c1c80e46674078dd",
+      "rows": 16
+    },
+    {
+      "table": "p_motivelevelcosttable",
+      "source_sha256": "c7ee190a8aaf7ceb10f6a50811bc1cfc6b197f0af5459d87fced0389c5b32c83",
+      "rows": 240
+    },
+    {
+      "table": "p_motiveleveltemplatetable",
+      "source_sha256": "652d6827da309f230c03390dc6727552b65e08c66def64fc8e51f89fd6ce8aff",
+      "rows": 87
+    },
+    {
+      "table": "p_motiverefinetemplatetable",
+      "source_sha256": "fa9f0b44b39ac8d4385578ff05e7e5ae67caba02966cd8c203584224f8c4e0f0",
+      "rows": 26
+    },
+    {
+      "table": "p_motivetable",
+      "source_sha256": "8adc4f9fa2cba9eb3c6043037db580bd9d5006c9934536f7fd643c407bf84c2a",
+      "rows": 72
+    }
+  ],
+  "provenance": "Latest installed build numeric tables; offline matching-client attribute calculation for all 72 Motives at 87 level/break combinations, refine 1. No Lua, game payloads or resource keys are included."
+}

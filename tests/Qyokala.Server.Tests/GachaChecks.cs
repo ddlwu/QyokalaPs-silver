@@ -64,13 +64,11 @@ internal static class GachaChecks
             var first = Draw(42); var precious = catalog.Decode(first.Single(m => m.Command == catalog.Ids["SC_PRECIOUS_AWARD_SHOW_NTF"]));
             check(Result(first).I("result") == 0 && economy.Balance(1) == 99 && economy.Characters().Any(c => c.I("character_id") == 1505) && precious.Rows("items").Single().Flag("is_new"), "Single pull pays once, grants the native character, and emits the ceremony item");
             check(Result(first).Rows("cost").Single().I("count") == 1 && gacha.History().Rows("records").Length == 1 && !Query().Flag("is_first_gacha"), "Successful pull records exact cost and persistent history");
-            var repeat = Draw(42);
-            check(Result(repeat).I("result") == 0 && economy.Balance(1) == 99 && gacha.History().Rows("records").Length == 1 && repeat.Count == 2, "Same action replays its acknowledgement without spending or granting again");
-            check(Result(Draw(42, true)).I("result") != 0 && economy.Balance(1) == 99, "An action ID cannot be reused for a different pull size");
+            check(db.Query("SELECT * FROM qy_gacha_receipt").Length == 0, "Analytics action IDs do not create misleading transaction receipts");
             var early = gacha.Handle("CS_GACHA_SELF_SELECT_CLAIM_REQ", Of(("pool_id", 1001), ("selected_item_id", 11051505)))!;
             check(catalog.Decode(early[0]).I("result") != 0, "Self-selection cannot be claimed before its configured threshold");
-            var second = Draw(43); var duplicate = catalog.Decode(second.Single(m => m.Command == catalog.Ids["SC_PRECIOUS_AWARD_SHOW_NTF"])).Rows("items").Single();
-            check(Result(second).I("result") == 0 && economy.Balance(1) == 103 && economy.Characters().Count(c => c.I("character_id") == 1505) == 1 && duplicate.Rows("repeat_convert").Single().I("count") == 5, "Duplicate character uses the configured conversion and never creates another character instance");
+            var second = Draw(42); var duplicate = catalog.Decode(second.Single(m => m.Command == catalog.Ids["SC_PRECIOUS_AWARD_SHOW_NTF"])).Rows("items").Single();
+            check(Result(second).I("result") == 0 && economy.Balance(1) == 103 && gacha.History().Rows("records").Length == 2 && economy.Characters().Count(c => c.I("character_id") == 1505) == 1 && duplicate.Rows("repeat_convert").Single().I("count") == 5, "A separate draw reusing its analytics ID pays and grants the configured duplicate conversion instead of replaying an old result");
             var rebate = gacha.Handle("CS_GACHA_REBATE_CLAIM_REQ", Of(("pool_id", 1001), ("count_trigger", 2)))!;
             var balance = economy.Balance(1);
             check(catalog.Decode(rebate[0]).I("result") == 0 && balance == 113, "Earned rebate grants its configured reward");
@@ -89,12 +87,12 @@ internal static class GachaChecks
             now = now.AddDays(1);
             check(Result(Draw(46)).I("result") == 0 && gacha.History().Rows("records").Length == 13, "Configured day boundary resets daily quota while preserving total/pity history");
             balance = economy.Balance(1);
-            check(Result(Draw(42)).Rows("pool_info").Single().I("accumulate_draw_count") == 13 && economy.Balance(1) == balance, "Old action acknowledgement uses current pool counters without replaying stale wallet updates");
+            check(Result(Draw(42)).Rows("pool_info").Single().I("accumulate_draw_count") == 14 && economy.Balance(1) == balance + 4, "Reusing an analytics ID after a day reset performs a new paid draw with current counters");
         }
         using (var db = new ProfileStore(path, schema))
         {
             var economy = new Economy(catalog, db, content, role); var gacha = new Gacha(catalog, db, content, economy, role, rules, () => now, _ => 0);
-            check(gacha.History().Rows("records").Length == 13 && db.Query("SELECT total,self_claimed,rebate,mults FROM qy_gacha_state").Single().I("total") == 13, "Gacha counters, history and claim receipts survive database reopen");
+            check(gacha.History().Rows("records").Length == 14 && db.Query("SELECT total,self_claimed,rebate,mults FROM qy_gacha_state").Single().I("total") == 14, "Gacha counters, history and claim state survive database reopen");
         }
         using (var db = new ProfileStore(Path.Combine(temp, "gacha-rollback.sqlite3"), schema))
         {

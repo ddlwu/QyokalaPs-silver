@@ -69,11 +69,18 @@ monster battle pools for eleven of twelve city subregions. One missing pool
 and the repeated "maximum length" popup remain unresolved. The ongoing
 recording session has not been restarted or upgraded for these changes.
 
+[Motive Amplify](docs/MOTIVE-AMPLIFY.md) now handles native EXP items and
+material cards, exact level costs, saved growth and upgraded owner attributes.
+Gacha duplicate rewards that exceed an awakening stack's cap use a durable,
+explicitly local overflow reserve; `/gacha overflow` shows pending items and
+`/gacha claim` retries delivery when room is available. These fixes still
+require a new manual gameplay session.
+
 - X25519 handshake, BLAKE2b KDF, AES-GCM, TCP sequences, the UDP replay window, and TCP/UDP clocks follow the reference build's protocol.
 - Account/role/map flows, characters/teams, module/custom settings, quests/actions/variables/tracking, native wallets and instance inventories, crafting, and the chat bot run in C# with SQLite. See [economy and quest rewards](docs/ECONOMY.md).
 - Earlier saves use compatible tables and protobuf BLOBs. C# opened a copy of an existing save without resetting its stored quest step or changing the original save.
 - New profiles start on the Airship with quest `10001`, type `1`, according to the content catalog. Existing progress is preserved; an interrupted battle-wait step with an authored failure checkpoint replays that encounter on the next login.
-- The current source build passed the complete bundled suite and **2,145 assertions with a private city-save backup**. The 117 historical exchanges replay with explicit corrections for implemented economy, battle, energy, feature, tutorial and query behavior. Coverage includes 400 native status-response contracts, 106 parameterless initialization chains, encrypted TCP/UDP sockets, authenticated reconnect, character/team changes, progression costs, native fast travel, gacha transactions, case deduction/rewards, letters, quest restrictions, scene transforms, native affinity gifts/quotas/rewards, early parallel-world exits, exposure pools and reopening. Routing coverage does not mean those gameplay features are implemented. Private fixtures and saves are not distributed; see [validation evidence](docs/VALIDATION.md), [response flows](docs/RESPONSE-FLOWS.md), and [native affinity](docs/AFFINITY.md).
+- The current source build passed the complete bundled suite and **2,227 assertions with a private city-save backup**. The 117 historical exchanges replay with explicit corrections for implemented economy, battle, energy, feature, tutorial and query behavior. Coverage includes 400 native status-response contracts, 106 parameterless initialization chains, encrypted TCP/UDP sockets, authenticated reconnect, character/team changes, progression costs, native fast travel, gacha transactions, case deduction/rewards, letters, quest restrictions, scene transforms, native affinity gifts/quotas/rewards, early parallel-world exits, exposure pools and reopening. Routing coverage does not mean those gameplay features are implemented. Private fixtures and saves are not distributed; see [validation evidence](docs/VALIDATION.md), [response flows](docs/RESPONSE-FLOWS.md), and [native affinity](docs/AFFINITY.md).
 - The staging client logged in, loaded the male protagonist, and continued its quest using the C# backend.
 
 **The official campaign remains incomplete.** DLL integration has reached the city without patching official game payloads or copying 8.7 GB of resources. Savepoint/teleport handlers now have native point validation, persistence and reconnect-safe map entry; these new handlers await manual game testing. Complete subtitle coverage and later quest/map progression remain unverified or unfinished. `/battle` supports an older staging-client extension; it does not provide complete native combat. `/give all` grants supported stacks, native currency balances, equipment/motive instances, and supported character/recipe/costume unlocks. It reports gated effects and does not implement every progression system. The [gameplay systems guide](docs/GAMEPLAY-SYSTEMS.md) distinguishes implemented handlers, local admin shortcuts and missing data. Live UI/gameplay verification remains pending.
@@ -162,10 +169,10 @@ To return to a normal session, close the game and local watcher before starting 
 dotnet run --project tests/Qyokala.Server.Tests -c Release
 ```
 
-The complete bundled suite passed using temporary databases and ephemeral ports; the latest private-fixture run passed 2,098 assertions.
+The complete bundled suite passed using temporary databases and ephemeral ports; the latest private-fixture run passed 2,227 assertions.
 The 117 committed reference exchanges are self-contained; see [fixture provenance](tests/Fixtures/README.md).
 Database administration uses the C# `db` commands in [DATABASE.md](docs/DATABASE.md).
-Schema 11 adds native affinity state and ordinary/quest gift quotas, retaining world skills, cases, vehicles and objectives.
+Schema 12 adds a durable gacha duplicate-reward reserve, retaining native affinity quotas, world skills, cases, vehicles and objectives. Native analytics IDs no longer deduplicate separate draws.
 Keep a backup before upgrading an existing save. Tutorial state and rewards persist in the unlock and receipt tables.
 Authenticated transport resumption retains disconnected sessions for two minutes and requires a fresh login after a backend restart;
 see [session repair](docs/SESSION-REPAIR.md). Use the [response-flow audit](docs/RESPONSE-FLOWS.md) when adding menu initialization or activity endpoints.

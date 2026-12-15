@@ -322,6 +322,7 @@ public sealed partial class Economy(Catalog catalog, ProfileStore db, Content co
             case "CS_REQ_CHARACTER_LIST": return [R("SC_RES_CHARACTER_LIST", ("result", 0), ("list", Characters()), ("unlocked_skin_ids", Unlocks("character_skin")))];
             case "CS_REQ_CHARACTER_LEVEL_UP": return CharacterLevelUp(request);
             case "CS_CHARACTER_LEVEL_BREAK": return CharacterBreak(request);
+            case "CS_MOTIVE_LEVEUP": return MotiveLevelUp(request);
             case "CS_EQUIPMENT_WEAR": case "CS_EQUIPMENT_UNWEAR": case "CS_MOTIVE_EQUIP": case "CS_MOTIVE_UNEQUIP": return Wear(name, request);
             case "CS_ITEM_BAG_GET_LIST": return [R("SC_ITEM_BAG_GET_LIST", ("result", 0), ("items", Bag()))];
             case "CS_EQUIPMENT_DATA": return Page("SC_EQUIPMENT_DATA", "data", Equipment(), request.I("page"));

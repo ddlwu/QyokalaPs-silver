@@ -23,6 +23,7 @@ public sealed class Content
     public LetterContent Letters { get; }
     public AffinityContent Affinity { get; }
     public ExposureContent Exposure { get; }
+    public MotiveProgressionContent MotiveProgression { get; }
     public SystemsContent Systems { get; }
     public GraphicGuideContent GraphicGuides { get; }
     public MenuContent Menus { get; }
@@ -48,6 +49,7 @@ public sealed class Content
         QuestActions = new(directory);
         Letters = new(directory);
         OwnedAttributes = new(directory);
+        MotiveProgression = new(directory, Economy, Items, OwnedAttributes);
         Systems = new(directory);
         GraphicGuides = new(directory, Systems);
         Menus = new(directory);
